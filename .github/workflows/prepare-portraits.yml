@@ -1,0 +1,47 @@
+name: Prepare editorial portraits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'editions*.js'
+      - '.github/workflows/prepare-portraits.yml'
+      - 'scripts/prepare_portraits.py'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: tivi5-portraits
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install local segmentation
+        run: pip install 'rembg[cpu]==2.0.67' 'pillow>=10,<12' requests
+      - name: Prepare transparent PNGs
+        run: python scripts/prepare_portraits.py
+      - name: Save prepared assets
+        id: save
+        run: |
+          git config user.name "tivi5-portraits[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Prepare editorial portrait assets"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Request Pages rebuild
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
