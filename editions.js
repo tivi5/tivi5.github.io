@@ -105,13 +105,13 @@ window.TIVI5_EDITIONS = {
               1
             ]
           },
-          "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Villa_Park.jpg",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/UEFA_Champions_League_Final_Cardiff_2017.jpg",
           "imageCredit": {
-            "author": "Ian Wilson",
-            "license": "CC BY 2.0",
-            "caption": "Villa Park (2008)",
-            "url": "https://commons.wikimedia.org/wiki/File:Villa_Park.jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+            "author": "Markos90",
+            "license": "CC BY-SA 4.0",
+            "caption": "Cérémonie de la finale de Ligue des champions à Cardiff, 2017 (archive)",
+            "url": "https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_Final_Cardiff_2017.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
