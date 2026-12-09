@@ -24,16 +24,16 @@ window.TIVI5_EDITIONS = {
             "type": "person",
             "value": "Sébastien Lecornu",
             "context": "Premier ministre · recours au 49.3 le 8 décembre",
-            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg?width=800",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Portrait_S%C3%A9bastien_Lecornu.jpg",
             "symbol": "49.3",
-            "credit": "Patrice Normand / Leextra · CC BY-SA 4.0"
+            "credit": "GautierGadriot · CC BY-SA 4.0"
           },
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg?width=800",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Portrait_S%C3%A9bastien_Lecornu.jpg",
           "imageCredit": {
-            "author": "Patrice Normand / Leextra",
+            "author": "GautierGadriot",
             "license": "CC BY-SA 4.0",
-            "caption": "Portrait d’archive",
-            "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg",
+            "caption": "Portrait d’archive (2020)",
+            "url": "https://commons.wikimedia.org/wiki/File:Portrait_S%C3%A9bastien_Lecornu.jpg",
             "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
@@ -72,12 +72,12 @@ window.TIVI5_EDITIONS = {
             ],
             "unit": "M€"
           },
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Air_raid_shelter_in_Kyiv%2C_2026-11-13.jpg?width=800",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/93/Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg",
           "imageCredit": {
-            "author": "Administration municipale de Kyiv",
+            "author": "Kyiv City State Administration / kmr.gov.ua",
             "license": "CC BY 4.0",
-            "caption": "Abri à Kyiv, novembre 2026",
-            "url": "https://commons.wikimedia.org/wiki/File:Air_raid_shelter_in_Kyiv%2C_2026-11-13.jpg",
+            "caption": "Abri dans le métro de Kyiv (2022)",
+            "url": "https://commons.wikimedia.org/wiki/File:Shelter_in_a_metro_station_during_Russian_invasion%2C_Kyiv%2C_15_March_2022.jpg",
             "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
@@ -105,11 +105,11 @@ window.TIVI5_EDITIONS = {
               1
             ]
           },
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa_Park.jpg?width=800",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Villa_Park.jpg",
           "imageCredit": {
             "author": "Ian Wilson",
             "license": "CC BY 2.0",
-            "caption": "Villa Park, photo d’archive",
+            "caption": "Villa Park (2008)",
             "url": "https://commons.wikimedia.org/wiki/File:Villa_Park.jpg",
             "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
@@ -135,13 +135,13 @@ window.TIVI5_EDITIONS = {
             "context": "Réacteurs EPR2 supplémentaires annoncés",
             "count": 8
           },
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Centrale_nucl%C3%A9aire_de_Flamanville_en_2023.jpg?width=800",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Kernkraftwerk_Flamanville.jpg",
           "imageCredit": {
-            "author": "JKremona",
-            "license": "CC BY-SA 4.0",
-            "caption": "Centrale de Flamanville, photo d’archive",
-            "url": "https://commons.wikimedia.org/wiki/File:Centrale_nucl%C3%A9aire_de_Flamanville_en_2023.jpg",
-            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            "author": "Morpheus2309",
+            "license": "CC BY-SA 2.0",
+            "caption": "Centrale de Flamanville (2008)",
+            "url": "https://commons.wikimedia.org/wiki/File:Kernkraftwerk_Flamanville.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
           }
         },
         {
@@ -165,11 +165,11 @@ window.TIVI5_EDITIONS = {
             "context": "Des contrôles réguliers pour mieux repérer les risques",
             "symbol": "♡"
           },
-          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blood_pressure_monitoring.jpg?width=800",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Blood_pressure_monitoring.jpg",
           "imageCredit": {
             "author": "rawpixel.com",
             "license": "CC0",
-            "caption": "Mesure de la tension artérielle",
+            "caption": "Mesure de tension artérielle",
             "url": "https://commons.wikimedia.org/wiki/File:Blood_pressure_monitoring.jpg",
             "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
           }
