@@ -24,8 +24,17 @@ window.TIVI5_EDITIONS = {
             "type": "person",
             "value": "Sébastien Lecornu",
             "context": "Premier ministre · recours au 49.3 le 8 décembre",
-            "portrait": "",
-            "symbol": "49.3"
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg?width=800",
+            "symbol": "49.3",
+            "credit": "Patrice Normand / Leextra · CC BY-SA 4.0"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg?width=800",
+          "imageCredit": {
+            "author": "Patrice Normand / Leextra",
+            "license": "CC BY-SA 4.0",
+            "caption": "Portrait d’archive",
+            "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
@@ -62,6 +71,14 @@ window.TIVI5_EDITIONS = {
               }
             ],
             "unit": "M€"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Air_raid_shelter_in_Kyiv%2C_2026-11-13.jpg?width=800",
+          "imageCredit": {
+            "author": "Administration municipale de Kyiv",
+            "license": "CC BY 4.0",
+            "caption": "Abri à Kyiv, novembre 2026",
+            "url": "https://commons.wikimedia.org/wiki/File:Air_raid_shelter_in_Kyiv%2C_2026-11-13.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
         {
@@ -87,6 +104,14 @@ window.TIVI5_EDITIONS = {
               1,
               1
             ]
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa_Park.jpg?width=800",
+          "imageCredit": {
+            "author": "Ian Wilson",
+            "license": "CC BY 2.0",
+            "caption": "Villa Park, photo d’archive",
+            "url": "https://commons.wikimedia.org/wiki/File:Villa_Park.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
           }
         },
         {
@@ -109,6 +134,14 @@ window.TIVI5_EDITIONS = {
             "value": "8",
             "context": "Réacteurs EPR2 supplémentaires annoncés",
             "count": 8
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Centrale_nucl%C3%A9aire_de_Flamanville_en_2023.jpg?width=800",
+          "imageCredit": {
+            "author": "JKremona",
+            "license": "CC BY-SA 4.0",
+            "caption": "Centrale de Flamanville, photo d’archive",
+            "url": "https://commons.wikimedia.org/wiki/File:Centrale_nucl%C3%A9aire_de_Flamanville_en_2023.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
@@ -131,6 +164,14 @@ window.TIVI5_EDITIONS = {
             "value": "Prévenir",
             "context": "Des contrôles réguliers pour mieux repérer les risques",
             "symbol": "♡"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blood_pressure_monitoring.jpg?width=800",
+          "imageCredit": {
+            "author": "rawpixel.com",
+            "license": "CC0",
+            "caption": "Mesure de la tension artérielle",
+            "url": "https://commons.wikimedia.org/wiki/File:Blood_pressure_monitoring.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
           }
         }
       ]
