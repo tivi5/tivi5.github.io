@@ -782,7 +782,7 @@ flipButton.onclick=flipPack;
 function tilt(e){if(opening||drag||turning||turnDrag||e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=shell.getBoundingClientRect();const x=clamp((e.clientX-r.left)/r.width*2-1,-1,1),y=clamp((e.clientY-r.top)/r.height*2-1,-1,1);shell.style.setProperty('--lx',((x+1)*50)+'%');shell.style.setProperty('--ly',((y+1)*50)+'%');if(e.clientY-r.top<70){resetTilt();return;}hoverYaw=x*9;hoverPitch=clamp(-y*7,-65-pitch,65-pitch);renderPose();}
 shell.addEventListener('pointermove',e=>{if(turnDrag?.id===e.pointerId){const dx=e.clientX-turnDrag.x,dy=e.clientY-turnDrag.y;yaw=turnDrag.yaw+dx*.92;pitch=clamp(turnDrag.pitch-dy*.48,-65,65);renderPose();return;}tilt(e);});
 shell.addEventListener('pointerdown',e=>{if(opening||drag||turning||e.target.closest('#tearHit')||e.button!==0)return;e.preventDefault();hoverYaw=hoverPitch=0;turnDrag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};shell.classList.add('orbiting');shell.setPointerCapture(e.pointerId);renderPose();});
-function endOrbit(e){if(turnDrag?.id!==e.pointerId)return;turnDrag=null;shell.classList.remove('orbiting');yaw=((yaw%360)+360)%360;renderPose();}
+function endOrbit(e){if(turnDrag?.id!==e.pointerId)return;turnDrag=null;shell.classList.remove('orbiting');renderPose();}
 shell.addEventListener('pointerup',endOrbit);shell.addEventListener('pointercancel',endOrbit);shell.addEventListener('lostpointercapture',endOrbit);shell.addEventListener('pointerleave',()=>{if(!drag&&!turnDrag&&!turning)resetTilt();});
 renderPose();
 const xy=([x,y])=>x.toFixed(2)+'% '+y.toFixed(2)+'%';
