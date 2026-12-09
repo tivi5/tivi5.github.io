@@ -545,6 +545,31 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .opening .foil-hint{opacity:0}
 .special-demo .pack-shell{--foil-base:linear-gradient(150deg,#9c003c,#ff005c 45%,#651141);--seal-base:linear-gradient(100deg,#74002f,#f4a3c4,#ba0054,#ff80ad,#78002f)}
 .profile-progress i{background:#4197fb!important}.week-day.done b{background:#4197fb!important;color:#fff}.series-number{color:var(--fg)!important}.profile-panel .flame stop:first-child{stop-color:#4197fb}.profile-panel .flame stop:last-child{stop-color:#ff005c}
+</style><style>
+/* V12.3 — original concentric identity */
+.pack-shell{--foil-base:#f4f4e9;--seal-base:linear-gradient(100deg,#d5d5c9,#fdfdf5 18%,#deded2 36%,#fffef3 55%,#c9cabf 79%,#f8f8ee)}
+.pack{background:var(--foil-base)!important;border:1px solid #d0d0c4;box-shadow:inset 4px 0 7px #06235b16,inset -4px 0 7px #06235b16,0 20px 35px #00132b33}
+.pack-back{background:#dcded1;border-color:#fff8}.pack-edge{background:linear-gradient(90deg,#c7c9bd,#f8f8ee,#deded0)}
+.pack:after{background:linear-gradient(100deg,#fff3,transparent 11%,transparent 90%,#fff4),radial-gradient(ellipse at var(--lx) var(--ly),#ffffff24,transparent 45%)!important;opacity:.55}
+.pack-face{inset:38px 0 24px;display:block;overflow:hidden;text-shadow:none;color:#06235b;background:transparent}
+.pack-brand{top:9px;left:13px;font-size:15px;letter-spacing:-.06em;color:#06235b;z-index:4}
+.pack-art{position:absolute;left:0;right:0;top:50%;height:100%;transform:translateY(-55%);display:grid;place-items:center;pointer-events:none}
+.pack-rainbow{position:absolute;left:50%;top:50%;width:119%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#3d90e8 0 61.5%,#ffc700 61.6% 75%,#ff6b00 75.1% 87%,#ff005c 87.1% 100%);box-shadow:none}
+.pack-logotype{position:relative;width:100%;height:100%;display:grid;place-items:center;z-index:2}
+.pack-five{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-size:clamp(100px,29vw,122px);line-height:1;font-weight:900;letter-spacing:-.065em;margin:0;color:#f4f4e9;text-shadow:none}
+.pack-name{position:absolute;top:50%;left:50%;transform:translate(-50%,35%);white-space:nowrap;font-size:clamp(26px,7vw,32px);font-weight:900;letter-spacing:-.055em;line-height:1;color:#06235b;text-shadow:none}
+.foil-count{position:absolute;top:5px;right:12px;width:33px;height:33px;border:1px solid #06235b;color:#06235b;border-radius:50%;font-size:7px;letter-spacing:0;line-height:1;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:4;background:#f4f4e9}
+.foil-count b{font-size:15px}
+.foil-meta{position:absolute;bottom:5px;left:8px;right:8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#06235b;z-index:3;letter-spacing:0}
+.foil-slogan{font-size:10px;font-weight:800;letter-spacing:-.025em}
+.foil-edition{position:static;font-size:8px;letter-spacing:.04em;color:#06235b;font-weight:600}
+.foil-edition b{font-size:8px;letter-spacing:0}
+.foil-preview{font-size:6px;opacity:.65;font-weight:500;letter-spacing:0}
+.pack-top,.tear-strip,.pack-bottom{background:repeating-linear-gradient(120deg,#fff5 0 1px,#06235b13 1px 3px,transparent 3px 5px),var(--seal-base)!important;border-color:#d4d4c9}
+.tear-hit:after{border-color:#06235b99;filter:none}.pack-shell.tear-ready .tear-hit:after{border-color:#06235b}
+.special-demo .pack-shell{--foil-base:#f4f4e9;--seal-base:linear-gradient(100deg,#d5d5c9,#fdfdf5,#deded2,#fffef3,#c9cabf)}
+.special-demo .pack-rainbow{background:radial-gradient(circle,#ff005c 0 61.5%,#ff679f 61.6% 75%,#ffc3d9 75.1% 87%,#ff005c 87.1% 100%)}
+.special-demo .pack-name{font-size:clamp(20px,5vw,25px)}
 </style></head>
 <body>
 <div role="note" style="position:fixed;bottom:0;left:0;right:0;z-index:2147483647;background:#06235b;color:white;text-align:center;padding:8px 12px;font:600 12px Poppins,Arial,sans-serif;pointer-events:none">PRÉ-LANCEMENT · Démonstration : contenus non actualisés, alertes simulées, comptes bêta.</div>
@@ -578,7 +603,7 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 <div class="edition-head"><div class="eyebrow" id="editionDate"></div><h1 class="ptitle">les 5 essentiels.</h1><p class="psub" id="editionSub">édition du 6 décembre 2026 · prototype</p></div>
 <div id="waitScreen" class="wait-screen" hidden><div id="waitContent"><h2 class="wait-title"><span id="waitGreeting">bonne nuit</span><span class="pink">.</span></h2><p class="wait-message" id="waitMessage"></p><div class="wait-count" id="waitCount">00:00:00</div><p class="wait-label">rendez-vous à 6h.</p><button class="quiet-btn" id="previousEdition">revoir l’édition disponible ↗</button></div></div><div id="packStage" class="pack-stage">
  <div class="pack-shell" id="packShell"><div class="pack-rig" id="packRig"><div class="pack-back"></div><div class="pack-edge"></div><div class="pack-edge left"></div>
- <div class="pack" id="pack" aria-hidden="true"><div class="pack-face"><div class="foil-orbits" aria-hidden="true"></div><span class="pack-brand">tivi5</span><span class="foil-edition">L’ACTUALITÉ EN 5 CARTES</span><span class="pack-five">5<span class="pink">.</span></span><span class="pack-name">essentiels</span><span class="foil-tagline">le monde, en cinq minutes.</span><div class="foil-meta"><span>ÉDITION<br><b>06:00</b></span><span class="foil-count"><b>5</b> CARTES</span></div></div><div class="pack-bottom"></div></div>
+ <div class="pack" id="pack" aria-hidden="true"><div class="pack-face"><span class="pack-brand">tivi5</span><div class="pack-art"><div class="pack-rainbow" aria-hidden="true"></div><div class="pack-logotype"><span class="pack-five">5</span><span class="pack-name">essentiels</span></div></div><div class="foil-meta"><span class="foil-slogan">l’actualité en 5 cartes</span><span class="foil-edition">ÉDITION · <b id="packEditionDate"></b></span><span class="foil-preview">maquette quotidienne</span></div><span class="foil-count"><b>5</b> cartes</span></div><div class="pack-bottom"></div></div>
  <div class="tear-strip" id="tearStrip"></div><div class="pack-top" id="packTop" aria-hidden="true"></div>
  </div><button id="tearHit" class="tear-hit" aria-label="Déchirer le haut du sachet de gauche à droite"></button></div>
  <button class="glass-btn" id="openPack">ouvrir</button><p class="foil-hint">déchirez le haut du sachet, d’un bord à l’autre</p>
@@ -654,6 +679,7 @@ const nowParis=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dateLabel=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const today=new Date(2026,11,6,6);
+function refreshPackEditionDate(){const now=new Date();const label=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',day:'numeric',month:'long',year:'numeric'}).format(now);const node=document.getElementById('packEditionDate');if(node&&node.textContent!==label)node.textContent=label;}refreshPackEditionDate();setInterval(refreshPackEditionDate,60000);
 const key=dateKey(today); $('editionDate').textContent=dateLabel(today);
 function tick(){const n=nowParis(); $('clockTime').textContent=n.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});$('clockDate').textContent=dateLabel(n);if(!$('introTime').dataset.rolling)$('introTime').textContent=$('clockTime').textContent;$('introDate').textContent=$('clockDate').textContent; const next=new Date(n);next.setHours(6,0,0,0);if(n>=next)next.setDate(next.getDate()+1);const t=Math.max(0,Math.floor((next-n)/1000));$('editionSub').textContent=n.getHours()<6?`édition précédente · prochaine à 6h (${String(Math.floor(t/3600)).padStart(2,'0')}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(t%60).padStart(2,'0')}) · démo`:'édition du 6 décembre 2026 · prototype';}
 tick();
