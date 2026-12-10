@@ -3,3 +3,16 @@ firebase.initializeApp({apiKey:'AIzaSyB_9fx4OGuzeN8HyKokjv5hAor_x3XZHiE',authDom
 firebase.messaging();
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+
+self.addEventListener('notificationclick',event=>{
+  event.notification.close();
+  const raw=event.notification.data?.url||'/';
+  const target=new URL(raw,self.location.origin);
+  if(target.origin!==self.location.origin)return;
+  event.waitUntil((async()=>{
+    const windows=await clients.matchAll({type:'window',includeUncontrolled:true});
+    const existing=windows.find(c=>new URL(c.url).origin===target.origin);
+    if(existing){await existing.navigate(target.href);return existing.focus();}
+    return clients.openWindow(target.href);
+  })());
+});
