@@ -25,14 +25,22 @@ window.TIVI5_EDITIONS = {
             "value": "Marine Le Pen",
             "context": "Le groupe RN annonce qu’il ne votera pas les deux motions de censure.",
             "portrait": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marine_Le_Pen_VIVA_24_%28cropped%29.jpg",
-            "credit": "Vox España · CC0 · détourage TIVI5"
+            "credit": "Vox España · CC0 · détourage TIVI5",
+            "role": "Députée du Rassemblement national",
+            "portraitCredit": {
+              "author": "Vox España",
+              "license": "CC0",
+              "caption": "Portrait recadré de Marine Le Pen, mai 2024 (archive)",
+              "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",
+              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+            }
           },
-          "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marine_Le_Pen_VIVA_24_%28cropped%29.jpg",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Marine_Le_Pen_VIVA_24_%282%29.jpg/1024px-Marine_Le_Pen_VIVA_24_%282%29.jpg",
           "imageCredit": {
             "author": "Vox España",
             "license": "CC0",
-            "caption": "Marine Le Pen, mai 2024 (archive)",
-            "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",
+            "caption": "Marine Le Pen au rassemblement Viva Europa, 19 mai 2024 (archive)",
+            "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(2).jpg",
             "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
           }
         },
@@ -56,14 +64,22 @@ window.TIVI5_EDITIONS = {
             "value": "Volodymyr Zelensky",
             "context": "La rencontre prévue le 10 décembre est reportée.",
             "portrait": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Volodymyr_Zelensky_Official_portrait_%28cropped%29.jpg",
-            "credit": "Présidence ukrainienne · CC BY 4.0 · détourage TIVI5"
+            "credit": "Présidence ukrainienne · CC BY 4.0 · détourage TIVI5",
+            "role": "Président de l’Ukraine",
+            "portraitCredit": {
+              "author": "Présidence ukrainienne",
+              "license": "CC BY 4.0",
+              "caption": "Portrait officiel de Volodymyr Zelensky, 2019 (archive)",
+              "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_Official_portrait_(cropped).jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            }
           },
-          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Volodymyr_Zelensky_Official_portrait_%28cropped%29.jpg",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Volodymyr_Zelenskyy_%26_Emmanuel_Macron_-_Paris%2C_France_2025.jpg",
           "imageCredit": {
-            "author": "Présidence ukrainienne",
+            "author": "Commission européenne – Service audiovisuel",
             "license": "CC BY 4.0",
-            "caption": "Portrait officiel de 2019 (archive)",
-            "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_Official_portrait_(cropped).jpg",
+            "caption": "Macron accueille Zelensky à Paris lors d’une réunion sur la paix et la sécurité de l’Ukraine en 2025 (archive, pas la rencontre reportée)",
+            "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelenskyy_%26_Emmanuel_Macron_-_Paris,_France_2025.jpg",
             "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
           }
         },
@@ -191,7 +207,15 @@ window.TIVI5_EDITIONS = {
             "context": "Premier ministre · recours au 49.3 le 8 décembre",
             "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg/500px-Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg",
             "symbol": "49.3",
-            "credit": "Patrice Normand / Leextra via opale · CC BY-SA 4.0"
+            "credit": "Patrice Normand / Leextra via opale · CC BY-SA 4.0",
+            "role": "Premier ministre",
+            "portraitCredit": {
+              "author": "Patrice Normand / Leextra via opale",
+              "license": "CC BY-SA 4.0",
+              "caption": "Portrait officiel de 2022 (archive)",
+              "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_(cropped_2).jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
           },
           "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg/500px-Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es_%28cropped_2%29.jpg",
           "imageCredit": {
