@@ -1,0 +1,11 @@
+{
+  "id": "/",
+  "name": "Les 5 essentiels",
+  "short_name": "5 essentiels",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06235b",
+  "theme_color": "#06235b",
+  "lang": "fr"
+}
