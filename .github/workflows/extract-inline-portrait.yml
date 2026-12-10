@@ -23,7 +23,7 @@ jobs:
               asset=Path("media/2026-12-09-lecornu-inline.png")
               asset.parent.mkdir(exist_ok=True,parents=True)
               raw=base64.b64decode(match.group(1),validate=True)
-              if not raw.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+              if raw[:8].hex() != '89504e470d0a1a0a':
                   raise ValueError("Unexpected image payload")
               asset.write_bytes(raw)
               text=text[:match.start()]+"/media/2026-12-09-lecornu-inline.png"+text[match.end():]
