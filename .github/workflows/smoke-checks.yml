@@ -1,0 +1,27 @@
+name: TIVI5 smoke checks
+on:
+  push:
+    paths:
+      - reader-auth.js
+      - series-finale.js
+      - weather.js
+      - welcome-v189.js
+      - tests/series-checks.cjs
+      - .github/workflows/smoke-checks.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check reader-auth.js
+          node --check series-finale.js
+          node --check weather.js
+          node --check welcome-v189.js
+          node --check editions-v164.js
+      - name: Test series counting
+        run: node tests/series-checks.cjs
