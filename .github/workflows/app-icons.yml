@@ -1,0 +1,26 @@
+name: Generate app icons
+on:
+  push:
+    paths:
+      - app-icon.svg
+      - .github/workflows/app-icons.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install cairosvg
+      - run: |
+          python - <<'PY'
+          import cairosvg
+          for size in (180,192,512):
+              cairosvg.svg2png(url='app-icon.svg',write_to=f'app-icon-{size}.png',output_width=size,output_height=size)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app-icon-*.png
+          git diff --cached --quiet || (git commit -m "Generate mobile app icons" && git push)
