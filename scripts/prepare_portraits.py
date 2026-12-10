@@ -5,7 +5,7 @@ import numpy as np
 from rembg import remove, new_session
 root=pathlib.Path('.')
 html=(root/'index.html').read_text(encoding='utf-8')
-m=re.search(r'<script\s+src="\./(editions[^"]+\.js)"',html)
+m=re.search(r'<script\s+src="\./(editions[^"?]+\.js)(?:\?[^"]*)?"',html)
 if not m: raise SystemExit('Editorial file not found')
 raw=(root/m.group(1)).read_text(encoding='utf-8')
 data=json.loads(raw.split('=',1)[1].strip().rstrip(';'))
