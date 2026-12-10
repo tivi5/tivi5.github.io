@@ -19,7 +19,10 @@ for e in data['editions']:
         k=story.get('key',{})
         url=k.get('portrait','')
         if k.get('type')!='person' or not url: continue
-        target=out/f'{date}-portrait-{i}.png'
+        revision=str(k.get('portraitRevision',''))
+        if revision and not re.fullmatch(r'[a-zA-Z0-9_-]{1,24}',revision): continue
+        suffix=f'-{revision}' if revision else ''
+        target=out/f'{date}-portrait-{i}{suffix}.png'
         if target.exists(): continue
         if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org': continue
         match=re.match(r'(https://upload\.wikimedia\.org/wikipedia/commons/)thumb/(.+)/[^/]+$',url)
@@ -34,6 +37,8 @@ for e in data['editions']:
                     img=Image.open(io.BytesIO(r.content)).convert('RGB');break
                 except Exception as exc: print('Image retry:',str(exc)[:180])
             if img is None: raise ValueError('Photo unavailable')
+            if k.get('portraitCrop')=='upper-body-2026':
+                img=img.crop((0,0,img.width,round(img.height*.77)))
             img.thumbnail((800,800))
             if session is None: session=new_session('u2netp')
             result=remove(img,session=session).convert('RGBA')
