@@ -2,6 +2,171 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-10",
+      "label": "édition expérimentale · rédaction assistée par IA",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget de la Sécu : le RN ne votera pas les motions de censure",
+          "fact": "Mercredi 9 décembre, le groupe Rassemblement national a annoncé qu’il ne soutiendrait pas les deux motions déposées par la gauche après le recours au 49.3. Leur examen est prévu vendredi 11 décembre à 9 heures. Le Sénat a par ailleurs adopté en première lecture le budget de l’État pour 2027.",
+          "why": "Cette décision réduit le risque de chute immédiate du gouvernement, sans garantir l’adoption définitive des budgets. Les débats sur les pensions et les impôts se poursuivent.",
+          "sources": [
+            [
+              "AFP / TV5MONDE",
+              "https://information.tv5monde.com/france/le-rn-ecarte-une-censure-vendredi-sur-le-budget-de-la-secu-feu-vert-du-senat-celui-de-letat-2848353"
+            ],
+            [
+              "Le Monde",
+              "https://www.lemonde.fr/politique/live/2026/12/09/en-direct-budget-2027-le-groupe-rn-ne-votera-pas-les-motions-de-censure-deposees-par-la-gauche_6819389_823448.html"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Marine Le Pen",
+            "context": "Le groupe RN annonce qu’il ne votera pas les deux motions de censure.",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marine_Le_Pen_VIVA_24_%28cropped%29.jpg",
+            "credit": "Vox España · CC0 · détourage TIVI5"
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marine_Le_Pen_VIVA_24_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "Vox España",
+            "license": "CC0",
+            "caption": "Marine Le Pen, mai 2024 (archive)",
+            "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Ukraine : la rencontre entre Macron et Zelensky reportée",
+          "fact": "La présidence française a annoncé mercredi soir le report de la rencontre prévue ce jeudi 10 décembre à Paris entre Emmanuel Macron et Volodymyr Zelensky. La décision a été prise d’un commun accord. Les discussions devaient notamment porter sur le soutien français à l’Ukraine et ses capacités de défense.",
+          "why": "La coopération diplomatique et militaire reste au cœur des échanges entre les deux pays. Ce report modifie le calendrier, mais ne signifie pas un abandon du soutien français.",
+          "sources": [
+            [
+              "TF1 Info",
+              "https://www.tf1info.fr/international/la-rencontre-entre-emmanuel-macron-et-volodymyr-zelensky-prevue-jeudi-a-paris-finalement-reportee-2480946.html"
+            ],
+            [
+              "Reuters",
+              "https://www.reuters.com/world/zelenskiys-planned-trip-see-macron-thursday-postponed-2026-12-09/"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Volodymyr Zelensky",
+            "context": "La rencontre prévue le 10 décembre est reportée.",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Volodymyr_Zelensky_Official_portrait_%28cropped%29.jpg",
+            "credit": "Présidence ukrainienne · CC BY 4.0 · détourage TIVI5"
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Volodymyr_Zelensky_Official_portrait_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "Présidence ukrainienne",
+            "license": "CC BY 4.0",
+            "caption": "Portrait officiel de 2019 (archive)",
+            "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_Official_portrait_(cropped).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Grippe : huit nouvelles régions entrent en phase épidémique",
+          "fact": "Le bulletin du 9 décembre de Santé publique France fait état d’une progression de la grippe. Entre le 30 novembre et le 6 décembre, les passages aux urgences pour grippe ou syndrome grippal ont augmenté de 68 % par rapport à la semaine précédente. Huit nouvelles régions sont entrées en phase épidémique.",
+          "why": "Cette hausse annonce une pression croissante sur les services de soins. Elle correspond à l’évolution des passages aux urgences, pas à une mesure du nombre total de personnes infectées.",
+          "sources": [
+            [
+              "Santé publique France",
+              "https://inpes.santepubliquefrance.fr/index.php/surveillance-syndromique-sursaudr/bulletin-du-reseau-oscour-du-9-decembre-2026"
+            ],
+            [
+              "TF1 Info",
+              "https://www.tf1info.fr/sante/grippe-l-epidemie-s-etend-a-huit-nouvelles-regions-de-l-hexagone-2480942.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "+68 %",
+            "context": "Passages aux urgences pour grippe ou syndrome grippal, semaine du 30 novembre au 6 décembre",
+            "symbol": "↗"
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Influenza_vaccine_syringes.jpg",
+          "imageCredit": {
+            "author": "Epolk",
+            "license": "CC BY-SA 4.0",
+            "caption": "Vaccins contre la grippe, 2024 (illustration)",
+            "url": "https://commons.wikimedia.org/wiki/File:Influenza_vaccine_syringes.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Ligue des champions : Lens et Lille s’imposent",
+          "fact": "Mercredi soir, Lens a battu le club norvégien de Bodø/Glimt 4-0. Lille a également remporté son déplacement à Stuttgart, sur le score de 1-0. Ces deux victoires ont été obtenues lors de la sixième journée de la phase de ligue.",
+          "why": "Les deux clubs français remportent chacun trois points précieux dans la course à la qualification. Deux journées restent à disputer en janvier.",
+          "sources": [
+            [
+              "Le Parisien",
+              "https://www.leparisien.fr/sports/football/ligue-des-champions/thauvin-illumine-lens-lille-frappe-dentree-la-belle-soiree-des-clubs-du-nord-de-la-france-en-ligue-des-champions-09-12-2026-L3XKNQ3OCFCA7AQB3WJUVZAKKY.php"
+            ],
+            [
+              "Le Figaro",
+              "https://www.lefigaro.fr/sports/football/ligue-des-champions/ligue-des-champions-lille-sur-sa-lancee-a-stuttgart-lens-balaye-bodo-glimt-20261209"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "4 – 0",
+            "context": "Lens – Bodø/Glimt · 9 décembre",
+            "teams": [
+              "Lens",
+              "Bodø/Glimt"
+            ],
+            "scores": [
+              4,
+              0
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Stade_Bollaert_Delelis.JPG",
+          "imageCredit": {
+            "author": "Liondartois",
+            "license": "CC BY-SA 4.0",
+            "caption": "Stade Bollaert-Delelis, 2015 (archive)",
+            "url": "https://commons.wikimedia.org/wiki/File:Stade_Bollaert_Delelis.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Nucléaire : un accord de principe européen pour six EPR2",
+          "fact": "La France a annoncé le 8 décembre avoir trouvé un accord de principe avec la Commission européenne sur le financement public des six premiers réacteurs EPR2. Le dossier doit être formalisé début 2027. Le Monde a détaillé le projet de financement dans son édition du 9 décembre.",
+          "why": "L’accord constitue une étape vers le financement du programme nucléaire français. Il ne vaut pas encore autorisation définitive et ne concerne pas directement les huit réacteurs supplémentaires envisagés par l’Élysée.",
+          "sources": [
+            [
+              "Élysée",
+              "https://www.elysee.fr/emmanuel-macron/2026/12/08/annonces-importantes-pour-lavenir"
+            ],
+            [
+              "Le Monde",
+              "https://www.lemonde.fr/en/economy/article/2026/12/09/eu-commission-opens-door-to-record-state-aid-for-six-new-french-nuclear-reactors_6799333_19.html"
+            ]
+          ],
+          "key": {
+            "type": "units",
+            "value": "6",
+            "context": "Premiers EPR2 concernés par le financement",
+            "count": 6
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Kernkraftwerk_Flamanville.jpg",
+          "imageCredit": {
+            "author": "Morpheus2309",
+            "license": "CC BY-SA 2.0",
+            "caption": "Centrale de Flamanville en 2008 (archive, pas les EPR2)",
+            "url": "https://commons.wikimedia.org/wiki/File:Kernkraftwerk_Flamanville.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-09",
       "label": "édition expérimentale · préparée après 6h",
       "stories": [
