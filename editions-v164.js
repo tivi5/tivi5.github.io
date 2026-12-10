@@ -24,16 +24,18 @@ window.TIVI5_EDITIONS = {
             "type": "person",
             "value": "Marine Le Pen",
             "context": "Le groupe RN annonce qu’il ne votera pas les deux motions de censure.",
-            "portrait": "https://upload.wikimedia.org/wikipedia/commons/2/27/Marine_Le_Pen_VIVA_24_%28cropped%29.jpg",
-            "credit": "Vox España · CC0 · détourage TIVI5",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/1/16/Marine_Le_Pen_in_2026.jpg",
+            "credit": "Elekes Andor · CC BY 4.0",
             "role": "Députée du Rassemblement national",
             "portraitCredit": {
-              "author": "Vox España",
-              "license": "CC0",
-              "caption": "Portrait recadré de Marine Le Pen, mai 2024 (archive)",
-              "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_VIVA_24_(cropped).jpg",
-              "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
-            }
+              "author": "Elekes Andor",
+              "license": "CC BY 4.0",
+              "caption": "Marine Le Pen, Budapest, 23 mars 2026 (archive)",
+              "url": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_in_2026.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "portraitRevision": "2026mar",
+            "portraitCrop": "upper-body-2026"
           },
           "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Marine_Le_Pen_VIVA_24_%282%29.jpg/1024px-Marine_Le_Pen_VIVA_24_%282%29.jpg",
           "imageCredit": {
