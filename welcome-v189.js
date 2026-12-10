@@ -18,7 +18,7 @@ function next(){if(i>=4){stop();return}i++;draw()}
 function draw(){
  const s=steps[i];by('welcomeStep').textContent=s.eyebrow;by('welcomeTitle').textContent=s.title;by('welcomeText').textContent=s.text;by('welcomeArt').innerHTML=s.art;
  by('welcomeDots').replaceChildren(...steps.map((_,j)=>{const dot=document.createElement('span');dot.className=j===i?'on':'';return dot}));
- const slot=by('welcomeInline');slot.replaceChildren();if(i===2){move('localLogin');move('verifyPanel');move('authStatus');}
+ restore();park();const slot=by('welcomeInline');slot.replaceChildren();if(i===2){move('localLogin');move('verifyPanel');move('authStatus');}
  if(i===3){move('enablePush');move('pushStatus');}
  if(i===4){move('weatherLocate');move('weatherSearch');move('weatherResults');move('weatherStatus');}
  const signedIn=by('localLogin')?.hidden===true;
