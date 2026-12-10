@@ -31,6 +31,37 @@ by('welcomeSkip').addEventListener('click',()=>{if(i<2)stop();else next()});
 window.addEventListener('tivi5-account-changed',e=>{if(!d.open||i!==2)return;if(e.detail?.signedIn){by('welcomeNext').hidden=false;by('welcomeNext').textContent='Mon compte est prêt →';by('welcomeText').textContent='Compte connecté ! Vous pouvez continuer le tutoriel.';setTimeout(()=>{if(d.open&&i===2)next()},1000)}});
 window.addEventListener('tivi5-push-ready',()=>{if(d.open&&i===3){by('welcomeText').textContent='Notifications activées sur cet appareil !';setTimeout(()=>{if(d.open&&i===3)next()},1100)}});
 window.addEventListener('tivi5-weather-chosen',e=>{if(d.open&&i===4){by('welcomeText').textContent='Météo configurée pour '+(e.detail?.city||'votre ville')+'.';setTimeout(()=>{if(d.open&&i===4)stop()},1300)}});
+
+/* Swipe horizontally on the presentation itself, never hijack controls or form fields. */
+let swipeStart=null;
+const stage=d.querySelector('.welcome-stage');
+stage.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1||e.target.closest('button,input,textarea,select,form,a,.welcome-inline'))return;
+ const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY,at:Date.now()};
+},{passive:true});
+stage.addEventListener('touchend',e=>{
+ if(!swipeStart||!e.changedTouches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;
+ if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const target=i+(dx<0?1:-1);
+ if(target<0||target>=steps.length)return;
+ i=target;draw();
+},{passive:true});
+stage.addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
+stage.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||e.target.closest('button,input,textarea,select,form,a,.welcome-inline'))return;
+ swipeStart={x:e.clientX,y:e.clientY,at:Date.now(),pointer:e.pointerId};
+});
+stage.addEventListener('pointerup',e=>{
+ if(!swipeStart||swipeStart.pointer!==e.pointerId)return;
+ const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;
+ if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const target=i+(dx<0?1:-1);
+ if(target<0||target>=steps.length)return;
+ i=target;draw();
+});
+stage.addEventListener('pointercancel',()=>{swipeStart=null});
+
 d.addEventListener('cancel',e=>{e.preventDefault();stop()});
 d.addEventListener('close',()=>{if(!finished)stop()});
 let seen=false;try{seen=!!localStorage.getItem('tivi5-welcome-v3')}catch(e){}
