@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" >
-<head><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>window.TIVI5_EDITIONS?.editions[0]?.date)window.TIVI5_EDITIONS=cached;}catch(e){}</script>
+<head><script src="./notification-copy.js?v=20.9"></script><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>window.TIVI5_EDITIONS?.editions[0]?.date)window.TIVI5_EDITIONS=cached;}catch(e){}</script>
 <meta charset="UTF-8"><link rel="manifest" href="./manifest.json?v=18.7"><link rel="icon" type="image/svg+xml" href="./app-icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tivi5 — les 5 essentiels</title>
@@ -1452,7 +1452,18 @@ let specialMode=false;
 function applySpecial(on){window.TIVI5_READER_SPECIAL_MODE=on;document.body.classList.toggle('special-demo',on);$('specialPreview').setAttribute('aria-pressed',String(on));document.querySelector('.pack-name').textContent=on?'édition spéciale':'essentiels';document.querySelector('.edition-head h1').textContent=on?'édition spéciale.':'les 5 essentiels.';}
 $('specialPreview').onclick=()=>{if(opening)return;specialMode=!specialMode;applySpecial(specialMode);if(specialMode){preview='day';previewStart=Date.now();waitMode='';document.querySelectorAll('[data-preview]').forEach(b=>b.setAttribute('aria-pressed','false'));}document.querySelector('[data-tab="accueil"]').click();$('waitScreen').hidden=true;document.querySelector('.edition-head').hidden=false;$('reading').hidden=true;$('finish').hidden=true;$('packStage').hidden=false;resetPack();updateWaiting();window.scrollTo({top:0,behavior:'smooth'})};
 const originalUpdate=updateWaiting;updateWaiting=function(){originalUpdate();if(specialMode)$('editionSub').textContent='simulation graphique · aucune alerte réelle · cartes de test';};
-const notices={morning:[['☕ L’actu est servie !','Un café, cinq cartes et vous voilà informé.'],['☀️ Bonjour, le monde a bougé.','Vos 5 essentiels sont prêts.'],['🌍 Pendant que vous dormiez…','On vous résume l’essentiel.']],reminder:[['👀 On vous garde une place.','Votre booster du jour est toujours disponible.'],['⌛ Vous avez cinq minutes ?','Découvrez l’essentiel de la journée.'],['🌙 Avant de tourner la page…','Un dernier regard sur l’actualité ?']],special:[['🔴 ÉDITION SPÉCIALE · TEST','Ceci est une simulation de notification.']]};let noticeIndex=0;function showNotice(type){const a=notices[type],n=a[noticeIndex++%a.length],el=$('noticePreview');el.replaceChildren();const strong=document.createElement('strong'),p=document.createElement('p');strong.textContent=n[0];p.textContent=n[1];el.append(strong,p);el.style.animation='none';void el.offsetWidth;el.style.animation='';}document.querySelectorAll('[data-notice]').forEach(b=>b.onclick=()=>showNotice(b.dataset.notice));showNotice('morning');
+// Les textes proviennent exclusivement de la sélection éditoriale approuvée.
+// Un sac mélangé par catégorie évite les doublons successifs et varie les aperçus.
+function showNotice(type){
+ const selected=window.TIVI5_NOTIFICATIONS?.pick(type,{channel:'preview'});
+ if(!selected)return;
+ const el=$('noticePreview');el.replaceChildren();
+ const strong=document.createElement('strong'),p=document.createElement('p');
+ strong.textContent=selected.title;p.textContent=selected.body;
+ el.append(strong,p);el.style.animation='none';void el.offsetWidth;el.style.animation='';
+}
+document.querySelectorAll('[data-notice]').forEach(b=>b.onclick=()=>showNotice(b.dataset.notice));
+showNotice('morning');
 updateWaiting();setInterval(updateWaiting,1000);
 
 // Edition metadata is initialized before bootstrap; do not overwrite here.
@@ -1476,8 +1487,9 @@ button.addEventListener('click',async()=>{
   if(permission!=='granted')throw Error('Notifications désactivées. Autorisez-les dans les réglages de votre iPhone.');
   const reg=await navigator.serviceWorker.register('./firebase-messaging-sw.js',{updateViaCache:'none'});
   await reg.update();
-  await reg.showNotification('☀️ Bonjour ! Vos 5 essentiels sont là.',{
-   body:'☕ Il est 6 h dans la rédaction ! Votre booster du jour vous attend. Touchez pour découvrir les 5 cartes.',
+  const notice=window.TIVI5_NOTIFICATIONS?.pick('morning',{channel:'test'})||{title:'☕ L’actu est servie !',body:'Votre café peut attendre quelques minutes… vos 5 essentiels sont à découvrir !'};
+  await reg.showNotification(notice.title,{
+   body:notice.body,
    icon:'/app-icon-192.png',badge:'/app-icon-192.png',
    tag:'tivi5-sixam-test',renotify:true,
    data:{url:'/?source=notification-test-6h'},
