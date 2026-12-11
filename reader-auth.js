@@ -59,3 +59,11 @@ setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('
 
 const pushButton=el('enablePush'),pushStatus=el('pushStatus');
 if(pushButton)pushButton.onclick=async()=>{pushButton.disabled=true;try{if(!('Notification' in window)||!('serviceWorker' in navigator))throw Error('Sur iPhone, ajoutez le site à votre écran d’accueil puis ouvrez-le depuis son icône.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notifications non autorisées. Vérifiez les réglages de votre appareil.');const registration=await navigator.serviceWorker.register('./firebase-messaging-sw.js');await navigator.serviceWorker.ready;const {getMessaging,getToken,isSupported,onMessage}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js');if(!await isSupported())throw Error('Navigateur non compatible.');const messaging=getMessaging(app);const token=await getToken(messaging,{vapidKey:'BKtUbS-5Xu2FoEihpWJQnfqSE_FKwc5XjQ1xOp6706o4Qrwnx8De1CSZr-7Yo7UL6xGrOh9gRJGuAotenwKtFoo',serviceWorkerRegistration:registration});if(!token)throw Error('Aucun jeton reçu.');pushStatus.textContent='Appareil enregistré auprès de Firebase. Envoi automatique pas encore activé.';window.dispatchEvent(new CustomEvent('tivi5-push-ready'));el('pushToken').value=token;el('pushTestDetails').hidden=false;onMessage(messaging,p=>{pushStatus.textContent=(p.notification?.title||'Notification reçue')+' — '+(p.notification?.body||'');});}catch(e){pushStatus.textContent=e.message||'Activation impossible.';}finally{pushButton.disabled=false;}};
+
+
+/* Studio V1: discover access from trusted Firebase token, never from reader profile. */
+const studioLink=document.createElement('a');
+studioLink.href='./studio/';studioLink.className='glass-btn';studioLink.textContent='Ouvrir TIVI5 Studio ↗';studioLink.hidden=true;studioLink.style.cssText='display:block;text-align:center;margin:16px 0;text-decoration:none';
+document.getElementById('profileDashboard')?.prepend(studioLink);
+let studioEpoch=0;
+onAuthStateChanged(auth,async user=>{const n=++studioEpoch;studioLink.hidden=true;if(!user)return;try{const result=await user.getIdTokenResult(true);if(n===studioEpoch&&auth.currentUser?.uid===user.uid)studioLink.hidden=!(result.claims.studioAdmin===true&&result.claims.email_verified===true);}catch{}});
