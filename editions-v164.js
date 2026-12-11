@@ -62,7 +62,8 @@ window.TIVI5_EDITIONS = {
               "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_1.jpg",
               "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
             },
-            "portraitStyle": "framed"
+            "portraitStyle": "cutout",
+            "portraitRevision": "v20"
           },
           "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201.jpg?width=1280",
           "imageCredit": {
@@ -128,6 +129,41 @@ window.TIVI5_EDITIONS = {
             "scores": [
               2,
               1
+            ],
+            "results": [
+              {
+                "teams": [
+                  "Stade Rennais",
+                  "Dinamo Zagreb"
+                ],
+                "scores": [
+                  2,
+                  1
+                ],
+                "context": "Ligue Europa · 10 décembre"
+              },
+              {
+                "teams": [
+                  "Marseille",
+                  "Celta de Vigo"
+                ],
+                "scores": [
+                  1,
+                  1
+                ],
+                "context": "Ligue Europa · 10 décembre"
+              },
+              {
+                "teams": [
+                  "Lyon",
+                  "Union Saint-Gilloise"
+                ],
+                "scores": [
+                  2,
+                  2
+                ],
+                "context": "Ligue Europa · 10 décembre"
+              }
             ]
           },
           "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20rennais%20football%20club%20-%20Un%20soir%20de%20match.jpg?width=1280",
