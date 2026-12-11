@@ -2,9 +2,12 @@
 const milestones={1:'Premier jour de série. Bravo ! 🔥',7:'Une semaine complète ! 🔥',30:'30 jours ensemble. Incroyable ! 🔥',100:'100 jours de série. Exceptionnel ! 🔥'};
 function updateMilestone(state,count,value){
  const valid=!!state?.signedIn&&!!state.verified&&!!state.eligible&&count===5&&Number.isInteger(value)&&Object.hasOwn(milestones,value);
+ const target=valid?'milestone-'+value:null;
+ const already=target&&d.classList.contains(target);
+ if(already)return; // Firebase refresh should not restart or interrupt a running celebration.
  d.classList.remove('milestone-celebrate','milestone-1','milestone-7','milestone-30','milestone-100');
  if(!valid)return;
- d.classList.add('milestone-'+value);
+ d.classList.add(target);
  const key='tivi5-milestone-celebrated-'+state.day+'-'+value;
  let played=false;
  try{played=sessionStorage.getItem(key)==='yes'}catch(e){}
