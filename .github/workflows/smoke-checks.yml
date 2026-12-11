@@ -48,5 +48,17 @@ jobs:
           for(const s of e.stories){assert.ok(s.title&&s.fact&&s.why&&s.sources.length);if(s.key?.results){assert.ok(s.key.results.every(r=>r.scores?.length===2&&r.teams?.length===2));}}
           console.log('Edition checks OK:',e.date);
           JS
+      - name: Check motion and finale regressions
+        run: |
+          node - <<'JS'
+          const fs=require('fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('index.html','utf8');
+          assert.ok(html.includes('if(motion||!/[0-9]/.test(original))return;'),'Numeric motion detector missing');
+          assert.ok(html.includes('data-motion-number'),'Motion markers missing');
+          assert.ok(html.includes('tivi5-rings-settle'),'Rings animation missing');
+          assert.ok(!html.includes('scale(.56) rotate(-16deg)'),'Unstable old ring spin still present');
+          assert.ok(html.includes('seen.add(index);save();reportArticleRead(index,true);'),'Streak counting must be preserved');
+          console.log('Motion / series regression checks passed');
+          JS
       - name: Test series counting
         run: node tests/series-checks.cjs
