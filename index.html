@@ -1012,7 +1012,7 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .tivi5-score-dots{display:flex;gap:5px;align-items:center}
 .tivi5-score-dots i{width:6px;height:6px;background:#06235b36;border-radius:20px;transition:width .25s,background .25s}
 .tivi5-score-dots i.active{width:16px;background:#ff6b00}
-.tivi5-odometer-cell{display:inline-block;vertical-align:-.035em;position:relative;overflow:hidden;height:1em;line-height:1em;width:.64em;text-align:center;font-variant-numeric:tabular-nums}
+.tivi5-odometer-cell{display:inline-block;vertical-align:-.17em;position:relative;overflow:hidden;height:1em;line-height:1em;width:.64em;text-align:center;font-variant-numeric:tabular-nums}
 .tivi5-odometer-track{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;line-height:1em;transform:translateY(0)}
 .tivi5-odometer-track>span{display:block;flex:none;height:1em;line-height:1em;width:100%}
 .series-finale .finale-rings{position:absolute;inset:-14%;transform-origin:50% 42%;background:repeating-radial-gradient(circle at 50% 42%,transparent 0 86px,rgba(255,131,45,.24) 87px 89px,transparent 90px 142px)!important;overflow:hidden;pointer-events:none;will-change:transform,opacity;animation:tivi5-rings-flow 8s cubic-bezier(.36,.03,.24,.98) infinite!important}
@@ -1035,12 +1035,11 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .article-key:not(.v16-person):not(.v164-score) .key-visual{margin:4px 0 0!important;align-self:flex-start!important}
 .article-key.v164-score .tivi5-score-carousel{touch-action:pan-x}
 .article-key.v164-score .tivi5-score-track{scroll-padding-inline:0;overscroll-behavior-x:contain}
-</style><style id="tivi5-v205-optical-alignment">
-/* Optical, not merely box, alignment: rolling numeral 1 has a broad left sidebearing. */
-.article-key:not(.v16-person):not(.v164-score) #keyValue[data-leading-one="yes"]{position:relative!important;left:-.17em!important}
-.article-key:not(.v16-person):not(.v164-score) #keyValue[data-leading-one="no"]{left:0!important}
-.article-key:not(.v16-person):not(.v164-score) .v163-key-content{gap:2px!important}
-.article-key:not(.v16-person):not(.v164-score) .v163-key-content>small{margin-top:0!important}
+</style><style id="tivi5-v206-number-baselines">
+/* Keep rolling numerals and adjacent letters on the SAME typographic baseline.
+   An overflow-hidden inline-block otherwise uses its bottom edge as baseline. */
+.article-key [data-motion-number] .tivi5-odometer-cell{vertical-align:-.17em!important}
+.article-key [data-motion-number]{font-kerning:normal;white-space:normal}
 </style></head>
 <body>
 
@@ -1184,8 +1183,6 @@ function activateKeyMotion(key){
   if(el.dataset.motionDone)return;
   el.dataset.motionDone='1';
   const original=el.textContent||'';
-  // The font's numeral '1' has a wide left sidebearing: optically align the visible glyph with the headline and caption.
-  el.dataset.leadingOne=/^\s*1/.test(original)?'yes':'no';
   if(motion||!/[0-9]/.test(original))return;
   el.setAttribute('aria-label',original.trim());
   el.replaceChildren();
