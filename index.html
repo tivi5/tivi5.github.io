@@ -1035,6 +1035,12 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .article-key:not(.v16-person):not(.v164-score) .key-visual{margin:4px 0 0!important;align-self:flex-start!important}
 .article-key.v164-score .tivi5-score-carousel{touch-action:pan-x}
 .article-key.v164-score .tivi5-score-track{scroll-padding-inline:0;overscroll-behavior-x:contain}
+</style><style id="tivi5-v205-optical-alignment">
+/* Optical, not merely box, alignment: rolling numeral 1 has a broad left sidebearing. */
+.article-key:not(.v16-person):not(.v164-score) #keyValue[data-leading-one="yes"]{position:relative!important;left:-.17em!important}
+.article-key:not(.v16-person):not(.v164-score) #keyValue[data-leading-one="no"]{left:0!important}
+.article-key:not(.v16-person):not(.v164-score) .v163-key-content{gap:2px!important}
+.article-key:not(.v16-person):not(.v164-score) .v163-key-content>small{margin-top:0!important}
 </style></head>
 <body>
 
@@ -1178,6 +1184,8 @@ function activateKeyMotion(key){
   if(el.dataset.motionDone)return;
   el.dataset.motionDone='1';
   const original=el.textContent||'';
+  // The font's numeral '1' has a wide left sidebearing: optically align the visible glyph with the headline and caption.
+  el.dataset.leadingOne=/^\s*1/.test(original)?'yes':'no';
   if(motion||!/[0-9]/.test(original))return;
   el.setAttribute('aria-label',original.trim());
   el.replaceChildren();
