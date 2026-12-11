@@ -1025,12 +1025,14 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .article-key:not(.v16-person):not(.v164-score) .v163-key-content>small{align-self:flex-start!important;text-align:left!important;line-height:1.5!important;width:100%}
 .article-key.v164-score .tivi5-score-carousel .v16-score b{font-size:clamp(54px,12vw,86px)!important;line-height:1.05!important;display:block!important;white-space:nowrap;letter-spacing:0!important}
 .article-key.v164-score .tivi5-score-carousel .v16-score>div{align-content:center;justify-items:center}
-</style><style id="tivi5-v203-layout">
-/* Center numeral and caption as one editorial block, with deliberately tight spacing. */
-.article-key:not(.v16-person):not(.v164-score) .v163-key-content{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:4px!important;width:100%!important;min-height:0!important;padding:0!important;margin:8px auto 0!important}
-.article-key:not(.v16-person):not(.v164-score) #keyValue{display:block!important;align-self:center!important;justify-self:center!important;text-align:center!important;width:auto!important;line-height:1.04!important;margin:0!important;padding:0!important}
-.article-key:not(.v16-person):not(.v164-score) .v163-key-content>small{display:block!important;align-self:center!important;text-align:center!important;width:100%!important;margin:0!important;padding:0 6px!important;line-height:1.32!important}
-.article-key:not(.v16-person):not(.v164-score) .key-visual{margin:2px auto 0!important}
+</style><style id="tivi5-v204-layout">
+/* One common editorial alignment: title, number, caption and number visual share the same left edge. */
+.article-key:not(.v16-person):not(.v164-score){align-items:stretch!important;justify-content:center!important;gap:0!important;padding:clamp(20px,5.2vw,34px)!important}
+.article-key:not(.v16-person):not(.v164-score)>.key-label{display:block!important;align-self:stretch!important;width:100%!important;text-align:left!important;margin:0 0 9px!important;line-height:1.28!important}
+.article-key:not(.v16-person):not(.v164-score)>.v163-key-content{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:3px!important;width:100%!important;min-height:0!important;padding:0!important;margin:0!important}
+.article-key:not(.v16-person):not(.v164-score) #keyValue{display:block!important;align-self:flex-start!important;justify-self:start!important;text-align:left!important;width:auto!important;line-height:1.02!important;margin:0!important;padding:0!important;letter-spacing:-.045em!important}
+.article-key:not(.v16-person):not(.v164-score) .v163-key-content>small{display:block!important;align-self:stretch!important;text-align:left!important;width:100%!important;margin:3px 0 0!important;padding:0!important;line-height:1.35!important}
+.article-key:not(.v16-person):not(.v164-score) .key-visual{margin:4px 0 0!important;align-self:flex-start!important}
 .article-key.v164-score .tivi5-score-carousel{touch-action:pan-x}
 .article-key.v164-score .tivi5-score-track{scroll-padding-inline:0;overscroll-behavior-x:contain}
 </style></head>
