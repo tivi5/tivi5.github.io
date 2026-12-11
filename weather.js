@@ -13,15 +13,28 @@ async function load(force=false){if(!place)return;const token=++seq,p=place;if(!
 function choose(p){place={name:p.name,lat:Math.round(p.lat*100)/100,lon:Math.round(p.lon*100)/100,approx:!!p.approx,gps:!!p.gps};try{localStorage.setItem(store,JSON.stringify(place))}catch(e){}data=null;loaded=0;$('weatherResults').replaceChildren();window.dispatchEvent(new CustomEvent('tivi5-weather-chosen',{detail:{city:place.name}}));load(true)}
 pill.onclick=()=>{if(panel.open)return;panel.showModal();panel.querySelector('.wx-settings').open=!place;load()};$('weatherClose').onclick=()=>panel.close();panel.addEventListener('click',e=>{if(e.target===panel)panel.close()});
 function setAuto(enabled){autoEnabled=enabled;$('weatherAuto').checked=enabled;try{localStorage.setItem(autoKey,enabled?'on':'off')}catch(e){}}
-async function locate(){if(locating)return;locating=true;const token=++locationSeq;status('Recherche de votre position…');try{if(!navigator.geolocation)throw Error('GPS indisponible');const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:false,timeout:12000,maximumAge:300000}));if(token!==locationSeq)return;const lat=pos.coords.latitude,lon=pos.coords.longitude;let name='';
+let lastLocationCheck=0;
+async function locate(quiet=false){if(locating)return;locating=true;lastLocationCheck=Date.now();const token=++locationSeq;if(!quiet)status('Recherche de votre position…');try{if(!navigator.geolocation)throw Error('GPS indisponible');const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,reject,{enableHighAccuracy:false,timeout:12000,maximumAge:quiet?0:300000}));if(token!==locationSeq)return;const lat=pos.coords.latitude,lon=pos.coords.longitude;let name='';
 try{const p=await json('https://geo.api.gouv.fr/communes?'+new URLSearchParams({lat:String(lat),lon:String(lon),fields:'nom,code',format:'json'}));name=Array.isArray(p)?p[0]?.nom||'':'';}catch(e){}
 if(!name){try{const p=await json('https://data.geopf.fr/geocodage/reverse?'+new URLSearchParams({lat:String(lat),lon:String(lon),type:'municipality'}));name=p.features?.[0]?.properties?.city||p.features?.[0]?.properties?.name||'';}catch(e){}}
 if(token!==locationSeq)return;
-if(!name){status('Position détectée, mais commune introuvable. Choisissez votre ville manuellement.');$('weatherCity').textContent='Ville à préciser';$('weatherDetails').hidden=true;$('weatherResults').replaceChildren();return;}
-choose({name,lat,lon,gps:true});}catch(e){if(token===locationSeq){panel.querySelector('.wx-settings').open=true;status('Position indisponible. Choisissez votre ville manuellement.');}}finally{locating=false}}
+if(!name){if(quiet)return;status('Position détectée, mais commune introuvable. Choisissez votre ville manuellement.');$('weatherCity').textContent='Ville à préciser';$('weatherDetails').hidden=true;$('weatherResults').replaceChildren();return;}
+const old=place;
+if(quiet&&old?.gps&&old.name===name&&Math.abs(old.lat-lat)<.02&&Math.abs(old.lon-lon)<.02){load();return;}
+choose({name,lat,lon,gps:true});}catch(e){if(token===locationSeq&&!quiet){panel.querySelector('.wx-settings').open=true;status('Position indisponible. Choisissez votre ville manuellement.');}}finally{locating=false}}
+function checkLocationOnReturn(){
+ // Automatic position checks are only for readers who previously selected GPS,
+ // never for a manually selected city or a reader who turned auto GPS off.
+ if(!autoEnabled||!place?.gps||document.hidden||Date.now()-lastLocationCheck<20000)return;
+ locate(true);
+}
 $('weatherLocate').onclick=()=>{setAuto(true);locate()};
 $('weatherAuto').checked=autoEnabled;$('weatherAuto').onchange=()=>{setAuto($('weatherAuto').checked);if(autoEnabled)locate();else{locationSeq++;status(place?'Localisation automatique désactivée.':'Choisissez une ville.')}};
 $('weatherSearch').onsubmit=async e=>{e.preventDefault();const name=$('weatherInput').value.trim();if(name.length<2)return;status('Recherche…');try{const d=await json('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name,count:6,language:'fr',format:'json'}));const r=$('weatherResults');r.replaceChildren();for(const p of d.results||[]){const b=el('button',[p.name,p.admin1,p.country].filter(Boolean).join(' · '),'wx-result');b.type='button';b.onclick=()=>{locationSeq++;setAuto(false);choose({name:p.name,lat:p.latitude,lon:p.longitude})};r.append(b)}status(r.childElementCount?'Choisissez votre ville.':'Aucune ville trouvée.')}catch(e){status('Recherche indisponible.')}};
 $('weatherForget').onclick=()=>{seq++;locationSeq++;setAuto(false);try{localStorage.removeItem(store)}catch(e){}place=null;data=null;loaded=0;$('weatherDetails').hidden=true;$('weatherCity').textContent='Votre météo';$('weatherResults').replaceChildren();setPill('part',null);status('Choisissez une ville.');};
-setPill('part',null);if(place&&!place.approx&&place.name!=='Ma position'){load()}else{place=null;status('Choisissez votre ville ou utilisez votre position.');}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&place)load()});setInterval(()=>{if(!document.hidden&&place)load()},15*60000);
+setPill('part',null);if(place&&!place.approx&&place.name!=='Ma position'){load()}else{place=null;status('Choisissez votre ville ou utilisez votre position.');}document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(place)load();checkLocationOnReturn();}});
+window.addEventListener('pageshow',checkLocationOnReturn);
+window.addEventListener('focus',checkLocationOnReturn);
+setTimeout(checkLocationOnReturn,1200);
+setInterval(()=>{if(!document.hidden&&place){load();checkLocationOnReturn();}},15*60000);
 })();
