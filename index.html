@@ -1035,11 +1035,14 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 .article-key:not(.v16-person):not(.v164-score) .key-visual{margin:4px 0 0!important;align-self:flex-start!important}
 .article-key.v164-score .tivi5-score-carousel{touch-action:pan-x}
 .article-key.v164-score .tivi5-score-track{scroll-padding-inline:0;overscroll-behavior-x:contain}
-</style><style id="tivi5-v206-number-baselines">
-/* Keep rolling numerals and adjacent letters on the SAME typographic baseline.
-   An overflow-hidden inline-block otherwise uses its bottom edge as baseline. */
-.article-key [data-motion-number] .tivi5-odometer-cell{vertical-align:-.17em!important}
-.article-key [data-motion-number]{font-kerning:normal;white-space:normal}
+</style><style id="tivi5-v207-motion-baseline">
+/* An in-flow invisible numeral sets the EXACT original typographic baseline;
+   the rolling overlay never participates in layout or changes letter alignment. */
+.article-key [data-motion-number] .tivi5-motion-holder{display:inline-block;vertical-align:baseline;position:relative;white-space:nowrap;line-height:inherit;letter-spacing:inherit;font:inherit;font-variant-numeric:tabular-nums}
+.article-key [data-motion-number] .tivi5-motion-reference{display:block;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;line-height:inherit}
+.article-key [data-motion-number] .tivi5-motion-viewport{position:absolute;inset:0;display:block;overflow:hidden;pointer-events:none}
+.article-key [data-motion-number] .tivi5-motion-strip{position:absolute;left:0;top:0;display:block;white-space:nowrap;will-change:transform;font:inherit;letter-spacing:inherit;line-height:inherit}
+.article-key [data-motion-number] .tivi5-motion-line{display:block;white-space:nowrap;font:inherit;letter-spacing:inherit;line-height:inherit}
 </style></head>
 <body>
 
@@ -1185,19 +1188,52 @@ function activateKeyMotion(key){
   const original=el.textContent||'';
   if(motion||!/[0-9]/.test(original))return;
   el.setAttribute('aria-label',original.trim());
-  el.replaceChildren();
-  let order=0;
-  for(const char of original){
-   if(!/[0-9]/.test(char)){el.append(document.createTextNode(char));continue;}
-   const digit=Number(char),cell=document.createElement('span'),track=document.createElement('span');
-   cell.className='tivi5-odometer-cell';cell.setAttribute('aria-hidden','true');
-   track.className='tivi5-odometer-track';
-   for(let j=0;j<=10+digit;j++){const v=document.createElement('span');v.textContent=String(j%10);track.append(v);}
-   cell.append(track);el.append(cell);
-   const shift=10+digit;
-   const anim=track.animate([{transform:'translateY(0)'},{transform:'translateY(-'+shift+'em)'}],{duration:900+order++*95,easing:'cubic-bezier(.15,.83,.2,1)',fill:'forwards'});
-   anim.finished.then(()=>{if(cell.isConnected){cell.replaceChildren(Object.assign(document.createElement('span'),{textContent:char}));}}).catch(()=>{});
+  // Keep the original text's inline font baseline. Animate an absolute overlay
+  // inside a placeholder containing the real (hidden) number at its natural size.
+  // This prevents "16" from sitting above "déc." on iPhone.
+  const chunks=original.split(/([0-9]+(?:[.,][0-9]+)*)/g);
+  const frag=document.createDocumentFragment(),rolls=[];
+  for(const chunk of chunks){
+   if(!chunk)continue;
+   if(!/[0-9]/.test(chunk)){frag.append(document.createTextNode(chunk));continue;}
+   const holder=document.createElement('span');
+   holder.className='tivi5-motion-holder';
+   const reference=document.createElement('span');
+   reference.className='tivi5-motion-reference';
+   reference.textContent=chunk;
+   const viewport=document.createElement('span');
+   viewport.className='tivi5-motion-viewport';
+   viewport.setAttribute('aria-hidden','true');
+   const track=document.createElement('span');
+   track.className='tivi5-motion-strip';
+   const frames=[];
+   for(let frame=0;frame<13;frame++){
+    const line=document.createElement('span');
+    line.className='tivi5-motion-line';
+    line.textContent=frame===12?chunk:chunk.replace(/[0-9]/g,(_,i)=>String((frame+i*3)%10));
+    frames.push(line);track.append(line);
+   }
+   viewport.append(track);holder.append(reference,viewport);frag.append(holder);
+   rolls.push({holder,reference,track,frames,text:chunk});
   }
+  el.replaceChildren(frag);
+  requestAnimationFrame(()=>{
+   rolls.forEach(({holder,reference,track,frames,text},idx)=>{
+    if(!holder.isConnected)return;
+    const h=reference.getBoundingClientRect().height||parseFloat(getComputedStyle(el).fontSize)*1.02;
+    frames.forEach(line=>line.style.height=h+'px');
+    track.style.width='100%';
+    const animation=track.animate(
+     [{transform:'translateY(0px)'},{transform:'translateY('+(-h*12)+'px)'}],
+     {duration:1050+idx*110,easing:'cubic-bezier(.16,.76,.22,1)',fill:'forwards'}
+    );
+    animation.finished.then(()=>{
+     if(holder.isConnected)holder.replaceWith(document.createTextNode(text));
+    }).catch(()=>{
+     if(holder.isConnected)holder.replaceWith(document.createTextNode(text));
+    });
+   });
+  });
  }
  key.querySelectorAll('[data-motion-number]').forEach(el=>{
   if(!el.closest('.tivi5-score-slide')||el.closest('.tivi5-score-slide')?.classList.contains('score-selected'))spinNumber(el);
