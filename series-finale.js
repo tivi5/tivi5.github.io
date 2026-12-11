@@ -5,13 +5,14 @@ let swipe=null;
 const coarse=()=>matchMedia('(hover:none) and (pointer:coarse)').matches;
 function clearSwipe(){
  swipe=null;d.style.removeProperty('--finale-drag');
- d.style.transform='';d.style.opacity='';d.style.transition='';
+ d.style.transform='';d.style.opacity='';d.style.transition='';d.style.animation='';
 }
 d.addEventListener('touchstart',event=>{
  if(!coarse()||event.touches.length!==1||event.target.closest('button,a,input,select,textarea')){swipe=null;return;}
  const t=event.touches[0];
  swipe={startX:t.clientX,startY:t.clientY,start:performance.now(),vertical:false,dy:0};
- d.style.transition='none';
+ // The entrance animation uses fill:both; disable it while dragging, otherwise its transform wins.
+ d.style.animation='none';d.style.transition='none';
 },{passive:true});
 d.addEventListener('touchmove',event=>{
  if(!swipe||event.touches.length!==1)return;
