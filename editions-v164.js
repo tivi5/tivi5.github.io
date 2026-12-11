@@ -2,6 +2,174 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-11",
+      "label": "édition du vendredi 11 décembre · informations vérifiées",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget 2027 : deux motions de censure examinées ce matin",
+          "fact": "L'Assemblée nationale doit examiner vendredi 11 décembre, à partir de 9 h, deux motions de censure déposées par la gauche. Elles répondent au recours du gouvernement Lecornu à l'article 49.3 sur la première partie du budget de la Sécurité sociale. Le Rassemblement national a annoncé qu'il ne voterait pas ces deux motions.",
+          "why": "La journée est décisive pour la suite du parcours budgétaire. À 7 h, aucun vote n'a encore eu lieu : il faut distinguer la réunion prévue de son résultat, qui sera connu plus tard.",
+          "sources": [
+            [
+              "Le Monde · direct, 11 décembre",
+              "https://www.lemonde.fr/politique/live/2026/12/11/en-direct-budget-2027-les-deux-motions-de-censure-contre-le-gouvernement-lecornu-examinees-a-l-assemblee-nationale-a-partir-de-9-heures_6819389_823448.html"
+            ],
+            [
+              "Assemblée nationale · programme",
+              "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "9 h",
+            "context": "début annoncé de l'examen des motions de censure"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Assembl%C3%A9e%20Nationale%2C%20Palais%20Bourbon.jpg?width=1280",
+          "imageCredit": {
+            "author": "Philippe Alès",
+            "license": "CC BY-SA 3.0",
+            "caption": "Palais Bourbon à Paris, photographie d’archive (2014).",
+            "url": "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale%2C_Palais_Bourbon.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Israël : Gadi Eisenkot succède à Benyamin Nétanyahou",
+          "fact": "L'ancien chef de l'armée Gadi Eisenkot est devenu premier ministre d'Israël jeudi 10 décembre, après un vote de confiance à la Knesset. Selon Reuters, son gouvernement a été approuvé par 58 voix contre 50, avec 11 abstentions. Benyamin Nétanyahou rejoint l'opposition.",
+          "why": "Ce changement de pouvoir ouvre une période politique incertaine : la coalition d'Eisenkot réunit des partenaires aux positions très différentes, notamment sur la sécurité et la Cisjordanie.",
+          "sources": [
+            [
+              "Reuters · 10 décembre",
+              "https://www.reuters.com/world/middle-east/israeli-parliament-vote-new-government-pushing-netanyahu-office-2026-12-10/"
+            ],
+            [
+              "Le Monde · 11 décembre",
+              "https://www.lemonde.fr/en/international/article/2026/12/11/we-cannot-change-the-past-and-we-cannot-erase-the-pain-of-the-war-but-we-can-write-the-future-gadi-eisenkot-s-mission-to-repair-as-israel-s-15th-prime-minister_6800920_4.html"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Gadi Eisenkot",
+            "context": "Nouveau premier ministre israélien depuis le 10 décembre 2026.",
+            "role": "Premier ministre d’Israël",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201%20(cropped).jpg?width=1280",
+            "portraitCredit": {
+              "author": "Elad Malka ; recadrage Guyermou",
+              "license": "CC BY-SA 3.0",
+              "caption": "Portrait de Gadi Eisenkot en 2023 (archive, recadré).",
+              "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_1_(cropped).jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            }
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201.jpg?width=1280",
+          "imageCredit": {
+            "author": "Elad Malka",
+            "license": "CC BY-SA 3.0",
+            "caption": "Gadi Eisenkot, portrait de 2023 (archive).",
+            "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_1.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Ukraine : une réunion sur la défense antimissile annoncée à Paris",
+          "fact": "Emmanuel Macron a annoncé jeudi 10 décembre une réunion à Paris le mercredi 16 décembre avec les pays associés à la défense antimissile de l'Ukraine. L'annonce a suivi un entretien téléphonique avec le président Volodymyr Zelensky. Leur rendez-vous initialement envisagé le 10 décembre avait été reporté.",
+          "why": "L'Ukraine cherche à renforcer ses capacités pour intercepter les missiles russes. La réunion annoncée vise à coordonner les pays partenaires ; elle ne signifie pas que de nouveaux systèmes ont déjà été livrés.",
+          "sources": [
+            [
+              "Reuters · 10 décembre",
+              "https://www.reuters.com/world/europe/missile-defence-coalition-meet-paris-wednesday-macron-says-2026-12-10/"
+            ],
+            [
+              "Reuters · rencontre reportée",
+              "https://www.reuters.com/world/zelenskiys-planned-trip-see-macron-thursday-postponed-2026-12-09/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "16 déc.",
+            "context": "date prévue de la réunion à Paris"
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Volodymyr_Zelenskyy_%26_Emmanuel_Macron_-_Paris%2C_France_2025.jpg",
+          "imageCredit": {
+            "author": "Commission européenne – Service audiovisuel",
+            "license": "CC BY 4.0",
+            "caption": "Emmanuel Macron et Volodymyr Zelensky à Paris en 2025 (archive, pas la réunion annoncée).",
+            "url": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelenskyy_%26_Emmanuel_Macron_-_Paris,_France_2025.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Ligue Europa : Rennes gagne, Marseille et Lyon font match nul",
+          "fact": "Jeudi 10 décembre, Rennes a battu le Dinamo Zagreb 2-1 lors de la sixième journée de Ligue Europa. Marseille a fait match nul 1-1 contre le Celta de Vigo, et Lyon a partagé les points avec l'Union Saint-Gilloise (2-2). Ces trois résultats figurent sur le site officiel de l'UEFA.",
+          "why": "Rennes prend trois points importants pour la phase de ligue. Marseille et Lyon devront encore chercher des points lors des deux dernières journées, programmées en janvier.",
+          "sources": [
+            [
+              "UEFA · résultats officiels",
+              "https://fr.uefa.com/uefaeuropaleague/news/02a8-217720a96899-881b03afe0db-1000--ligue-europa-2026-27-calendrier-et-resultats/"
+            ],
+            [
+              "Ouest-France · calendrier et résultats",
+              "https://www.ouest-france.fr/sport/football/ligue-europa/calendrier-resultats/"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "2 – 1",
+            "context": "Rennes – Dinamo Zagreb · 10 décembre",
+            "teams": [
+              "Rennes",
+              "Dinamo Zagreb"
+            ],
+            "scores": [
+              2,
+              1
+            ]
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stade%20rennais%20football%20club%20-%20Un%20soir%20de%20match.jpg?width=1280",
+          "imageCredit": {
+            "author": "Tilly antoine",
+            "license": "CC BY-SA 4.0",
+            "caption": "Soirée de match au stade rennais, photographie d’archive (2018), sans lien avec le match du 10 décembre.",
+            "url": "https://commons.wikimedia.org/wiki/File:Stade_rennais_football_club_-_Un_soir_de_match.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Cybersécurité : Microsoft publie un correctif d'urgence",
+          "fact": "Microsoft a annoncé jeudi 10 décembre une mise à jour de sécurité exceptionnelle pour une faille critique affectant IIS, son logiciel de serveur web. La vulnérabilité CVE-2026-105519 est déjà exploitée par des pirates, selon l'entreprise citée par Reuters. Les serveurs exposés à Internet sont prioritaires pour la mise à jour.",
+          "why": "Les organisations qui hébergent des sites ou applications sur les serveurs concernés doivent installer le correctif et vérifier leur système. Il ne s'agit pas d'une annonce selon laquelle tous les ordinateurs Windows seraient piratés.",
+          "sources": [
+            [
+              "Reuters · 10 décembre",
+              "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+            ],
+            [
+              "Microsoft Security Response Center",
+              "https://msrc.microsoft.com/update-guide/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "IIS",
+            "context": "serveur web Microsoft visé par la faille critique"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Building92microsoft.jpg?width=1280",
+          "imageCredit": {
+            "author": "Coolcaesar",
+            "license": "CC BY-SA 4.0",
+            "caption": "Bâtiment du siège de Microsoft à Redmond, photographie d’archive (2016).",
+            "url": "https://commons.wikimedia.org/wiki/File:Building92microsoft.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-10",
       "label": "édition expérimentale · rédaction assistée par IA",
       "stories": [
