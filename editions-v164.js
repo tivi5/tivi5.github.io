@@ -54,14 +54,15 @@ window.TIVI5_EDITIONS = {
             "value": "Gadi Eisenkot",
             "context": "Nouveau premier ministre israélien depuis le 10 décembre 2026.",
             "role": "Premier ministre d’Israël",
-            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201%20(cropped).jpg?width=1280",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201.jpg?width=1280",
             "portraitCredit": {
-              "author": "Elad Malka ; recadrage Guyermou",
+              "author": "Elad Malka",
               "license": "CC BY-SA 3.0",
-              "caption": "Portrait de Gadi Eisenkot en 2023 (archive, recadré).",
-              "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_1_(cropped).jpg",
+              "caption": "Portrait de Gadi Eisenkot en 2023 (archive, sans détourage).",
+              "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_1.jpg",
               "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-            }
+            },
+            "portraitStyle": "framed"
           },
           "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gadi%20Eisenkot%201.jpg?width=1280",
           "imageCredit": {
@@ -103,8 +104,8 @@ window.TIVI5_EDITIONS = {
         },
         {
           "cat": "sport",
-          "title": "Ligue Europa : Rennes gagne, Marseille et Lyon font match nul",
-          "fact": "Jeudi 10 décembre, Rennes a battu le Dinamo Zagreb 2-1 lors de la sixième journée de Ligue Europa. Marseille a fait match nul 1-1 contre le Celta de Vigo, et Lyon a partagé les points avec l'Union Saint-Gilloise (2-2). Ces trois résultats figurent sur le site officiel de l'UEFA.",
+          "title": "Ligue Europa : le Stade Rennais gagne, Marseille et Lyon font match nul",
+          "fact": "Jeudi 10 décembre, Le Stade Rennais, club de football breton, a battu le Dinamo Zagreb 2-1 lors de la sixième journée de Ligue Europa. Marseille a fait match nul 1-1 contre le Celta de Vigo, et Lyon a partagé les points avec l'Union Saint-Gilloise (2-2). Ces trois résultats figurent sur le site officiel de l'UEFA.",
           "why": "Rennes prend trois points importants pour la phase de ligue. Marseille et Lyon devront encore chercher des points lors des deux dernières journées, programmées en janvier.",
           "sources": [
             [
@@ -119,9 +120,9 @@ window.TIVI5_EDITIONS = {
           "key": {
             "type": "score",
             "value": "2 – 1",
-            "context": "Rennes – Dinamo Zagreb · 10 décembre",
+            "context": "Stade Rennais – Dinamo Zagreb · 10 décembre",
             "teams": [
-              "Rennes",
+              "Stade Rennais",
               "Dinamo Zagreb"
             ],
             "scores": [
