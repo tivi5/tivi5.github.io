@@ -1054,11 +1054,34 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 @keyframes tivi5-finale-down{0%,100%{transform:translateY(-3px);opacity:.5}50%{transform:translateY(4px);opacity:1}}
 @media(hover:none) and (pointer:coarse){
  .series-finale .finale-close{display:none!important}
- .series-finale .finale-drag-pill{display:block}
+ 
  .series-finale .finale-swipe-hint{display:flex}
  .series-finale .finale-inner{padding-top:max(58px,env(safe-area-inset-top) + 35px);padding-bottom:max(28px,env(safe-area-inset-bottom) + 18px);overscroll-behavior:contain}
 }
 @media(prefers-reduced-motion:reduce){.series-finale .finale-swipe-arrow{animation:none}}
+</style><style id="tivi5-v212-clean-finale">
+/* Less is more: no orange progress dots, no drag pill, no redundant microcopy. */
+.series-finale .finale-inner{gap:9px}
+.series-finale .finale-done{min-height:44px;background:transparent!important;box-shadow:none!important;border:1px solid #06235b24!important;color:#06235bad!important;font-weight:600!important;font-size:12px!important;padding:9px 24px!important;border-radius:99px!important;margin-top:8px}
+.series-finale .finale-swipe-hint{margin-top:13px;font-size:11px;opacity:.73}
+.series-finale .finale-milestone-glow{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.series-finale .finale-milestone-glow i{display:none;position:absolute;top:39%;left:50%;width:7px;height:7px;border-radius:50%;background:#ffbc5b;box-shadow:0 0 15px #ff8e3690}
+.series-finale.milestone-celebrate .finale-flame{animation:tivi5-milestone-flame 1.25s cubic-bezier(.15,.83,.26,1) both}
+.series-finale.milestone-celebrate .finale-number{animation:tivi5-milestone-number .85s .25s cubic-bezier(.16,.88,.25,1.15) both}
+.series-finale.milestone-celebrate .finale-milestone-glow i{display:block;animation:tivi5-milestone-spark 1.35s cubic-bezier(.16,.7,.25,1) forwards}
+.series-finale.milestone-celebrate .finale-milestone-glow i:nth-child(1){--sx:-94px;--sy:-98px;animation-delay:.18s}
+.series-finale.milestone-celebrate .finale-milestone-glow i:nth-child(2){--sx:94px;--sy:-86px;animation-delay:.25s}
+.series-finale.milestone-celebrate .finale-milestone-glow i:nth-child(3){--sx:-104px;--sy:80px;animation-delay:.35s}
+.series-finale.milestone-celebrate .finale-milestone-glow i:nth-child(4){--sx:102px;--sy:76px;animation-delay:.42s}
+.series-finale.milestone-1 .finale-milestone-glow i:nth-child(n+3){display:none}
+.series-finale.milestone-30 .finale-milestone-glow i,.series-finale.milestone-100 .finale-milestone-glow i{width:9px;height:9px;background:#ffe8a6}
+@keyframes tivi5-milestone-flame{0%{opacity:0;transform:scale(.62) translateY(18px)}46%{opacity:1;transform:scale(1.19) translateY(-4px)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes tivi5-milestone-number{0%{filter:brightness(1);transform:scale(.9)}54%{filter:brightness(1.2);transform:scale(1.09)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes tivi5-milestone-spark{0%{opacity:0;transform:translate(0,0) scale(.2)}25%{opacity:1}80%{opacity:.9}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(.25)}}
+@media(prefers-reduced-motion:reduce){
+ .series-finale.milestone-celebrate .finale-flame,.series-finale.milestone-celebrate .finale-number{animation:none!important}
+ .series-finale.milestone-celebrate .finale-milestone-glow i{animation:none!important;display:none!important}
+}
 </style></head>
 <body>
 
@@ -1491,7 +1514,7 @@ async function checkNewEdition(){if(editionCheckBusy||editionReloading||requeste
 setInterval(checkNewEdition,60000);setInterval(applyFreshEdition,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewEdition()});window.addEventListener('pageshow',checkNewEdition);window.addEventListener('online',checkNewEdition);setTimeout(checkNewEdition,1200);
 
 </script>
-<script type="module" src="./reader-auth.js?v=19.5"></script><script defer src="./header-clock.js?v=17.3"></script><script defer src="./weather.js?v=20.3"></script><dialog id="seriesFinale" class="series-finale" aria-labelledby="finaleTitle"><div class="finale-inner"><div class="finale-rings" aria-hidden="true"></div><div class="finale-drag-pill" aria-hidden="true"></div><button id="finaleClose" class="finale-close" aria-label="Fermer">×</button><span class="finale-brand">tivi5<span>.</span></span><svg class="finale-flame" viewBox="0 0 64 76" aria-hidden="true"><path fill="#ff005c" d="M34 3C37 19 53 24 57 42c5 22-9 31-25 31S5 62 7 47c2-13 9-21 17-28-1 13 3 17 7 18 5-9 7-20 3-34Z"/><path fill="#ff6b00" d="M38 31c3 10 13 17 12 27-1 9-8 15-18 15-11 0-19-7-18-17 1-7 5-12 11-17 0 8 3 11 7 11 4-5 7-11 6-19Z"/><path fill="#ffc700" d="M33 49c2 6 8 10 8 15 0 5-4 9-9 9s-10-4-10-9c0-5 4-9 11-15Z"/></svg><div id="finaleNumber" class="finale-number" aria-live="polite">—</div><h2 id="finaleTitle">votre série.</h2><p id="finaleMessage" role="status">Synchronisation…</p><div id="finaleProgress" class="finale-progress"></div><p class="finale-microcopy">Votre rendez-vous avec l’info continue demain. 💙</p><button id="finaleReturn" class="finale-done" type="button">c’est tout pour aujourd’hui <span aria-hidden="true">✦</span></button><div class="finale-swipe-hint" aria-hidden="true"><span class="finale-swipe-arrow">↓</span> glissez vers le bas pour fermer</div></div></dialog><script defer src="./series-finale.js?v=21.1"></script><dialog id="firstVisit" aria-labelledby="welcomeTitle"><div class="welcome-stage"><span id="welcomeStep"></span><div id="welcomeArt" aria-hidden="true"></div><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><div id="welcomeInline" class="welcome-inline"></div><div id="welcomeDots" aria-hidden="true"></div><button class="glass-btn" id="welcomeNext" type="button"></button><button class="quiet-btn" id="welcomeSkip" type="button"></button></div></dialog><script defer src="./welcome-v189.js?v=19.1"></script><script id="tivi5-sixam-local-test">
+<script type="module" src="./reader-auth.js?v=19.5"></script><script defer src="./header-clock.js?v=17.3"></script><script defer src="./weather.js?v=20.3"></script><dialog id="seriesFinale" class="series-finale" aria-labelledby="finaleTitle"><div class="finale-inner"><div class="finale-rings" aria-hidden="true"></div><button id="finaleClose" class="finale-close" aria-label="Fermer">×</button><span class="finale-brand">tivi5<span>.</span></span><svg class="finale-flame" viewBox="0 0 64 76" aria-hidden="true"><path fill="#ff005c" d="M34 3C37 19 53 24 57 42c5 22-9 31-25 31S5 62 7 47c2-13 9-21 17-28-1 13 3 17 7 18 5-9 7-20 3-34Z"/><path fill="#ff6b00" d="M38 31c3 10 13 17 12 27-1 9-8 15-18 15-11 0-19-7-18-17 1-7 5-12 11-17 0 8 3 11 7 11 4-5 7-11 6-19Z"/><path fill="#ffc700" d="M33 49c2 6 8 10 8 15 0 5-4 9-9 9s-10-4-10-9c0-5 4-9 11-15Z"/></svg><div id="finaleNumber" class="finale-number" aria-live="polite">—</div><h2 id="finaleTitle">votre série.</h2><p id="finaleMessage" role="status">Synchronisation…</p><div class="finale-milestone-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button id="finaleReturn" class="finale-done" type="button">terminer</button><div class="finale-swipe-hint" aria-hidden="true"><span class="finale-swipe-arrow">↓</span> glissez vers le bas pour fermer</div></div></dialog><script defer src="./series-finale.js?v=21.2"></script><dialog id="firstVisit" aria-labelledby="welcomeTitle"><div class="welcome-stage"><span id="welcomeStep"></span><div id="welcomeArt" aria-hidden="true"></div><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><div id="welcomeInline" class="welcome-inline"></div><div id="welcomeDots" aria-hidden="true"></div><button class="glass-btn" id="welcomeNext" type="button"></button><button class="quiet-btn" id="welcomeSkip" type="button"></button></div></dialog><script defer src="./welcome-v189.js?v=19.1"></script><script id="tivi5-sixam-local-test">
 (()=>{'use strict';
 const button=document.getElementById('sendSixAMTest'),state=document.getElementById('sixAMTestStatus');if(!button||!state)return;
 button.addEventListener('click',async()=>{
