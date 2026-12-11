@@ -1,1 +1,45 @@
-(()=>{'use strict';const el=id=>document.getElementById(id),d=el('seriesFinale'),n=el('finaleNumber');if(!d)return;let last=null;function draw(){if(!d.open)return;const s=window.TIVI5_SERIES_STATE;let text='Connectez-vous pour enregistrer votre série.',title='votre série.',value=null,count=0;if(s?.signedIn){if(!s.verified)text='Confirmez votre adresse e-mail.';else{count=s.count;value=s.streak;if(!s.eligible)text='Édition affichée : '+(s.editionDate||'inconnue')+' · aujourd’hui : '+s.day+'.';else if(count===5){title=value===1?'jour de série.':'jours de série.';text=s.pending||s.error?'Édition terminée · enregistrée sur cet appareil. Synchronisation en cours.':'Édition du jour terminée. À demain à 6h !';}else if(s.error)text=s.error;else if(!s.ready||s.pending)text=count+' / 5 articles lus · synchronisation en attente.';else text=count+' / 5 articles lus. Terminez les articles restants.';}}el('finaleTitle').textContent=title;el('finaleMessage').textContent=text;el('finaleProgress').replaceChildren(...Array.from({length:5},(_,i)=>{const a=document.createElement('i');if(i<count)a.className='done';return a}));if(value===null){if(last!==null||n.textContent!=='—'){n.classList.remove('rolling-digits');n.textContent='—';delete n.dataset.digits;}last=null;return;}if(last===value)return;last=value;const v=String(value);if(typeof renderRollingDigits==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){delete n.dataset.digits;n.replaceChildren();renderRollingDigits(n,v,true);}else{n.textContent=v;}}window.openSeriesFinale=()=>{if(d.open)return;last=null;n.classList.remove('rolling-digits');n.textContent='—';delete n.dataset.digits;d.showModal();window.TIVI5_HAPTIC?.('series');document.body.style.overflow='hidden';window.TIVI5_REFRESH_SERIES?.();draw()};el('finaleClose').onclick=()=>d.close();el('finaleReturn').onclick=()=>d.close();el('finaleProfile').onclick=()=>{d.close();document.querySelector('[data-tab="profil"]')?.click()};d.addEventListener('close',()=>{document.body.style.overflow='';});window.addEventListener('tivi5-series-state',draw);})();
+(()=>{'use strict';const el=id=>document.getElementById(id),d=el('seriesFinale'),n=el('finaleNumber');if(!d)return;let last=null;function draw(){if(!d.open)return;const s=window.TIVI5_SERIES_STATE;let text='Connectez-vous pour enregistrer votre série.',title='votre série.',value=null,count=0;if(s?.signedIn){if(!s.verified)text='Confirmez votre adresse e-mail.';else{count=s.count;value=s.streak;if(!s.eligible)text='Édition affichée : '+(s.editionDate||'inconnue')+' · aujourd’hui : '+s.day+'.';else if(count===5){title=value===1?'jour de série.':'jours de série.';text=s.pending||s.error?'Édition terminée · enregistrée sur cet appareil. Synchronisation en cours.':'Édition du jour terminée. À demain à 6h !';}else if(s.error)text=s.error;else if(!s.ready||s.pending)text=count+' / 5 articles lus · synchronisation en attente.';else text=count+' / 5 articles lus. Terminez les articles restants.';}}el('finaleTitle').textContent=title;el('finaleMessage').textContent=text;el('finaleProgress').replaceChildren(...Array.from({length:5},(_,i)=>{const a=document.createElement('i');if(i<count)a.className='done';return a}));if(value===null){if(last!==null||n.textContent!=='—'){n.classList.remove('rolling-digits');n.textContent='—';delete n.dataset.digits;}last=null;return;}if(last===value)return;last=value;const v=String(value);if(typeof renderRollingDigits==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){delete n.dataset.digits;n.replaceChildren();renderRollingDigits(n,v,true);}else{n.textContent=v;}}window.openSeriesFinale=()=>{if(d.open)return;last=null;n.classList.remove('rolling-digits');n.textContent='—';delete n.dataset.digits;d.showModal();window.TIVI5_HAPTIC?.('series');document.body.style.overflow='hidden';window.TIVI5_REFRESH_SERIES?.();draw()};el('finaleClose').onclick=()=>d.close();el('finaleReturn').onclick=()=>d.close();
+// One-finger downward swipe dismisses the celebration on touch devices.
+// Preserve ordinary vertical scrolling when the content extends beyond the viewport.
+let swipe=null;
+const coarse=()=>matchMedia('(hover:none) and (pointer:coarse)').matches;
+function clearSwipe(){
+ swipe=null;d.style.removeProperty('--finale-drag');
+ d.style.transform='';d.style.opacity='';d.style.transition='';
+}
+d.addEventListener('touchstart',event=>{
+ if(!coarse()||event.touches.length!==1||event.target.closest('button,a,input,select,textarea')){swipe=null;return;}
+ const t=event.touches[0];
+ swipe={startX:t.clientX,startY:t.clientY,start:performance.now(),vertical:false,dy:0};
+ d.style.transition='none';
+},{passive:true});
+d.addEventListener('touchmove',event=>{
+ if(!swipe||event.touches.length!==1)return;
+ const t=event.touches[0],dx=t.clientX-swipe.startX,dy=t.clientY-swipe.startY;
+ if(!swipe.vertical){
+  if(Math.abs(dx)>Math.abs(dy)*1.25&&Math.abs(dx)>14){clearSwipe();return;}
+  if(dy<=12||Math.abs(dy)<Math.abs(dx)*1.2||d.scrollTop>2)return;
+  swipe.vertical=true;
+ }
+ if(dy<0){d.style.transform='translateY(0px)';d.style.opacity='1';return;}
+ if(event.cancelable)event.preventDefault();
+ swipe.dy=dy;
+ d.style.transform='translateY('+Math.min(190,dy*.65)+'px)';
+ d.style.opacity=String(Math.max(.68,1-dy/900));
+},{passive:false});
+d.addEventListener('touchend',event=>{
+ if(!swipe)return;
+ const gesture=swipe;swipe=null;
+ const dy=event.changedTouches.length?event.changedTouches[0].clientY-gesture.startY:gesture.dy;
+ const speed=dy/Math.max(1,performance.now()-gesture.start);
+ if(gesture.vertical&&(dy>110||(dy>48&&speed>.65))){
+  d.style.transition='transform .22s ease-out,opacity .22s ease-out';
+  d.style.transform='translateY(100%)';d.style.opacity='0';
+  setTimeout(()=>{if(d.open)d.close();clearSwipe();},220);
+ }else{
+  d.style.transition='transform .22s ease-out,opacity .22s ease-out';
+  d.style.transform='translateY(0px)';d.style.opacity='1';
+  setTimeout(()=>{if(d.open)clearSwipe();},240);
+ }
+},{passive:true});
+d.addEventListener('touchcancel',clearSwipe,{passive:true});d.addEventListener('close',()=>{clearSwipe();document.body.style.overflow='';});window.addEventListener('tivi5-series-state',draw);})();
