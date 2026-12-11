@@ -2,6 +2,8 @@ name: TIVI5 smoke checks
 on:
   push:
     paths:
+      - index.html
+      - editions-v164.js
       - reader-auth.js
       - series-finale.js
       - weather.js
@@ -23,5 +25,28 @@ jobs:
           node --check weather.js
           node --check welcome-v189.js
           node --check editions-v164.js
+      - name: Check embedded JavaScript syntax
+        run: |
+          python - <<'PY'
+          import pathlib,re
+          html=pathlib.Path("index.html").read_text(encoding="utf-8")
+          parts=re.findall(r'<script\\b[^>]*>([\\s\\S]*?)</script>',html,flags=re.I)
+          out=pathlib.Path("/tmp/tivi5-js");out.mkdir(exist_ok=True)
+          for i,part in enumerate(parts):
+              if part.strip():(out/f"embedded-{i}.js").write_text(part,encoding="utf-8")
+          print("Inline scripts:",len(list(out.glob("*.js"))))
+          PY
+          for script in /tmp/tivi5-js/*.js; do node --check "$script"; done
+      - name: Check today's editorial structure
+        run: |
+          node - <<'JS'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+          const context={window:{}};
+          vm.runInNewContext(fs.readFileSync('editions-v164.js','utf8'),context);
+          const e=context.window.TIVI5_EDITIONS.editions[0];
+          assert.equal(e.stories.length,5);
+          for(const s of e.stories){assert.ok(s.title&&s.fact&&s.why&&s.sources.length);if(s.key?.results){assert.ok(s.key.results.every(r=>r.scores?.length===2&&r.teams?.length===2));}}
+          console.log('Edition checks OK:',e.date);
+          JS
       - name: Test series counting
         run: node tests/series-checks.cjs
