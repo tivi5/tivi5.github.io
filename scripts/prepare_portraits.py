@@ -24,7 +24,7 @@ for e in data['editions']:
         suffix=f'-{revision}' if revision else ''
         target=out/f'{date}-portrait-{i}{suffix}.png'
         if target.exists(): continue
-        if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org': continue
+        if urllib.parse.urlparse(url).hostname not in ('upload.wikimedia.org','commons.wikimedia.org'): continue
         match=re.match(r'(https://upload\.wikimedia\.org/wikipedia/commons/)thumb/(.+)/[^/]+$',url)
         choices=[url]
         if match: choices.insert(0,match.group(1)+match.group(2))
@@ -34,6 +34,8 @@ for e in data['editions']:
                 try:
                     r=requests.get(source,headers={'User-Agent':'TIVI5 editorial portrait preparation (https://tivi5.github.io/)'},timeout=30)
                     r.raise_for_status()
+                    if urllib.parse.urlparse(r.url).hostname not in ('upload.wikimedia.org','commons.wikimedia.org'): raise ValueError('Unexpected image host')
+                    if not r.headers.get('Content-Type','').startswith('image/'): raise ValueError('Not an image')
                     img=Image.open(io.BytesIO(r.content)).convert('RGB');break
                 except Exception as exc: print('Image retry:',str(exc)[:180])
             if img is None: raise ValueError('Photo unavailable')
