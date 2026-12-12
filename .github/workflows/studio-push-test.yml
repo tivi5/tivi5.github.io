@@ -100,13 +100,15 @@ jobs:
                   kwargs['allow_redirects']=False
                   return super().post(*args,**kwargs)
           try:
-              response=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':'TEST PRIVÉ · '+title,'body':body,'url':'/'}),vapid_private_key=Vapid.from_der(private),vapid_claims={'sub':'https://tivi5.github.io/'},ttl=120,timeout=20,requests_session=SafeSession())
+              response=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':'TEST PRIVÉ · '+title,'body':body,'url':'/'}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'https://tivi5.github.io/'},ttl=120,timeout=20,requests_session=SafeSession())
               if not 200<=response.status_code<300: result='failed'; error='HTTP_'+str(response.status_code)
           except WebPushException as e:
               result='failed'; error='HTTP_'+str(e.response.status_code) if e.response is not None else 'WEB_PUSH_ERROR'
           except Exception as e:
               result='failed'; error='DELIVERY_UNCERTAIN_'+type(e).__name__
               print('Web Push exception class:',type(e).__name__)
+              import traceback
+              for frame in traceback.extract_tb(e.__traceback__): print('Trace:',os.path.basename(frame.filename),frame.lineno,frame.name)
           patch(claimed['updateTime'],result,error,True)
           print('Private test status:',result,error)
           if result=='failed': print('::warning::Private notification rejected; see Studio status.')
