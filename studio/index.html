@@ -133,14 +133,15 @@ btn('Enregistrer les corrections',()=>{try{localStorage.setItem(draftKey(base),J
 function show(i){if(!studioUser)return;if(dirty&&!confirm('Quitter les corrections non enregistrées ?'))return;dirty=false;active=i;area.replaceChildren();el('detailTitle').textContent=i===-1?'édition du jour.':modules[i][0];el('detailText').textContent='';el('source').hidden=true;note('');el('detail').hidden=false;
 if(i===-1)editor();
 if(i===0){
- let title='test1',body='Première notification envoyée depuis TIVI5 Studio !',busy=false,localError=false;
+ let title='test1',body='Première notification envoyée depuis TIVI5 Studio !',busy=false,localError=false,dispatchBusy=false;
+ async function dispatch(){if(dispatchBusy)return;dispatchBusy=true;try{const u=auth.currentUser;if(!u||u.uid!==studioUser)throw Error('Session administrateur requise');const token=await u.getIdToken();const res=await fetch('https://tivi5-notifications.paulallouis10.workers.dev/dispatch',{method:'POST',headers:{Authorization:'Bearer '+token}});if(res.status!==202)throw Error('Cloudflare HTTP '+res.status);diagnostic.textContent='GitHub déclenché · traitement du test en cours.';}catch(e){diagnostic.textContent='Déclenchement immédiat indisponible : '+e.message+' · la demande reste en file.';}finally{dispatchBusy=false;refreshStatus();}}
  const p=add('div',null,'studio-preview');add('small','LES 5 ESSENTIELS · maintenant',null,p);
  const t=add('strong',title,null,p),b=add('p',body,null,p);
  field('Titre',title,v=>{title=v;t.textContent=v||'Titre de votre notification'}).maxLength=80;
  field('Message',body,v=>{body=v;b.textContent=v||'Votre message'},area,true).maxLength=240;
  add('p','Mode test privé · uniquement cet appareil. Sur iPhone, ouvre Studio depuis les 5 essentiels installés sur ton écran d’accueil.','muted');
  const q=doc(db,'studioPush','privateTest');
- add('p','Web Push natif · diagnostic V6.4','muted');
+ add('p','Web Push natif · diagnostic V6.5','muted');
  const diagnostic=add('p','','muted');diagnostic.setAttribute('role','status');
  const send=btn('Envoyer le test sur mon appareil',async()=>{
   if(busy||!auth.currentUser||auth.currentUser.uid!==studioUser)return;
@@ -158,15 +159,15 @@ if(i===0){
    if(auth.currentUser?.uid!==user.uid)throw Error('Session modifiée.');
    await runTransaction(db,async tx=>{const snap=await tx.get(q);if(snap.exists()&&['queued','sending'].includes(snap.data().status))throw Error('Un test est déjà en cours.');tx.set(q,{title:title.trim(),body:body.trim(),token,status:'queued',uid:user.uid,createdAt:serverTimestamp()})});
    diagnostic.textContent='Nouvelle demande Web Push enregistrée.';
-   note('Demande enregistrée. En attente du traitement GitHub (pas instantané).');
-   refreshStatus();
+   note('Demande enregistrée. Déclenchement GitHub…');
+   await dispatch();
   }catch(e){localError=true;diagnostic.textContent='Nouveau test impossible : '+(e.message||e.code||'erreur inconnue');}finally{busy=false;send.disabled=false;if(!localError)refreshStatus();}
  });
  async function refreshStatus(){
-  try{const snap=await getDocFromServer(q);if(!area.contains(send)||localError)return;if(!snap.exists()){send.disabled=busy;send.textContent='Envoyer le test sur mon appareil';note('Aucun test envoyé.');return}const v=snap.data();const messages={queued:'Test déjà enregistré · en attente du prochain passage automatique de GitHub. Aucun nouvel envoi nécessaire.',sending:'Envoi en cours.',sent:'Le service Web Push a accepté le test. Vérifie ton centre de notifications.',failed:v.error==='UNREGISTERED'?'Ancien test Firebase refusé. Lance un nouveau test Web Push.':'Envoi refusé : '+(v.error||'erreur inconnue')};note(messages[v.status]||'État inconnu.');send.disabled=busy||['queued','sending'].includes(v.status);send.textContent=v.status==='queued'?'Test en attente…':v.status==='sending'?'Envoi en cours…':'Envoyer le test sur mon appareil';
+  try{const snap=await getDocFromServer(q);if(!area.contains(send)||localError)return;if(!snap.exists()){send.disabled=busy;send.textContent='Envoyer le test sur mon appareil';note('Aucun test envoyé.');return}const v=snap.data();const messages={queued:'Test enregistré · en attente de traitement. Utilise Relancer le traitement si nécessaire.',sending:'Envoi en cours.',sent:'Le service Web Push a accepté le test. Vérifie ton centre de notifications.',failed:v.error==='UNREGISTERED'?'Ancien test Firebase refusé. Lance un nouveau test Web Push.':'Envoi refusé : '+(v.error||'erreur inconnue')};note(messages[v.status]||'État inconnu.');send.disabled=busy||['queued','sending'].includes(v.status);send.textContent=v.status==='queued'?'Test en attente…':v.status==='sending'?'Envoi en cours…':'Envoyer le test sur mon appareil';
   }catch(e){if(area.contains(send)){send.disabled=busy;note('Statut temporairement indisponible : '+(e.code||e.message));}}
  }
- btn('Actualiser le statut',refreshStatus);refreshStatus();
+ btn('Actualiser le statut',refreshStatus);btn('Relancer le traitement',async()=>{if(busy||dispatchBusy)return;try{const snap=await getDocFromServer(q);if(!snap.exists()||snap.data().status!=='queued'||snap.data().uid!==studioUser){diagnostic.textContent='Aucun test privé en attente pour ce compte.';return;}await dispatch();}catch(e){diagnostic.textContent='Vérification impossible : '+e.message;}});refreshStatus();
  const timer=setInterval(()=>{if(!area.contains(send)){clearInterval(timer);return}if(!document.hidden&&!busy)refreshStatus()},15000);
  add('p','Envoi collectif désactivé pendant la validation.','muted');
 }
@@ -178,7 +179,7 @@ modules.forEach((m,i)=>{const b=add('button',null,'tile',el('modules'));b.style.
 el('edition').onclick=()=>show(-1);el('close').onclick=()=>{if(dirty&&!confirm('Quitter les corrections non enregistrées ?'))return;dirty=false;el('detail').hidden=true;area.replaceChildren()};const e=current();el('date').textContent=e?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(new Date(e.date+'T12:00:00Z')):'Édition indisponible';el('editionStatus').textContent=e?'Visualiser et corriger les cinq cartes disponibles.':'Aucune édition chargée.';el('edition').disabled=!e;
 let generation=0;onAuthStateChanged(auth,async u=>{studioUser=null;dirty=false;area.replaceChildren();el("workStatus").textContent="";const g=++generation;el('dashboard').hidden=true;el('gate').hidden=false;el('detail').hidden=true;if(!u){el('status').textContent='Connectez-vous avec votre compte lecteur existant.';return}try{const token=await u.getIdTokenResult(true);if(g!==generation)return;if(token.claims.studioAdmin!==true||token.claims.email_verified!==true){el('status').textContent='Ce compte ne dispose pas encore du rôle administrateur Studio. Faites activer votre accès.';return}el('greeting').textContent='Bonjour'+(u.displayName?' '+u.displayName.trim().split(/\s+/)[0]:'')+'.';studioUser=u.uid;el('gate').hidden=true;el('dashboard').hidden=false}catch(e){if(g===generation)el('status').textContent='Impossible de vérifier les droits. Rechargez la page.'}});
 </script><script>
-(()=>{const VERSION='2026.12.12.6';let busy=false,pending='';
+(()=>{const VERSION='2026.12.12.7';let busy=false,pending='';
 const reload=()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());if(pending)u.searchParams.set('appVersion',pending);location.replace(u.href)};
 const button=document.createElement('button');button.type='button';button.textContent='Actualiser Studio';button.className='quiet-btn';button.style.cssText='display:block;margin:16px auto;font:inherit;cursor:pointer';button.onclick=()=>{if(confirm('Actualiser Studio ? Les modifications non enregistrées seront perdues.'))reload()};document.body.append(button);
 async function check(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('/app-version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version>VERSION){pending=v.version;button.textContent='Nouvelle version · Actualiser Studio';if(document.getElementById('detail')?.hidden){const u=new URL(location.href);if(u.searchParams.get('appVersion')!==pending||Date.now()-Number(u.searchParams.get('refresh')||0)>120000)reload()}}}catch{}finally{busy=false}}
