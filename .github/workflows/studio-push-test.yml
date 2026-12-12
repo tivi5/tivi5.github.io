@@ -100,7 +100,7 @@ jobs:
                   kwargs['allow_redirects']=False
                   return super().post(*args,**kwargs)
           try:
-              response=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':'TEST PRIVÉ · '+title,'body':body,'url':'/'}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'https://tivi5.github.io/'},ttl=120,timeout=20,requests_session=SafeSession())
+              response=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':'TEST PRIVÉ · '+title,'body':body,'url':'/'}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'mailto:contact@tivi5.github.io','aud':endpoint.scheme+'://'+endpoint.netloc,'exp':int(datetime.now(timezone.utc).timestamp())+3600},ttl=120,timeout=20,requests_session=SafeSession())
               if not 200<=response.status_code<300: result='failed'; error='HTTP_'+str(response.status_code)
           except WebPushException as e:
               result='failed'; error='HTTP_'+str(e.response.status_code) if e.response is not None else 'WEB_PUSH_ERROR'
