@@ -1,0 +1,19 @@
+name: Studio - test push prive
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Google Cloud authentication
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
+          service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
+      - name: Authentication verified
+        run: echo "Authentication succeeded. No notification sent."
