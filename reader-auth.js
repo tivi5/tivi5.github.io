@@ -58,8 +58,36 @@ document.querySelector('[data-tab="profil"]').addEventListener('click',draw);
 setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('tivi5-account-changed',{detail:{signedIn:!!u,verified:!!u?.emailVerified}}));load(u);});el('authSubmit').disabled=false;el('authGoogle').disabled=false;el('authReset').disabled=false;msg('Connexion disponible pour les tests.');
 
 const pushButton=el('enablePush'),pushStatus=el('pushStatus');
-if(pushButton)pushButton.onclick=async()=>{pushButton.disabled=true;try{if(!('Notification' in window)||!('serviceWorker' in navigator))throw Error('Sur iPhone, ajoutez le site à votre écran d’accueil puis ouvrez-le depuis son icône.');const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Notifications non autorisées. Vérifiez les réglages de votre appareil.');const registration=await navigator.serviceWorker.register('./firebase-messaging-sw.js');await navigator.serviceWorker.ready;const {getMessaging,getToken,isSupported,onMessage}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js');if(!await isSupported())throw Error('Navigateur non compatible.');const messaging=getMessaging(app);const token=await getToken(messaging,{vapidKey:'BKtUbS-5Xu2FoEihpWJQnfqSE_FKwc5XjQ1xOp6706o4Qrwnx8De1CSZr-7Yo7UL6xGrOh9gRJGuAotenwKtFoo',serviceWorkerRegistration:registration});if(!token)throw Error('Aucun jeton reçu.');pushStatus.textContent='Appareil enregistré auprès de Firebase. Envoi automatique pas encore activé.';window.dispatchEvent(new CustomEvent('tivi5-push-ready'));el('pushToken').value=token;el('pushTestDetails').hidden=false;onMessage(messaging,p=>{pushStatus.textContent=(p.notification?.title||'Notification reçue')+' — '+(p.notification?.body||'');});}catch(e){pushStatus.textContent=e.message||'Activation impossible.';}finally{pushButton.disabled=false;}};
-
+let pushBusy=false,foregroundBound=false;
+async function registerPush(interactive=false){
+ if(pushBusy)return;
+ if(!('Notification' in window)||!('serviceWorker' in navigator)){if(interactive)pushStatus.textContent='Sur iPhone, ouvrez le site depuis son icône sur l’écran d’accueil.';return;}
+ if(!interactive&&Notification.permission!=='granted')return;
+ pushBusy=true;if(pushButton)pushButton.disabled=true;
+ try{
+  const permission=interactive?await Notification.requestPermission():Notification.permission;
+  if(permission!=='granted')throw Error('Notifications non autorisées.');
+  const registration=await navigator.serviceWorker.register('./firebase-messaging-sw.js',{updateViaCache:'none'});
+  await navigator.serviceWorker.ready;
+  const {getMessaging,getToken,deleteToken,isSupported,onMessage}=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js');
+  if(!await isSupported())throw Error('Navigateur non compatible.');
+  const messaging=getMessaging(app);
+  // One repair per browser installation; never rotate a healthy token on every visit.
+  const repairKey='tivi5-push-repair-v1';
+  let repaired=false;try{repaired=localStorage.getItem(repairKey)==='yes'}catch{}
+  if(interactive&&!repaired){await deleteToken(messaging);}
+  const token=await getToken(messaging,{vapidKey:'BKtUbS-5Xu2FoEihpWJQnfqSE_FKwc5XjQ1xOp6706o4Qrwnx8De1CSZr-7Yo7UL6xGrOh9gRJGuAotenwKtFoo',serviceWorkerRegistration:registration});
+  if(!token)throw Error('Aucun jeton reçu.');
+  if(interactive&&!repaired)try{localStorage.setItem(repairKey,'yes')}catch{}
+  pushStatus.textContent='Notifications autorisées sur cet appareil. Envoi à distance en cours de validation.';
+  if(el('pushToken'))el('pushToken').value=token;if(el('pushTestDetails'))el('pushTestDetails').hidden=false;
+  window.dispatchEvent(new CustomEvent('tivi5-push-ready'));
+  if(!foregroundBound){foregroundBound=true;onMessage(messaging,p=>{pushStatus.textContent=(p.notification?.title||'Notification reçue')+' — '+(p.notification?.body||'');});}
+ }catch(e){if(interactive)pushStatus.textContent=e.message||'Activation impossible.';}finally{pushBusy=false;if(pushButton)pushButton.disabled=false;}
+}
+if(pushButton)pushButton.onclick=()=>registerPush(true);
+// Refresh the existing registration only after consent, without a permission prompt.
+if('Notification' in window&&Notification.permission==='granted')registerPush(false);
 
 /* Studio V1: discover access from trusted Firebase token, never from reader profile. */
 const studioLink=document.createElement('a');
