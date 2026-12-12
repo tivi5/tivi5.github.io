@@ -1,5 +1,7 @@
 name: Notifications collectives
 on:
+  schedule:
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       title:
@@ -17,6 +19,14 @@ on:
           - special
           - morning
         default: special
+      due:
+        description: Date et heure Europe/Paris (YYYY-MM-DDTHH:MM), vide pour immédiat
+        required: false
+        default: ''
+      campaign_id:
+        description: Identifiant de campagne (facultatif)
+        required: false
+        default: ''
       confirm:
         description: Confirmer la diffusion réelle
         type: boolean
@@ -29,7 +39,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   send:
-    if: inputs.confirm == true
+    if: github.event_name == 'schedule' || inputs.confirm == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -51,20 +61,37 @@ jobs:
           TITLE: ${{ inputs.title }}
           BODY: ${{ inputs.body }}
           AUDIENCE: ${{ inputs.audience }}
+          DUE: ${{ inputs.due }}
+          CAMPAIGN_ID: ${{ inputs.campaign_id }}
+          EVENT: ${{ github.event_name }}
         run: |
           cd backend
           python3 - <<'PY'
           import os, time, urllib.error
           from importlib.machinery import SourceFileLoader
           m=SourceFileLoader('sender','public-push-send.py').load_module()
+          if os.environ['EVENT']=='schedule':
+              m.main(); raise SystemExit(0)
           title=os.environ['TITLE'].strip()
           body=os.environ['BODY'].strip()
           audience=os.environ['AUDIENCE']
           if not (0<len(title)<=80 and 0<len(body)<=240 and audience in ('morning','special')):
               raise SystemExit('Invalid campaign')
-          cid='manual-'+os.environ['GITHUB_RUN_ID']
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          import re
+          cid=os.environ.get('CAMPAIGN_ID') or 'manual-'+os.environ['GITHUB_RUN_ID']
+          if not re.fullmatch(r'[a-zA-Z0-9-]{1,80}',cid):raise SystemExit('Invalid campaign ID')
+          due=int(time.time())
+          if os.environ.get('DUE'):
+              local=datetime.strptime(os.environ['DUE'],'%Y-%m-%dT%H:%M')
+              zone=ZoneInfo('Europe/Paris')
+              aware=local.replace(tzinfo=zone)
+              if aware.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)!=local or local.replace(tzinfo=zone,fold=1).utcoffset()!=aware.utcoffset():raise SystemExit('Invalid or ambiguous local time')
+              due=int(aware.timestamp())
+              if due<int(time.time())-60:raise SystemExit('Past campaign')
           try:
-              m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=title,body=body,audience=audience,status='queued',dueEpoch=int(time.time())),{'currentDocument.exists':'false'})
+              m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=title,body=body,audience=audience,status='queued',dueEpoch=due),{'currentDocument.exists':'false'})
           except urllib.error.HTTPError as e:
               if e.code not in (409,412):raise
           m.main()
