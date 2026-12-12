@@ -1,8 +1,6 @@
 name: Studio - test push prive
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '*/5 * * * *'
 permissions:
   contents: read
   id-token: write
