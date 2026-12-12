@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from importlib.machinery import SourceFileLoader
 audit=SourceFileLoader('audit',os.path.join(os.path.dirname(__file__),'public-push-dry-run.py')).load_module()
 ROOT=audit.ROOT
+daily=SourceFileLoader('daily',os.path.join(os.path.dirname(__file__),'daily-push.py')).load_module()
 def request(path,method='GET',data=None,query=None):
     url=ROOT+'/'+path+('?' + urllib.parse.urlencode(query) if query else '')
     req=urllib.request.Request(url,data=json.dumps(data).encode() if data is not None else None,method=method,headers={'Authorization':'Bearer '+os.environ['ACCESS'],'Content-Type':'application/json'})
@@ -62,6 +63,11 @@ def main():
         if due>now:continue
         if category not in ('morning','special') or not (0<len(title)<=80 and 0<len(body)<=240) or due<now-3600:
             patch(path,doc,status='expired_or_invalid');continue
+        if category=='morning':
+            target=datetime.fromtimestamp(due,daily.PARIS).date().isoformat()
+            today=datetime.now(daily.PARIS).date().isoformat()
+            if target!=today or not daily.verify(today):
+                print('Morning campaign withheld: public edition unavailable');continue
         # Claim before delivering. A crash leaves a visible sending state; never blindly retry.
         try:claimed=patch(path,doc,status='sending')
         except urllib.error.HTTPError as e:
