@@ -150,24 +150,16 @@ if(i===0){
    if(permission!=='granted')throw Error('Notifications non autorisées.');
    const user=auth.currentUser;const claim=await user.getIdTokenResult(true);
    if(claim.claims.studioAdmin!==true||claim.claims.email_verified!==true)throw Error('Accès administrateur requis.');
-   const registration=await navigator.serviceWorker.register('../firebase-messaging-sw.js',{scope:'../',updateViaCache:'none'});
-   const sdk=await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-messaging.js');
-   if(!await sdk.isSupported())throw Error('Navigateur non compatible.');
-   const messaging=sdk.getMessaging(app);
-   const options={vapidKey:'BKtUbS-5Xu2FoEihpWJQnfqSE_FKwc5XjQ1xOp6706o4Qrwnx8De1CSZr-7Yo7UL6xGrOh9gRJGuAotenwKtFoo',serviceWorkerRegistration:registration};
-   let repaired=false;try{repaired=localStorage.getItem('tivi5-studio-push-repair-v1')==='yes'}catch{}
-   if(!repaired){await sdk.deleteToken(messaging);}
-   const token=await sdk.getToken(messaging,options);
-   if(!token)throw Error('Aucun jeton Firebase.');
-   try{localStorage.setItem('tivi5-studio-push-repair-v1','yes')}catch{}
+   const {nativeSubscription}=await import('../native-push.js?v=1');
+   const token=JSON.stringify(await nativeSubscription(true));
    if(auth.currentUser?.uid!==user.uid)throw Error('Session modifiée.');
    await runTransaction(db,async tx=>{const snap=await tx.get(q);if(snap.exists()&&['queued','sending'].includes(snap.data().status))throw Error('Un test est déjà en cours.');tx.set(q,{title:title.trim(),body:body.trim(),token,status:'queued',uid:user.uid,createdAt:serverTimestamp()})});
    note('Demande enregistrée. En attente du traitement GitHub (pas instantané).');
    refreshStatus();
-  }catch(e){note('Test impossible : '+(e.message||e.code));}finally{busy=false;send.disabled=false;}
+  }catch(e){note('Test impossible : '+(e.message||e.code));}finally{busy=false;send.disabled=false;refreshStatus();}
  });
  async function refreshStatus(){
-  try{const snap=await getDocFromServer(q);if(!area.contains(send))return;if(!snap.exists()){note('Aucun test envoyé.');return}const v=snap.data();const messages={queued:'Demande enregistrée · en attente du traitement GitHub.',sending:'Envoi en cours.',sent:'Firebase a accepté le test. Vérifie ton centre de notifications.',failed:'Envoi refusé : '+(v.error||'erreur inconnue')};note(messages[v.status]||'État inconnu.');if(v.error==='UNREGISTERED')try{localStorage.removeItem('tivi5-studio-push-repair-v1')}catch{};send.disabled=busy||['queued','sending'].includes(v.status);
+  try{const snap=await getDocFromServer(q);if(!area.contains(send))return;if(!snap.exists()){note('Aucun test envoyé.');return}const v=snap.data();const messages={queued:'Demande enregistrée · en attente du traitement GitHub.',sending:'Envoi en cours.',sent:'Le service Web Push a accepté le test. Vérifie ton centre de notifications.',failed:'Envoi refusé : '+(v.error||'erreur inconnue')};note(messages[v.status]||'État inconnu.');send.disabled=busy||['queued','sending'].includes(v.status);
   }catch(e){if(area.contains(send))note('Canal de test non autorisé dans Firebase : '+(e.code||e.message));}
  }
  btn('Actualiser le statut',refreshStatus);refreshStatus();
