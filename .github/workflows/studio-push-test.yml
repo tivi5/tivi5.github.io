@@ -1,6 +1,8 @@
 name: Studio - test push prive
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
 permissions:
   contents: read
   id-token: write
@@ -10,6 +12,7 @@ concurrency:
 jobs:
   send:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ github.event_name == 'schedule' }}
     timeout-minutes: 3
     steps:
       - name: Google Cloud authentication
@@ -68,6 +71,11 @@ jobs:
               print('Queue unavailable: HTTP',e.code); raise SystemExit(1)
           fields=doc.get('fields',{})
           def val(k): return fields.get(k,{}).get('stringValue','')
+          if val('status')=='sending':
+              try: stale=(datetime.now(timezone.utc)-datetime.fromisoformat(doc['updateTime'].replace('Z','+00:00'))).total_seconds()>600
+              except Exception: stale=False
+              if stale: patch(doc['updateTime'],'failed','DELIVERY_UNCERTAIN',True)
+              print('Previously claimed request; no duplicate send.'); raise SystemExit(0)
           if val('status')!='queued': print('Nothing queued.'); raise SystemExit(0)
           title,body,token=val('title'),val('body'),val('token')
           created=fields.get('createdAt',{}).get('timestampValue','')
@@ -99,5 +107,5 @@ jobs:
               result='failed'; error='DELIVERY_UNCERTAIN'
           patch(claimed['updateTime'],result,error,True)
           print('Private test status:',result,error)
-          if result=='failed': raise SystemExit(1)
+          if result=='failed': print('::warning::Private notification rejected; see Studio status.')
           PY
