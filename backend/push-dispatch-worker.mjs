@@ -17,11 +17,18 @@ export default {async fetch(req,env){
  const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers});
  if(req.headers.get('Origin')!==origin)return reply(403,{error:'origin'});
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
- if(req.method!=='POST'||new URL(req.url).pathname!=='/dispatch')return reply(404,{error:'route'});
+ const path=new URL(req.url).pathname;
+ if(req.method!=='POST'||!['/dispatch','/campaign'].includes(path))return reply(404,{error:'route'});
  try{await verify((req.headers.get('Authorization')||'').replace(/^Bearer /,''));}catch{return reply(401,{error:'admin_required'});}
  if(!env.GITHUB_DISPATCH_TOKEN)return reply(503,{error:'not_configured'});
+ let workflow='studio-push-test.yml',payload={ref:'main'};
+ if(path==='/campaign'){
+  let v;try{const raw=await req.text();if(raw.length>4096)throw Error();v=JSON.parse(raw);}catch{return reply(400,{error:'invalid_json'});}
+  if(!v||typeof v.title!=='string'||typeof v.body!=='string'||!v.title.trim()||v.title.length>80||!v.body.trim()||v.body.length>240||!['morning','special'].includes(v.audience)||typeof v.due!=='string'||(v.due&&!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v.due))||typeof v.campaign_id!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(v.campaign_id))return reply(400,{error:'invalid_campaign'});
+  workflow='public-push-send.yml';payload.inputs={title:v.title.trim(),body:v.body.trim(),audience:v.audience,due:v.due,campaign_id:v.campaign_id,confirm:'true'};
+ }
  try{
- const r=await fetch('https://api.github.com/repos/tivi5/tivi5.github.io/actions/workflows/studio-push-test.yml/dispatches',{method:'POST',headers:{Authorization:'Bearer '+env.GITHUB_DISPATCH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'TIVI5-Studio','Content-Type':'application/json'},body:JSON.stringify({ref:'main'})});
+ const r=await fetch('https://api.github.com/repos/tivi5/tivi5.github.io/actions/workflows/'+workflow+'/dispatches',{method:'POST',headers:{Authorization:'Bearer '+env.GITHUB_DISPATCH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'TIVI5-Studio','Content-Type':'application/json'},body:JSON.stringify(payload)});
  if(!r.ok)return reply(502,{error:'dispatch_rejected',status:r.status});
  return reply(202,{status:'accepted'});
  }catch{return reply(502,{error:'dispatch_unavailable'});}
