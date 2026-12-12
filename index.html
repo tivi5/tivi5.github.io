@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" >
-<head><script src="./notification-copy.js?v=20.10"></script><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>=window.TIVI5_EDITIONS?.editions[0]?.date && new URLSearchParams(location.search).has('editionRefresh'))window.TIVI5_EDITIONS=cached;}catch(e){}</script>
+<head><script src="./notification-copy.js?v=20.10"></script><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>window.TIVI5_EDITIONS?.editions[0]?.date && new URLSearchParams(location.search).has('editionRefresh'))window.TIVI5_EDITIONS=cached;}catch(e){}</script>
 <meta charset="UTF-8"><link rel="manifest" href="./manifest.json?v=18.7"><link rel="icon" type="image/svg+xml" href="./app-icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tivi5 — les 5 essentiels</title>
@@ -1182,8 +1182,7 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
   <span class="dot-pulse"></span>
 </label>
 
-<script>
-const $=id=>document.getElementById(id);
+<script type="text/plain" id="tivi5-reader-source">const $=id=>document.getElementById(id);
 function readPreview(){return 'real';}
 const nowParis=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1530,7 +1529,7 @@ async function checkNewEdition(){if(editionCheckBusy||editionReloading||document
 setInterval(checkNewEdition,60000);setInterval(applyFreshEdition,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewEdition()});window.addEventListener('pageshow',checkNewEdition);window.addEventListener('online',checkNewEdition);setTimeout(checkNewEdition,0);
 
 </script>
-<script type="module" src="./reader-auth.js?v=19.5"></script><script defer src="./header-clock.js?v=17.3"></script><script defer src="./weather.js?v=20.3"></script><dialog id="seriesFinale" class="series-finale" aria-labelledby="finaleTitle"><div class="finale-inner"><div class="finale-rings" aria-hidden="true"></div><button id="finaleClose" class="finale-close" aria-label="Fermer">×</button><span class="finale-brand">tivi5<span>.</span></span><svg class="finale-flame" viewBox="0 0 64 76" aria-hidden="true"><path fill="#ff005c" d="M34 3C37 19 53 24 57 42c5 22-9 31-25 31S5 62 7 47c2-13 9-21 17-28-1 13 3 17 7 18 5-9 7-20 3-34Z"/><path fill="#ff6b00" d="M38 31c3 10 13 17 12 27-1 9-8 15-18 15-11 0-19-7-18-17 1-7 5-12 11-17 0 8 3 11 7 11 4-5 7-11 6-19Z"/><path fill="#ffc700" d="M33 49c2 6 8 10 8 15 0 5-4 9-9 9s-10-4-10-9c0-5 4-9 11-15Z"/></svg><div id="finaleNumber" class="finale-number" aria-live="polite">—</div><h2 id="finaleTitle">votre série.</h2><p id="finaleMessage" role="status">Synchronisation…</p><div class="finale-milestone-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button id="finaleReturn" class="finale-done" type="button">terminer</button><div class="finale-swipe-hint" aria-hidden="true"><span class="finale-swipe-arrow">↓</span> glissez vers le bas pour fermer</div></div></dialog><script defer src="./series-finale.js?v=21.2"></script><dialog id="firstVisit" aria-labelledby="welcomeTitle"><div class="welcome-stage"><span id="welcomeStep"></span><div id="welcomeArt" aria-hidden="true"></div><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><div id="welcomeInline" class="welcome-inline"></div><div id="welcomeDots" aria-hidden="true"></div><button class="glass-btn" id="welcomeNext" type="button"></button><button class="quiet-btn" id="welcomeSkip" type="button"></button></div></dialog><script defer src="./welcome-v189.js?v=19.1"></script><script id="tivi5-sixam-local-test">
+<dialog id="seriesFinale" class="series-finale" aria-labelledby="finaleTitle"><div class="finale-inner"><div class="finale-rings" aria-hidden="true"></div><button id="finaleClose" class="finale-close" aria-label="Fermer">×</button><span class="finale-brand">tivi5<span>.</span></span><svg class="finale-flame" viewBox="0 0 64 76" aria-hidden="true"><path fill="#ff005c" d="M34 3C37 19 53 24 57 42c5 22-9 31-25 31S5 62 7 47c2-13 9-21 17-28-1 13 3 17 7 18 5-9 7-20 3-34Z"/><path fill="#ff6b00" d="M38 31c3 10 13 17 12 27-1 9-8 15-18 15-11 0-19-7-18-17 1-7 5-12 11-17 0 8 3 11 7 11 4-5 7-11 6-19Z"/><path fill="#ffc700" d="M33 49c2 6 8 10 8 15 0 5-4 9-9 9s-10-4-10-9c0-5 4-9 11-15Z"/></svg><div id="finaleNumber" class="finale-number" aria-live="polite">—</div><h2 id="finaleTitle">votre série.</h2><p id="finaleMessage" role="status">Synchronisation…</p><div class="finale-milestone-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div><button id="finaleReturn" class="finale-done" type="button">terminer</button><div class="finale-swipe-hint" aria-hidden="true"><span class="finale-swipe-arrow">↓</span> glissez vers le bas pour fermer</div></div></dialog><dialog id="firstVisit" aria-labelledby="welcomeTitle"><div class="welcome-stage"><span id="welcomeStep"></span><div id="welcomeArt" aria-hidden="true"></div><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><div id="welcomeInline" class="welcome-inline"></div><div id="welcomeDots" aria-hidden="true"></div><button class="glass-btn" id="welcomeNext" type="button"></button><button class="quiet-btn" id="welcomeSkip" type="button"></button></div></dialog><script id="tivi5-sixam-local-test">
 (()=>{'use strict';
 const button=document.getElementById('sendSixAMTest'),state=document.getElementById('sixAMTestStatus');if(!button||!state)return;
 button.addEventListener('click',async()=>{
@@ -1554,6 +1553,34 @@ button.addEventListener('click',async()=>{
  }catch(error){state.textContent='Test impossible : '+(error?.message||'erreur inconnue');}
  finally{button.disabled=false}
 });
+})();
+</script><script>
+(async()=>{
+ const data=window.TIVI5_EDITIONS;
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const day=parts.year+'-'+parts.month+'-'+parts.day,requested=new URLSearchParams(location.search).get('edition');
+ const eligible=data.editions.filter(e=>e.date<day||(e.date===day&&+parts.hour>=6)).sort((a,b)=>b.date.localeCompare(a.date));
+ const base=eligible.find(e=>e.date===requested)||eligible[0];
+ const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),3500);
+ try{
+  if(base){
+   const url='https://firestore.googleapis.com/v1/projects/tivi5-e81fa/databases/(default)/documents/studioCorrections/'+base.date;
+   const {firebaseConfig}=await import('./firebase-config.js');
+   const res=await fetch(url.split('?')[0]+'?key='+encodeURIComponent(firebaseConfig.apiKey),{cache:'no-store',signal:controller.signal});
+   if(res.ok){
+    const f=(await res.json()).fields;
+    const corrected=JSON.parse(f.edition.stringValue);
+    if(f.base.stringValue!==JSON.stringify(base))window.TIVI5_CORRECTION_STATUS='source différente';
+    else if(corrected.date===base.date&&corrected.stories?.length===5&&corrected.stories.every(s=>typeof s.title==='string'&&typeof s.fact==='string'&&s.key)){
+     window.TIVI5_EDITIONS={...data,editions:data.editions.map(e=>e.date===base.date?corrected:e)};window.TIVI5_CORRECTION_STATUS='applied';
+    }
+   }else window.TIVI5_CORRECTION_STATUS='HTTP '+res.status;
+  }
+ }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
+ const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=19.5','module']]){
+  const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;document.body.append(el);
+ }
 })();
 </script></body>
 </html>
