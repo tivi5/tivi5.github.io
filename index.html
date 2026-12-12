@@ -1597,10 +1597,10 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.12.4';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.12.5';let checking=false,pending='',last=0;
 function safe(){const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
-function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());location.replace(u.href)}
-async function check(force=false){if(checking||document.hidden||(!force&&Date.now()-last<15000))return;checking=true;last=Date.now();try{const r=await fetch('./app-version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^\\d{4}\\.\\d{2}\\.\\d{2}\\.\\d+$/.test(v.version)&&v.version!==VERSION){pending=v.version;apply()}}catch{}finally{checking=false}}
+function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());location.replace(u.href)}
+async function check(force=false){if(checking||document.hidden||(!force&&Date.now()-last<15000))return;checking=true;last=Date.now();try{const r=await fetch('./app-version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version>VERSION){pending=v.version;apply()}}catch{}finally{checking=false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});window.addEventListener('pageshow',()=>check(true));window.addEventListener('online',()=>check(true));setInterval(check,60000);setInterval(apply,3000);check(true);
 const btn=document.createElement('button');btn.className='quiet-btn';btn.textContent='Actualiser l’application';btn.type='button';btn.addEventListener('click',()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)});document.getElementById('profil')?.append(btn);
 })();
