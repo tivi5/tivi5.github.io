@@ -50,7 +50,7 @@ el('authReset').onclick=()=>run(async()=>{const email=el('authEmail').value.trim
 el('authResend').onclick=()=>run(async()=>{if(auth.currentUser&&!auth.currentUser.emailVerified){await sendEmailVerification(auth.currentUser);msg('Mail de validation envoyé.');}});
 el('authRefresh').onclick=()=>run(async()=>{if(auth.currentUser){await reload(auth.currentUser);await load(auth.currentUser);if(!auth.currentUser.emailVerified)msg('Adresse pas encore confirmée.');}});
 el('authSignout').onclick=()=>run(async()=>{window.TIVI5_READ_BUFFER=[];await signOut(auth);setMode(null);msg('Vous êtes déconnecté.');});
-async function savePrefs(){if(!ready||busy||!auth.currentUser)return;const u=auth.currentUser,p={morning:el('prefMorning').checked,reminder:el('prefReminder').checked,special:el('prefSpecial').checked,hour:el('prefHour').value};await run(async()=>{await setDoc(ref(u),{notifications:p,updatedAt:serverTimestamp()},{merge:true});if(auth.currentUser?.uid===u.uid){profile.notifications=p;el('prefStatus').textContent='Préférences enregistrées. Aucun push réel pour le moment.';}});}
+async function savePrefs(){if(!ready||busy||!auth.currentUser)return;const u=auth.currentUser,p={morning:el('prefMorning').checked,reminder:el('prefReminder').checked,special:el('prefSpecial').checked,hour:el('prefHour').value};await run(async()=>{await setDoc(ref(u),{notifications:p,updatedAt:serverTimestamp()},{merge:true});if(auth.currentUser?.uid===u.uid){profile.notifications=p;el('prefStatus').textContent='Préférences enregistrées. Diffusion collective en préparation.';}});}
 for(const k of ['Morning','Reminder','Special','Hour'])el('pref'+k).onchange=savePrefs;
 el('previewPref').onclick=()=>{const p=profile?.notifications||defaults();el('prefStatus').textContent=p.morning?'☕ L’actu est servie !':p.reminder?'⌛ Vous avez cinq minutes ?':p.special?'🔴 Édition spéciale · aperçu':'Aucune notification sélectionnée.';};
 el('deleteProfile').onclick=()=>{if(!confirm('Supprimer définitivement votre compte et votre profil ?'))return;run(async()=>{const u=auth.currentUser;if(!u)return;if(u.providerData.some(p=>p.providerId==='google.com'))await reauthenticateWithPopup(u,new GoogleAuthProvider());else{const p=prompt('Confirmez votre mot de passe pour supprimer votre compte.');if(p===null)return;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,p));}if(u.emailVerified)await deleteDoc(ref(u));await deleteUser(u);msg('Compte supprimé.');});};
@@ -59,20 +59,26 @@ setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('
 
 const pushButton=el('enablePush'),pushStatus=el('pushStatus');
 let pushBusy=false;
-async function registerPush(interactive=false){
- if(pushBusy||(!interactive&&(!('Notification' in window)||Notification.permission!=='granted')))return;
- pushBusy=true;if(pushButton)pushButton.disabled=true;
+const pushModule=()=>import('./backend/public-push-registration.mjs?v=1');
+async function registerPush(){
+ if(pushBusy)return;
+ pushBusy=true;pushButton.disabled=true;
  try{
-  const {nativeSubscription}=await import('./native-push.js?v=1');
-  await nativeSubscription(interactive);
-  pushStatus.textContent='Abonnement Web Push actif sur cet appareil. Envoi à distance en cours de validation.';
+  if(!auth.currentUser?.emailVerified)throw Error('Connectez-vous avec une adresse vérifiée.');
+  const {registerPublicPush}=await pushModule();
+  await registerPublicPush(db,auth,true);
+  pushStatus.textContent='Appareil enregistré. Choisissez vos préférences ci-dessus. La diffusion collective reste en préparation.';
   if(el('pushToken'))el('pushToken').value='';
   if(el('pushTestDetails'))el('pushTestDetails').hidden=true;
   window.dispatchEvent(new CustomEvent('tivi5-push-ready'));
- }catch(e){if(interactive)pushStatus.textContent=e.message||'Activation impossible.';}finally{pushBusy=false;if(pushButton)pushButton.disabled=false;}
+ }catch(e){pushStatus.textContent=e.code==='permission-denied'?'Enregistrement refusé par Firebase.':(e.message||'Activation impossible.');}finally{pushBusy=false;pushButton.disabled=false;}
 }
-if(pushButton)pushButton.onclick=()=>registerPush(true);
-registerPush(false);
+if(pushButton){
+ pushButton.onclick=registerPush;
+ const off=document.createElement('button');off.type='button';off.className='glass-btn';off.textContent='Désactiver sur cet appareil';
+ pushButton.insertAdjacentElement('afterend',off);
+ off.onclick=async()=>{if(pushBusy)return;pushBusy=true;off.disabled=true;try{const {removePublicPush}=await pushModule();await removePublicPush(db,auth);pushStatus.textContent='Notifications désactivées sur cet appareil.';}catch(e){pushStatus.textContent='Désactivation non confirmée : '+(e.message||'réessayez');}finally{pushBusy=false;off.disabled=false;}};
+}
 
 /* Studio V1: discover access from trusted Firebase token, never from reader profile. */
 const studioLink=document.createElement('a');
