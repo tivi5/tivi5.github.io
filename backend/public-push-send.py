@@ -66,7 +66,7 @@ def main():
         if category=='morning':
             target=datetime.fromtimestamp(due,daily.PARIS).date().isoformat()
             today=datetime.now(daily.PARIS).date().isoformat()
-            if target!=today or not daily.verify(today):
+            if target!=today or datetime.now(daily.PARIS).hour<6 or (cid.startswith('booster-') and datetime.now(daily.PARIS).hour>=12) or not daily.verify(today):
                 print('Morning campaign withheld: public edition unavailable');continue
         # Claim before delivering. A crash leaves a visible sending state; never blindly retry.
         try:claimed=patch(path,doc,status='sending')
