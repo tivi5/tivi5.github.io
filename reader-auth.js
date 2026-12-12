@@ -9,7 +9,7 @@ const msg=s=>el('authStatus').textContent=s;
 const ref=u=>doc(db,'users',u.uid);
 const error=e=>({'auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/email-already-in-use':'Cette adresse est déjà utilisée. Connectez-vous.','auth/popup-blocked':'Autorisez la fenêtre Google dans votre navigateur.','auth/popup-closed-by-user':'Connexion Google annulée.','auth/weak-password':'Choisissez un mot de passe plus long.','auth/too-many-requests':'Trop de tentatives. Réessayez plus tard.','auth/unauthorized-domain':'Le domaine doit être autorisé dans Firebase.','auth/account-exists-with-different-credential':'Connectez-vous avec votre méthode habituelle.','permission-denied':'Accès Firestore refusé. Vérifiez les règles et votre adresse.','auth/requires-recent-login':'Reconnectez-vous avant cette opération.'}[e.code]||'Opération impossible. Réessayez plus tard.');
 function firstName(u){const n=(u?.displayName||'').trim().split(/\s+/)[0];return n?n.charAt(0).toLocaleUpperCase('fr-FR')+n.slice(1):'';}
-function greeting(u){const n=firstName(u);return n?'Bonjour '+n+'!':'Bonjour!';}
+function greeting(u){const n=firstName(u);return n?'Bonjour '+n+' !':'Bonjour !';}
 function setMode(v){step=v===null?'email':'password';signup=v===true;el('authNameWrap').hidden=!signup;el('authName').required=signup;el('authPasswordWrap').hidden=v===null;el('authPassword').required=v!==null;el('authPassword').autocomplete=signup?'new-password':'current-password';el('authPassword').minLength=signup?8:1;el('authSubmit').textContent=v===null?'continuer →':signup?'créer mon espace':'me connecter';el('authSwitch').hidden=v===null;el('authSwitch').textContent=signup?'déjà inscrit ? se connecter':'nouveau lecteur ? créer un compte';el('authHeading').textContent=v===null?'faisons connaissance.':signup?'enchanté !':'heureux de vous revoir !';el('authGoogle').hidden=v!==null;el('authOr').hidden=v!==null;el('authBack').hidden=v===null;el('authEmail').readOnly=v!==null;el('authReset').hidden=v===null||signup;el('authReveal').textContent='Afficher';el('authPassword').type='password';if(v!==null)el(signup?'authName':'authPassword').focus();}
 const parisKey=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day;};
 const shiftDay=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
@@ -37,9 +37,9 @@ window.TIVI5_REFRESH_SERIES=()=>{drainReadBuffer();recoverDiscoveredCards();draw
 function drainReadBuffer(){const q=window.TIVI5_READ_BUFFER||[];window.TIVI5_READ_BUFFER=q.filter(x=>!recordRead(x));}
 window.addEventListener('tivi5-article-read',drainReadBuffer);
 window.addEventListener('online',flushReads);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();flushReads();}});setInterval(()=>{if(!document.hidden){draw();flushReads();}},60000);
-function drawSeries(){const u=auth.currentUser,day=parisKey(),confirmed=profile?.readingProgress||{},history={...confirmed},queued=u?pending(u):{};for(const [d,reads] of Object.entries(queued))history[d]=cleanReads([...cleanReads(history[d]),...cleanReads(reads)]);const stats=seriesStats(history,day),todayReads=cleanReads(history[day]),pendingReads=cleanReads(queued[day]),count=todayReads.length;el('seriesNumber').textContent=String(stats.streak);el('seriesBest').textContent='Record : '+Math.max(stats.bestStreak,Number(profile?.bestStreak)||0)+' jour(s)';el('seriesMessage').textContent=!u?'Connectez-vous pour conserver votre série.':!u.emailVerified?'Confirmez votre e-mail pour activer votre série.':syncError||(!ready?'Synchronisation du compte…':!eligibleDate(day)?'Cette édition ne compte pas pour la série du jour.':count===5?(pendingReads.length?'5/5 ! Série validée sur cet appareil · synchronisation…':'Bravo ! Vos cinq articles sont terminés, journée validée.'):('Encore '+(5-count)+' article'+(5-count>1?'s':'')+' pour valider la journée !'));el('seriesWeek').replaceChildren(...Array.from({length:7},(_,i)=>{const a=document.createElement('div'),b=document.createElement('b'),d=shiftDay(day,i-6),done=cleanReads(history[d]).length===5;a.className='week-day'+(done?' done':'');a.textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).format(new Date(d+'T12:00:00Z'));b.textContent=done?'✓':'·';a.append(b);return a}));el('readerProgress').style.width=count*20+'%';el('readerProgressText').textContent=eligibleDate(day)?count+' / 5 articles consultés aujourd’hui':'Édition affichée : '+(editionDay()||'date inconnue')+' · série du jour indisponible';const diagnostic=el('seriesDiagnostic');if(diagnostic)diagnostic.textContent='Édition '+editionDay()+' · Paris '+day+' · '+count+'/5 lectures · '+cleanReads(confirmed[day]).length+'/5 Firebase · '+(!eligibleDate(day)?'édition non éligible':!ready?'connexion en attente':syncError?'synchronisation en attente':'compte connecté');window.TIVI5_SERIES_STATE={signedIn:!!u,verified:!!u?.emailVerified,ready,day,count,streak:stats.streak,best:Math.max(stats.bestStreak,Number(profile?.bestStreak)||0),pending:pendingReads.length,confirmedCount:cleanReads(confirmed[day]).length,error:syncError,eligible:eligibleDate(day),editionDate:editionDay()};window.dispatchEvent(new CustomEvent('tivi5-series-state',{detail:window.TIVI5_SERIES_STATE}));}
+function drawSeries(){const u=auth.currentUser,day=parisKey(),confirmed=profile?.readingProgress||{},history={...confirmed},queued=u?pending(u):{};for(const [d,reads] of Object.entries(queued))history[d]=cleanReads([...cleanReads(history[d]),...cleanReads(reads)]);const stats=seriesStats(history,day),todayReads=cleanReads(history[day]),pendingReads=cleanReads(queued[day]),count=todayReads.length;el('seriesNumber').textContent=String(stats.streak);el('seriesBest').textContent='Record : '+Math.max(stats.bestStreak,Number(profile?.bestStreak)||0)+' jour(s)';el('seriesMessage').textContent=!u?'Connectez-vous pour conserver votre série.':!u.emailVerified?'Confirmez votre e-mail pour activer votre série.':syncError||(!ready?'Synchronisation du compte…':!eligibleDate(day)?'Édition du jour indisponible.':count===5?(pendingReads.length?'Journée validée · synchronisation…':'Journée validée !'):('Encore '+(5-count)+' article'+(5-count>1?'s':'')+' pour valider la journée !'));el('seriesWeek').replaceChildren(...Array.from({length:7},(_,i)=>{const a=document.createElement('div'),b=document.createElement('b'),d=shiftDay(day,i-6),done=cleanReads(history[d]).length===5;a.className='week-day'+(done?' done':'');a.textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'short',timeZone:'Europe/Paris'}).format(new Date(d+'T12:00:00Z'));b.textContent=done?'✓':'·';a.append(b);return a}));el('readerProgress').style.width=count*20+'%';el('readerProgressText').textContent=eligibleDate(day)?count+' / 5 cartes lues aujourd’hui':'Édition affichée : '+(editionDay()||'date inconnue')+' · série du jour indisponible';const diagnostic=el('seriesDiagnostic');if(diagnostic)diagnostic.textContent='Édition '+editionDay()+' · Paris '+day+' · '+count+'/5 lectures · '+cleanReads(confirmed[day]).length+'/5 Firebase · '+(!eligibleDate(day)?'édition non éligible':!ready?'connexion en attente':syncError?'synchronisation en attente':'compte connecté');window.TIVI5_SERIES_STATE={signedIn:!!u,verified:!!u?.emailVerified,ready,day,count,streak:stats.streak,best:Math.max(stats.bestStreak,Number(profile?.bestStreak)||0),pending:pendingReads.length,confirmedCount:cleanReads(confirmed[day]).length,error:syncError,eligible:eligibleDate(day),editionDate:editionDay()};window.dispatchEvent(new CustomEvent('tivi5-series-state',{detail:window.TIVI5_SERIES_STATE}));}
 function draw(){const u=auth.currentUser;el('localLogin').hidden=!!u;el('verifyPanel').hidden=!u||u.emailVerified;el('profileDashboard').hidden=!u||!u.emailVerified;el('authSignout').hidden=!u;el('profileTitle').textContent=u&&u.emailVerified?greeting(u):'mon espace.';el('profileIdentity').textContent=u?u.email||'':'';drawSeries();const p=profile?.notifications||defaults();for(const k of ['Morning','Reminder','Special']){el('pref'+k).checked=!!p[k.toLowerCase()];el('pref'+k).disabled=!ready||busy;}el('prefHour').value=p.hour||'18:30';el('prefHour').disabled=!ready||busy||!p.reminder;}
-async function load(u){const id=++epoch;authResolved=true;unsubscribe?.();unsubscribe=null;syncError='';const n=firstName(u);window.dispatchEvent(new CustomEvent('tivi5-auth-greeting',{detail:{name:n}}));ready=false;profile=null;draw();if(!u||!u.emailVerified)return;drainReadBuffer();try{await u.getIdToken(true);const snap=await getDoc(ref(u));if(id!==epoch)return;if(snap.exists())profile=snap.data();else{profile={displayName:(u.displayName||'Lecteur').slice(0,40),streak:0,bestStreak:0,lastCompletedDate:'',readingProgress:{},notifications:defaults()};await setDoc(ref(u),{...profile,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}if(id!==epoch)return;ready=true;msg('Compte connecté.');recoverDiscoveredCards();unsubscribe=onSnapshot(ref(u),snap=>{if(id===epoch&&snap.exists()){profile=snap.data();draw();}},()=>{});queueMicrotask(flushReads);}catch(e){if(id===epoch){syncError='Connexion Firebase : '+(e.code||'réseau');msg(error(e));}}finally{if(id===epoch)draw();}}
+async function load(u){const id=++epoch;authResolved=true;unsubscribe?.();unsubscribe=null;syncError='';const n=firstName(u);window.dispatchEvent(new CustomEvent('tivi5-auth-greeting',{detail:{name:n}}));ready=false;profile=null;draw();if(!u||!u.emailVerified)return;drainReadBuffer();try{await u.getIdToken(true);const snap=await getDoc(ref(u));if(id!==epoch)return;if(snap.exists())profile=snap.data();else{profile={displayName:(u.displayName||'Lecteur').slice(0,40),streak:0,bestStreak:0,lastCompletedDate:'',readingProgress:{},notifications:defaults()};await setDoc(ref(u),{...profile,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}if(id!==epoch)return;ready=true;msg('');recoverDiscoveredCards();unsubscribe=onSnapshot(ref(u),snap=>{if(id===epoch&&snap.exists()){profile=snap.data();draw();}},()=>{});queueMicrotask(flushReads);}catch(e){if(id===epoch){syncError='Connexion Firebase : '+(e.code||'réseau');msg(error(e));}}finally{if(id===epoch)draw();}}
 async function run(fn){if(busy)return;busy=true;el('authSubmit').disabled=true;el('authGoogle').disabled=true;draw();try{await fn();}catch(e){msg(error(e));}finally{busy=false;el('authSubmit').disabled=false;el('authGoogle').disabled=false;draw();}}
 el('authSwitch').onclick=()=>{setMode(!signup);msg('');};
 el('authBack').onclick=()=>{setMode(null);el('authPassword').value='';msg('');el('authEmail').focus();};
@@ -50,39 +50,51 @@ el('authReset').onclick=()=>run(async()=>{const email=el('authEmail').value.trim
 el('authResend').onclick=()=>run(async()=>{if(auth.currentUser&&!auth.currentUser.emailVerified){await sendEmailVerification(auth.currentUser);msg('Mail de validation envoyé.');}});
 el('authRefresh').onclick=()=>run(async()=>{if(auth.currentUser){await reload(auth.currentUser);await load(auth.currentUser);if(!auth.currentUser.emailVerified)msg('Adresse pas encore confirmée.');}});
 el('authSignout').onclick=()=>run(async()=>{window.TIVI5_READ_BUFFER=[];await signOut(auth);setMode(null);msg('Vous êtes déconnecté.');});
-async function savePrefs(){if(!ready||busy||!auth.currentUser)return;const u=auth.currentUser,p={morning:el('prefMorning').checked,reminder:el('prefReminder').checked,special:el('prefSpecial').checked,hour:el('prefHour').value};await run(async()=>{await setDoc(ref(u),{notifications:p,updatedAt:serverTimestamp()},{merge:true});if(auth.currentUser?.uid===u.uid){profile.notifications=p;el('prefStatus').textContent='Préférences enregistrées. Diffusion collective en préparation.';}});}
+async function savePrefs(){if(!ready||busy||!auth.currentUser)return;const u=auth.currentUser,p={morning:el('prefMorning').checked,reminder:el('prefReminder').checked,special:el('prefSpecial').checked,hour:el('prefHour').value};await run(async()=>{await setDoc(ref(u),{notifications:p,updatedAt:serverTimestamp()},{merge:true});if(auth.currentUser?.uid===u.uid){profile.notifications=p;el('prefStatus').textContent='Préférences enregistrées.';}});}
 for(const k of ['Morning','Reminder','Special','Hour'])el('pref'+k).onchange=savePrefs;
 el('previewPref').onclick=()=>{const p=profile?.notifications||defaults();el('prefStatus').textContent=p.morning?'☕ L’actu est servie !':p.reminder?'⌛ Vous avez cinq minutes ?':p.special?'🔴 Édition spéciale · aperçu':'Aucune notification sélectionnée.';};
 el('deleteProfile').onclick=()=>{if(!confirm('Supprimer définitivement votre compte et votre profil ?'))return;run(async()=>{const u=auth.currentUser;if(!u)return;if(u.providerData.some(p=>p.providerId==='google.com'))await reauthenticateWithPopup(u,new GoogleAuthProvider());else{const p=prompt('Confirmez votre mot de passe pour supprimer votre compte.');if(p===null)return;await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,p));}if(u.emailVerified)await deleteDoc(ref(u));await deleteUser(u);msg('Compte supprimé.');});};
 document.querySelector('[data-tab="profil"]').addEventListener('click',draw);
-setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('tivi5-account-changed',{detail:{signedIn:!!u,verified:!!u?.emailVerified}}));load(u);});el('authSubmit').disabled=false;el('authGoogle').disabled=false;el('authReset').disabled=false;msg('Connexion disponible pour les tests.');
+setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('tivi5-account-changed',{detail:{signedIn:!!u,verified:!!u?.emailVerified}}));load(u);});el('authSubmit').disabled=false;el('authGoogle').disabled=false;el('authReset').disabled=false;msg('');
 
-const pushButton=el('enablePush'),pushStatus=el('pushStatus');
-let pushBusy=false;
+const pushButton=el('enablePush'),off=el('disablePush'),pushStatus=el('pushStatus');
+let pushBusy=false,pushEpoch=0;
 const pushModule=()=>import('./backend/public-push-registration.mjs?v=1');
-async function registerPush(){
+async function refreshPush(){
+ const n=++pushEpoch,u=auth.currentUser;
+ if(!u?.emailVerified||!pushButton||!off)return;
+ let active=false,known=false;
+ try{
+  const id=localStorage.getItem('tivi5-public-push-device-v1');
+  if(id&&'serviceWorker' in navigator&&'Notification' in window&&Notification.permission==='granted'){
+   const reg=await navigator.serviceWorker.getRegistration('/');
+   const sub=await reg?.pushManager.getSubscription();
+   if(sub){const snap=await getDoc(doc(db,'users',u.uid,'pushDevices',id));if(snap.exists()){const saved=JSON.parse(snap.data().subscription);active=saved.endpoint===sub.endpoint;}}
+  }
+  known=true;
+ }catch{}
+ if(n!==pushEpoch||auth.currentUser?.uid!==u.uid)return;
+ pushButton.hidden=active;off.hidden=!active&&known;
+ if(!pushBusy)pushStatus.textContent=active?'Notifications activées.':known?'':'État indisponible.';
+}
+async function togglePush(enable){
  if(pushBusy)return;
- pushBusy=true;pushButton.disabled=true;
+ pushBusy=true;pushButton.disabled=true;off.disabled=true;
  try{
   if(!auth.currentUser?.emailVerified)throw Error('Connectez-vous avec une adresse vérifiée.');
-  const {registerPublicPush}=await pushModule();
-  await registerPublicPush(db,auth,true);
-  pushStatus.textContent='Appareil enregistré. Choisissez vos préférences ci-dessus. La diffusion collective reste en préparation.';
-  if(el('pushToken'))el('pushToken').value='';
-  if(el('pushTestDetails'))el('pushTestDetails').hidden=true;
-  window.dispatchEvent(new CustomEvent('tivi5-push-ready'));
- }catch(e){pushStatus.textContent=e.code==='permission-denied'?'Enregistrement refusé par Firebase.':(e.message||'Activation impossible.');}finally{pushBusy=false;pushButton.disabled=false;}
+  const mod=await pushModule();
+  if(enable){await mod.registerPublicPush(db,auth,true);window.dispatchEvent(new CustomEvent('tivi5-push-ready'));}
+  else await mod.removePublicPush(db,auth);
+  await refreshPush();
+  pushStatus.textContent=enable?'Notifications activées.':'Notifications désactivées.';
+ }catch(e){pushStatus.textContent=e.code==='permission-denied'?'Activation refusée. Réessayez.':(e.message||'Réessayez.');}
+ finally{pushBusy=false;pushButton.disabled=false;off.disabled=false;}
 }
-if(pushButton){
- pushButton.onclick=registerPush;
- const off=document.createElement('button');off.type='button';off.className='glass-btn';off.textContent='Désactiver sur cet appareil';
- pushButton.insertAdjacentElement('afterend',off);
- off.onclick=async()=>{if(pushBusy)return;pushBusy=true;off.disabled=true;try{const {removePublicPush}=await pushModule();await removePublicPush(db,auth);pushStatus.textContent='Notifications désactivées sur cet appareil.';}catch(e){pushStatus.textContent='Désactivation non confirmée : '+(e.message||'réessayez');}finally{pushBusy=false;off.disabled=false;}};
-}
+if(pushButton&&off){pushButton.onclick=()=>togglePush(true);off.onclick=()=>togglePush(false);onAuthStateChanged(auth,refreshPush);document.querySelector('[data-tab="profil"]')?.addEventListener('click',refreshPush);}
 
 /* Studio V1: discover access from trusted Firebase token, never from reader profile. */
 const studioLink=document.createElement('a');
-studioLink.href='./studio/';studioLink.className='glass-btn';studioLink.textContent='Ouvrir TIVI5 Studio ↗';studioLink.hidden=true;studioLink.style.cssText='display:block;text-align:center;margin:16px 0;text-decoration:none';
+studioLink.href='./studio/';studioLink.className='glass-btn studio-entry';studioLink.textContent='Ouvrir TIVI5 Studio ↗';studioLink.hidden=true;
 document.getElementById('profileDashboard')?.prepend(studioLink);
 let studioEpoch=0;
 onAuthStateChanged(auth,async user=>{const n=++studioEpoch;studioLink.hidden=true;if(!user)return;try{const result=await user.getIdTokenResult(true);if(n===studioEpoch&&auth.currentUser?.uid===user.uid)studioLink.hidden=!(result.claims.studioAdmin===true&&result.claims.email_verified===true);}catch{}});
