@@ -1,0 +1,71 @@
+name: Notifications collectives
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Titre de la notification
+        required: true
+        default: "🔔 Les 5 essentiels"
+      body:
+        description: Message
+        required: true
+        default: "Notre premier envoi collectif fonctionne !"
+      audience:
+        description: Public abonné
+        type: choice
+        options:
+          - special
+          - morning
+        default: special
+      confirm:
+        description: Confirmer la diffusion réelle
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: public-push-send
+  cancel-in-progress: false
+jobs:
+  send:
+    if: inputs.confirm == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Google Cloud authentication
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
+          service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+      - run: python3 -m pip install pywebpush==2.5.0
+      - name: Create campaign and send
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          PUBLIC_PUSH_ENABLED: "true"
+          PUBLIC_PUSH_MODE: live
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          AUDIENCE: ${{ inputs.audience }}
+        run: |
+          cd backend
+          python3 - <<'PY'
+          import os, time, urllib.error
+          from importlib.machinery import SourceFileLoader
+          m=SourceFileLoader('sender','public-push-send.py').load_module()
+          title=os.environ['TITLE'].strip()
+          body=os.environ['BODY'].strip()
+          audience=os.environ['AUDIENCE']
+          if not (0<len(title)<=80 and 0<len(body)<=240 and audience in ('morning','special')):
+              raise SystemExit('Invalid campaign')
+          cid='manual-'+os.environ['GITHUB_RUN_ID']
+          try:
+              m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=title,body=body,audience=audience,status='queued',dueEpoch=int(time.time())),{'currentDocument.exists':'false'})
+          except urllib.error.HTTPError as e:
+              if e.code not in (409,412):raise
+          m.main()
+          PY
