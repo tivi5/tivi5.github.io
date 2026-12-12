@@ -35,5 +35,16 @@ jobs:
                   print('FCM accepted the private test.' if result.get('name') else 'Unexpected FCM response.')
           except urllib.error.HTTPError as e:
               print('FCM request failed: HTTP', e.code)
+              try:
+                  error = json.loads(e.read()).get('error', {})
+                  status = error.get('status', '')
+                  allowed = {'NOT_FOUND','INVALID_ARGUMENT','PERMISSION_DENIED','UNAUTHENTICATED','UNAVAILABLE','INTERNAL','RESOURCE_EXHAUSTED'}
+                  print('FCM status:', status if status in allowed else 'OTHER')
+                  for detail in error.get('details', []):
+                      code = detail.get('errorCode', '')
+                      if code in {'UNREGISTERED','SENDER_ID_MISMATCH','THIRD_PARTY_AUTH_ERROR','INVALID_ARGUMENT','QUOTA_EXCEEDED','UNAVAILABLE','INTERNAL'}:
+                          print('FCM error code:', code)
+              except Exception:
+                  print('No structured FCM error available.')
               raise SystemExit(1)
           PY
