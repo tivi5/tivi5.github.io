@@ -100,3 +100,9 @@ jobs:
               if e.code not in (409,412):raise
           m.main()
           PY
+      - name: Refresh Studio metrics
+        if: always() && steps.auth.outcome == 'success'
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+        run: python3 backend/studio-metrics.py
