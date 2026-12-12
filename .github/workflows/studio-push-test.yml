@@ -1,12 +1,18 @@
 name: Studio - test push prive
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
 permissions:
   contents: read
   id-token: write
+concurrency:
+  group: studio-private-push
+  cancel-in-progress: false
 jobs:
-  verify:
+  send:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - name: Google Cloud authentication
         id: auth
@@ -15,36 +21,55 @@ jobs:
           workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
           service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
           token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/firebase.messaging
-      - name: Send private test only if device secret exists
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/firebase.messaging
+      - name: Process one private request
         env:
-          FCM_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-          FCM_DEVICE_TOKEN: ${{ secrets.TIVI5_TEST_DEVICE_TOKEN }}
+          ACCESS: ${{ steps.auth.outputs.access_token }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error
-          token = os.environ.get('FCM_DEVICE_TOKEN','').strip()
-          if not token:
-              print('Authentication successful. No device configured; nothing sent.')
-              raise SystemExit(0)
-          payload = {'message': {'token': token, 'notification': {'title': 'test1', 'body': 'Première notification de test TIVI5 Studio !'}, 'webpush': {'fcm_options': {'link': 'https://tivi5.github.io/'}}}}
-          req = urllib.request.Request('https://fcm.googleapis.com/v1/projects/tivi5-e81fa/messages:send', data=json.dumps(payload).encode(), headers={'Authorization': 'Bearer '+os.environ['FCM_ACCESS_TOKEN'], 'Content-Type': 'application/json'}, method='POST')
-          try:
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  result = json.load(response)
-                  print('FCM accepted the private test.' if result.get('name') else 'Unexpected FCM response.')
+          import json, os, urllib.request, urllib.error, urllib.parse
+          from datetime import datetime, timezone
+          root = 'https://firestore.googleapis.com/v1/projects/tivi5-e81fa/databases/(default)/documents/studioPush/privateTest'
+          headers = {'Authorization': 'Bearer '+os.environ['ACCESS'], 'Content-Type': 'application/json'}
+          def call(url, method='GET', payload=None):
+              req=urllib.request.Request(url, data=json.dumps(payload).encode() if payload is not None else None, headers=headers, method=method)
+              with urllib.request.urlopen(req,timeout=20) as res: return json.load(res)
+          def patch(update_time, status, error=None, remove_token=False):
+              fields={'status':{'stringValue':status}}
+              names=[('updateMask.fieldPaths','status')]
+              if error is not None:
+                  fields['error']={'stringValue':error}
+                  names.append(('updateMask.fieldPaths','error'))
+              if remove_token: names.append(('updateMask.fieldPaths','token'))
+              names.append(('currentDocument.updateTime',update_time))
+              return call(root+'?'+urllib.parse.urlencode(names),'PATCH',{'fields':fields})
+          try: doc=call(root)
           except urllib.error.HTTPError as e:
-              print('FCM request failed: HTTP', e.code)
+              if e.code==404:
+                  print('No private request.'); raise SystemExit(0)
+              print('Queue unavailable: HTTP',e.code); raise SystemExit(1)
+          fields=doc.get('fields',{})
+          def val(k): return fields.get(k,{}).get('stringValue','')
+          if val('status')!='queued': print('Nothing queued.'); raise SystemExit(0)
+          title,body,token=val('title'),val('body'),val('token')
+          created=fields.get('createdAt',{}).get('timestampValue','')
+          try: age=(datetime.now(timezone.utc)-datetime.fromisoformat(created.replace('Z','+00:00'))).total_seconds()
+          except Exception: age=999999
+          if not (0<=age<=3600 and 0<len(title)<=80 and 0<len(body)<=240 and 20<len(token)<=4096):
+              patch(doc['updateTime'],'failed','INVALID_OR_EXPIRED_REQUEST',True); raise SystemExit(0)
+          claimed=patch(doc['updateTime'],'sending')
+          result='sent'; error=''
+          try:
+              call('https://fcm.googleapis.com/v1/projects/tivi5-e81fa/messages:send','POST',{'message':{'token':token,'notification':{'title':title,'body':body},'webpush':{'fcm_options':{'link':'https://tivi5.github.io/'}}}})
+          except urllib.error.HTTPError as e:
+              result='failed'; error='HTTP_'+str(e.code)
               try:
-                  error = json.loads(e.read()).get('error', {})
-                  status = error.get('status', '')
-                  allowed = {'NOT_FOUND','INVALID_ARGUMENT','PERMISSION_DENIED','UNAUTHENTICATED','UNAVAILABLE','INTERNAL','RESOURCE_EXHAUSTED'}
-                  print('FCM status:', status if status in allowed else 'OTHER')
-                  for detail in error.get('details', []):
-                      code = detail.get('errorCode', '')
-                      if code in {'UNREGISTERED','SENDER_ID_MISMATCH','THIRD_PARTY_AUTH_ERROR','INVALID_ARGUMENT','QUOTA_EXCEEDED','UNAVAILABLE','INTERNAL'}:
-                          print('FCM error code:', code)
-              except Exception:
-                  print('No structured FCM error available.')
-              raise SystemExit(1)
+                  for d in json.loads(e.read()).get('error',{}).get('details',[]):
+                      if d.get('errorCode') in {'UNREGISTERED','SENDER_ID_MISMATCH','THIRD_PARTY_AUTH_ERROR','INVALID_ARGUMENT','QUOTA_EXCEEDED','UNAVAILABLE','INTERNAL'}: error=d['errorCode']
+              except Exception: pass
+          except Exception:
+              result='failed'; error='DELIVERY_UNCERTAIN'
+          patch(claimed['updateTime'],result,error,True)
+          print('Private test status:',result,error)
+          if result=='failed': raise SystemExit(1)
           PY
