@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" >
-<head><script src="./notification-copy.js?v=20.10"></script><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>window.TIVI5_EDITIONS?.editions[0]?.date && new URLSearchParams(location.search).has('editionRefresh'))window.TIVI5_EDITIONS=cached;}catch(e){}</script>
+<head><script src="./greeting.js?v=1"></script><script src="./notification-copy.js?v=20.10"></script><script src="./editions-v164.js?v=20.2"></script><script>try{const cached=JSON.parse(sessionStorage.getItem("tivi5-edition-refresh-v182")||"null");if(cached&&cached.schema===1&&Array.isArray(cached.editions)&&cached.editions[0]?.date>window.TIVI5_EDITIONS?.editions[0]?.date && new URLSearchParams(location.search).has('editionRefresh'))window.TIVI5_EDITIONS=cached;}catch(e){}</script>
 <meta charset="UTF-8"><link rel="manifest" href="./manifest.json?v=18.7"><link rel="icon" type="image/svg+xml" href="./app-icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="./app-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>tivi5 — les 5 essentiels</title>
@@ -1463,7 +1463,7 @@ else if(!new URLSearchParams(location.search).has('refresh')&&!['night','morning
  if(!skip){piece.classList.add('docking');for(const [source,dest] of [[$('introTime'),$('clockTime')],[$('introDate'),$('clockDate')]]){const r=source.getBoundingClientRect(),t=dest.getBoundingClientRect(),c=source.cloneNode(true),st=getComputedStyle(source);c.removeAttribute('id');c.className='intro-clock-flight'+(source.classList.contains('rolling-digits')?' rolling-digits':'');Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',fontSize:st.fontSize,fontWeight:st.fontWeight,lineHeight:st.lineHeight,letterSpacing:st.letterSpacing,color:st.color,textAlign:'center',fontFamily:st.fontFamily,fontVariantNumeric:'tabular-nums'});document.body.append(c);copies.push(c);c.animate([{transform:'translate(0,0) scale(1,1)'},{transform:`translate(${t.left-r.left}px,${t.top-r.top}px) scale(${t.width/r.width},${t.height/r.height})`}],{duration:850,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'});}}
  piece.style.visibility='hidden';intro.classList.add('exit');stage.classList.add('pack-arrival');stage.style.visibility='visible';
  setTimeout(()=>{copies.forEach(c=>c.remove());document.body.classList.remove('intro-pending');intro.hidden=true;stage.style.visibility='';},skip?0:850);setTimeout(()=>stage.classList.remove('pack-arrival'),1200);};
- function startIntro(name=''){if(started||introDone)return;started=true;clearTimeout(authTimer);window.removeEventListener('tivi5-auth-greeting',onGreeting);const greetingHour=Number(new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',hourCycle:'h23'}).format(new Date()));$('introHelloName').textContent=greetingHour>=18||greetingHour<5?'Bonsoir':'Bonjour';$('introFirstName').textContent=name||'';intro.classList.remove('auth-wait');clockTimer=setTimeout(()=>{piece.classList.add('ready');rollClock();},2850);introTimer=setTimeout(()=>finishIntro(false),4600);}
+ function startIntro(name=''){if(started||introDone)return;started=true;clearTimeout(authTimer);window.removeEventListener('tivi5-auth-greeting',onGreeting);$('introHelloName').textContent=window.TIVI5_GREETING.word();$('introFirstName').textContent=name||'';intro.classList.remove('auth-wait');clockTimer=setTimeout(()=>{piece.classList.add('ready');rollClock();},2850);introTimer=setTimeout(()=>finishIntro(false),4600);}
  function onGreeting(e){startIntro(e.detail?.name||'');}
  $('introSkip').onclick=()=>finishIntro(true);window.addEventListener('tivi5-auth-greeting',onGreeting);authTimer=setTimeout(()=>startIntro(),2200);
 }
@@ -1596,18 +1596,18 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.2','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.3','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.13.3';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.13.4';let checking=false,pending='',last=0;
 function safe(){const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
 async function check(force=false){if(checking||document.hidden||(!force&&Date.now()-last<15000))return;checking=true;last=Date.now();try{const r=await fetch('./app-version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version.split('.').map(Number).reduce((a,n)=>a*10000+n,0)>VERSION.split('.').map(Number).reduce((a,n)=>a*10000+n,0)){pending=v.version;apply()}}catch{}finally{checking=false}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});window.addEventListener('pageshow',()=>check(true));window.addEventListener('online',()=>check(true));setInterval(check,60000);setInterval(apply,3000);check(true);
-const btn=document.createElement('button');btn.className='quiet-btn';btn.textContent='Actualiser';btn.type='button';btn.addEventListener('click',()=>{rememberView();const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)});btn.classList.add('profile-refresh');document.getElementById('profil')?.append(btn);if(new URLSearchParams(location.search).has('debug'))document.querySelectorAll('.test-tools,.profile-test-tools,.profile-note:has(#seriesDiagnostic)').forEach(e=>e.hidden=false);
+const btn=document.createElement('button');btn.className='quiet-btn';btn.textContent='Actualiser';btn.title='Version '+VERSION;btn.type='button';btn.addEventListener('click',()=>{rememberView();const u=new URL(location.href);u.searchParams.set('refresh',Date.now());location.replace(u.href)});btn.classList.add('profile-refresh');document.getElementById('profil')?.append(btn);if(new URLSearchParams(location.search).has('debug'))document.querySelectorAll('.test-tools,.profile-test-tools,.profile-note:has(#seriesDiagnostic)').forEach(e=>e.hidden=false);
 })();
 </script></body>
 </html>
