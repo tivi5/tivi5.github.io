@@ -1596,12 +1596,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.1','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.2','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.13.2';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.13.3';let checking=false,pending='',last=0;
 function safe(){const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
