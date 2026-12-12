@@ -71,6 +71,7 @@ jobs:
           from importlib.machinery import SourceFileLoader
           m=SourceFileLoader('sender','public-push-send.py').load_module()
           if os.environ['EVENT']=='schedule':
+              m.daily.prepare(m)
               m.main(); raise SystemExit(0)
           title=os.environ['TITLE'].strip()
           body=os.environ['BODY'].strip()
