@@ -1593,7 +1593,7 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=19.7','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=19.8','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;document.body.append(el);
  }
 })();
