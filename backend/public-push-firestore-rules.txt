@@ -1,0 +1,26 @@
+// Merge these match blocks INSIDE the existing /databases/{database}/documents block.
+// Do not replace existing production rules. Audit overlapping wildcard permissions.
+// Server service account uses IAM; client access is restricted below.
+match /users/{uid}/pushDevices/{device} {
+  function owner() {
+    return request.auth != null && request.auth.uid == uid
+      && request.auth.token.email_verified == true;
+  }
+  allow get, delete: if owner();
+  allow list: if false;
+  allow create, update: if owner()
+    && device.matches('^[0-9a-f-]{36}$')
+    && request.resource.data.keys().hasOnly(['subscription','updatedAt'])
+    && request.resource.data.subscription is string
+    && request.resource.data.subscription.size() > 20
+    && request.resource.data.subscription.size() <= 4096
+    && request.resource.data.updatedAt == request.time;
+}
+match /pushCampaigns/{campaign} {
+  // Campaign writes will be performed by a separately authenticated backend.
+  allow read, write: if false;
+}
+match /pushDeliveries/{delivery} {
+  allow read, write: if false;
+}
+// Test owner/non-owner, anonymous, malformed writes and existing app flows before activation.
