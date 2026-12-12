@@ -2,6 +2,164 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-12",
+      "label": "édition du samedi 12 décembre · test de rédaction, vérifié à la mi-journée",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget : Lecornu échappe à la censure, le bras de fer continue",
+          "fact": "Vendredi 11 décembre, les députés ont rejeté deux motions de censure visant le gouvernement. La première, portée par LFI, les écologistes et les communistes, a obtenu 125 voix ; celle des socialistes, 172. Il en fallait 288. Sébastien Lecornu a ensuite utilisé de nouveau le 49.3 sur le budget de la Sécurité sociale.",
+          "why": "Le 49.3 permet de faire adopter un texte sans vote, sauf si une motion de censure est adoptée. Le rejet des deux motions ne règle donc pas l'ensemble du débat budgétaire pour 2027.",
+          "sources": [
+            [
+              "RTL · 11 décembre",
+              "https://www.rtl.fr/actu/politique/sebastien-lecornu-sauve-les-deux-motions-de-censure-de-la-gauche-rejetees-par-l-assemblee-nationale-7900706247"
+            ],
+            [
+              "LCP · 11 décembre",
+              "https://lcp.fr/actualites/budget-de-la-secu-la-gauche-depose-deux-nouvelles-motions-de-censure-en-reponse-au"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "288 voix",
+            "context": "Seuil nécessaire pour adopter les motions de censure du 11 décembre. Résultats : 125 et 172 voix."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Assembl%C3%A9e%20Nationale%2C%20Palais%20Bourbon.jpg?width=1280",
+          "imageCredit": {
+            "author": "Philippe Alès",
+            "license": "CC BY-SA 3.0",
+            "caption": "Palais Bourbon à Paris, photographie d’archive (2014).",
+            "url": "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_Nationale%2C_Palais_Bourbon.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Macron aux Antilles : la lutte contre le narcotrafic au premier plan",
+          "fact": "Emmanuel Macron a commencé vendredi 11 décembre une visite de trois jours aux Antilles. En Martinique, il a annoncé un renforcement des moyens policiers et douaniers contre le trafic de drogue. La tournée doit également passer par la Guadeloupe et Saint-Martin.",
+          "why": "Cette visite permet au président de rencontrer les acteurs locaux et d'aborder les préoccupations des territoires ultramarins. Les annonces de nouveaux moyens ne signifient pas qu'ils sont déjà tous déployés.",
+          "sources": [
+            [
+              "Le Monde · 11 décembre",
+              "https://www.lemonde.fr/politique/live/2026/12/11/en-direct-en-deplacement-aux-antilles-emmanuel-macron-doit-prononcer-un-discours_6819389_823448.html"
+            ],
+            [
+              "France-Antilles / AFP · 9 décembre",
+              "https://www.martinique.franceantilles.fr/actualite/politique/emmanuel-macron-aux-antilles-trois-jours-pour-repondre-aux-dossiers-brulants-1102427.php"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Emmanuel Macron",
+            "role": "Président de la République",
+            "context": "En déplacement aux Antilles du 11 au 13 décembre.",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/President%20Emmanuel%20Macron%20in%20May%202025.jpg",
+            "portraitCredit": {
+              "author": "Christophe Licoppe / Union européenne – Service audiovisuel",
+              "license": "CC BY 4.0",
+              "caption": "Emmanuel Macron à Paris, mai 2025 (archive).",
+              "url": "https://commons.wikimedia.org/wiki/File:President_Emmanuel_Macron_in_May_2025.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            "portraitStyle": "cutout",
+            "portraitRevision": "v20"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Emmanuel%20Macron%20-%20June%202025.jpg",
+          "imageCredit": {
+            "author": "Commission européenne – Service audiovisuel",
+            "license": "CC BY 4.0",
+            "caption": "Emmanuel Macron à Nice, juin 2025 (archive, pas la visite aux Antilles).",
+            "url": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_-_June_2025.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Ryanair : les données de 500 000 voyageurs dérobées",
+          "fact": "La compagnie aérienne Ryanair a annoncé vendredi qu'une fuite chez son prestataire de paiement APEXX concernait environ 500 000 voyageurs. Les données touchées comprennent notamment les noms, coordonnées et références de réservation. Selon Ryanair, les informations de paiement ne sont pas concernées.",
+          "why": "Ces renseignements peuvent servir à rendre des messages frauduleux plus crédibles. Si vous êtes client, méfiez-vous des courriels demandant un paiement ou une connexion et passez directement par le site officiel de la compagnie.",
+          "sources": [
+            [
+              "Reuters · 11 décembre",
+              "https://www.reuters.com/legal/litigation/ryanair-says-third-party-data-breach-affected-about-500000-customers-personal-2026-12-11/"
+            ],
+            [
+              "DNA / AFP · 11 décembre",
+              "https://www.dna.fr/faits-divers-justice/2026/12/11/une-fuite-de-donnees-touche-la-compagnie-aerienne-ryanair-plus-de-500-000-voyageurs-concernes"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "500 000",
+            "context": "Nombre approximatif de voyageurs concernés, selon Ryanair."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing%20737-800%20EI-EVL%20Ryanair%20La%20Rochelle.jpg",
+          "imageCredit": {
+            "author": "Didier Duforest",
+            "license": "CC BY-SA 4.0",
+            "caption": "Avion Ryanair à La Rochelle, novembre 2024 (archive).",
+            "url": "https://commons.wikimedia.org/wiki/File:Boeing_737-800_EI-EVL_Ryanair_La_Rochelle.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Boxe : Anthony Joshua bat Tyson Fury et retrouve un titre mondial",
+          "fact": "Anthony Joshua a remporté son combat face à Tyson Fury à Cardiff dans la nuit du vendredi au samedi 12 décembre. Après douze reprises, deux juges lui ont donné la victoire et le troisième a rendu un verdict nul. Joshua décroche la ceinture WBA des poids lourds.",
+          "why": "Ce duel entre les deux Britanniques était attendu depuis des années. Joshua devient champion du monde des poids lourds pour la troisième fois de sa carrière.",
+          "sources": [
+            [
+              "Reuters · 12 décembre",
+              "https://www.reuters.com/sports/joshua-outpoints-fury-heavyweight-battle-britain-2026-12-12/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "116–112",
+            "context": "Score de deux des trois juges en faveur de Joshua. Le troisième a rendu un verdict de 114–114."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anthony.Joshua.JPG",
+          "imageCredit": {
+            "author": "Jumeirah",
+            "license": "CC BY 3.0",
+            "caption": "Anthony Joshua en 2017 (archive, pas le combat de Cardiff).",
+            "url": "https://commons.wikimedia.org/wiki/File:Anthony.Joshua.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Miss France : 31 candidates pour une couronne ce soir",
+          "fact": "L'élection de Miss France 2027 est programmée ce samedi 12 décembre à l'Arena Futuroscope, près de Poitiers. Les 31 représentantes régionales tenteront de succéder à Hinaupoko Devèze. Le programme doit être diffusé sur TF1 et TF1+ à partir de 21 h 10.",
+          "why": "Le concours célèbre cette année ses quarante ans de diffusion télévisée. Le nom de la gagnante n'est pas encore connu au moment de cette édition.",
+          "sources": [
+            [
+              "TF1 · programmation du 12 décembre",
+              "https://tf1pro.com/grilles-tv/tf1/jour/2026-12-12"
+            ],
+            [
+              "TF1 · annonce du concours",
+              "https://tf1pro.com/actualites/article/election-miss-france-2027"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "31",
+            "context": "Candidates régionales en lice pour le titre de Miss France 2027."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Int%C3%A9rieur%20de%20l'Arena%20Futuroscope.jpg",
+          "imageCredit": {
+            "author": "CyberFou",
+            "license": "CC BY-SA 4.0",
+            "caption": "Intérieur de l'Arena Futuroscope, avril 2022 (archive).",
+            "url": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_de_l'Arena_Futuroscope.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-11",
       "label": "édition du vendredi 11 décembre · informations vérifiées",
       "stories": [
