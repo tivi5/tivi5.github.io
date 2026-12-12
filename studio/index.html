@@ -140,7 +140,7 @@ if(i===0){
  field('Message',body,v=>{body=v;b.textContent=v||'Votre message'},area,true).maxLength=240;
  add('p','Mode test privé · uniquement cet appareil. Sur iPhone, ouvre Studio depuis les 5 essentiels installés sur ton écran d’accueil.','muted');
  const q=doc(db,'studioPush','privateTest');
- add('p','Web Push natif · diagnostic V6.1','muted');
+ add('p','Web Push natif · diagnostic V6.2','muted');
  const diagnostic=add('p','','muted');diagnostic.setAttribute('role','status');
  const send=btn('Envoyer le test sur mon appareil',async()=>{
   if(busy||!auth.currentUser||auth.currentUser.uid!==studioUser)return;
@@ -148,12 +148,12 @@ if(i===0){
   if(!('Notification' in window)||!('serviceWorker' in navigator)){note('Ouvre les 5 essentiels depuis leur icône sur ton écran d’accueil.');return}
   busy=true;localError=false;diagnostic.textContent='Préparation de l’abonnement…';send.disabled=true;
   try{
-   const permission=await Notification.requestPermission();
-   if(permission!=='granted')throw Error('Notifications non autorisées.');
+   const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();
+   if(permission!=='granted')throw Error('Autorisation '+permission+' · '+((navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'application installée':'navigateur')+'. Ouvre Studio depuis Mon espace dans l’application.');
    const user=auth.currentUser;const claim=await user.getIdTokenResult(true);
    if(claim.claims.studioAdmin!==true||claim.claims.email_verified!==true)throw Error('Accès administrateur requis.');
-   const {nativeSubscription}=await import('../native-push.js?v=1');
-   const token=JSON.stringify(await nativeSubscription(true));
+   const {nativeSubscription}=await import('../native-push.js?v=2');
+   const token=JSON.stringify(await nativeSubscription(false));
    diagnostic.textContent='Abonnement Web Push obtenu. Enregistrement de la demande…';
    if(auth.currentUser?.uid!==user.uid)throw Error('Session modifiée.');
    await runTransaction(db,async tx=>{const snap=await tx.get(q);if(snap.exists()&&['queued','sending'].includes(snap.data().status))throw Error('Un test est déjà en cours.');tx.set(q,{title:title.trim(),body:body.trim(),token,status:'queued',uid:user.uid,createdAt:serverTimestamp()})});
