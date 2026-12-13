@@ -24,6 +24,14 @@ window.TIVI5_EDITIONS = {
             "type": "text",
             "value": "67 %",
             "context": "Part des suffrages exprimés favorables à l’accord."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Initial-presidentielle-2027-marine-tondelier.jpg?width=1280",
+          "imageCredit": {
+            "author": "Jahyone",
+            "caption": "Marine Tondelier, novembre 2026 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Initial-presidentielle-2027-marine-tondelier.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
@@ -39,12 +47,24 @@ window.TIVI5_EDITIONS = {
             [
               "TF1 Info · 12 décembre",
               "https://www.tf1info.fr/international/serbie-ce-que-l-on-sait-apres-la-deflagration-qui-a-fait-au-moins-11-morts-et-plus-de-1-600-blesses-dans-une-usine-d-explosifs-2481551.html"
+            ],
+            [
+              "Reuters · 13 décembre",
+              "https://www.reuters.com/world/europe/serbia-seeks-cause-blasts-explosives-plant-residents-sift-rubble-2026-12-13/"
             ]
           ],
           "key": {
             "type": "text",
             "value": "3 jours",
             "context": "Durée du deuil national annoncé."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pogled%20sa%20brda%20iz%20Bari%C4%8Da.jpg?width=1280",
+          "imageCredit": {
+            "author": "Radak111",
+            "caption": "Vue de Barič en 2012, avant la catastrophe.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Pogled_sa_brda_iz_Bari%C4%8Da.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
@@ -66,6 +86,14 @@ window.TIVI5_EDITIONS = {
             "type": "text",
             "value": "20/20",
             "context": "Cibles atteintes par Lou Jeanmonnot."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeanmonnot%20L.%20%E2%80%93%20Biathlon%202023%20Nove%20Mesto%209375.jpg?width=1280",
+          "imageCredit": {
+            "author": "Pavel Hrdlička, Wikipedia",
+            "caption": "Lou Jeanmonnot à Nové Město, mars 2023 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Jeanmonnot_L._%E2%80%93_Biathlon_2023_Nove_Mesto_9375.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         },
         {
@@ -81,6 +109,10 @@ window.TIVI5_EDITIONS = {
             [
               "TF1 Info · entretien",
               "https://www.tf1info.fr/culture/videos/video-couronne-ou-pas-couronne-je-resterai-toujours-shana-shana-mendes-au-13h-de-tf1-16118-2481664.html"
+            ],
+            [
+              "Miss France · portrait officiel de Shana Mendes",
+              "https://miss-france.fr/concours/candidates/227"
             ]
           ],
           "key": {
@@ -116,6 +148,14 @@ window.TIVI5_EDITIONS = {
             "type": "text",
             "value": "13 → 14",
             "context": "La nuit de décembre où le pic est attendu."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Geminid%20meteor%20shower.jpg?width=1280",
+          "imageCredit": {
+            "author": "Amir shahcheraghian",
+            "caption": "Géminides dans le désert iranien, décembre 2015 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Geminid_meteor_shower.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
           }
         }
       ]
