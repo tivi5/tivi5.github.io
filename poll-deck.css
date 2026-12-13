@@ -47,3 +47,14 @@
 #pollResults .poll-full-card.revealing .poll-reveal{animation:pollNameReveal 1.05s both}
 @keyframes pollNameReveal{0%,32%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#pollResults .poll-full-card.revealing .poll-reveal{animation:none}}
+
+#pollResults .poll-full-card{background:linear-gradient(180deg,var(--party),var(--party-end))}
+#pollResults .poll-cutout,#pollResults .poll-live-score{display:none}
+#pollResults .has-cutout .poll-original{visibility:hidden}
+#pollResults .has-cutout .poll-cutout{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+#pollResults .has-cutout .poll-live-score{display:block;position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:clamp(44px,17vw,100px);font-weight:900;letter-spacing:-.08em;color:#fff;text-shadow:0 3px 14px #0007;font-variant-numeric:tabular-nums;line-height:1}
+#pollResults .poll-live-score small{font-size:.6em}
+#pollResults .has-cutout .poll-reveal{background:linear-gradient(180deg,var(--party),var(--party-end))}
+#pollResults .has-cutout.revealing .poll-cutout{animation:pollPortraitIn .8s .25s both}
+@keyframes pollPortraitIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#pollResults .has-cutout.revealing .poll-cutout{animation:none}}
