@@ -35,3 +35,13 @@
 #pollResults.poll-entering .poll-modal-head,#pollResults.poll-entering .poll-nav,#pollResults.poll-entering .poll-method,#pollResults.poll-entering .poll-modal-source{opacity:0}
 #pollResults .poll-modal-head,#pollResults .poll-nav,#pollResults .poll-method,#pollResults .poll-modal-source{transition:opacity .2s ease}
 @media(prefers-reduced-motion:reduce){#pollResults *{transition:none!important}}
+
+#pollResults .poll-swipe{width:min(calc(100vw - 42px),calc((100dvh - 175px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .8),540px)}
+#pollResults .poll-full-card.is-behind{transform:translate3d(9px,12px,0) rotate(3deg) scale(.96);z-index:1}
+#pollResults .poll-full-card.is-third{display:block;transform:translate3d(-9px,21px,0) rotate(-4deg) scale(.92);z-index:0}
+#pollResults .poll-full-card.is-returning{z-index:4}
+#pollResults .poll-reveal{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px;background:var(--party);color:white;font-weight:900;font-size:clamp(35px,10vw,65px);letter-spacing:-.07em;line-height:1.04;text-shadow:0 2px 6px #0005;opacity:0;pointer-events:none}
+#pollResults .poll-reveal span{display:block}
+#pollResults .poll-full-card.revealing .poll-reveal{animation:pollNameReveal .85s both}
+@keyframes pollNameReveal{0%{opacity:1;transform:scale(1.035)}45%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.015)}}
+@media(prefers-reduced-motion:reduce){#pollResults .poll-full-card.revealing .poll-reveal{animation:none}}
