@@ -84,9 +84,3 @@
 @keyframes pollScoreIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#pollResults .has-cutout.revealing .poll-party-circle,#pollResults .has-cutout.revealing .poll-live-score{animation:none}}
 
-/* Keep the party iris readable around the portrait; no transform conflict with portrait animation. */
-#pollResults .has-cutout .poll-party-circle{left:3%;top:12%;width:94%;z-index:0}
-#pollResults .has-cutout .poll-cutout{inset:auto;left:15%;bottom:0;width:70%;height:78%;z-index:1;object-fit:contain;object-position:center bottom}
-#presidential .poll-mini .poll-party-circle{left:3%;top:13%;width:94%;z-index:0}
-#presidential .poll-mini img.poll-mini-cutout{left:11%;bottom:0;width:78%;height:94%;z-index:1}
-#presidential .poll-mini b{z-index:2}
