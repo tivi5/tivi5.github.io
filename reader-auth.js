@@ -119,6 +119,7 @@ function renderReleaseFlags(){
  const show=visible(root,releaseAdmin);
  if(!show&&page.classList.contains('active'))document.querySelector('[data-tab="accueil"]')?.click();
  tab.hidden=!show;page.hidden=!show;
+ if(show)window.TIVI5_ROUTE?.resume();
  el('electionPreview').hidden=!show||visible(root,false);
  for(const card of page.querySelectorAll('[data-election-feature]')){
   const id=card.dataset.electionFeature;

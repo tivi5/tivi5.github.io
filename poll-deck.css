@@ -122,3 +122,11 @@
 #pollResults .poll-end-copy strong{display:block;font-size:clamp(28px,8.4vw,49px);line-height:1.04;letter-spacing:-.04em;font-weight:900;margin:0 0 20px}
 #pollResults .poll-end-copy p{font-size:clamp(13px,3.8vw,18px);line-height:1.5;margin:0;max-width:26ch;text-wrap:pretty}
 #pollResults .poll-end-copy span{font-size:clamp(11px,3vw,14px);font-weight:750;margin-top:24px;padding-top:14px;border-top:1px solid #06235b29}
+
+#presidential .poll-mini img.poll-mini-cutout{height:142%;width:112%;left:-6%;bottom:0;object-fit:contain;object-position:center bottom}
+#presidential .poll-mini-art{clip-path:inset(-50% -10% 0 -10% round 0 0 15px 15px)}
+#presidential .poll-deck{margin-top:24px}
+#pollResults .poll-end-credit,#pollResults .poll-end-hint{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0;margin:6px 0 0}
+#pollResults .poll-end-hint{opacity:.65}
+#pollResults .poll-method[open]{max-height:70dvh;overflow:auto;text-align:left}
+#pollResults .poll-modal-source{font-size:10px;padding:0 6px}
