@@ -6,7 +6,29 @@ function clearAnimations(){cancelAnimationFrame(numberFrame);epoch++;for(const a
 function render(behind=index+1){cards.forEach((c,i)=>{c.style.transform='';c.style.opacity='';c.classList.toggle('is-current',i===index);c.classList.toggle('is-behind',i===behind&&i!==index);c.classList.toggle('is-third',i===index+2&&i!==behind);c.classList.remove('is-returning','revealing','name-pending');c.setAttribute('aria-hidden',String(i!==index))});count.textContent=(index+1)+' / '+cards.length;prev.disabled=index===0||phase!=='idle';next.disabled=index===cards.length-1||phase!=='idle'}
 let numberFrame=0;
 function countScore(c){cancelAnimationFrame(numberFrame);const span=c.querySelector('.poll-live-score span');if(!span||!c.classList.contains('has-cutout'))return;const raw=c.dataset.score,n=Number(raw.replace(',','.')),digits=raw.split(',')[1]?.length||0;const start=performance.now()+650;span.textContent='0';if(reduced()){span.textContent=raw;return}function frame(t){if(!d.open||cards[index]!==c)return;const p=Math.max(0,Math.min(1,(t-start)/800));span.textContent=(n*(1-(1-p)**3)).toFixed(digits).replace('.',',');if(p<1)numberFrame=requestAnimationFrame(frame);else span.textContent=raw}numberFrame=requestAnimationFrame(frame)}
-for(const c of cards){const img=c.querySelector('.poll-cutout');img.addEventListener('load',()=>{c.classList.add('has-cutout');c.querySelector('.poll-live-score span').textContent=c.dataset.score;if(d.open&&cards[index]===c)countScore(c)});img.src=img.dataset.src}
+// Remove the exported ivory background once per source; preserve enclosed light clothing.
+const cutoutCache=new Map();
+function transparentPortrait(src){
+ if(cutoutCache.has(src))return cutoutCache.get(src);
+ const task=new Promise((resolve,reject)=>{
+  const photo=new Image();photo.onload=()=>{
+   try{
+    const w=photo.naturalWidth,h=photo.naturalHeight,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(photo,0,0);
+    const frame=ctx.getImageData(0,0,w,h),a=frame.data,seen=new Uint8Array(w*h),queue=new Int32Array(w*h);let head=0,tail=0;
+    function add(p){if(seen[p])return;seen[p]=1;const k=p*4;const diff=Math.max(Math.abs(a[k]-245),Math.abs(a[k+1]-245),Math.abs(a[k+2]-239));if(diff<=22||a[k+3]===0)queue[tail++]=p}
+    for(let x=0;x<w;x++){add(x);add((h-1)*w+x)}for(let y=0;y<h;y++){add(y*w);add(y*w+w-1)}
+    while(head<tail){const p=queue[head++];a[p*4+3]=0;if(p%w>0)add(p-1);if(p%w<w-1)add(p+1);if(p>=w)add(p-w);if(p<w*(h-1))add(p+w)}
+    if(tail<100) {resolve(src);return}
+    ctx.putImageData(frame,0,0);canvas.toBlob(blob=>blob?resolve(URL.createObjectURL(blob)):reject(Error('PNG encoding failed')),'image/png');
+   }catch(e){reject(e)}
+  };photo.onerror=reject;photo.src=src;
+ });cutoutCache.set(src,task);return task
+}
+function loadPortrait(img,ready){transparentPortrait(img.dataset.src||img.getAttribute('src')).then(url=>{img.onload=ready;img.src=url}).catch(()=>{})}
+for(const c of cards){const img=c.querySelector('.poll-cutout');loadPortrait(img,()=>{c.classList.add('has-cutout');c.querySelector('.poll-live-score span').textContent=c.dataset.score;if(d.open&&cards[index]===c)countScore(c)})}
+for(const img of deck.querySelectorAll('.poll-mini-cutout'))loadPortrait(img,()=>img.closest('.poll-mini').classList.add('has-cutout'));
+
 function reveal(){countScore(cards[index]);const c=cards[index];if(reduced()){c.classList.remove('name-pending');return}c.classList.add('name-pending');c.classList.remove('revealing');void c.offsetWidth;c.classList.add('revealing');c.classList.remove('name-pending')}
 function motion(el,frames,opts){const a=el.animate(frames,{fill:'both',...opts});animations.push(a);return a.finished.catch(()=>{})}
 function open(){if(d.open||section.hidden||poll.hidden)return;clearAnimations();index=0;phase='opening';render();const origins=[...deck.querySelectorAll('.poll-mini')].map(e=>({rect:e.getBoundingClientRect(),src:e.querySelector('img').currentSrc||e.querySelector('img').src,angle:[-12,0,13][[...deck.querySelectorAll('.poll-mini')].indexOf(e)]}));oldOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';cards[0].classList.add('name-pending');d.showModal();const token=epoch;const ready=()=>{if(token!==epoch||!d.open)return;clearAnimations();phase='idle';render();reveal()};if(reduced()){ready();return}const target=rail.getBoundingClientRect();if(!target.width||origins.some(o=>!o.rect.width)){ready();return}flight=document.createElement('div');flight.className='poll-flight';d.append(flight);d.classList.add('poll-entering');const jobs=origins.map((o,i)=>{const img=document.createElement('img');img.src=o.src;Object.assign(img.style,{left:o.rect.left+'px',top:o.rect.top+'px',width:o.rect.width+'px',height:o.rect.height+'px',zIndex:i===1?3:2});flight.append(img);return motion(img,[{transform:'translate3d(0,0,0) rotate('+o.angle+'deg)',opacity:1},{transform:'translate3d('+(target.left-o.rect.left)+'px,'+(target.top-o.rect.top)+'px,0) scale('+target.width/o.rect.width+','+target.height/o.rect.height+')',opacity:i===1?1:0}],{duration:i===1?420:340,easing:'cubic-bezier(.19,.85,.22,1)'})});Promise.all(jobs).then(ready)}
