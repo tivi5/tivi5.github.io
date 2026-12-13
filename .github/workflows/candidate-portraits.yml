@@ -1,0 +1,39 @@
+name: Prepare candidate portraits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - candidate-data.js
+      - scripts/prepare_candidate_portraits.py
+      - .github/workflows/candidate-portraits.yml
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: candidate-portraits
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - run: python scripts/prepare_candidate_portraits.py
+      - name: Save reusable portraits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/presidentielle/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add credited candidate portraits"
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi

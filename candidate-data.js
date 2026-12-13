@@ -17,7 +17,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#073aff",
     "end": "#08058b",
     "source": "https://swipeyourpresident.com/candidats/marine-le-pen",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/marine-le-pen"
   },
   {
     "id": "jean-luc-melenchon",
@@ -37,7 +38,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#e00000",
     "end": "#ad2600",
     "source": "https://swipeyourpresident.com/candidats/jean-luc-melenchon",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/jean-luc-melenchon"
   },
   {
     "id": "edouard-philippe",
@@ -57,7 +59,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#fff000",
     "end": "#786400",
     "source": "https://swipeyourpresident.com/candidats/edouard-philippe",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/edouard-philippe"
   },
   {
     "id": "raphael-glucksmann",
@@ -77,7 +80,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#ff008d",
     "end": "#81005e",
     "source": "https://swipeyourpresident.com/candidats/raphael-glucksmann",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/raphael-glucksmann"
   },
   {
     "id": "david-lisnard",
@@ -97,7 +101,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#00a4f5",
     "end": "#004579",
     "source": "https://swipeyourpresident.com/candidats/david-lisnard",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard"
   },
   {
     "id": "gabriel-attal",
@@ -117,7 +122,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#ff8500",
     "end": "#783b00",
     "source": "https://swipeyourpresident.com/candidats/gabriel-attal",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/gabriel-attal"
   },
   {
     "id": "bruno-retailleau",
@@ -137,7 +143,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#0062ff",
     "end": "#005075",
     "source": "https://swipeyourpresident.com/candidats/bruno-retailleau",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/bruno-retailleau"
   },
   {
     "id": "eric-zemmour",
@@ -157,7 +164,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#00deff",
     "end": "#005478",
     "source": "https://swipeyourpresident.com/candidats/eric-zemmour",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/eric-zemmour"
   },
   {
     "id": "fabien-roussel",
@@ -177,7 +185,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#ff003b",
     "end": "#760019",
     "source": "https://swipeyourpresident.com/candidats/fabien-roussel",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/fabien-roussel"
   },
   {
     "id": "nathalie-arthaud",
@@ -187,13 +196,18 @@ window.TIVI5_CANDIDATES = [
     "age": 56,
     "status": "declaree",
     "context": "Désignée par le congrès de Lutte ouvrière en décembre 2025.",
-    "proposals": [],
+    "proposals": [
+      "Abroger la réforme des retraites de 2023.",
+      "Augmenter les salaires.",
+      "Renforcer les effectifs des services publics."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#c62533",
     "end": "#781323",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.lutte-ouvriere.org/"
+    "official": "https://www.lutte-ouvriere.org/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/nathalie-arthaud"
   },
   {
     "id": "francois-asselineau",
@@ -211,7 +225,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#23468d",
     "end": "#132550",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://upr.fr/"
+    "official": "https://upr.fr/",
+    "proposalSource": "https://2027enclair.fr/candidats"
   },
   {
     "id": "delphine-batho",
@@ -221,13 +236,18 @@ window.TIVI5_CANDIDATES = [
     "age": 53,
     "status": "declaree",
     "context": "Candidature annoncée le 25 novembre 2025.",
-    "proposals": [],
+    "proposals": [
+      "Abroger la réforme des retraites de 2023 (vote parlementaire en 2025).",
+      "Rétablir l'impôt sur la fortune.",
+      "Soutenir une réduction du temps de travail."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#43834d",
     "end": "#164b37",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.delphinebatho.fr/"
+    "official": "https://www.delphinebatho.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/delphine-batho"
   },
   {
     "id": "olivier-becht",
@@ -269,13 +289,18 @@ window.TIVI5_CANDIDATES = [
     "age": 37,
     "status": "declaree",
     "context": "Candidature annoncée le 19 décembre 2025 ; programme La Voie publié.",
-    "proposals": [],
+    "proposals": [
+      "Rétablir l'impôt de solidarité sur la fortune.",
+      "Protéger l'industrie et l'agriculture par des droits de douane.",
+      "Nationaliser des entreprises stratégiques."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#ba8531",
     "end": "#78501c",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://ruches.org/"
+    "official": "https://ruches.org/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/juan-branco"
   },
   {
     "id": "joel-cheve",
@@ -317,13 +342,18 @@ window.TIVI5_CANDIDATES = [
     "age": 73,
     "status": "declaree",
     "context": "Candidature officialisée le 20 novembre 2026 ; programme Réussir à nouveau présenté.",
-    "proposals": [],
+    "proposals": [
+      "Créer un impôt unique sur le patrimoine.",
+      "Diminuer les impôts de production.",
+      "Revenir sur la réforme des retraites de 2023."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#3d729d",
     "end": "#193d64",
     "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
-    "official": "https://www.lafrancehumaniste.fr/"
+    "official": "https://www.lafrancehumaniste.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/dominique-de-villepin"
   },
   {
     "id": "nicolas-dupont-aignan",
@@ -333,13 +363,18 @@ window.TIVI5_CANDIDATES = [
     "age": 65,
     "status": "declaree",
     "context": "Candidature officialisée le 19 septembre 2026.",
-    "proposals": [],
+    "proposals": [
+      "Réduire les impôts de production.",
+      "Protéger la production nationale par des droits de douane.",
+      "Renforcer la maîtrise publique des secteurs stratégiques."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#3156a4",
     "end": "#172c60",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.debout-la-france.fr/"
+    "official": "https://www.debout-la-france.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/nicolas-dupont-aignan"
   },
   {
     "id": "sylvain-durif",
@@ -366,46 +401,59 @@ window.TIVI5_CANDIDATES = [
     "status": "declaree",
     "context": "Candidature annoncée en avril 2026 ; projet publié en novembre.",
     "proposals": [
-      "Instaurer le référendum d'initiative citoyenne constituant."
+      "Instaurer le référendum d'initiative citoyenne constituant.",
+      "Soumettre des décisions majeures à référendum à la demande des citoyens.",
+      "Négocier des possibilités de retrait de certains engagements européens."
     ],
     "rank": 0,
     "portrait": null,
     "color": "#7256b4",
     "end": "#3d2c75",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://solutiondemocratique.fr/"
+    "official": "https://solutiondemocratique.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/clara-egger"
   },
   {
     "id": "anasse-kazib",
     "first": "Anasse",
     "last": "Kazib",
     "party": "Révolution permanente",
-    "age": 39,
+    "age": null,
     "status": "declaree",
     "context": "Candidature annoncée le 1er juin 2026.",
-    "proposals": [],
+    "proposals": [
+      "Porter le salaire minimum à 2 000 €.",
+      "Rétablir la retraite à 60 ans et à 55 ans pour les métiers pénibles.",
+      "Indexer les salaires sur l'inflation."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#cf222e",
     "end": "#841823",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://anasse2027.fr/"
+    "official": "https://anasse2027.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/anasse-kazib"
   },
   {
     "id": "selma-labib",
     "first": "Selma",
     "last": "Labib",
     "party": "NPA-Révolutionnaires",
-    "age": null,
+    "age": 31,
     "status": "declaree",
     "context": "Candidature annoncée le 17 juin 2026.",
-    "proposals": [],
+    "proposals": [
+      "Revenir sur la réforme des retraites de 2023.",
+      "Augmenter les salaires.",
+      "Renforcer les services publics."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#b92532",
     "end": "#701525",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://npa-revolutionnaires.org/"
+    "official": "https://npa-revolutionnaires.org/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/selma-labib"
   },
   {
     "id": "francis-lalanne",
@@ -415,13 +463,18 @@ window.TIVI5_CANDIDATES = [
     "age": 68,
     "status": "declaree",
     "context": "Candidature annoncée en août 2026.",
-    "proposals": [],
+    "proposals": [
+      "Alléger les charges pesant sur les petites entreprises et artisans.",
+      "Protéger la production nationale.",
+      "Renforcer la maîtrise publique des secteurs stratégiques."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#3156a4",
     "end": "#21304e",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/francis-lalanne"
   },
   {
     "id": "jean-francois-legendre",
@@ -447,13 +500,17 @@ window.TIVI5_CANDIDATES = [
     "age": null,
     "status": "declaree",
     "context": "Candidature annoncée en octobre 2026.",
-    "proposals": [],
+    "proposals": [
+      "Sortir les animaux du régime juridique des biens.",
+      "Créer un statut juridique de personne non humaine pour les animaux."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#5d448d",
     "end": "#32265b",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
+    "official": "https://parti-animaliste.fr/mira-markovic-2027",
+    "proposalSource": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html"
   },
   {
     "id": "benoit-mathieu",
@@ -479,13 +536,18 @@ window.TIVI5_CANDIDATES = [
     "age": null,
     "status": "declaree",
     "context": "Désigné par les adhérents d'Équinoxe en juin 2026.",
-    "proposals": [],
+    "proposals": [
+      "Rétablir l'impôt sur la fortune sur le patrimoine non professionnel (contre-budget du parti).",
+      "Recruter davantage de magistrats et greffiers.",
+      "Conditionner l'accès au marché européen à des exigences sociales et environnementales."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#428c65",
     "end": "#23563e",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://parti-equinoxe.fr/"
+    "official": "https://parti-equinoxe.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/antoine-mikolajczak"
   },
   {
     "id": "manolo-mlekuz",
@@ -495,13 +557,18 @@ window.TIVI5_CANDIDATES = [
     "age": null,
     "status": "declaree",
     "context": "Projet de candidature centré sur les institutions.",
-    "proposals": [],
+    "proposals": [
+      "Organiser un processus constituant par référendum.",
+      "Confier la rédaction des nouvelles institutions à une assemblée citoyenne tirée au sort.",
+      "Soumettre la nouvelle Constitution à un référendum final."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#5d7495",
     "end": "#34415b",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://trajectoire2027.fr/"
+    "official": "https://trajectoire2027.fr/",
+    "proposalSource": "https://trajectoire2027.fr/"
   },
   {
     "id": "florian-philippot",
@@ -519,7 +586,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#355ba5",
     "end": "#20345c",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://les-patriotes.fr/"
+    "official": "https://les-patriotes.fr/",
+    "proposalSource": "https://2027enclair.fr/candidats"
   },
   {
     "id": "gilles-platret",
@@ -529,13 +597,16 @@ window.TIVI5_CANDIDATES = [
     "age": 53,
     "status": "declaree",
     "context": "Annonce publique de candidature en octobre 2026.",
-    "proposals": [],
+    "proposals": [
+      "Revenir à une durée légale de travail de 39 heures par semaine."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#365d98",
     "end": "#203452",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/gilles-platret"
   },
   {
     "id": "natacha-polony",
@@ -545,13 +616,18 @@ window.TIVI5_CANDIDATES = [
     "age": 51,
     "status": "declaree",
     "context": "Candidature annoncée sur France Inter le 14 octobre 2026.",
-    "proposals": [],
+    "proposals": [
+      "Réduire les impôts de production.",
+      "Protéger la production nationale par des droits de douane.",
+      "Soutenir la nationalisation d'entreprises stratégiques."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#497b94",
     "end": "#264453",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.natachapolony2027.fr/"
+    "official": "https://www.natachapolony2027.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/natacha-polony"
   },
   {
     "id": "teddy-riner",
@@ -561,13 +637,18 @@ window.TIVI5_CANDIDATES = [
     "age": 37,
     "status": "declaree",
     "context": "Candidature recensée à partir du 9 novembre 2026.",
-    "proposals": [],
+    "proposals": [
+      "Réduire les dépenses publiques et réorienter les investissements.",
+      "Envisager une baisse des impôts de production.",
+      "Augmenter le volume de travail."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#64748b",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/teddy-riner"
   },
   {
     "id": "erwan-rohou",
@@ -593,13 +674,18 @@ window.TIVI5_CANDIDATES = [
     "age": 61,
     "status": "conditionnelle",
     "context": "Intention confirmée en août 2026 ; formalisation à préciser.",
-    "proposals": [],
+    "proposals": [
+      "Réduire les dépenses publiques.",
+      "Diminuer les impôts de production.",
+      "Renforcer la protection de la production nationale."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#365d98",
     "end": "#203452",
     "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
-    "official": "https://www.nousfrance.fr/"
+    "official": "https://www.nousfrance.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/xavier-bertrand"
   },
   {
     "id": "jean-lassalle",
@@ -625,13 +711,18 @@ window.TIVI5_CANDIDATES = [
     "age": 63,
     "status": "conditionnelle",
     "context": "Sources divergentes sur la formalisation de sa candidature ; projet présenté.",
-    "proposals": [],
+    "proposals": [
+      "Rétablir l'impôt sur la fortune.",
+      "Réduire les impôts de production.",
+      "Conserver un système de retraite par répartition."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#ca5379",
     "end": "#782b4b",
     "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.la-convention.fr/"
+    "official": "https://www.la-convention.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve"
   },
   {
     "id": "marine-tondelier",
