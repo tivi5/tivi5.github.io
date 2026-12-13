@@ -130,5 +130,113 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
   "marine-tondelier": {
     "cutout": "/assets/presidentielle/portraits/marine-tondelier-cutout.webp",
     "modifications": "Détourage, recadrage et compression WebP"
+  },
+  "francois-asselineau": {
+    "path": "/assets/presidentielle/portraits/francois-asselineau.webp",
+    "file": "2024-05-25 15-43-55 ConfAsselineau-Hirsingue (cropped).jpg",
+    "credit": "Thomas Bresson",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2024-05-25_15-43-55_ConfAsselineau-Hirsingue_(cropped).jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2024-05-25",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/francois-asselineau-cutout.webp"
+  },
+  "delphine-batho": {
+    "path": "/assets/presidentielle/portraits/delphine-batho.webp",
+    "file": "Delphine Batho (cropped-2).png",
+    "credit": "DeuxSevres79",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delphine_Batho_(cropped-2).png",
+    "age": null,
+    "wikidata": null,
+    "date": "2018-09-08",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/delphine-batho-cutout.webp"
+  },
+  "juan-branco": {
+    "path": "/assets/presidentielle/portraits/juan-branco.webp",
+    "file": "Juan Branco portrait.png",
+    "credit": "Yale University",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Juan_Branco_portrait.png",
+    "age": null,
+    "wikidata": null,
+    "date": "2016-12-23",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/juan-branco-cutout.webp"
+  },
+  "francis-lalanne": {
+    "path": "/assets/presidentielle/portraits/francis-lalanne.webp",
+    "file": "Francis Lalanne, le 8 août 2025 à Sens de Bretagne..jpg",
+    "credit": "Tilly antoine",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Francis_Lalanne,_le_8_ao%C3%BBt_2025_%C3%A0_Sens_de_Bretagne..jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2025-08-08",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/francis-lalanne-cutout.webp"
+  },
+  "antoine-mikolajczak": {
+    "path": "/assets/presidentielle/portraits/antoine-mikolajczak.webp",
+    "file": "Antoine Mikolajczak.png",
+    "credit": "JodyPriour",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Antoine_Mikolajczak.png",
+    "age": null,
+    "wikidata": null,
+    "date": "2026-05-04",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/antoine-mikolajczak-cutout.webp"
+  },
+  "florian-philippot": {
+    "path": "/assets/presidentielle/portraits/florian-philippot.webp",
+    "file": "Florian Philippot.jpg",
+    "credit": "Films et documetnaires",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2024-09-12",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/florian-philippot-cutout.webp"
+  },
+  "gilles-platret": {
+    "path": "/assets/presidentielle/portraits/gilles-platret.webp",
+    "file": "GPlatret.jpg",
+    "credit": "Jérémy Viger",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:GPlatret.jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2017-01-03",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/gilles-platret-cutout.webp"
+  },
+  "jean-lassalle": {
+    "path": "/assets/presidentielle/portraits/jean-lassalle.webp",
+    "file": "Jean Lassalle.jpg",
+    "credit": "Antoine Lamielle",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean_Lassalle.jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2017-06-21",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/jean-lassalle-cutout.webp"
+  },
+  "bernard-cazeneuve": {
+    "path": "/assets/presidentielle/portraits/bernard-cazeneuve.webp",
+    "file": "Bernard Cazeneuve, (42399145362) (cropped).jpg",
+    "credit": "Jérémy Barande",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
+    "age": null,
+    "wikidata": null,
+    "date": "2018-05-29",
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/bernard-cazeneuve-cutout.webp"
   }
 };
