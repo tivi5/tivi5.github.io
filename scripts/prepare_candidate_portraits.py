@@ -1,5 +1,5 @@
 """Download only reusable Commons portraits for known public figures. Never guess identities."""
-import json,re,html,urllib.parse,urllib.request,datetime,time
+import json,re,html,urllib.parse,urllib.request,datetime,time,hashlib
 from pathlib import Path
 from PIL import Image,ImageOps
 from io import BytesIO
@@ -14,16 +14,61 @@ def get(url,params=None):
     if params:url+='?'+urllib.parse.urlencode(params)
     req=urllib.request.Request(url,headers={'User-Agent':'TIVI5/1.0 (editorial portrait attribution; https://tivi5.github.io/)'})
     with urllib.request.urlopen(req,timeout=22) as r:
-        return r.read(8_000_000)
+        return r.read(25_000_000)
 def api(host,params):
     return json.loads(get(host,dict(params,format='json')))
 def plain(x):return html.unescape(re.sub('<[^>]*>','',x or '')).strip()
 # Exact, editorially identified source files; not fuzzy person matching.
 preferred={
-  "olivier-becht": "Olivier Becht en 2026 (cropped).png",
+  "olivier-becht": "Olivier Becht en 2026.png",
   "antoine-mikolajczak": "Antoine Mikolajczak.png",
   "florian-philippot": "Florian Philippot.jpg",
-  "delphine-batho": "Delphine Batho (cropped-2).png"
+  "delphine-batho": "Delphine Batho (cropped-2).png",
+  "francois-asselineau": "2024-05-25 15-43-55 ConfAsselineau-Hirsingue (cropped).jpg",
+  "juan-branco": "Juan Branco portrait.png",
+  "francis-lalanne": "Francis Lalanne, le 8 août 2025 à Sens de Bretagne..jpg",
+  "gilles-platret": "GPlatret.jpg",
+  "bernard-cazeneuve": "Bernard Cazeneuve, (42399145362) (cropped).jpg",
+  "jean-lassalle": "Jean Lassalle.jpg",
+  "dominique-de-villepin": "De Villepin PM portrait.png"
+}
+# Attribution verified on individual file description pages. Used only if API metadata is unavailable.
+verified={
+  "antoine-mikolajczak": [
+    "JodyPriour",
+    "CC BY 4.0",
+    "2026-05-04"
+  ],
+  "florian-philippot": [
+    "Films et documetnaires",
+    "CC BY 4.0",
+    "2024-09-12"
+  ],
+  "francois-asselineau": [
+    "Thomas Bresson",
+    "CC BY 4.0",
+    "2024-05-25"
+  ],
+  "juan-branco": [
+    "Yale University",
+    "Public domain",
+    "2016-12-23"
+  ],
+  "gilles-platret": [
+    "Jérémy Viger",
+    "CC0",
+    "2017-01-03"
+  ],
+  "bernard-cazeneuve": [
+    "Jérémy Barande / École polytechnique Université Paris-Saclay",
+    "CC BY-SA 2.0",
+    "2018-05-29"
+  ],
+  "delphine-batho": [
+    "DeuxSevres79",
+    "CC BY-SA 4.0",
+    "2018-09-08"
+  ]
 }
 
 for c in data:
@@ -52,16 +97,28 @@ for c in data:
         if not pics and id not in preferred:continue
         file=preferred.get(id) or pics[0]
         if manifest.get(id,{}).get('file')==file and manifest[id].get('cutout'):continue
-        inf=api('https://commons.wikimedia.org/w/api.php',{'action':'query','titles':'File:'+file,'prop':'imageinfo','iiprop':'url|extmetadata|mime','iiurlwidth':600})
-        p=next(iter(inf['query']['pages'].values()))
-        ii=p['imageinfo'][0];meta=ii.get('extmetadata',{})
-        license=plain(meta.get('LicenseShortName',{}).get('value',''))
-        credit=plain(meta.get('Artist',{}).get('value',''))
-        url=ii.get('thumburl',ii.get('url',''));source=ii.get('descriptionurl','')
-        if not credit or not source or not re.match(r'^(CC BY(?:-SA)? [1234]\.0|CC0|Public domain)$',license,re.I):continue
-        if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org':continue
-        raw=get(url);im=ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert('RGB');im.thumbnail((600,750));path=OUT/(id+'.webp');im.save(path,'WEBP',quality=84)
-        manifest[id]={'path':'/'+str(path.relative_to(ROOT)),'file':file,'credit':credit,'license':license,'source':source,'age':age,'wikidata':e.get('id'),'date':plain(meta.get('DateTimeOriginal',{}).get('value',''))[:10],'modifications':'Redimensionnement et compression WebP'}
+        meta={}
+        try:
+            inf=api('https://commons.wikimedia.org/w/api.php',{'action':'query','titles':'File:'+file,'prop':'imageinfo','iiprop':'url|extmetadata|mime','iiurlwidth':720})
+            p=next(iter(inf['query']['pages'].values()))
+            ii=p['imageinfo'][0];meta=ii.get('extmetadata',{})
+            license=plain(meta.get('LicenseShortName',{}).get('value',''))
+            credit=plain(meta.get('Artist',{}).get('value',''))
+            url=ii.get('thumburl',ii.get('url',''));source=ii.get('descriptionurl','')
+        except Exception as exc:
+            if id not in verified:raise
+            credit,license,date=verified[id]
+            filename=file.replace(' ','_')
+            digest=hashlib.md5(filename.encode('utf-8')).hexdigest()
+            url='https://upload.wikimedia.org/wikipedia/commons/'+digest[0]+'/'+digest[:2]+'/'+urllib.parse.quote(filename)
+            source='https://commons.wikimedia.org/wiki/File:'+urllib.parse.quote(filename)
+            print('Using verified file attribution',id)
+        if not credit or not source or not re.match(r'^(CC BY(?:-SA)? [1234]\.0|CC0|Public domain)$',license,re.I):
+            print('License unavailable',id,license)
+            continue
+        if urllib.parse.urlparse(url).hostname not in ('upload.wikimedia.org','thumb.wikimedia.org'):continue
+        raw=get(url);im=ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert('RGB');im.thumbnail((720,850));path=OUT/(id+'.webp');im.save(path,'WEBP',quality=84)
+        manifest[id]={'path':'/'+str(path.relative_to(ROOT)),'file':file,'credit':credit,'license':license,'source':source,'age':age,'wikidata':e.get('id'),'date':verified[id][2] if id in verified else plain(meta.get('DateTimeOriginal',{}).get('value',''))[:10],'modifications':'Redimensionnement et compression WebP'}
         print('OK',name,license)
     except Exception as exc:print('Portrait indisponible',id,str(exc)[:150])
     time.sleep(.3)
