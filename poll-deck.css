@@ -111,3 +111,14 @@
 #pollResults .poll-flight b{position:absolute;bottom:9%;left:0;right:0;text-align:center;color:#fff;font-size:clamp(20px,6vw,42px);line-height:1;text-shadow:0 2px 8px #0008}
 #pollResults .poll-flight .poll-mini:not(.has-cutout) img{visibility:hidden}
 @media(max-width:600px){#pollResults::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#132746b8}#pollResults .poll-full-card{box-shadow:0 8px 18px #0003}}
+
+#pollResults.poll-mobile .poll-full-card,#pollResults.poll-mobile .poll-full-card *{animation:none!important;transition:none!important}
+#pollResults.poll-mobile .poll-full-card{contain:none!important;will-change:transform}
+#pollResults.poll-mobile .poll-reveal{z-index:3}
+#pollResults .poll-end{background:#f5f5ef;color:#06235b}
+#pollResults .poll-end-orbit{position:absolute;width:100%;aspect-ratio:1;top:-35%;left:30%;border-radius:50%;background:linear-gradient(135deg,#fc008c,#4528ec,#00aaff);opacity:.85}
+#pollResults .poll-end-copy{position:absolute;inset:0;padding:9%;display:flex;flex-direction:column;justify-content:center;gap:15px;z-index:1}
+#pollResults .poll-end-copy small{font-size:10px;font-weight:800;letter-spacing:.08em}
+#pollResults .poll-end-copy strong{font-size:clamp(28px,8vw,48px);line-height:1.04;letter-spacing:-.045em}
+#pollResults .poll-end-copy p{font-size:15px;line-height:1.45;margin:0}
+#pollResults .poll-end-copy span{font-size:12px;font-weight:700}
