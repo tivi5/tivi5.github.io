@@ -1,1 +1,65 @@
-{}
+{
+  "nathalie-arthaud": {
+    "path": "/assets/presidentielle/portraits/nathalie-arthaud.webp",
+    "credit": "Kokluts",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nathalie_Arthaud_(LO)_19-05-2024.jpg",
+    "age": 56,
+    "wikidata": "Q439490",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "nicolas-dupont-aignan": {
+    "path": "/assets/presidentielle/portraits/nicolas-dupont-aignan.webp",
+    "credit": "Debout la France",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_fran%C3%A7ais.jpg",
+    "age": 65,
+    "wikidata": "Q12961",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "anasse-kazib": {
+    "path": "/assets/presidentielle/portraits/anasse-kazib.webp",
+    "credit": "PabloMorao27",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Anasse_Kazib,_d%C3%A9cembre_2021.jpg",
+    "age": null,
+    "wikidata": "Q106405647",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "natacha-polony": {
+    "path": "/assets/presidentielle/portraits/natacha-polony.webp",
+    "credit": "Georges Biard",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
+    "age": 51,
+    "wikidata": "Q941949",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "teddy-riner": {
+    "path": "/assets/presidentielle/portraits/teddy-riner.webp",
+    "credit": "Georges Biard",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
+    "age": 37,
+    "wikidata": "Q353514",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "xavier-bertrand": {
+    "path": "/assets/presidentielle/portraits/xavier-bertrand.webp",
+    "credit": "Claudio Centonze / European Union, 2025 / EC - Audiovisual Service",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
+    "age": 61,
+    "wikidata": "Q203793",
+    "modifications": "Redimensionnement et compression WebP"
+  },
+  "francois-ruffin": {
+    "path": "/assets/presidentielle/portraits/francois-ruffin.webp",
+    "credit": "Thinkerview",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ruffin_(cropped).jpg",
+    "age": 51,
+    "wikidata": "Q3085763",
+    "modifications": "Redimensionnement et compression WebP"
+  }
+}
