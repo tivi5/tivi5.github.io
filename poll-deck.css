@@ -58,3 +58,28 @@
 #pollResults .has-cutout.revealing .poll-cutout{animation:pollPortraitIn .8s .25s both}
 @keyframes pollPortraitIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#pollResults .has-cutout.revealing .poll-cutout{animation:none}}
+
+#presidential h1#presidentialTitle{letter-spacing:-.025em;font-size:clamp(25px,7.3vw,60px)}
+#presidential .election-year{letter-spacing:-.045em}
+#presidential .poll-mini{overflow:visible;background:#f5f5ef}
+#presidential .poll-mini>img{border-radius:15px}
+#presidential .poll-mini-art{display:none;position:absolute;inset:0;border-radius:15px;background:#f5f5ef}
+#presidential .poll-mini.has-cutout>img{visibility:hidden}
+#presidential .poll-mini.has-cutout .poll-mini-art{display:block}
+#presidential .poll-mini .poll-party-circle{position:absolute;width:94%;aspect-ratio:1;left:3%;top:20%;border-radius:50%;background:linear-gradient(180deg,var(--party),var(--party-end))}
+#presidential .poll-mini img.poll-mini-cutout{position:absolute;left:-4%;bottom:0;width:108%;height:111%;object-fit:contain;object-position:center bottom;border-radius:0 0 15px 15px}
+#presidential .poll-mini b{position:absolute;bottom:9%;left:0;right:0;text-align:center;color:#fff;font-size:clamp(20px,6.6vw,43px);letter-spacing:-.05em;text-shadow:0 2px 8px #0009;line-height:1}
+#presidential .poll-mini b small{font-size:.65em}
+#pollResults .poll-full-card.has-cutout{background:#f5f5ef}
+#pollResults .poll-party-circle{display:none}
+#pollResults .has-cutout .poll-party-circle{display:block;position:absolute;left:3%;top:23%;width:94%;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,var(--party),var(--party-end))}
+#pollResults .has-cutout .poll-cutout{z-index:1}
+#pollResults .has-cutout .poll-live-score{z-index:2}
+#pollResults .poll-reveal{z-index:3}
+#pollResults .poll-name-first{font-size:1em;font-weight:800}
+#pollResults .has-cutout.revealing .poll-party-circle{animation:pollCircleIn .65s .22s both}
+#pollResults .has-cutout.revealing .poll-cutout{animation:pollPortraitIn .78s .39s both}
+#pollResults .has-cutout.revealing .poll-live-score{animation:pollScoreIn .55s .65s both}
+@keyframes pollCircleIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes pollScoreIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#pollResults .has-cutout.revealing .poll-party-circle,#pollResults .has-cutout.revealing .poll-live-score{animation:none}}
