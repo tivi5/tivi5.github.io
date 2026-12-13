@@ -1177,7 +1177,7 @@ nav.tabs button[hidden],#presidential[hidden],#presidential [hidden]{display:non
   <span class="dot-pulse"></span>
 </label>
 
-<script type="text/plain" id="tivi5-reader-source">const $=id=>document.getElementById(id);
+<style>html[data-pack-sync='pending'] #packStage{visibility:hidden!important;pointer-events:none!important}html[data-pack-sync='pending'] #intro{visibility:hidden!important}html[data-pack-sync='pending'] #packSyncStatus:not([hidden]){display:block}#packSyncStatus{text-align:center;padding:24px;color:var(--fg-dim);font-size:14px}</style><div id="packSyncStatus" hidden role="status">Synchronisation de votre édition…</div><script type="text/plain" id="tivi5-reader-source">const $=id=>document.getElementById(id);
 function readPreview(){return 'real';}
 const nowParis=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));
 const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -1191,9 +1191,9 @@ function tick(){const n=nowParis(); renderRollingDigits($('clockTime'),n.toLocal
 tick();
 const stories=activeEdition.stories;
 let cur=0, seen=new Set(), opening=false;
-const storageKey='tivi5-v7-'+key;function save(){try{localStorage.setItem(storageKey,JSON.stringify({opened:true,seen:[...seen],cur}))}catch(e){}}
+const storageKey='tivi5-v7-'+key;let packOpened=false,manualReplay=false;function save(){if(window.TIVI5_READER_SPECIAL_MODE===true)return;const first=!packOpened;packOpened=true;try{localStorage.setItem(storageKey,JSON.stringify({opened:true,seen:[...seen],cur}))}catch(e){}if(first)window.dispatchEvent(new Event('tivi5-pack-opened'));}
 let saved;try{saved=JSON.parse(localStorage.getItem(storageKey))}catch(e){}
-if(saved){seen=new Set((saved.seen||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<5));cur=Math.max(0,Math.min(4,Number(saved.cur)||0));}
+packOpened=!!saved?.opened;if(!packOpened&&(nowParis().getHours()>=6||requested)){document.documentElement.dataset.packSync='pending';$('packSyncStatus').hidden=false;}if(saved){seen=new Set((saved.seen||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<5));cur=Math.max(0,Math.min(4,Number(saved.cur)||0));}
 // Discovered cards can be recovered after Firebase finishes signing in.
 window.TIVI5_CARD_PROGRESS={date:activeEdition.date,get indexes(){return [...seen]}};
 const carousel=$('carousel');
@@ -1353,6 +1353,7 @@ article.addEventListener('touchend',e=>{const g=readerGesture;readerGesture=null
 article.addEventListener('keydown',e=>{if(e.target.closest('.tivi5-score-carousel'))return;if(e.key==='ArrowRight'){e.preventDefault();reportArticleRead(cur);if(cur<stories.length-1)closeReader(cur+1);else closeReader(null,false,true);}else if(e.key==='ArrowLeft'&&cur>0){e.preventDefault();closeReader(cur-1);}});
 async function reveal(){if(article.open||readerClosing||opening||cardRevealing)return;const index=cur,c=carousel.children[index];if(!c)return;if(seen.has(index)){showDetail();return;}cardRevealing=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const layer=document.createElement('span');layer.className='card-reveal-layer';layer.setAttribute('aria-hidden','true');layer.innerHTML=`<span class="card-reveal-tile"><span>${index+1}</span></span>`;c.append(layer);try{const pic=new Image();pic.src=photoURL(index);if(!reduced){const tile=layer.firstElementChild;tile.animate([{transform:'scale(.64)',background:'transparent'},{transform:'scale(1)',background:'#ffffff30',offset:.27},{transform:'scale(5)',background:'#ffffff38'}],{duration:380,easing:'cubic-bezier(.45,.02,.17,1)',fill:'forwards'});await new Promise(r=>setTimeout(r,370));}
 c.innerHTML=cardFace(index);c.classList.add('revealed-card');window.TIVI5_HAPTIC?.('card');c.setAttribute('aria-label','Carte '+(index+1)+', '+stories[index].cat+', '+stories[index].title);seen.add(index);save();reportArticleRead(index,true);if(!reduced){layer.replaceChildren();c.append(layer);const art=c.querySelector('.revealed-art');art.animate([{transform:'scale(1.22)'},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});c.querySelector('.revealed-text').animate([{transform:'translateY(25px)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:70,fill:'both'});await layer.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).finished.catch(()=>{});layer.remove();await new Promise(r=>setTimeout(r,210));}if(Math.abs(carousel.scrollLeft-scrollTarget)>3&&scrollTarget!==null)goTo(index,false);}finally{layer.remove();cardRevealing=false;}}
+window.TIVI5_PACK_STATE={date:key,get opened(){return packOpened},release(){delete document.documentElement.dataset.packSync;$('packSyncStatus').hidden=true;},restore(indexes){if(window.TIVI5_READER_SPECIAL_MODE===true||manualReplay||opening)return;const already=packOpened;packOpened=true;for(const i of indexes||[])if(Number.isInteger(i)&&i>=0&&i<5)seen.add(i);if(!already){cur=[0,1,2,3,4].find(i=>!seen.has(i))??0;}if(nowParis().getHours()>=6||requested){if(!$('intro').hidden)$('introSkip').click();if(!$('packStage').hidden||$('reading').hidden&&$('finish').hidden)showReading();else if(!already){makeCards();goTo(cur,true);}}else if(!already){save();}}};
 function showReading(){ save(); $('packStage').hidden=true;$('finish').hidden=true;$('reading').hidden=false;makeCards();requestAnimationFrame(()=>goTo(cur,true));}
 const shell=$('packShell'), topSeal=$('packTop'), foil=$('pack');
 let drag=null,progress=0,backSide=false,turnDrag=null,turning=false,turnTimer=0,trace=[],direction=1;
@@ -1390,7 +1391,7 @@ shell.classList.toggle('tear-complete',progress>=1);}
 function tearAt(p){p=clamp(p,0,1);if(p===0){clearTear();return;}if(!trace.length)beginTrace(0,12,1);const last=trace[trace.length-1];appendTrace(direction===1?p*100:100-p*100,last[1]);}
 function resetPack(){clearTear();yaw=0;pitch=0;hoverYaw=hoverPitch=0;backSide=false;turning=false;turnDrag=null;clearTimeout(turnTimer);shell.classList.remove('back-side','turning','orbiting','tear-ready');flipButton.setAttribute('aria-pressed','false');foil.style.opacity='';backFoil.style.opacity='';rig.style.opacity='';shell.style.transform='';resetTilt();}
 clearTear();
-async function openPack(skip=false){if(opening)return;opening=true;window.TIVI5_HAPTIC?.('pack');const stage=$('packStage');if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches){opening=false;showReading();return;}
+async function openPack(skip=false){if(opening||document.documentElement.dataset.packSync==='pending')return;manualReplay=false;opening=true;window.TIVI5_HAPTIC?.('pack');const stage=$('packStage');if(skip||matchMedia('(prefers-reduced-motion: reduce)').matches){opening=false;showReading();return;}
  alignForTear(); const start=shell.getBoundingClientRect();stage.classList.add('opening');
  if(progress<1){const initial=progress;await new Promise(resolve=>{const t=performance.now();function frame(n){const k=Math.min(1,(n-t)/260);tearAt(initial+(1-initial)*k);if(k<1)requestAnimationFrame(frame);else{tearAt(1);resolve()}}requestAnimationFrame(frame)});}
  const reading=$('reading');reading.hidden=false;reading.classList.add('landing');makeCards();
@@ -1415,7 +1416,7 @@ function endDrag(e){if(!drag||drag.id!==e.pointerId)return;drag=null;if(progress
 tearHit.addEventListener('pointerup',endDrag);for(const type of ['pointercancel','lostpointercapture'])tearHit.addEventListener(type,e=>{if(drag?.id===e.pointerId){drag=null;clearTear();resetTilt();}});
 tearHit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPack();}});
 $('cPrev').onclick=()=>goTo(cur-1);$('cNext').onclick=()=>goTo(cur+1);$('nextCard').onclick=()=>{if(cardRevealing||opening)return;reveal();};
-$('review').onclick=()=>{cur=0;showReading()};$('replay').onclick=()=>{seen.clear();cur=0;try{localStorage.removeItem(storageKey)}catch(e){}$('reading').hidden=true;$('finish').hidden=true;$('packStage').hidden=false;$('packStage').classList.remove('opening');resetPack();};
+$('review').onclick=()=>{cur=0;showReading()};$('replay').onclick=()=>{manualReplay=true;seen.clear();cur=0;try{localStorage.removeItem(storageKey)}catch(e){}$('reading').hidden=true;$('finish').hidden=true;$('packStage').hidden=false;$('packStage').classList.remove('opening');resetPack();};
 let poseFrame=0;
 function queueCardPose(){if(poseFrame)return;poseFrame=requestAnimationFrame(()=>{poseFrame=0;paintCardPose()});}
 function paintCardPose(){if(!carousel.clientWidth||$('reading').hidden)return;const cards=[...carousel.children],center=carousel.scrollLeft+carousel.clientWidth/2;for(let i=0;i<cards.length;i++){const c=cards[i],step=c.offsetWidth+16,d=Math.min(1,Math.abs(c.offsetLeft+c.offsetWidth/2-center)/Math.max(1,step)),t=d*d*(3-2*d);c.style.setProperty('--pose-rot',((i%2?1:-1)*3*t).toFixed(2)+'deg');c.style.setProperty('--pose-y',((i%2?7:-3)*t).toFixed(2)+'px');c.style.setProperty('--pose-scale',(1-.06*t).toFixed(3));c.style.setProperty('--pose-blur',matchMedia('(pointer:fine)').matches?'0px':(2.4*t).toFixed(2)+'px');c.style.setProperty('--pose-opacity',(1-.28*t).toFixed(3));}}
@@ -1442,7 +1443,7 @@ function renderRollingDigits(el,value,intro=false,animations=null){
  el.dataset.digits=value;el.setAttribute('aria-label',value);
 }
 if(saved?.opened&&(nowParis().getHours()>=6||new URLSearchParams(location.search).has('edition')))showReading();
-else if(!new URLSearchParams(location.search).has('refresh')&&!['night','morning'].includes(readPreview()) && !(nowParis().getHours()<6 && readPreview()!=='day') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+else if(!document.documentElement.dataset.packSync&&!new URLSearchParams(location.search).has('refresh')&&!['night','morning'].includes(readPreview()) && !(nowParis().getHours()<6 && readPreview()!=='day') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
  const intro=$('intro'),stage=$('packStage'),piece=$('introTimepiece');let introDone=false;document.body.classList.add('intro-pending');intro.classList.add('auth-wait');intro.hidden=false;let introTimer,clockTimer,authTimer;let started=false;
  const clockAnimations=[];
  function rollClock(){const el=$('introTime'),target=($('clockTime').dataset.digits||$('clockTime').textContent);el.dataset.rolling='1';renderRollingDigits(el,target,true,clockAnimations);}
@@ -1576,12 +1577,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.7','module']]){
-  const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;document.body.append(el);
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.2',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=20.9','module']]){
+  const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.13.34';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.13.36';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
