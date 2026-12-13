@@ -2,6 +2,125 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-13",
+      "label": "édition du dimanche 13 décembre · actualisée dans l’après-midi",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Présidentielle : les Écologistes se rallient à Mélenchon",
+          "fact": "Les adhérents des Écologistes ont approuvé dimanche 13 décembre l’accord de coalition avec La France insoumise. Marine Tondelier renonce à sa candidature autonome au profit de Jean-Luc Mélenchon. La participation au vote interne atteint 75 %.",
+          "why": "Cette alliance modifie la configuration de la gauche pour 2027, sans réunir pour autant tous ses partis. L’accord prévoit aussi une coopération aux législatives et une éventuelle participation gouvernementale.",
+          "sources": [
+            [
+              "AFP / TV5MONDE · 13 décembre",
+              "https://information.tv5monde.com/france/les-ecologistes-se-rallient-jean-luc-melenchon-pour-la-presidentielle-2848823"
+            ],
+            [
+              "LCP · 13 décembre",
+              "https://lcp.fr/actualites/presidentielle-2027-les-ecologistes-approuvent-leur-accord-de-coalition-avec-la-france?amp="
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "67 %",
+            "context": "Part des suffrages exprimés favorables à l’accord."
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Serbie : un deuil national après une explosion industrielle",
+          "fact": "Une explosion dans une usine près de Belgrade a provoqué samedi 12 décembre d’importants dégâts et de nombreuses victimes. La Serbie observe à partir de dimanche trois jours de deuil national.",
+          "why": "Les secours et les autorités poursuivent leur intervention. Le bilan reste susceptible d’évoluer ; les causes doivent être établies par l’enquête.",
+          "sources": [
+            [
+              "Franceinfo · titres du 13 décembre",
+              "https://www.1stheadlines.com/from/593"
+            ],
+            [
+              "TF1 Info · 12 décembre",
+              "https://www.tf1info.fr/international/serbie-ce-que-l-on-sait-apres-la-deflagration-qui-a-fait-au-moins-11-morts-et-plus-de-1-600-blesses-dans-une-usine-d-explosifs-2481551.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3 jours",
+            "context": "Durée du deuil national annoncé."
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Biathlon : Lou Jeanmonnot s’impose devant son public",
+          "fact": "La Française a remporté dimanche la mass start de 12,5 km au Grand-Bornand, devant la Norvégienne Maren Kirkeeide. Elle n’a manqué aucune cible.",
+          "why": "C’est sa première victoire individuelle de la saison. Dans cette épreuve, les concurrentes partent ensemble et doivent combiner vitesse à skis et précision au tir.",
+          "sources": [
+            [
+              "Fédération internationale de biathlon · 13 décembre",
+              "https://www.biathlonworld.com/fr/news/jeanmonnot-wins-le-grand-bornand-womens-mass-start/9C4GKeawQywOvhk9ggaxS"
+            ],
+            [
+              "Europe 1 · 13 décembre",
+              "https://www.europe1.fr/sport/biathlon-lou-jeanmonnot-remporte-la-mass-start-du-grand-bornand-1257110"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "20/20",
+            "context": "Cibles atteintes par Lou Jeanmonnot."
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Shana Mendes devient Miss France 2027",
+          "fact": "La représentante du Nord-Pas-de-Calais a remporté le concours samedi 12 décembre à l’Arena Futuroscope. Elle succède à Hinaupoko Devèze. Elle s’est exprimée dimanche au journal de 13 heures de TF1.",
+          "why": "Le concours demeure un grand rendez-vous télévisé. TF1 annonce plus de 6,3 millions de téléspectateurs en direct sur TF1 et TF1+.",
+          "sources": [
+            [
+              "TF1 Info · 13 décembre",
+              "https://www.tf1info.fr/culture/miss-france-2027-reine-des-audiences-le-sacre-de-shana-mendes-s-offre-deux-records-historiques-2481617.html"
+            ],
+            [
+              "TF1 Info · entretien",
+              "https://www.tf1info.fr/culture/videos/video-couronne-ou-pas-couronne-je-resterai-toujours-shana-shana-mendes-au-13h-de-tf1-16118-2481664.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "6,3 millions",
+            "context": "Audience en direct dépassée selon TF1."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Int%C3%A9rieur%20de%20l'Arena%20Futuroscope.jpg",
+          "imageCredit": {
+            "author": "CyberFou",
+            "license": "CC BY-SA 4.0",
+            "caption": "Intérieur de l'Arena Futuroscope, avril 2022 (archive).",
+            "url": "https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_de_l'Arena_Futuroscope.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Le ciel s’illumine : les Géminides sont de retour",
+          "fact": "Le maximum d’activité de la pluie annuelle de météores des Géminides est attendu dans la nuit du dimanche 13 au lundi 14 décembre. Si le ciel est dégagé, les étoiles filantes pourront être observées à l’œil nu.",
+          "why": "Pour en profiter, éloignez-vous des éclairages urbains et laissez vos yeux s’adapter à l’obscurité. La météo locale déterminera les conditions réelles d’observation.",
+          "sources": [
+            [
+              "TF1 Info · calendrier astronomique 2026",
+              "https://www.tf1info.fr/sciences-et-innovation/depart-d-une-astronaute-francaise-voyage-autour-de-la-lune-eclipse-solaire-les-grands-evenements-spatiaux-de-2026-2415536.html"
+            ],
+            [
+              "Ouest-France · Géminides 2026",
+              "https://passion-aquitaine.ouest-france.fr/geminides-2026-etoiles-filantes-landes/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "13 → 14",
+            "context": "La nuit de décembre où le pic est attendu."
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-12",
       "label": "édition du samedi 12 décembre · test de rédaction, vérifié à la mi-journée",
       "stories": [
