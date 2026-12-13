@@ -20,28 +20,23 @@ def api(host,params):
 def plain(x):return html.unescape(re.sub('<[^>]*>','',x or '')).strip()
 # Exact, editorially identified source files; not fuzzy person matching.
 preferred={
- 'francois-asselineau':'2024-05-25 15-43-55 ConfAsselineau-Hirsingue (cropped).jpg',
- 'delphine-batho':'Delphine Batho (cropped-2).png',
- 'olivier-becht':'Olivier Becht 2023 (cropped).jpg',
- 'juan-branco':'2019 - Centre Stage - Day 2 VJR21625 (49024215596).jpg',
- 'dominique-de-villepin':'Dominique de Villepin 20100330 Salon du livre de Paris 2 cropped.jpg',
- 'clara-egger':'Clara Egger.jpg',
- 'francis-lalanne':'Lalanne 2021 (cropped).jpg',
- 'florian-philippot':'2022-04-16 16-49-26 MAM-Paris 02.jpg',
- 'gilles-platret':'GPlatret.jpg',
- 'jean-lassalle':'Jean Lassalle.jpg',
- 'karim-bouamrane':'Karim Bouamrane en 2026 (cropped).jpg',
+  "olivier-becht": "Olivier Becht en 2026 (cropped).png",
+  "antoine-mikolajczak": "Antoine Mikolajczak.png",
+  "florian-philippot": "Florian Philippot.jpg",
+  "delphine-batho": "Delphine Batho (cropped-2).png"
 }
 
 for c in data:
     id=c['id']
-    if c['portrait'] or id not in allowed:continue
-    if id in manifest and id not in preferred:continue
+    if c['portrait'] or (id not in allowed and id not in preferred):continue
+    if id in manifest and manifest[id].get('cutout') and id not in preferred:continue
     try:
         # Exact title, no fuzzy search; require human and matching age where known.
         name=c['first']+' '+c['last']
-        res=api('https://www.wikidata.org/w/api.php',{'action':'wbgetentities','sites':'frwiki','titles':name,'props':'claims|labels|sitelinks','languages':'fr'})
-        e=next(iter(res['entities'].values()))
+        e={}
+        if id not in preferred:
+            res=api('https://www.wikidata.org/w/api.php',{'action':'wbgetentities','sites':'frwiki','titles':name,'props':'claims|labels|sitelinks','languages':'fr'})
+            e=next(iter(res['entities'].values()))
         if id not in preferred and ('missing' in e or e.get('sitelinks',{}).get('frwiki',{}).get('title')!=name):continue
         claims=e.get('claims',{})
         def values(prop):return [x['mainsnak']['datavalue']['value'] for x in claims.get(prop,[]) if x['mainsnak'].get('datavalue') and x.get('rank')!='deprecated']
@@ -56,6 +51,7 @@ for c in data:
         pics=values('P18')
         if not pics and id not in preferred:continue
         file=preferred.get(id) or pics[0]
+        if manifest.get(id,{}).get('file')==file and manifest[id].get('cutout'):continue
         inf=api('https://commons.wikimedia.org/w/api.php',{'action':'query','titles':'File:'+file,'prop':'imageinfo','iiprop':'url|extmetadata|mime','iiurlwidth':600})
         p=next(iter(inf['query']['pages'].values()))
         ii=p['imageinfo'][0];meta=ii.get('extmetadata',{})
@@ -65,7 +61,7 @@ for c in data:
         if not credit or not source or not re.match(r'^(CC BY(?:-SA)? [1234]\.0|CC0|Public domain)$',license,re.I):continue
         if urllib.parse.urlparse(url).hostname!='upload.wikimedia.org':continue
         raw=get(url);im=ImageOps.exif_transpose(Image.open(BytesIO(raw))).convert('RGB');im.thumbnail((600,750));path=OUT/(id+'.webp');im.save(path,'WEBP',quality=84)
-        manifest[id]={'path':'/'+str(path.relative_to(ROOT)),'credit':credit,'license':license,'source':source,'age':age,'wikidata':e.get('id'),'date':plain(meta.get('DateTimeOriginal',{}).get('value',''))[:10],'modifications':'Redimensionnement et compression WebP'}
+        manifest[id]={'path':'/'+str(path.relative_to(ROOT)),'file':file,'credit':credit,'license':license,'source':source,'age':age,'wikidata':e.get('id'),'date':plain(meta.get('DateTimeOriginal',{}).get('value',''))[:10],'modifications':'Redimensionnement et compression WebP'}
         print('OK',name,license)
     except Exception as exc:print('Portrait indisponible',id,str(exc)[:150])
     time.sleep(.3)
@@ -81,7 +77,7 @@ for c in data:
     if not src.is_file():continue
     try:
         # Keep source assets untouched; always preserve an existing valid output.
-        if not dest.exists() or dest.stat().st_mtime < src.stat().st_mtime:
+        if not dest.exists() or not record.get('cutout'):
             im=ImageOps.exif_transpose(Image.open(src)).convert('RGBA')
             im.thumbnail((720,850))
             lo,hi=im.getchannel('A').getextrema()
@@ -102,5 +98,6 @@ for c in data:
         print('Cutout ready',id)
     except Exception as exc:print('Cutout unavailable',id,str(exc)[:150])
 MAN.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'candidate-portraits.js').write_text('window.TIVI5_CANDIDATE_PORTRAITS = '+json.dumps(manifest,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 print('Portraits with transparent backgrounds:',sum(bool(v.get('cutout')) for v in manifest.values()))
 

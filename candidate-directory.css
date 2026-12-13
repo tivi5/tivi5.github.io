@@ -29,3 +29,6 @@
 @keyframes candPortraitRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 @keyframes candTextIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#candidateDirectory .cand-tile,#candidateDirectory .cand-art:before,#candidateDetail .cand-art:before,#candidateDetail .cand-art img,#candidateDetail .cand-detail-hero h2,#candidateDetail .cand-detail-content{animation:none!important;transition:none!important}}
+
+#candidateDirectory .cand-art img.cand-cutout,#candidateDetail .cand-art img.cand-cutout{background:transparent!important;object-fit:contain;object-position:center bottom;filter:none}
+#candidateDirectory .cand-art img.cand-cutout.cand-photo-ready{opacity:1}
