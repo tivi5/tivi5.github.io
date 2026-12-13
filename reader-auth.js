@@ -107,3 +107,34 @@ studioLink.href='./studio/';studioLink.className='glass-btn studio-entry';studio
 document.getElementById('profileDashboard')?.prepend(studioLink);
 let studioEpoch=0;
 onAuthStateChanged(auth,async user=>{const n=++studioEpoch;studioLink.hidden=true;if(!user)return;try{const result=await user.getIdTokenResult(true);if(n===studioEpoch&&auth.currentUser?.uid===user.uid)studioLink.hidden=!(result.claims.studioAdmin===true&&result.claims.email_verified===true);}catch{}});
+
+// Feature availability: public metadata only; private preview requires verified Studio claim.
+import {FEATURES,normalize,visible} from './backend/feature-flags.mjs?v=1';
+const releaseFlags=new Map();
+let releaseAdmin=false,releaseEpoch=0;
+function renderReleaseFlags(){
+ const tab=document.querySelector('[data-tab="presidential"]'),page=el('presidential');
+ if(!tab||!page)return;
+ const root=releaseFlags.get('presidential')||{mode:'private',launchAt:0};
+ const show=visible(root,releaseAdmin);
+ if(!show&&page.classList.contains('active'))document.querySelector('[data-tab="accueil"]')?.click();
+ tab.hidden=!show;page.hidden=!show;
+ el('electionPreview').hidden=!show||visible(root,false);
+ for(const card of page.querySelectorAll('[data-election-feature]')){
+  const id=card.dataset.electionFeature;
+  card.hidden=!show||!visible(releaseFlags.get(id)||normalize(id),releaseAdmin);
+ }
+}
+for(const id of Object.keys(FEATURES)){
+ onSnapshot(doc(db,'featureFlags',id),{includeMetadataChanges:true},snap=>{
+  if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+  releaseFlags.set(id,normalize(id,snap.exists()?snap.data():null));renderReleaseFlags();
+ },()=>{releaseFlags.set(id,id==='presidential'?{mode:'private',launchAt:0}:normalize(id));renderReleaseFlags();});
+}
+onAuthStateChanged(auth,async user=>{
+ const epoch=++releaseEpoch;releaseAdmin=false;renderReleaseFlags();
+ if(!user?.emailVerified)return;
+ try{const t=await user.getIdTokenResult(true);if(epoch===releaseEpoch&&auth.currentUser?.uid===user.uid){releaseAdmin=t.claims.studioAdmin===true&&t.claims.email_verified===true;renderReleaseFlags();}}catch{}
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderReleaseFlags();});
+setInterval(()=>{if(!document.hidden)renderReleaseFlags();},15000);
