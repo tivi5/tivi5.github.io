@@ -1,0 +1,19 @@
+// Add inside match /databases/{database}/documents.
+// Uses existing isStudioAdmin() verified Firebase custom claim.
+match /featureFlags/{featureId} {
+  function knownFeature() {
+    return featureId in ['presidential','polls','candidates','checks','campaign'];
+  }
+  allow get: if knownFeature();
+  allow list, delete: if false;
+  allow create, update: if knownFeature() && isStudioAdmin()
+    && request.resource.data.keys().hasAll(['mode','launchAt','updatedAt'])
+    && request.resource.data.keys().hasOnly(['mode','launchAt','updatedAt'])
+    && request.resource.data.mode in ['off','private','public','scheduled']
+    && request.resource.data.launchAt is int
+    && request.resource.data.launchAt >= 0
+    && request.resource.data.launchAt <= 4102444800000
+    && ((request.resource.data.mode == 'scheduled' && request.resource.data.launchAt > 0)
+      || (request.resource.data.mode != 'scheduled' && request.resource.data.launchAt == 0))
+    && request.resource.data.updatedAt == request.time;
+}
