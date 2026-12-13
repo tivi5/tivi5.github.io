@@ -16,13 +16,13 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pillow
+      - run: pip install 'rembg[cpu]==2.0.67' 'pillow>=10,<12'
       - run: python scripts/prepare_candidate_portraits.py
       - name: Save reusable portraits
         env:
@@ -32,7 +32,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/presidentielle/
           if ! git diff --cached --quiet; then
-            git commit -m "Add credited candidate portraits"
+            git commit -m "Prepare credited transparent candidate portraits"
             git pull --rebase origin main
             git push origin HEAD:main
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

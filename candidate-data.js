@@ -247,7 +247,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#164b37",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.delphinebatho.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/delphine-batho"
+    "proposalSource": "https://swipeyourpresident.com/candidats/delphine-batho",
+    "photoReference": "https://www.delphinebatho.fr/presse/"
   },
   {
     "id": "olivier-becht",
@@ -453,7 +454,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#701525",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://npa-revolutionnaires.org/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/selma-labib"
+    "proposalSource": "https://swipeyourpresident.com/candidats/selma-labib",
+    "photoReference": "https://www.npa-revolutionnaires.org/articles/meeting-de-lancement-de-campagne-de-selma-labib-conductrice-de-bus-et-candidate-du-npa-r"
   },
   {
     "id": "francis-lalanne",
@@ -547,7 +549,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#23563e",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://parti-equinoxe.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/antoine-mikolajczak"
+    "proposalSource": "https://swipeyourpresident.com/candidats/antoine-mikolajczak",
+    "photoReference": "https://parti-equinoxe.fr/contre-budget-2027/"
   },
   {
     "id": "manolo-mlekuz",
@@ -627,7 +630,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#264453",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.natachapolony2027.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/natacha-polony"
+    "proposalSource": "https://swipeyourpresident.com/candidats/natacha-polony",
+    "photoReference": "https://www.npolony.fr/portrait-np.jpg"
   },
   {
     "id": "teddy-riner",

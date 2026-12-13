@@ -10,3 +10,22 @@
 
 #candidateDirectory .cand-group{display:block;animation:none}
 #candidateDirectory .cand-directory-body{display:block;box-sizing:border-box}
+
+/* Candidate-only motion: independent iris, portrait and editorial text. */
+#candidateDirectory .cand-tile .cand-art:before{background:#ffffff33;box-shadow:0 0 0 9px #ffffff12}
+#candidateDirectory .cand-art img.cand-cutout,#candidateDetail .cand-art img.cand-cutout{object-fit:contain;object-position:center bottom;height:90%;width:100%;bottom:0}
+#candidateDetail .cand-detail-hero .cand-art img.cand-cutout{height:100%}
+#candidateDirectory .cand-art img{opacity:0}
+#candidateDirectory .cand-art img.cand-photo-ready{opacity:1;transition:opacity .28s ease}
+#candidateDetail .cand-art img.cand-cutout{opacity:0}
+#candidateDetail .cand-art img.cand-photo-ready{opacity:1;animation:candPortraitRise .58s .06s both}
+#candidateDirectory .cand-arrive{animation:candTileIn .44s var(--delay,0ms) both}
+#candidateDirectory .cand-arrive .cand-art:before{animation:candIrisIn .55s var(--delay,0ms) both}
+#candidateDetail[open] .cand-detail-hero .cand-art:before{animation:candIrisIn .6s both}
+#candidateDetail[open] .cand-detail-hero h2{animation:candTextIn .46s .08s both}
+#candidateDetail[open] .cand-detail-content{animation:candTextIn .45s .14s both}
+@keyframes candTileIn{from{opacity:0;transform:translate3d(0,13px,0) scale(.97)}to{opacity:1;transform:none}}
+@keyframes candIrisIn{from{opacity:0;transform:scale(.76)}to{opacity:1;transform:scale(1)}}
+@keyframes candPortraitRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
+@keyframes candTextIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#candidateDirectory .cand-tile,#candidateDirectory .cand-art:before,#candidateDetail .cand-art:before,#candidateDetail .cand-art img,#candidateDetail .cand-detail-hero h2,#candidateDetail .cand-detail-content{animation:none!important;transition:none!important}}
