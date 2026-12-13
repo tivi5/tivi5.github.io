@@ -5,6 +5,10 @@ on:
       - index.html
       - editions/index.html
       - presidentielle/index.html
+      - presidentielle/candidats/index.html
+      - candidate-directory.js
+      - candidate-directory.css
+      - candidate-portraits.js
       - profil/index.html
       - poll-deck.js
       - poll-deck.css
@@ -30,6 +34,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check poll-deck.js
+          node --check candidate-directory.js
+          node --check candidate-portraits.js
           node --check reader-auth.js
           node --check series-finale.js
           node --check weather.js

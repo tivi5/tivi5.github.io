@@ -124,7 +124,9 @@ function renderReleaseFlags(){
  for(const card of page.querySelectorAll('[data-election-feature]')){
   const id=card.dataset.electionFeature;
   card.hidden=!show||!visible(releaseFlags.get(id)||normalize(id),releaseAdmin);
+  if(id==='candidates')card.dataset.routeReady=String(releaseAuthReady&&releaseFlags.has('candidates')&&releaseFlags.has('presidential'));
  }
+ window.dispatchEvent(new Event('tivi5-candidate-access'));
 }
 for(const id of Object.keys(FEATURES)){
  onSnapshot(doc(db,'featureFlags',id),{includeMetadataChanges:true},snap=>{
