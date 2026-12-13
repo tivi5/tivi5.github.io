@@ -92,3 +92,22 @@
 #pollResults .poll-full-card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #pollResults .poll-full-card.is-current,#pollResults .poll-full-card.is-behind,#pollResults .poll-full-card.is-third{will-change:transform}
 @media(max-width:600px){#pollResults::backdrop{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:#06235b65}}
+
+@media(min-width:601px){#pollResults .poll-reveal{font-size:clamp(34px,5vw,52px)}}
+#presidential .poll-mini{background:linear-gradient(180deg,var(--party),var(--party-end));isolation:isolate}
+#presidential .poll-mini-art{display:block;background:transparent;overflow:clip;overflow-clip-margin:0}
+#presidential .poll-mini-art{overflow:visible;clip-path:inset(-35% -8% 0 -8% round 0 0 15px 15px)}
+#presidential .poll-mini .poll-party-circle{background:rgba(255,255,255,.17);width:94%;left:3%;top:16%}
+#presidential .poll-mini img.poll-mini-cutout{left:0;width:100%;height:123%;bottom:0;object-fit:contain;object-position:center bottom}
+#presidential .poll-mini:not(.has-cutout) .poll-mini-cutout{visibility:hidden}
+#presidential .poll-mini b{z-index:3}
+#pollResults .poll-original,#presidential .poll-mini>img{display:none!important}
+#pollResults .poll-full-card:not(.has-cutout) .poll-reveal{opacity:1;animation:none}
+#pollResults .poll-full-card.has-cutout{contain:layout paint}
+#pollResults .poll-flight .poll-mini{position:absolute;display:block;overflow:visible;border-radius:20px;transform-origin:top left;background:linear-gradient(180deg,var(--party),var(--party-end));box-shadow:0 12px 30px #0003}
+#pollResults .poll-flight .poll-mini-art{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+#pollResults .poll-flight .poll-party-circle{display:block;position:absolute;left:3%;top:16%;width:94%;aspect-ratio:1;border-radius:50%;background:#ffffff28}
+#pollResults .poll-flight img.poll-mini-cutout{position:absolute;inset:auto 0 0;width:100%;height:115%;object-fit:contain;object-position:center bottom;box-shadow:none;border-radius:0}
+#pollResults .poll-flight b{position:absolute;bottom:9%;left:0;right:0;text-align:center;color:#fff;font-size:clamp(20px,6vw,42px);line-height:1;text-shadow:0 2px 8px #0008}
+#pollResults .poll-flight .poll-mini:not(.has-cutout) img{visibility:hidden}
+@media(max-width:600px){#pollResults::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#132746b8}#pollResults .poll-full-card{box-shadow:0 8px 18px #0003}}
