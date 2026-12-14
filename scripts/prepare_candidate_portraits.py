@@ -73,6 +73,7 @@ verified={
 
 for c in data:
     id=c['id']
+    if manifest.get(id,{}).get('path','').startswith('https://'):continue
     if c['portrait'] or (id not in allowed and id not in preferred):continue
     if id in manifest and manifest[id].get('cutout') and id not in preferred:continue
     try:
@@ -131,8 +132,14 @@ for c in data:
     if not source:continue
     dest=OUT/(id+'-cutout.webp')
     src=ROOT/source.lstrip('/')
-    if not src.is_file():continue
     try:
+        if source.startswith('https://'):
+            if record.get('cutout') and (ROOT/record['cutout'].lstrip('/')).is_file():continue
+            original=ImageOps.exif_transpose(Image.open(BytesIO(get(source)))).convert('RGBA')
+            original.thumbnail((1000,1200))
+            src=OUT/(id+'-official.webp')
+            original.save(src,'WEBP',quality=92)
+        if not src.is_file():continue
         # Keep source assets untouched; always preserve an existing valid output.
         if not dest.exists() or not record.get('cutout'):
             im=ImageOps.exif_transpose(Image.open(src)).convert('RGBA')
