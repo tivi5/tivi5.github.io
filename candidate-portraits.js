@@ -77,7 +77,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "credit": "Solution Démocratique",
     "date": "2026-04-19",
     "license": "Autorisation presse déclarée par TIVI5",
-    "modifications": "Portrait officiel"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/clara-egger-cutout.webp"
   },
   "karim-bouamrane": {
     "path": "/assets/presidentielle/portraits/karim-bouamrane.webp",
@@ -302,7 +303,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "credit": "Site de campagne Christian Collovati",
     "date": null,
     "license": "Autorisation presse déclarée par TIVI5",
-    "modifications": "Portrait officiel"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/christian-collovati-cutout.webp"
   },
   "jean-francois-legendre": {
     "path": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQchl6DClFzLSgvlEfwZtfEJ6Kby4Q09cUakpHz0FeHMaNnfaTCnfozDmfi0QblWOQXowr1OJKv2Do_POGD1bW8MP21m8r02SBW4rugTnCxbD1D1Ml0gwqtl6VM6CnOdfIz8IamvAxZuCk5l1-gZ3c4s5SUO8Y7-CzgcMt3uo6lFbeG1GQBj6Z1P7w-3J_s=w1280",
