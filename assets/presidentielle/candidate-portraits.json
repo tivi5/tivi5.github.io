@@ -72,15 +72,12 @@
     "cutout": "/assets/presidentielle/portraits/francois-ruffin-cutout.webp"
   },
   "clara-egger": {
-    "path": "/assets/presidentielle/portraits/clara-egger.webp",
-    "credit": "Thomas Binet",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Clara_Egger.jpg",
-    "age": 38,
-    "wikidata": "Q108584624",
-    "date": "2021-11-02",
-    "modifications": "Détourage, recadrage et compression WebP",
-    "cutout": "/assets/presidentielle/portraits/clara-egger-cutout.webp"
+    "path": "https://solutiondemocratique.fr/wp-content/uploads/2026/04/clara-egger-2026.jpeg",
+    "source": "https://solutiondemocratique.fr/presidentielle2027-annonce-candidature-clara-egger/",
+    "credit": "Solution Démocratique",
+    "date": "2026-04-19",
+    "license": "Autorisation presse déclarée par TIVI5",
+    "modifications": "Portrait officiel"
   },
   "karim-bouamrane": {
     "path": "/assets/presidentielle/portraits/karim-bouamrane.webp",
@@ -298,5 +295,21 @@
     "license": "Autorisation de publication déclarée par TIVI5",
     "modifications": "Détourage, recadrage et compression WebP",
     "cutout": "/assets/presidentielle/portraits/erwan-rohou-cutout.webp"
+  },
+  "christian-collovati": {
+    "path": "https://www.xn--lepeuplefranais2027-hyb.fr/wp-content/uploads/go-x/u/db24e19a-b7df-46a2-876a-9e9ed5226976/image.jpg",
+    "source": "https://www.xn--lepeuplefranais2027-hyb.fr/",
+    "credit": "Site de campagne Christian Collovati",
+    "date": null,
+    "license": "Autorisation presse déclarée par TIVI5",
+    "modifications": "Portrait officiel"
+  },
+  "jean-francois-legendre": {
+    "path": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQchl6DClFzLSgvlEfwZtfEJ6Kby4Q09cUakpHz0FeHMaNnfaTCnfozDmfi0QblWOQXowr1OJKv2Do_POGD1bW8MP21m8r02SBW4rugTnCxbD1D1Ml0gwqtl6VM6CnOdfIz8IamvAxZuCk5l1-gZ3c4s5SUO8Y7-CzgcMt3uo6lFbeG1GQBj6Z1P7w-3J_s=w1280",
+    "source": "https://www.anousmaintenant.fr/",
+    "credit": "À nous maintenant",
+    "date": "2026",
+    "license": "Autorisation presse déclarée par TIVI5",
+    "modifications": "Portrait officiel"
   }
 }

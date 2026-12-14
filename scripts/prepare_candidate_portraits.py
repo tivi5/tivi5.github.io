@@ -125,7 +125,9 @@ for c in data:
     time.sleep(.3)
 # Generate alpha-preserving, compact WebP assets offline, including TIVI5 originals.
 from rembg import remove,new_session
+from PIL import ImageFilter
 session=None
+priority={'clara-egger','selma-labib','francis-lalanne','florian-philippot','teddy-riner','olivier-becht','dominique-de-villepin','christian-collovati','jean-francois-legendre'}
 for c in data:
     id=c['id'];record=manifest.get(id,{})
     source=c.get('portrait') or record.get('path')
@@ -134,28 +136,28 @@ for c in data:
     src=ROOT/source.lstrip('/')
     try:
         if source.startswith('https://'):
-            if record.get('cutout') and (ROOT/record['cutout'].lstrip('/')).is_file():continue
+            if id not in priority and record.get('cutout') and (ROOT/record['cutout'].lstrip('/')).is_file():continue
             original=ImageOps.exif_transpose(Image.open(BytesIO(get(source)))).convert('RGBA')
             original.thumbnail((1000,1200))
             src=OUT/(id+'-official.webp')
             original.save(src,'WEBP',quality=92)
         if not src.is_file():continue
         # Keep source assets untouched; always preserve an existing valid output.
-        if not dest.exists() or not record.get('cutout'):
+        if id in priority or not dest.exists() or not record.get('cutout'):
             im=ImageOps.exif_transpose(Image.open(src)).convert('RGBA')
             im.thumbnail((720,850))
             lo,hi=im.getchannel('A').getextrema()
             if lo<12 and hi>240:
                 result=im
             else:
-                if session is None:session=new_session('u2netp')
-                result=remove(im.convert('RGB'),session=session).convert('RGBA')
+                if session is None:session=new_session('isnet-general-use')
+                result=remove(im.convert('RGB'),session=session,post_process_mask=True).convert('RGBA')
             alpha=result.getchannel('A')
             hist=alpha.histogram();total=result.width*result.height
             if sum(hist[:16])<total*.025 or sum(hist[240:])<total*.025:raise ValueError('Mask validation failed')
-            bounds=alpha.point(lambda x:255 if x>35 else 0).getbbox()
+            bounds=alpha.point(lambda x:255 if x>48 else 0).getbbox()
             if not bounds:raise ValueError('Empty cutout')
-            result.crop(bounds).save(dest,'WEBP',quality=87,method=4)
+            result.crop(bounds).save(dest,'WEBP',quality=90,method=4)
         record['cutout']='/'+str(dest.relative_to(ROOT))
         record['modifications']='Détourage, recadrage et compression WebP'
         manifest[id]=record
