@@ -42,25 +42,25 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/jean-luc-melenchon"
   },
   {
-    "id": "edouard-philippe",
-    "first": "Édouard",
-    "last": "Philippe",
-    "party": "Horizons",
-    "age": 56,
+    "id": "david-lisnard",
+    "first": "David",
+    "last": "Lisnard",
+    "party": "Nouvelle Énergie",
+    "age": 57,
     "status": "declaree",
-    "context": "Candidat depuis septembre 2024.",
+    "context": "Candidature déclarée ; discussions sur une primaire de droite et du centre.",
     "proposals": [
-      "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans.",
-      "Réduire la durée d'indemnisation du chômage.",
-      "Réduire les dépenses publiques."
+      "Réduire les impôts de production et les cotisations.",
+      "Réduire les dépenses publiques.",
+      "Maintenir la réforme des retraites plutôt que l'abroger."
     ],
-    "rank": 5,
-    "portrait": "/assets/presidentielle/candidates/14.png",
-    "color": "#fff000",
-    "end": "#786400",
-    "source": "https://swipeyourpresident.com/candidats/edouard-philippe",
+    "rank": 3,
+    "portrait": "/assets/presidentielle/candidates/16.png",
+    "color": "#00a4f5",
+    "end": "#004579",
+    "source": "https://swipeyourpresident.com/candidats/david-lisnard",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/edouard-philippe"
+    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard"
   },
   {
     "id": "raphael-glucksmann",
@@ -84,25 +84,25 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/raphael-glucksmann"
   },
   {
-    "id": "david-lisnard",
-    "first": "David",
-    "last": "Lisnard",
-    "party": "Nouvelle Énergie",
-    "age": 57,
+    "id": "edouard-philippe",
+    "first": "Édouard",
+    "last": "Philippe",
+    "party": "Horizons",
+    "age": 56,
     "status": "declaree",
-    "context": "Candidature déclarée ; discussions sur une primaire de droite et du centre.",
+    "context": "Candidat depuis septembre 2024.",
     "proposals": [
-      "Réduire les impôts de production et les cotisations.",
-      "Réduire les dépenses publiques.",
-      "Maintenir la réforme des retraites plutôt que l'abroger."
+      "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans.",
+      "Réduire la durée d'indemnisation du chômage.",
+      "Réduire les dépenses publiques."
     ],
-    "rank": 3,
-    "portrait": "/assets/presidentielle/candidates/16.png",
-    "color": "#00a4f5",
-    "end": "#004579",
-    "source": "https://swipeyourpresident.com/candidats/david-lisnard",
+    "rank": 5,
+    "portrait": "/assets/presidentielle/candidates/14.png",
+    "color": "#fff000",
+    "end": "#786400",
+    "source": "https://swipeyourpresident.com/candidats/edouard-philippe",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard"
+    "proposalSource": "https://swipeyourpresident.com/candidats/edouard-philippe"
   },
   {
     "id": "gabriel-attal",
@@ -126,6 +126,27 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/gabriel-attal"
   },
   {
+    "id": "eric-zemmour",
+    "first": "Éric",
+    "last": "Zemmour",
+    "party": "Reconquête",
+    "age": 68,
+    "status": "declaree",
+    "context": "Candidature confirmée en septembre 2026.",
+    "proposals": [
+      "Augmenter progressivement l'âge de départ à la retraite.",
+      "Réduire les dépenses et les impôts de production.",
+      "Privilégier la baisse des cotisations à une hausse du SMIC."
+    ],
+    "rank": 7,
+    "portrait": "/assets/presidentielle/candidates/19.png",
+    "color": "#00deff",
+    "end": "#005478",
+    "source": "https://swipeyourpresident.com/candidats/eric-zemmour",
+    "official": null,
+    "proposalSource": "https://swipeyourpresident.com/candidats/eric-zemmour"
+  },
+  {
     "id": "bruno-retailleau",
     "first": "Bruno",
     "last": "Retailleau",
@@ -147,25 +168,25 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/bruno-retailleau"
   },
   {
-    "id": "eric-zemmour",
-    "first": "Éric",
-    "last": "Zemmour",
-    "party": "Reconquête",
-    "age": 68,
+    "id": "dominique-de-villepin",
+    "first": "Dominique",
+    "last": "de Villepin",
+    "party": "La France humaniste",
+    "age": 73,
     "status": "declaree",
-    "context": "Candidature confirmée en septembre 2026.",
+    "context": "Candidature officialisée le 20 novembre 2026 ; programme Réussir à nouveau présenté.",
     "proposals": [
-      "Augmenter progressivement l'âge de départ à la retraite.",
-      "Réduire les dépenses et les impôts de production.",
-      "Privilégier la baisse des cotisations à une hausse du SMIC."
+      "Créer un impôt unique sur le patrimoine.",
+      "Diminuer les impôts de production.",
+      "Revenir sur la réforme des retraites de 2023."
     ],
-    "rank": 7,
-    "portrait": "/assets/presidentielle/candidates/19.png",
-    "color": "#00deff",
-    "end": "#005478",
-    "source": "https://swipeyourpresident.com/candidats/eric-zemmour",
-    "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/eric-zemmour"
+    "rank": 9,
+    "portrait": null,
+    "color": "#009dff",
+    "end": "#0047a8",
+    "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
+    "official": "https://www.lafrancehumaniste.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/dominique-de-villepin"
   },
   {
     "id": "fabien-roussel",
@@ -267,11 +288,32 @@ window.TIVI5_CANDIDATES = [
     "official": null
   },
   {
+    "id": "xavier-bertrand",
+    "first": "Xavier",
+    "last": "Bertrand",
+    "party": "Nous France",
+    "age": 61,
+    "status": "conditionnelle",
+    "context": "Intention confirmée en août 2026 ; formalisation à préciser.",
+    "proposals": [
+      "Réduire les dépenses publiques.",
+      "Diminuer les impôts de production.",
+      "Renforcer la protection de la production nationale."
+    ],
+    "rank": 0,
+    "portrait": null,
+    "color": "#1475ff",
+    "end": "#163ba3",
+    "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
+    "official": "https://www.nousfrance.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/xavier-bertrand"
+  },
+  {
     "id": "augustin-billetdoux",
     "first": "Augustin",
     "last": "Billetdoux",
     "party": "Sans étiquette",
-    "age": null,
+    "age": 40,
     "status": "declaree",
     "context": "Candidature recensée depuis septembre 2025.",
     "proposals": [],
@@ -280,6 +322,23 @@ window.TIVI5_CANDIDATES = [
     "color": "#788cae",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
+  },
+  {
+    "id": "karim-bouamrane",
+    "first": "Karim",
+    "last": "Bouamrane",
+    "party": "Parti socialiste",
+    "age": 53,
+    "status": "retiree",
+    "context": "Retrait recensé le 3 décembre 2026.",
+    "proposals": [],
+    "rank": 0,
+    "portrait": null,
+    "color": "#ff4290",
+    "end": "#b1005e",
+    "source": "https://liste-candidats-2027.fr/candidats",
     "official": null
   },
   {
@@ -304,11 +363,32 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/juan-branco"
   },
   {
+    "id": "bernard-cazeneuve",
+    "first": "Bernard",
+    "last": "Cazeneuve",
+    "party": "La Convention",
+    "age": 63,
+    "status": "conditionnelle",
+    "context": "Sources divergentes sur la formalisation de sa candidature ; projet présenté.",
+    "proposals": [
+      "Rétablir l'impôt sur la fortune.",
+      "Réduire les impôts de production.",
+      "Conserver un système de retraite par répartition."
+    ],
+    "rank": 0,
+    "portrait": null,
+    "color": "#ff4290",
+    "end": "#b1005e",
+    "source": "https://2027enclair.fr/candidats",
+    "official": "https://www.la-convention.fr/",
+    "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve"
+  },
+  {
     "id": "joel-cheve",
     "first": "Joël",
     "last": "Chevé",
     "party": "La France adulte",
-    "age": null,
+    "age": 35,
     "status": "declaree",
     "context": "Candidature recensée par les listes de suivi de campagne.",
     "proposals": [],
@@ -317,14 +397,15 @@ window.TIVI5_CANDIDATES = [
     "color": "#788cae",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "christian-collovati",
     "first": "Christian",
     "last": "Collovati",
     "party": "Sans étiquette",
-    "age": null,
+    "age": 59,
     "status": "declaree",
     "context": "Candidature recensée par les listes de suivi de campagne.",
     "proposals": [],
@@ -333,28 +414,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#788cae",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
-  },
-  {
-    "id": "dominique-de-villepin",
-    "first": "Dominique",
-    "last": "de Villepin",
-    "party": "La France humaniste",
-    "age": 73,
-    "status": "declaree",
-    "context": "Candidature officialisée le 20 novembre 2026 ; programme Réussir à nouveau présenté.",
-    "proposals": [
-      "Créer un impôt unique sur le patrimoine.",
-      "Diminuer les impôts de production.",
-      "Revenir sur la réforme des retraites de 2023."
-    ],
-    "rank": 9,
-    "portrait": null,
-    "color": "#009dff",
-    "end": "#0047a8",
-    "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
-    "official": "https://www.lafrancehumaniste.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/dominique-de-villepin"
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "nicolas-dupont-aignan",
@@ -382,7 +443,7 @@ window.TIVI5_CANDIDATES = [
     "first": "Sylvain",
     "last": "Durif",
     "party": "Sans étiquette",
-    "age": null,
+    "age": 57,
     "status": "declaree",
     "context": "Candidature annoncée en août 2026.",
     "proposals": [],
@@ -391,7 +452,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#788cae",
     "end": "#354052",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "clara-egger",
@@ -419,7 +481,7 @@ window.TIVI5_CANDIDATES = [
     "first": "Anasse",
     "last": "Kazib",
     "party": "Révolution permanente",
-    "age": null,
+    "age": 39,
     "status": "declaree",
     "context": "Candidature annoncée le 1er juin 2026.",
     "proposals": [
@@ -433,7 +495,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#a60020",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://anasse2027.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/anasse-kazib"
+    "proposalSource": "https://swipeyourpresident.com/candidats/anasse-kazib",
+    "ageSource": "https://parolys.fr/personnalites/anasse-kazib-2027"
   },
   {
     "id": "selma-labib",
@@ -479,6 +542,22 @@ window.TIVI5_CANDIDATES = [
     "proposalSource": "https://swipeyourpresident.com/candidats/francis-lalanne"
   },
   {
+    "id": "jean-lassalle",
+    "first": "Jean",
+    "last": "Lassalle",
+    "party": "Résistons !",
+    "age": 71,
+    "status": "conditionnelle",
+    "context": "Candidature annoncée sous conditions de financement et de parrainages.",
+    "proposals": [],
+    "rank": 0,
+    "portrait": null,
+    "color": "#23d879",
+    "end": "#087d42",
+    "source": "https://2027enclair.fr/candidats",
+    "official": null
+  },
+  {
     "id": "jean-francois-legendre",
     "first": "Jean-François",
     "last": "Legendre",
@@ -512,14 +591,16 @@ window.TIVI5_CANDIDATES = [
     "end": "#501aa9",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
     "official": "https://parti-animaliste.fr/mira-markovic-2027",
-    "proposalSource": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html"
+    "proposalSource": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html",
+    "ageReported": 48,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "benoit-mathieu",
     "first": "Benoît",
     "last": "Mathieu",
     "party": "Sans étiquette",
-    "age": null,
+    "age": 27,
     "status": "declaree",
     "context": "Candidat indépendant ; démarche de collecte de parrainages.",
     "proposals": [],
@@ -528,7 +609,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#788cae",
     "end": "#354052",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "antoine-mikolajczak",
@@ -550,14 +632,16 @@ window.TIVI5_CANDIDATES = [
     "source": "https://2027enclair.fr/candidats",
     "official": "https://parti-equinoxe.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/antoine-mikolajczak",
-    "photoReference": "https://parti-equinoxe.fr/contre-budget-2027/"
+    "photoReference": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "ageReported": 28,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "manolo-mlekuz",
     "first": "Manolo",
     "last": "Mlekuz",
     "party": "Trajectoire",
-    "age": null,
+    "age": 20,
     "status": "declaree",
     "context": "Projet de candidature centré sur les institutions.",
     "proposals": [
@@ -571,7 +655,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#314e9f",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://trajectoire2027.fr/",
-    "proposalSource": "https://trajectoire2027.fr/"
+    "proposalSource": "https://trajectoire2027.fr/",
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "florian-philippot",
@@ -659,7 +744,7 @@ window.TIVI5_CANDIDATES = [
     "first": "Erwan",
     "last": "Rohou",
     "party": "Mouvement écologiste indépendant",
-    "age": null,
+    "age": 57,
     "status": "declaree",
     "context": "Candidature recensée par les listes de suivi de campagne.",
     "proposals": [],
@@ -668,81 +753,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#00dc66",
     "end": "#087a37",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
-  },
-  {
-    "id": "xavier-bertrand",
-    "first": "Xavier",
-    "last": "Bertrand",
-    "party": "Nous France",
-    "age": 61,
-    "status": "conditionnelle",
-    "context": "Intention confirmée en août 2026 ; formalisation à préciser.",
-    "proposals": [
-      "Réduire les dépenses publiques.",
-      "Diminuer les impôts de production.",
-      "Renforcer la protection de la production nationale."
-    ],
-    "rank": 0,
-    "portrait": null,
-    "color": "#1475ff",
-    "end": "#163ba3",
-    "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
-    "official": "https://www.nousfrance.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/xavier-bertrand"
-  },
-  {
-    "id": "jean-lassalle",
-    "first": "Jean",
-    "last": "Lassalle",
-    "party": "Résistons !",
-    "age": 71,
-    "status": "conditionnelle",
-    "context": "Candidature annoncée sous conditions de financement et de parrainages.",
-    "proposals": [],
-    "rank": 0,
-    "portrait": null,
-    "color": "#23d879",
-    "end": "#087d42",
-    "source": "https://2027enclair.fr/candidats",
-    "official": null
-  },
-  {
-    "id": "bernard-cazeneuve",
-    "first": "Bernard",
-    "last": "Cazeneuve",
-    "party": "La Convention",
-    "age": 63,
-    "status": "conditionnelle",
-    "context": "Sources divergentes sur la formalisation de sa candidature ; projet présenté.",
-    "proposals": [
-      "Rétablir l'impôt sur la fortune.",
-      "Réduire les impôts de production.",
-      "Conserver un système de retraite par répartition."
-    ],
-    "rank": 0,
-    "portrait": null,
-    "color": "#ff4290",
-    "end": "#b1005e",
-    "source": "https://2027enclair.fr/candidats",
-    "official": "https://www.la-convention.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve"
-  },
-  {
-    "id": "marine-tondelier",
-    "first": "Marine",
-    "last": "Tondelier",
-    "party": "Les Écologistes",
-    "age": 40,
-    "status": "retiree",
-    "context": "Retrait annoncé le 13 décembre 2026 après le vote des adhérents en faveur d'un accord avec LFI.",
-    "proposals": [],
-    "rank": 0,
-    "portrait": "/assets/presidentielle/candidates/20.png",
-    "color": "#00ec00",
-    "end": "#007a00",
-    "source": "https://www.lemonde.fr/politique/video/2026/12/13/presidentielle-2027-marine-tondelier-annonce-le-retrait-de-sa-candidature_6821372_823448.html",
-    "official": null
+    "official": null,
+    "ageSource": "https://touslescandidats2027.fr/"
   },
   {
     "id": "francois-ruffin",
@@ -761,19 +773,19 @@ window.TIVI5_CANDIDATES = [
     "official": null
   },
   {
-    "id": "karim-bouamrane",
-    "first": "Karim",
-    "last": "Bouamrane",
-    "party": "Parti socialiste",
-    "age": 53,
+    "id": "marine-tondelier",
+    "first": "Marine",
+    "last": "Tondelier",
+    "party": "Les Écologistes",
+    "age": 40,
     "status": "retiree",
-    "context": "Retrait recensé le 3 décembre 2026.",
+    "context": "Retrait annoncé le 13 décembre 2026 après le vote des adhérents en faveur d'un accord avec LFI.",
     "proposals": [],
     "rank": 0,
-    "portrait": null,
-    "color": "#ff4290",
-    "end": "#b1005e",
-    "source": "https://liste-candidats-2027.fr/candidats",
+    "portrait": "/assets/presidentielle/candidates/20.png",
+    "color": "#00ec00",
+    "end": "#007a00",
+    "source": "https://www.lemonde.fr/politique/video/2026/12/13/presidentielle-2027-marine-tondelier-annonce-le-retrait-de-sa-candidature_6821372_823448.html",
     "official": null
   }
 ];
