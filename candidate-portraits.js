@@ -313,5 +313,11 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": "2026",
     "license": "Autorisation presse déclarée par TIVI5",
     "modifications": "Portrait officiel"
+  },
+  "dominique-de-villepin": {
+    "path": "/assets/presidentielle/portraits/dominique-de-villepin-cutout.webp",
+    "cutout": "/assets/presidentielle/portraits/dominique-de-villepin-cutout.webp",
+    "credit": "Photo fournie par TIVI5 (France Inter, photographe non identifié)",
+    "modifications": "Détourage, recadrage et compression WebP"
   }
 };
