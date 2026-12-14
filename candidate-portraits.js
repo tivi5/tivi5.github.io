@@ -238,5 +238,13 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": "2018-05-29",
     "modifications": "Détourage, recadrage et compression WebP",
     "cutout": "/assets/presidentielle/portraits/bernard-cazeneuve-cutout.webp"
+  },
+  "olivier-becht": {
+    "path": "https://commons.wikimedia.org/wiki/Special:FilePath/Olivier_Becht_en_2026_%28cropped%29.png?width=557",
+    "credit": "Dominique Giannelli",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Olivier_Becht_en_2026_(cropped).png",
+    "date": "2026-08-27",
+    "modifications": "Recadrage de la source ; affichage original"
   }
 };
