@@ -36,9 +36,10 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "source": "https://www.npolony.fr/",
     "age": 51,
     "wikidata": "Q941949",
-    "modifications": "Recadrage à l’affichage",
+    "modifications": "Détourage, recadrage et compression WebP",
     "date": "2026",
-    "position": "50% 20%"
+    "position": "50% 20%",
+    "cutout": "/assets/presidentielle/portraits/natacha-polony-cutout.webp"
   },
   "teddy-riner": {
     "path": "/assets/presidentielle/portraits/teddy-riner.webp",
@@ -255,7 +256,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": "2024",
     "position": "50% 30%",
     "license": "Autorisation de publication déclarée par TIVI5",
-    "modifications": "Recadrage à l’affichage"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/selma-labib-cutout.webp"
   },
   "mira-markovic": {
     "path": "https://parti-animaliste.fr/wp-content/uploads/2026/10/Header-communique-de-presse-1024x508.png",
@@ -264,7 +266,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": "2026-10-02",
     "position": "50% 20%",
     "license": "Autorisation de publication déclarée par TIVI5",
-    "modifications": "Recadrage à l’affichage"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/mira-markovic-cutout.webp"
   },
   "benoit-mathieu": {
     "path": "https://benoitmathieu2027.fr/_image?f=webp&h=360&href=%2F_astro%2Fportrait.Csjzue9h.webp&q=85&w=240",
@@ -273,7 +276,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": null,
     "position": "50% 20%",
     "license": "Autorisation presse publiée sur le site officiel",
-    "modifications": "Recadrage à l’affichage"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/benoit-mathieu-cutout.webp"
   },
   "manolo-mlekuz": {
     "path": "https://trajectoire2027.fr/img/equipe/manolo-mlekuz.jpg",
@@ -282,7 +286,8 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": null,
     "position": "50% 25%",
     "license": "Autorisation de publication déclarée par TIVI5",
-    "modifications": "Recadrage à l’affichage"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/manolo-mlekuz-cutout.webp"
   },
   "erwan-rohou": {
     "path": "https://les-ecologistes-mei.org/wp-content/uploads/2026/10/erwan-rohou-candidat-du-mouvement-ecologiste-independant-mei-a-l-election-presidentielle-photo-franck-buchy-1789497300.jpg",
@@ -291,6 +296,7 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "date": "2026",
     "position": "72% 25%",
     "license": "Autorisation de publication déclarée par TIVI5",
-    "modifications": "Recadrage à l’affichage"
+    "modifications": "Détourage, recadrage et compression WebP",
+    "cutout": "/assets/presidentielle/portraits/erwan-rohou-cutout.webp"
   }
 };
