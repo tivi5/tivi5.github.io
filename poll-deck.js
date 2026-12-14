@@ -33,7 +33,7 @@ let portraitBusy=false;
 function pumpPortraits(){if(d.open||portraitBusy||!portraitJobs.length||phase==='drag'||phase==='moving'||phase==='opening'||phase==='closing')return;portraitBusy=true;const job=portraitJobs.shift();const run=()=>{if(d.open||['drag','moving','opening','closing'].includes(phase)){portraitBusy=false;portraitJobs.unshift(job);setTimeout(pumpPortraits,200);return}transparentPortrait(job.src).then(url=>{job.img.onload=job.ready;job.img.src=url}).catch(()=>{}).finally(()=>{portraitBusy=false;setTimeout(pumpPortraits,20)})};if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:1500});else setTimeout(run,20)}
 function loadPortrait(img,ready){portraitJobs.push({src:img.dataset.src||img.getAttribute('src'),img,ready});pumpPortraits()}
 for(const img of deck.querySelectorAll('.poll-mini-cutout'))loadPortrait(img,()=>img.closest('.poll-mini').classList.add('has-cutout'));
-for(const c of cards){const img=c.querySelector('.poll-cutout');if(!img)continue;loadPortrait(img,()=>{c.classList.add('has-cutout');c.querySelector('.poll-live-score span').textContent=c.dataset.score})}
+for(const c of cards){const img=c.querySelector('.poll-cutout');if(!img){c.classList.add('has-cutout');continue;}loadPortrait(img,()=>{c.classList.add('has-cutout');c.querySelector('.poll-live-score span').textContent=c.dataset.score})}
 setInterval(pumpPortraits,400);
 
 function reveal(){if(cards[index].classList.contains('poll-end'))return;if(touchMode()&&lastReveal===index)return;lastReveal=index;countScore(cards[index]);const c=cards[index];if(reduced()){c.classList.remove('name-pending');return}c.classList.add('name-pending');c.classList.remove('revealing');void c.offsetWidth;c.classList.add('revealing');c.classList.remove('name-pending')}

@@ -1,0 +1,115 @@
+{
+  "source": "https://tolunacorporate.com/wp-content/uploads/2026/12/Rapport-Toluna-Harris-Interactive-Barometre-Presidentielle-2027-Vague-11-M6-RTL-LExpress-7-decembre-2026.pdf",
+  "wave": 11,
+  "field": "2026-12-02/2026-12-03",
+  "registered": 2103,
+  "adultSample": 2435,
+  "method": "Moyenne des seules hypothèses testées ; valeurs absentes exclues",
+  "rows": {
+    "marine-le-pen": [
+      31,
+      31,
+      32,
+      32,
+      33,
+      33
+    ],
+    "jean-luc-melenchon": [
+      17,
+      17,
+      18,
+      18,
+      17,
+      18
+    ],
+    "david-lisnard": [
+      16,
+      16,
+      18,
+      17,
+      16,
+      17
+    ],
+    "raphael-glucksmann": [
+      9,
+      10,
+      10,
+      10,
+      11,
+      11
+    ],
+    "edouard-philippe": [
+      6,
+      6,
+      8,
+      8
+    ],
+    "gabriel-attal": [
+      5,
+      5,
+      6,
+      6
+    ],
+    "eric-zemmour": [
+      5,
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    "bruno-retailleau": [
+      4,
+      4,
+      3,
+      4,
+      5,
+      4
+    ],
+    "dominique-de-villepin": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "fabien-roussel": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2
+    ],
+    "marine-tondelier": [
+      1,
+      1,
+      1
+    ],
+    "nathalie-arthaud": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "nicolas-dupont-aignan": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "teddy-riner": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

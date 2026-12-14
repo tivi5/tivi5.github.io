@@ -130,3 +130,5 @@
 #pollResults .poll-end-hint{opacity:.65}
 #pollResults .poll-method[open]{max-height:70dvh;overflow:auto;text-align:left}
 #pollResults .poll-modal-source{font-size:10px;padding:0 6px}
+
+.poll-no-photo .poll-portrait-placeholder{position:absolute;inset:30% 0 auto;text-align:center;font-size:clamp(60px,22vw,140px);font-weight:900;color:#ffffff66}.poll-no-photo .poll-live-score{opacity:1}.poll-no-photo .poll-reveal{opacity:1!important}
