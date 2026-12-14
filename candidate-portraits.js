@@ -30,24 +30,22 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "cutout": "/assets/presidentielle/portraits/anasse-kazib-cutout.webp"
   },
   "natacha-polony": {
-    "path": "/assets/presidentielle/portraits/natacha-polony.webp",
-    "credit": "Georges Biard",
+    "path": "https://commons.wikimedia.org/wiki/Special:FilePath/Natacha%20Polony%20-%20Europe%201.jpg?width=960",
+    "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_-_Europe_1.jpg",
+    "credit": "Mickael Denet",
     "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
-    "age": 51,
-    "wikidata": "Q941949",
-    "modifications": "Détourage, recadrage et compression WebP",
-    "cutout": "/assets/presidentielle/portraits/natacha-polony-cutout.webp"
+    "date": "2014-03-21",
+    "modifications": "Cadrage à l’affichage",
+    "age": 51
   },
   "teddy-riner": {
-    "path": "/assets/presidentielle/portraits/teddy-riner.webp",
-    "credit": "Georges Biard",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
-    "age": 37,
-    "wikidata": "Q353514",
-    "modifications": "Détourage, recadrage et compression WebP",
-    "cutout": "/assets/presidentielle/portraits/teddy-riner-cutout.webp"
+    "path": "https://commons.wikimedia.org/wiki/Special:FilePath/PARADE%20DES%20CHAMPIONS%20PARIS%202024%20CHAMPS%20ELYSEES%20(53998869436).jpg?width=960",
+    "source": "https://commons.wikimedia.org/wiki/File:PARADE_DES_CHAMPIONS_PARIS_2024_CHAMPS_ELYSEES_(53998869436).jpg",
+    "credit": "ERIC SALARD",
+    "license": "CC BY-SA 2.0",
+    "date": "2024-09-14",
+    "modifications": "Cadrage à l’affichage",
+    "age": 37
   },
   "xavier-bertrand": {
     "path": "/assets/presidentielle/portraits/xavier-bertrand.webp",

@@ -74,3 +74,9 @@
 
 /* Keep article scrolling available; the portrait is the dedicated swipe-to-dismiss surface. */
 @media (pointer:coarse){#candidateDetail .cand-detail-hero{touch-action:none}#candidateDetail{overscroll-behavior-y:contain}}
+
+/* Portraits : conserver les fonds colorés et la lisibilité des noms. */
+#candidateDirectory .cand-art img.cand-cutout{object-fit:contain;object-position:center bottom;height:88%}
+#candidateDirectory .cand-art img.cand-external{height:100%;object-fit:cover;object-position:50% 25%}
+#candidateDirectory .cand-tile:after{background:linear-gradient(transparent 12%,#07112be0)}
+#candidateDirectory .cand-name{line-height:1.08;text-shadow:0 2px 6px #000b}
