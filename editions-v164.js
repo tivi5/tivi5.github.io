@@ -2,6 +2,162 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-14",
+      "label": "édition du lundi 14 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget 2027 : quatre motions de censure attendues",
+          "fact": "L’Assemblée nationale doit examiner ce lundi quatre motions de censure après les nouveaux recours au 49.3 de Sébastien Lecornu sur les textes budgétaires. Deux motions avaient déjà été rejetées vendredi 11 décembre.",
+          "why": "Le gouvernement doit faire adopter les budgets de l’État et de la Sécurité sociale. Une motion adoptée entraîne la démission du gouvernement ; son rejet permet au texte concerné de poursuivre son parcours. Les résultats des votes de ce lundi ne sont pas encore connus.",
+          "sources": [
+            [
+              "AFP · 14 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/budget-quatre-motions-de-censure-pour-le-prix-d-une-lecornu-attendu-sur-les-depenses-2754f05f69af642a06fc4ed5907179b6"
+            ],
+            [
+              "Le Monde · 12 décembre",
+              "https://www.lemonde.fr/politique/article/2026/12/12/budget-2027-sebastien-lecornu-evite-la-censure-et-continue-son-pas-de-deux-avec-le-rn_6821038_823448.html"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Sébastien Lecornu",
+            "role": "Premier ministre",
+            "context": "4 motions de censure attendues ce lundi.",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9bastien%20Lecornu%2C%20June%202025.jpg?width=1280",
+            "portraitCredit": {
+              "author": "U.S. Secretary of Defense",
+              "caption": "Sébastien Lecornu en juin 2025 (archive).",
+              "license": "Domaine public (États-Unis)",
+              "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Lecornu%2C_June_2025.jpg",
+              "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military"
+            }
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20officiel%20de%20S%C3%A9bastien%20Lecornu%20-%20Ministre%20des%20Arm%C3%A9es.jpg?width=1280",
+          "imageCredit": {
+            "author": "Patrice Normand / Leextra via opale",
+            "caption": "Sébastien Lecornu, portrait officiel réalisé lorsqu’il était ministre des Armées (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "G20 : les dirigeants se retrouvent à Miami",
+          "fact": "Le sommet du G20 s’ouvre aujourd’hui en Floride, à l’invitation du président américain Donald Trump. Parmi les dirigeants attendus figure le président chinois Xi Jinping. La participation à distance de Vladimir Poutine suscite des tensions, selon l’AFP.",
+          "why": "Ce forum réunit de grandes économies mondiales pour discuter de coopération économique et de questions internationales. Les discussions se déroulent sur deux journées ; leurs conclusions ne sont pas encore connues.",
+          "sources": [
+            [
+              "Conseil européen · agenda officiel",
+              "https://www.consilium.europa.eu/fr/meetings/international-summit/2026/12/14-15/"
+            ],
+            [
+              "AFP · 14 décembre",
+              "https://www.afp.com/en/trump-hosts-g20-amid-tensions-over-putin-call"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "14–15 déc.",
+            "context": "Dates du sommet de Miami."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Miami%20Late%20Afternoon%20Skyline%202026.jpg?width=1280",
+          "imageCredit": {
+            "author": "Euthman",
+            "caption": "Miami, 4 mars 2026 (archive).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Miami_Late_Afternoon_Skyline_2026.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "alerte",
+          "title": "Instagram, WhatsApp et Facebook : des pannes signalées",
+          "fact": "Des milliers d’utilisateurs américains ont signalé des difficultés d’accès aux services de Meta dans la nuit de dimanche à lundi, selon Reuters, qui s’appuie sur Downdetector. Des signalements concernent également d’autres régions.",
+          "why": "Les signalements ne signifient pas que tous les comptes sont touchés. À ce stade, la cause technique et l’heure du rétablissement ne sont pas établies. Aucun lien avec les problèmes de connexion de TIVI5 n’est confirmé.",
+          "sources": [
+            [
+              "Reuters · 14 décembre",
+              "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/"
+            ],
+            [
+              "NDTV Profit · 14 décembre",
+              "https://www.ndtvprofit.com/technology/whatsapp-instagram-facebook-down-users-flags-issue-with-messaging-app-feeds-on-downdetector-12460171"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3 services",
+            "context": "Facebook, Instagram et WhatsApp figurent parmi les services concernés."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Meta%20HQ%202023.png?width=1280",
+          "imageCredit": {
+            "author": "InvadingInvader",
+            "caption": "Siège de Meta en Californie, janvier 2023 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Meta_HQ_2023.png",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Transports : une grève perturbe l’ouest francilien",
+          "fact": "Un mouvement social touche les lignes L et J du Transilien ainsi que le RER A à partir de ce lundi. Il concerne notamment les conditions de transfert du personnel dans le cadre de l’ouverture à la concurrence.",
+          "why": "Les voyageurs sont invités à vérifier les horaires avant leur départ sur les applications officielles. Les perturbations peuvent varier selon les branches et les heures, et le mouvement est reconductible.",
+          "sources": [
+            [
+              "SNCF · trafic",
+              "https://www.sncf-connect.com/trafficInfo"
+            ],
+            [
+              "Transilien · 11 décembre",
+              "https://malignej.transilien.com/2026/12/11/preavis-dun-mouvement-social-susceptible-de-perturber-le-trafic/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "A · J · L",
+            "context": "Les trois lignes concernées."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/MI%2009%20assurant%20un%20RER%20A%20pour%20Boissy-Saint-L%C3%A9ger%20%C3%A0%20Paris-Gare-de-Lyon%20RER%20A.jpg?width=1280",
+          "imageCredit": {
+            "author": "Remontees",
+            "caption": "RER A à Paris-Gare-de-Lyon, décembre 2024 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:MI_09_assurant_un_RER_A_pour_Boissy-Saint-L%C3%A9ger_%C3%A0_Paris-Gare-de-Lyon_RER_A.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Mondial féminin 2027 : les Bleues connaissent leurs adversaires",
+          "fact": "Le tirage au sort du Mondial féminin 2027 a placé la France dans un groupe comprenant l’Islande, la Jamaïque et le Cameroun, selon Reuters. Le tournoi se déroulera au Brésil.",
+          "why": "La phase de groupes sera la première étape du parcours français. Le tirage permet désormais de préparer les rencontres face à trois sélections issues de confédérations différentes.",
+          "sources": [
+            [
+              "Reuters · 12 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/football-les-bleues-face-a-l-islande-la-jamaique-et-le-cameroun-au-mondial-2027-58f2c071b6a77625dbfa000bc12f8ed7"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3 adversaires",
+            "context": "Islande 🇮🇸 · Jamaïque 🇯🇲 · Cameroun 🇨🇲"
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bacha%20passing.png?width=1280",
+          "imageCredit": {
+            "author": "LHC88",
+            "caption": "France–Angleterre à l’Euro féminin, 5 juillet 2025 (archive).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Bacha_passing.png",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-13",
       "label": "édition du dimanche 13 décembre · actualisée dans l’après-midi",
       "stories": [
