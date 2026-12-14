@@ -30,14 +30,15 @@
     "cutout": "/assets/presidentielle/portraits/anasse-kazib-cutout.webp"
   },
   "natacha-polony": {
-    "path": "/assets/presidentielle/portraits/natacha-polony.webp",
-    "credit": "Georges Biard",
-    "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
+    "path": "https://www.npolony.fr/campagne/portrait-accueil-studio.webp",
+    "credit": "Équipe de campagne Natacha Polony",
+    "license": "Autorisation de publication déclarée par TIVI5",
+    "source": "https://www.npolony.fr/",
     "age": 51,
     "wikidata": "Q941949",
-    "modifications": "Détourage, recadrage et compression WebP",
-    "cutout": "/assets/presidentielle/portraits/natacha-polony-cutout.webp"
+    "modifications": "Recadrage à l’affichage",
+    "date": "2026",
+    "position": "50% 20%"
   },
   "teddy-riner": {
     "path": "/assets/presidentielle/portraits/teddy-riner.webp",
@@ -246,5 +247,50 @@
     "source": "https://commons.wikimedia.org/wiki/File:Olivier_Becht_en_2026_(cropped).png",
     "date": "2026-08-27",
     "modifications": "Recadrage de la source ; affichage original"
+  },
+  "selma-labib": {
+    "path": "https://npa-revolutionnaires.org/wp-content/uploads/2024/05/1_Selma-LABIB.webp",
+    "source": "https://npa-revolutionnaires.org/europeennes2024/nos-candidats/1-selma-labib",
+    "credit": "NPA-Révolutionnaires",
+    "date": "2024",
+    "position": "50% 30%",
+    "license": "Autorisation de publication déclarée par TIVI5",
+    "modifications": "Recadrage à l’affichage"
+  },
+  "mira-markovic": {
+    "path": "https://parti-animaliste.fr/wp-content/uploads/2026/10/Header-communique-de-presse-1024x508.png",
+    "source": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle",
+    "credit": "Parti animaliste",
+    "date": "2026-10-02",
+    "position": "50% 20%",
+    "license": "Autorisation de publication déclarée par TIVI5",
+    "modifications": "Recadrage à l’affichage"
+  },
+  "benoit-mathieu": {
+    "path": "https://benoitmathieu2027.fr/_image?f=webp&h=360&href=%2F_astro%2Fportrait.Csjzue9h.webp&q=85&w=240",
+    "source": "https://benoitmathieu2027.fr/espace-presse",
+    "credit": "Delphine Herbin",
+    "date": null,
+    "position": "50% 20%",
+    "license": "Autorisation presse publiée sur le site officiel",
+    "modifications": "Recadrage à l’affichage"
+  },
+  "manolo-mlekuz": {
+    "path": "https://trajectoire2027.fr/img/equipe/manolo-mlekuz.jpg",
+    "source": "https://trajectoire2027.fr/equipe",
+    "credit": "Trajectoire",
+    "date": null,
+    "position": "50% 25%",
+    "license": "Autorisation de publication déclarée par TIVI5",
+    "modifications": "Recadrage à l’affichage"
+  },
+  "erwan-rohou": {
+    "path": "https://les-ecologistes-mei.org/wp-content/uploads/2026/10/erwan-rohou-candidat-du-mouvement-ecologiste-independant-mei-a-l-election-presidentielle-photo-franck-buchy-1789497300.jpg",
+    "source": "https://les-ecologistes-mei.org/erwan-rohou/",
+    "credit": "Franck Buchy",
+    "date": "2026",
+    "position": "72% 25%",
+    "license": "Autorisation de publication déclarée par TIVI5",
+    "modifications": "Recadrage à l’affichage"
   }
 }
