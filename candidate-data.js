@@ -54,7 +54,7 @@ window.TIVI5_CANDIDATES = [
       "Réduire la durée d'indemnisation du chômage.",
       "Réduire les dépenses publiques."
     ],
-    "rank": 3,
+    "rank": 5,
     "portrait": "/assets/presidentielle/candidates/14.png",
     "color": "#fff000",
     "end": "#786400",
@@ -96,7 +96,7 @@ window.TIVI5_CANDIDATES = [
       "Réduire les dépenses publiques.",
       "Maintenir la réforme des retraites plutôt que l'abroger."
     ],
-    "rank": 5,
+    "rank": 3,
     "portrait": "/assets/presidentielle/candidates/16.png",
     "color": "#00a4f5",
     "end": "#004579",
@@ -138,7 +138,7 @@ window.TIVI5_CANDIDATES = [
       "Réduire les dépenses publiques.",
       "Réduire les impôts de production."
     ],
-    "rank": 7,
+    "rank": 8,
     "portrait": "/assets/presidentielle/candidates/18.png",
     "color": "#0062ff",
     "end": "#005075",
@@ -159,7 +159,7 @@ window.TIVI5_CANDIDATES = [
       "Réduire les dépenses et les impôts de production.",
       "Privilégier la baisse des cotisations à une hausse du SMIC."
     ],
-    "rank": 8,
+    "rank": 7,
     "portrait": "/assets/presidentielle/candidates/19.png",
     "color": "#00deff",
     "end": "#005478",
@@ -348,7 +348,7 @@ window.TIVI5_CANDIDATES = [
       "Diminuer les impôts de production.",
       "Revenir sur la réforme des retraites de 2023."
     ],
-    "rank": 0,
+    "rank": 9,
     "portrait": null,
     "color": "#009dff",
     "end": "#0047a8",
