@@ -2,6 +2,179 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-15",
+      "label": "édition du mardi 15 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget 2027 : Lecornu échappe à la censure",
+          "fact": "Les députés ont rejeté lundi quatre motions de censure visant le gouvernement. Sébastien Lecornu a ensuite engagé de nouveau sa responsabilité sur la partie dépenses du budget de l’État.",
+          "why": "Le gouvernement poursuit ainsi l’adoption des budgets de l’État et de la Sécurité sociale. De nouvelles motions peuvent encore être déposées : les textes ne sont pas définitivement adoptés.",
+          "sources": [
+            [
+              "AFP · TV5MONDE",
+              "https://information.tv5monde.com/international/budgets-les-motions-de-censure-senchainent-sans-succes-lecornu-finalise-sa-copie-2848921"
+            ],
+            [
+              "Le Monde · 14 décembre",
+              "https://www.lemonde.fr/politique/live/2026/12/14/en-direct-budget-2027-sebastien-lecornu-declenche-un-nouveau-49-3-sur-la-partie-depenses-du-budget-de-l-etat_6821351_823448.html"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Sébastien Lecornu",
+            "role": "Premier ministre",
+            "context": "Quatre motions de censure rejetées lundi 14 décembre.",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9bastien%20Lecornu%2C%20June%202025.jpg?width=1280",
+            "portraitCredit": {
+              "author": "U.S. Secretary of Defense",
+              "caption": "Sébastien Lecornu en juin 2025 (archive).",
+              "license": "Domaine public (États-Unis)",
+              "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Lecornu%2C_June_2025.jpg",
+              "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military"
+            }
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20officiel%20de%20S%C3%A9bastien%20Lecornu%20-%20Ministre%20des%20Arm%C3%A9es.jpg?width=1280",
+          "imageCredit": {
+            "author": "Patrice Normand / Leextra via opale",
+            "caption": "Sébastien Lecornu, portrait officiel réalisé lorsqu’il était ministre des Armées (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Réseaux sociaux : feu vert européen au projet français",
+          "fact": "La Commission européenne a annoncé lundi qu’elle ne s’opposait pas au projet français visant à interdire l’accès aux réseaux sociaux aux moins de 15 ans. Emmanuel Macron souhaite une mise en œuvre rapide.",
+          "why": "Cette décision permet à la France de poursuivre son processus législatif. Elle ne signifie pas que l’interdiction est déjà entrée en vigueur. Les modalités de vérification de l’âge restent un enjeu.",
+          "sources": [
+            [
+              "TF1 Info · 14 décembre",
+              "https://www.tf1info.fr/high-tech/reseaux-sociaux-bruxelles-donne-le-feu-vert-a-paris-pour-son-projet-de-loi-sur-l-interdiction-aux-moins-de-15-ans-2481988.html"
+            ],
+            [
+              "AFP · 14 décembre",
+              "https://information.tv5monde.com/economie/bruxelles-laisse-la-voie-libre-la-france-pour-interdire-les-reseaux-sociaux-aux-moins-de-15-ans-2849014"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "15 ans",
+            "context": "Seuil d’âge prévu par le projet français."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Social%20media%20apps.jpg?width=1280",
+          "imageCredit": {
+            "author": "Theresepersonne",
+            "caption": "Applications de réseaux sociaux sur un iPhone (illustration, 2022).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Social_media_apps.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "G20 : l’intelligence artificielle au cœur des débats",
+          "fact": "Le sommet du G20 à Miami se poursuit ce mardi avec des discussions sur l’intelligence artificielle, lors de sa seconde et dernière journée. Les dirigeants doivent notamment aborder les enjeux liés au développement de cette technologie.",
+          "why": "L’IA transforme l’économie et soulève des questions de sécurité, de régulation et de coopération internationale. Les conclusions du sommet ne sont pas encore connues ce matin.",
+          "sources": [
+            [
+              "AFP · 15 décembre",
+              "https://information.tv5monde.com/economie/place-lia-ou-la-superintelligence-chere-trump-au-sommet-du-g20-2849026?amp="
+            ],
+            [
+              "Le Monde · 14 décembre",
+              "https://www.lemonde.fr/international/live/2026/12/14/en-direct-le-g20-de-miami-s-ouvre-autour-de-donald-trump_6821562_3210.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "IA",
+            "context": "Un sujet majeur de la dernière journée du sommet."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2026%20G7%20meeting%20in%20France.jpg?width=1280",
+          "imageCredit": {
+            "author": "Dati Bendo / Union européenne",
+            "caption": "Dirigeants internationaux au G7 du 15 juin 2026 (archive, pas le G20 de Miami).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:2026_G7_meeting_in_France.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Prime de Noël : les premiers versements aujourd’hui",
+          "fact": "La prime de Noël est versée à partir de ce mardi aux personnes qui percevaient certaines allocations en novembre, notamment le RSA, l’ASS ou l’AER. La CAF annonce environ 2,3 millions de familles concernées.",
+          "why": "Cette aide est versée automatiquement aux bénéficiaires éligibles. Son montant dépend notamment de la composition du foyer pour le RSA ; les nouveaux bénéficiaires de décembre sont concernés par un versement ultérieur.",
+          "sources": [
+            [
+              "CAF · 14 décembre",
+              "https://www.caf.fr/allocataires/actualites/actualites-nationales/prime-de-noel"
+            ],
+            [
+              "Service Public",
+              "https://www.service-public.gouv.fr/particuliers/actualites/A14502?lang=fr"
+            ],
+            [
+              "CAF · communiqué",
+              "https://www.caf.fr/professionnels/presse/publications/les-caf-versent-la-prime-de-noel-23-millions-de-familles-compter-du-15-decembre"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "152,45 €",
+            "context": "Montant pour une personne seule sans enfant au RSA, hors Mayotte, ou pour l’ASS/AER selon les règles applicables."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Euro%20coins%20and%20banknotes.jpg?width=1280",
+          "imageCredit": {
+            "author": "Avij",
+            "caption": "Billets et pièces en euros (illustration).",
+            "license": "Domaine public, sous réserve des règles de reproduction monétaire",
+            "url": "https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes.jpg",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Euro_coins_and_banknotes.jpg"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Hugo Lloris : la fin d’une carrière historique",
+          "fact": "Le Los Angeles FC a annoncé vendredi 11 décembre la retraite professionnelle de Hugo Lloris, à 39 ans. L’ancien capitaine des Bleus a remporté la Coupe du monde 2018 et détient le record français de sélections.",
+          "why": "Avec 145 matches disputés en équipe de France, le gardien a marqué une génération. Son départ clôt une carrière passée notamment à Lyon, Tottenham et Los Angeles.",
+          "sources": [
+            [
+              "RTL · 11 décembre",
+              "https://www.rtl.fr/sport/football/hugo-lloris-ex-capitaine-des-bleus-et-gardien-des-champions-du-monde-2018-annonce-sa-retraite-a-39-ans-7900706593"
+            ],
+            [
+              "Reuters · 11 décembre",
+              "https://www.reuters.com/sports/soccer/former-france-captain-lloris-announces-retirement-professional-soccer-2026-12-11/"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Hugo Lloris",
+            "role": "Ancien gardien et capitaine des Bleus",
+            "context": "145 sélections en équipe de France.",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/Hugo%20Lloris%20201807091.jpg?width=1280",
+            "portraitCredit": {
+              "author": "Kirill Venediktov / soccer.ru",
+              "caption": "Hugo Lloris, 9 juillet 2018 (archive).",
+              "license": "CC BY-SA 3.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Hugo_Lloris_201807091.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+            }
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lloris%202018.jpg?width=1280",
+          "imageCredit": {
+            "author": "Kirill Venediktov / soccer.ru",
+            "caption": "Hugo Lloris au Mondial 2018 (archive).",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lloris_2018.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-14",
       "label": "édition du lundi 14 décembre · actualités du matin",
       "stories": [
