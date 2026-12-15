@@ -1129,6 +1129,20 @@ body > nav.tabs.mobile-docked.lens-dragging button:active{transform:none}
 body > nav.tabs.mobile-docked.lens-dragging button.lens-preview{opacity:1}
 @media(prefers-reduced-motion:reduce){body > nav.tabs.mobile-docked,body > nav.tabs.mobile-docked .mobile-tab-lens,body > nav.tabs.mobile-docked .mobile-lens-glass,body > nav.tabs.mobile-docked .mobile-lens-glass::after{transition:none!important}body > nav.tabs.mobile-docked.lens-dragging .mobile-lens-glass{transform:none}}
 }
+</style><style id="mobile-immersive-deck">
+@media (max-width:760px) and (pointer:coarse) and (orientation:portrait){
+main:has(#accueil.active #reading:not([hidden])){padding-top:8px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#accueil:has(#reading:not([hidden])) .edition-head h1{font-size:clamp(20px,5.5vw,28px);line-height:1.15;margin:0}
+#accueil:has(#reading:not([hidden])) .carousel-outer{padding:4px 0 0}
+#accueil:has(#reading:not([hidden])) .carousel{--cw:min(89vw,460px);--cg:12px;padding:8px 0 12px;margin:0}
+#accueil:has(#reading:not([hidden])) .carousel .c-card{width:var(--cw);min-width:0;max-width:none;flex:0 0 var(--cw);height:clamp(220px,calc(100dvh - 286px - env(safe-area-inset-bottom,0px)),calc(var(--cw) * 1.36));border-radius:26px}
+#accueil:has(#reading:not([hidden])) .carousel-controls{margin-top:0}
+#accueil:has(#reading:not([hidden])) .reading-bottom{margin-top:5px;gap:1px}
+#accueil:has(#reading:not([hidden])) .reading-bottom .glass-btn{padding:7px 14px}
+#accueil:has(#reading:not([hidden])) .reading-bottom .quiet-btn{padding:4px 12px}
+#accueil:has(#reading:not([hidden])) .revealed-text strong{font-size:clamp(20px,5.8vw,31px);line-height:1.1}
+#accueil:has(#reading:not([hidden])) .revealed-text{gap:9px}
+}
 </style></head>
 <body>
 
@@ -1624,7 +1638,7 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.15.58';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.15.59';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
