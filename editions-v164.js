@@ -2,6 +2,170 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-16",
+      "label": "édition du mercredi 16 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Budget 2027 : Lecornu de nouveau face aux motions de censure",
+          "fact": "De nouvelles motions de censure doivent être examinées ce mercredi à l’Assemblée nationale, après les recours au 49.3 sur les textes budgétaires. Les précédentes motions ont été rejetées lundi.",
+          "why": "Le gouvernement espère achever le parcours des budgets avant la fin de la semaine. Les votes de ce mercredi ne sont pas encore connus.",
+          "sources": [
+            [
+              "AFP · 14 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/budgets-les-motions-de-censure-s-enchainent-sans-succes-lecornu-finalise-sa-copie-2754f05f69af642a06fc4ed5907179b6"
+            ],
+            [
+              "Le Parisien · 14 décembre",
+              "https://www.leparisien.fr/societe/debats-sur-le-budget-sommet-du-g20-panne-informatique-nationale-a-la-sncf-les-infos-a-retenir-ce-midi-14-12-2026-2WQJJS2PXND4LIQTH3R7HM7HTI.php"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Sébastien Lecornu",
+            "role": "Premier ministre",
+            "context": "Nouvelles motions examinées mercredi 16 décembre.",
+            "portrait": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9bastien%20Lecornu%2C%20June%202025.jpg?width=1280",
+            "portraitCredit": {
+              "author": "U.S. Secretary of Defense",
+              "caption": "Sébastien Lecornu en juin 2025 (archive).",
+              "license": "Domaine public (États-Unis)",
+              "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Lecornu%2C_June_2025.jpg",
+              "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military"
+            }
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20officiel%20de%20S%C3%A9bastien%20Lecornu%20-%20Ministre%20des%20Arm%C3%A9es.jpg?width=1280",
+          "imageCredit": {
+            "author": "Patrice Normand / Leextra via opale",
+            "caption": "Sébastien Lecornu, portrait officiel réalisé lorsqu’il était ministre des Armées (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Portrait_officiel_de_S%C3%A9bastien_Lecornu_-_Ministre_des_Arm%C3%A9es.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "G20 : une déclaration finale qui ne mentionne pas l’Ukraine",
+          "fact": "Le sommet de Miami s’est achevé mardi 15 décembre avec la publication d’un texte commun, baptisé déclaration de Doral. Selon Courrier international, celui-ci ne mentionne pas l’Ukraine.",
+          "why": "Cette absence souligne les limites du consensus diplomatique. Le sommet a aussi été marqué par des discussions sur l’intelligence artificielle et sa régulation.",
+          "sources": [
+            [
+              "Courrier international · 16 décembre",
+              "https://www.courrierinternational.com/reveil/2026-12-16"
+            ],
+            [
+              "Le Monde · 15 décembre",
+              "https://www.lemonde.fr/international/live/2026/12/15/en-direct-g20-de-miami-l-ia-et-sa-regulation-le-sujet-du-jour-en-presence-de-leaders-mondiaux-et-de-patrons-de-la-tech-americaine_6821562_3210.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Doral",
+            "context": "Nom de la déclaration finale du sommet."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Miami%20Late%20Afternoon%20Skyline%202026.jpg?width=1280",
+          "imageCredit": {
+            "author": "Euthman",
+            "caption": "Miami, 4 mars 2026 (archive).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Miami_Late_Afternoon_Skyline_2026.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "BCE : le successeur de Christine Lagarde approuvé par les eurodéputés",
+          "fact": "Mardi, le Parlement européen a approuvé la nomination de Pablo Hernández de Cos à la présidence de la Banque centrale européenne, par 477 voix pour, 89 contre et 37 abstentions.",
+          "why": "L’économiste espagnol doit succéder à Christine Lagarde en février. La BCE joue un rôle central dans la politique monétaire de la zone euro, notamment les taux d’intérêt.",
+          "sources": [
+            [
+              "AFP · 15 décembre",
+              "https://www.boursedirect.fr/fr/actualites/categorie/economie/les-eurodeputes-approuvent-la-nomination-de-hernandez-de-cos-a-la-bce-afp-a1411361be2ece8de698be69b9789f78d1a90507"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "477 voix",
+            "context": "Votes favorables à sa nomination au Parlement européen."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pablo%20Hernandez%20de%20Cos%20-%20official%20portrait%202025.jpg?width=1280",
+          "imageCredit": {
+            "author": "Chospo",
+            "caption": "Pablo Hernández de Cos, portrait de mai 2025 (archive).",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Pablo_Hernandez_de_Cos_-_official_portrait_2025.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Amazonie : les derniers adieux au chef Raoni",
+          "fact": "Le peuple kayapo rend hommage à Raoni Metuktire, figure internationale de la défense de l’Amazonie. Le chef indigène doit reposer dans la terre de ses ancêtres au Brésil.",
+          "why": "Raoni a porté la défense des peuples autochtones et de la forêt amazonienne sur la scène internationale. Sa disparition rappelle l’importance de la protection de leurs territoires.",
+          "sources": [
+            [
+              "AFP · 16 décembre",
+              "https://www.boursedirect.fr/fr/actualites/categorie/a-la-une/bresil-le-cacique-raoni-va-reposer-dans-la-terre-de-ses-ancetres-afp-0859781db9521d879205320e99d36a8b1d6e7f32"
+            ],
+            [
+              "AFP · 16 décembre",
+              "https://www.boursedirect.fr/fr/actualites/categorie/a-la-une/bresil-le-peuple-kaiapo-se-prepare-a-faire-ses-adieux-au-cacique-raoni-afp-74287ef77fc39f82145d875bdbd3a97eb6c4e797"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Kayapo",
+            "context": "Le peuple autochtone dont Raoni était l’un des chefs."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/19.11.2026%20-%20Visita%20ao%20Cacique%20Raoni%20Metuktire.jpg?width=1280",
+          "imageCredit": {
+            "author": "Ricardo Stuckert / PR – Lula Oficial",
+            "caption": "Visite du président Lula à Raoni le 19 novembre 2026 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:19.11.2026_-_Visita_ao_Cacique_Raoni_Metuktire.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Coupe du Roi : le Barça file en huitièmes",
+          "fact": "Le FC Barcelone a battu le Real Saragosse 3-0 mardi soir en seizièmes de finale de la Coupe du Roi. Gabriel Jesus a notamment inscrit un doublé.",
+          "why": "Le club catalan poursuit son parcours dans la coupe nationale espagnole, une compétition à élimination directe.",
+          "sources": [
+            [
+              "FC Barcelone · compte rendu",
+              "https://www.fcbarcelona.fr/fr/football/equipe-premiere/actualites/4624414/saragosse-fc-barcelone-de-la-tete-direction-les-8es-0-3"
+            ],
+            [
+              "Ouest-France · 15 décembre",
+              "https://www.ouest-france.fr/sport/football/espagne/fc-barcelone/coupe-du-roi-le-barca-file-en-8e-malaga-au-tapis-95378e8c-f8d6-11f1-bc35-f5b0b2963f67"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "0–3",
+            "context": "Seizièmes de finale · Coupe du Roi",
+            "teams": [
+              "Saragosse",
+              "Barcelone"
+            ],
+            "scores": [
+              0,
+              3
+            ]
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Camp%20Nou%20-%20FC%20Barcelona%20-%20Barcelona.jpg?width=1280",
+          "imageCredit": {
+            "author": "JaflaumS05",
+            "caption": "Camp Nou, stade du FC Barcelone en 2022 (illustration, le match a eu lieu à Saragosse).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Camp_Nou_-_FC_Barcelona_-_Barcelona.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-15",
       "label": "édition du mardi 15 décembre · actualités du matin",
       "stories": [
