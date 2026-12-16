@@ -865,13 +865,13 @@ body{overflow-x:clip} .carousel-outer{width:100vw;width:100dvw;position:relative
 </style><style>/* V18.3 */.article-key.v16-person .v163-key-content{padding-right:49%!important;min-width:0}.article-key.v16-person .v163-key-content .person-role{overflow-wrap:anywhere;white-space:normal;max-width:100%;font-size:clamp(12px,3vw,16px)}.article-key.v16-person .v163-key-content .name-key{font-size:clamp(28px,6.6vw,54px);max-width:100%;overflow-wrap:normal}@media(max-width:600px){.article-key.v16-person .v163-key-content{padding-right:50%!important}.article-key.v16-person .v163-key-content .name-key{font-size:clamp(26px,6.6vw,38px)}.article-key.v16-person .person-photo-layer{width:48%}}</style><style>
 .pack-shell .tear-hit:after{content:'';position:absolute;top:48px;left:8px;right:8px;border-top:2px dashed #fff!important;filter:drop-shadow(0 1px 2px #06235b);opacity:1!important;pointer-events:none}
 .pack-shell.tearing .tear-hit:after,.opening .tear-hit:after{opacity:0!important}
-.tear-guide{position:absolute;top:25px;left:12%;z-index:21;pointer-events:none;color:white;filter:drop-shadow(0 2px 3px #06235b);animation:tearGuide 2.8s ease-in-out infinite}
-@keyframes tearGuide{0%,15%{transform:translateX(0);opacity:0}25%{opacity:1}75%{transform:translateX(160px);opacity:1}90%,100%{transform:translateX(160px);opacity:0}}
+.pack-shell > .tear-guide{position:absolute;top:10px;left:0;width:100%;height:44px;z-index:100;pointer-events:none;color:white;transform:none!important;transform-style:flat;filter:drop-shadow(0 1px 3px #06235b) drop-shadow(0 1px 2px #06235b)}.pack-shell > .tear-guide:before{content:"";position:absolute;left:10%;right:10%;top:9px;border-top:2px dashed #fff;opacity:.85}.pack-shell > .tear-guide svg{position:absolute;left:0;top:0;width:35px;height:35px;animation:tearGuide 2.8s ease-in-out infinite}
+@keyframes tearGuide{0%,15%{left:10%;opacity:.25}25%{opacity:1}75%{left:calc(90% - 35px);opacity:1}90%,100%{left:calc(90% - 35px);opacity:.25}}
 .tearing .tear-guide,.opening .tear-guide{display:none}
 .article-view .article-nav{background:linear-gradient(180deg,color-mix(in srgb,var(--reader-accent,#4197fb) 27%,var(--bg)),var(--header-bg));}
 .article-view .reader-end{background:linear-gradient(0deg,color-mix(in srgb,var(--reader-accent,#4197fb) 22%,transparent),transparent);border-radius:20px;padding:18px}
 #firstVisit{border:1px solid var(--border2);border-radius:28px;background:var(--bg);color:var(--fg);width:min(90vw,440px);padding:26px;box-shadow:0 20px 70px #00132b55}#firstVisit::backdrop{background:#00132b77;backdrop-filter:blur(8px)}#firstVisit h2{font-size:28px;line-height:1.15;margin:12px 0}#firstVisit p{margin:12px 0}#firstVisit button{display:block;width:100%;margin-top:10px}#firstVisit .welcome-step{color:#4197fb;font-weight:700;font-size:12px}
-@media(prefers-reduced-motion:reduce){.tear-guide{animation:none}}
+@media(prefers-reduced-motion:reduce){.tear-guide,.pack-shell > .tear-guide svg{animation:none;left:10%}}
 </style><style id="tivi5-v189-styles">
 /* Category-colored photographic scrims without washing out headlines */
 .c-card.revealed-card .revealed-shade{background:linear-gradient(180deg,rgba(6,21,44,.53) 0%,transparent 26%,color-mix(in srgb,var(--accent,#4197fb) 20%,transparent) 48%,color-mix(in srgb,var(--accent,#4197fb) 52%,#06152c) 100%)!important}
@@ -1669,12 +1669,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=21.3',''],['./welcome-v189.js?v=20.0',''],['./reader-auth.js?v=51','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=21.3',''],['./welcome-v189.js?v=20.1',''],['./reader-auth.js?v=51','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.16.65';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.16.66';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
