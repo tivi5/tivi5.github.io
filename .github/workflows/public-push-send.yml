@@ -1,5 +1,10 @@
 name: Notifications collectives
 on:
+  push:
+    branches: [main]
+    paths:
+      - editions-v164.js
+      - .github/workflows/public-push-send.yml
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -39,7 +44,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   send:
-    if: github.event_name == 'schedule' || inputs.confirm == true
+    if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.confirm == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -70,6 +75,19 @@ jobs:
           import os, time, urllib.error
           from importlib.machinery import SourceFileLoader
           m=SourceFileLoader('sender','public-push-send.py').load_module()
+          if os.environ['EVENT']=='push':
+              from datetime import datetime
+              now=datetime.now(m.daily.PARIS)
+              if not 6<=now.hour<12:raise SystemExit(0)
+              day=now.date().isoformat()
+              for attempt in range(12):
+                  if m.daily.verify(day):
+                      m.daily.prepare(m)
+                      m.main()
+                      raise SystemExit(0)
+                  if attempt<11:time.sleep(15)
+              print('Daily push withheld: public edition not yet verified; scheduled fallback remains active')
+              raise SystemExit(0)
           if os.environ['EVENT']=='schedule':
               m.daily.prepare(m)
               m.main()
