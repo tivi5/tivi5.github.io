@@ -1,0 +1,18 @@
+// Merge INSIDE /databases/{database}/documents. Do not replace existing rules.
+match /breakingNews/{id} {
+  allow get: if id == 'current';
+  allow list, delete: if false;
+  allow create, update: if id == 'current' && request.auth != null
+    && request.auth.token.studioAdmin == true && request.auth.token.email_verified == true
+    && request.resource.data.keys().hasOnly(['id','active','title','summary','body','source','sourceUrl','publishedAt','updatedAt'])
+    && request.resource.data.keys().hasAll(['id','active','title','summary','body','source','sourceUrl','publishedAt','updatedAt'])
+    && request.resource.data.id is string && request.resource.data.id.matches('^[a-f0-9-]{36}$')
+    && request.resource.data.active is bool
+    && request.resource.data.title is string && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 70
+    && request.resource.data.summary is string && request.resource.data.summary.size() > 0 && request.resource.data.summary.size() <= 240
+    && request.resource.data.body is string && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 12000
+    && request.resource.data.source is string && request.resource.data.source.size() > 0 && request.resource.data.source.size() <= 120
+    && request.resource.data.sourceUrl is string && request.resource.data.sourceUrl.size() <= 1500 && request.resource.data.sourceUrl.matches('^https://.+')
+    && request.resource.data.publishedAt is int
+    && request.resource.data.updatedAt == request.time;
+}

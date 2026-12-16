@@ -33,7 +33,7 @@ def eligible(category,public):
                 seen.add(digest)
                 yield uid,device['name'].rsplit('/',1)[1],digest,sub
             except (ValueError,TypeError,KeyError):continue
-def deliver(sub,title,body,private):
+def deliver(sub,title,body,private,url='/'):
     from pywebpush import webpush,WebPushException
     from py_vapid import Vapid
     import requests
@@ -44,7 +44,7 @@ def deliver(sub,title,body,private):
     endpoint=urllib.parse.urlsplit(sub['endpoint'])
     try:
         with SafeSession() as session:
-            res=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':title,'body':body,'url':'/'}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'mailto:contact@tivi5.github.io','aud':endpoint.scheme+'://'+endpoint.netloc,'exp':int(datetime.now(timezone.utc).timestamp())+3600},ttl=120,timeout=20,requests_session=session)
+            res=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':title,'body':body,'url':url}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'mailto:contact@tivi5.github.io','aud':endpoint.scheme+'://'+endpoint.netloc,'exp':int(datetime.now(timezone.utc).timestamp())+3600},ttl=120,timeout=20,requests_session=session)
         return 'accepted' if 200<=res.status_code<300 else 'HTTP_'+str(res.status_code)
     except WebPushException as e:return 'HTTP_'+str(e.response.status_code) if e.response is not None else 'uncertain'
     except Exception:return 'uncertain'
@@ -68,6 +68,15 @@ def main():
             today=datetime.now(daily.PARIS).date().isoformat()
             if target!=today or datetime.now(daily.PARIS).hour<6 or (cid.startswith('booster-') and datetime.now(daily.PARIS).hour>=12) or not daily.verify(today):
                 print('Morning campaign withheld: public edition unavailable');continue
+        url='/'
+        if cid.startswith('alert-'):
+            try: alert=fields(request('breakingNews/current'))
+            except urllib.error.HTTPError as e:
+                if e.code==404: patch(path,doc,status='expired_or_invalid');continue
+                raise
+            if category!='special' or string(alert,'id')!=cid[6:] or alert.get('active',{}).get('booleanValue') is not True:
+                patch(path,doc,status='expired_or_invalid');continue
+            url='/?alert='+urllib.parse.quote(cid[6:],safe='')
         # Claim before delivering. A crash leaves a visible sending state; never blindly retry.
         try:claimed=patch(path,doc,status='sending')
         except urllib.error.HTTPError as e:
@@ -90,7 +99,7 @@ def main():
             except urllib.error.HTTPError as e:
                 if e.code in (409,412):skipped+=1;continue
                 raise
-            result=deliver(sub,title,body,string(key,'private'))
+            result=deliver(sub,title,body,string(key,'private'),url)
             patch(delivery,record,status=result)
             if result=='accepted':accepted+=1
             else:failed+=1
