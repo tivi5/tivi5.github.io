@@ -1669,12 +1669,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=22',''],['./welcome-v189.js?v=22',''],['./reader-auth.js?v=52','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=22',''],['./welcome-v189.js?v=22',''],['./reader-auth.js?v=53','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.16.74';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.16.75';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1818,5 +1818,41 @@ for(const panel of document.querySelectorAll('#profil details.profile-setting'))
  panel.addEventListener('toggle',()=>{if(!motion){wantsOpen=panel.open;clear()}});
  reduced.addEventListener?.('change',()=>{if(reduced.matches&&motion){++token;motion.cancel();motion=null;panel.open=wantsOpen;clear()}});
 }
+})();
+</script><style id="profile-v75">
+#profil.profile-arriving > #profileTitle,#profil.profile-arriving > .profile-intro{animation:profileArrival75 .38s cubic-bezier(.22,.8,.22,1) both}
+#profil.profile-arriving .profile-series{animation:profileArrival75 .48s .045s cubic-bezier(.22,.8,.22,1) both!important}
+#profil.profile-arriving .profile-stat-section{animation:profileArrival75 .48s .12s cubic-bezier(.22,.8,.22,1) both}
+#profil.profile-arriving .profile-settings-title,#profil.profile-arriving .profile-setting,#profil.profile-arriving #profileGuideSlot{animation:profileArrival75 .48s .19s cubic-bezier(.22,.8,.22,1) both}
+#profil.profile-arriving .studio-entry{animation:profileArrival75 .38s .02s cubic-bezier(.22,.8,.22,1) both}
+#profil .series-number.rolling-digits{justify-content:flex-start;line-height:1!important;letter-spacing:0!important}
+#profil .series-number .clock-wheel{height:1.04em;line-height:1.04em}
+#profil .series-number .clock-wheel-track,#profil .series-number .clock-wheel-track span{height:auto;line-height:1.04em}
+#profil .series-number .clock-wheel-track span{height:1.04em}
+#profil .studio-entry{margin:0 0 14px}
+@keyframes profileArrival75{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#profil.profile-arriving > *,#profil.profile-arriving .profile-series,#profil.profile-arriving .profile-stat-section,#profil.profile-arriving .profile-settings-title,#profil.profile-arriving .profile-setting,#profil.profile-arriving #profileGuideSlot,#profil.profile-arriving .studio-entry{animation:none!important}}
+</style><script id="profile-motion-v75">
+(()=>{
+ const profile=document.getElementById('profil'),number=document.getElementById('seriesNumber'),dashboard=document.getElementById('profileDashboard');
+ if(!profile||!number||!dashboard)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let active=false,ready=false,value='0',played=false,timer=0,raf=0;
+ function visible(){return (profile.classList.contains('active')||document.documentElement.dataset.routeBoot==='profil')&&!dashboard.hidden}
+ function plain(v){number.classList.remove('rolling-digits');delete number.dataset.digits;number.textContent=v;number.setAttribute('aria-label',v)}
+ function play(intro){if(!visible()||!ready||reduced.matches||typeof renderRollingDigits!=='function'){plain(value);return}renderRollingDigits(number,value,intro);played=true}
+ window.TIVI5_PROFILE_NUMBER=(v,isReady)=>{const changed=v!==value,wasReady=ready;value=v;ready=isReady;if(!ready||!visible()){if(changed||wasReady!==ready||number.dataset.digits!==undefined)plain(v);played=false;return}if(!played){play(true)}else if(changed)play(false)};
+ function enter(){
+  const now=profile.classList.contains('active')||document.documentElement.dataset.routeBoot==='profil';
+  if(!now){active=false;played=false;cancelAnimationFrame(raf);clearTimeout(timer);profile.classList.remove('profile-arriving');return}
+  if(active)return;active=true;played=false;
+  profile.classList.remove('profile-arriving');void profile.offsetWidth;
+  if(!reduced.matches){profile.classList.add('profile-arriving');clearTimeout(timer);timer=setTimeout(()=>profile.classList.remove('profile-arriving'),850)}
+  raf=requestAnimationFrame(()=>{if(visible()&&ready&&!played)play(true)});
+ }
+ window.addEventListener('tivi5-route-changed',enter);
+ new MutationObserver(()=>{if(visible()&&ready&&!played)play(true)}).observe(dashboard,{attributes:true,attributeFilter:['hidden']});
+ reduced.addEventListener?.('change',()=>{if(reduced.matches){profile.classList.remove('profile-arriving');plain(value)}});
+ enter();
 })();
 </script></body></html>
