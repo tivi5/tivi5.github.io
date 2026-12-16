@@ -20,6 +20,8 @@ on:
       - weather.js
       - welcome-v189.js
       - breaking-news.js
+      - campaign.js
+      - campaign.css
       - studio/index.html
       - backend/public-push-send.py
       - tests/series-checks.cjs
@@ -43,6 +45,7 @@ jobs:
           node --check series-finale.js
           node --check weather.js
           node --check welcome-v189.js
+          node --check campaign.js
           node --input-type=module --check < breaking-news.js
           python -m py_compile backend/public-push-send.py
           node --check editions-v164.js
