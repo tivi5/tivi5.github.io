@@ -1674,7 +1674,7 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.16.69';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.16.70';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1716,4 +1716,4 @@ new MutationObserver(queue).observe(nav,{subtree:true,attributes:true,attributeF
 @media(prefers-reduced-motion:reduce){#packStage > .tear-guide svg{animation:none}}
 </style><script>
 (()=>{const stage=document.getElementById('packStage'),shell=document.getElementById('packShell'),guide=stage?.querySelector(':scope > .tear-guide');if(!guide||!shell)return;function align(){guide.style.left=(shell.offsetLeft+8)+'px';guide.style.top=(shell.offsetTop+20)+'px';guide.style.width=Math.max(0,shell.offsetWidth-16)+'px'}align();if('ResizeObserver'in window){const ro=new ResizeObserver(align);ro.observe(shell);ro.observe(stage)}window.addEventListener('resize',align);window.addEventListener('pageshow',align);})();
-</script><script type="module" src="/breaking-news.js?v=2"></script></body></html>
+</script><script type="module" src="/breaking-news.js?v=3"></script></body></html>
