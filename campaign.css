@@ -58,3 +58,18 @@
 #campaignPage .campaign-sources .campaign-credit a{display:inline;margin:0}
 @media(max-width:600px){#campaignPage .campaign-card.featured .campaign-cover{aspect-ratio:4/3}#campaignPage .campaign-card:not(.featured) .campaign-cover{aspect-ratio:16/10}#campaignPage .campaign-reader-heading{padding:18px}#campaignPage .campaign-reader-cover{height:clamp(285px,42dvh,390px)}#campaignPage .campaign-reader-inner{padding-inline:3px}}
 @media(prefers-reduced-motion:reduce){#campaignPage .campaign-percent i{transition:none}}
+
+/* Campaign V81: isolate the section heading from the site's sticky masthead. */
+#presidential #campaignPage .campaign-header{position:relative;top:auto;z-index:auto;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;box-shadow:none;padding:0;transition:none}
+#campaignPage .campaign-editorial-key{background:linear-gradient(145deg,#1235ba12,#66219b12 48%,#ff005c12),var(--surface);border-color:color-mix(in srgb,#66219b 27%,var(--border))}
+#campaignPage .campaign-editorial-key:before{border-color:#ad218e;box-shadow:0 0 0 22px var(--surface),0 0 0 23px #66219b}
+#campaignPage .campaign-editorial-key .campaign-key-content strong{color:#66219b;background:var(--e-gradient);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#campaignPage .campaign-editorial-key .campaign-key-content strong .tivi5-motion-line{background:var(--e-gradient);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#campaignPage .campaign-editorial-key .campaign-key-content strong .tivi5-motion-strip{color:inherit}
+#campaignPage .campaign-percent i,#campaignPage .campaign-reader-tag{background:var(--e-gradient)}
+#campaignPage .campaign-feature-tag{background:linear-gradient(110deg,#1235bae6,#66219be6 49%,#ff005ce6)}
+#campaignPage .campaign-meta i{background:var(--e-gradient)}
+#campaignPage .campaign-reader-inner h3:before{content:'';display:inline-block;width:4px;height:13px;border-radius:4px;background:var(--e-gradient);margin-right:8px;vertical-align:-1px}
+#campaignPage .campaign-sources h3:before{display:none}
+#campaignPage .campaign-back{border-color:color-mix(in srgb,#66219b 35%,var(--border))}
+@media(forced-colors:active){#campaignPage .campaign-editorial-key .campaign-key-content strong,#campaignPage .campaign-editorial-key .campaign-key-content strong .tivi5-motion-line{background:none;-webkit-text-fill-color:currentColor}}
