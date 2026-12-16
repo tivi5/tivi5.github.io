@@ -1,69 +1,40 @@
 (()=>{'use strict';
-const d=document.getElementById('firstVisit');if(!d)return;
-const by=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),d=$('firstVisit');if(!d)return;
+const key='tivi5-welcome-v4',old='tivi5-welcome-v3';let state={};try{state=JSON.parse(localStorage.getItem(key)||'{}')||{};if(localStorage.getItem(old)&&!localStorage.getItem(key))state.intro=true}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+const coarse=matchMedia('(pointer:coarse)').matches;
+const css=document.createElement('style');css.textContent='#firstVisit{background:var(--bg)!important;color:var(--fg)!important;border:1px solid var(--border)!important;border-radius:32px!important}#firstVisit .welcome-stage{background:radial-gradient(ellipse at 50% 25%,#4197fb22,transparent 58%)!important}#firstVisit #welcomeTitle,#firstVisit #welcomeText,#firstVisit #welcomeStep,#firstVisit #welcomeSkip{color:var(--fg)!important}#firstVisit .welcome-stage:after{display:none!important}#firstVisit #welcomeArt{display:grid!important;place-items:center}#firstVisit #welcomeArt svg{width:100%;height:100%;max-width:260px;overflow:visible}#firstVisit #welcomeNext{background:var(--fg)!important;color:var(--bg)!important;border-radius:999px!important}.tivi-coach{position:fixed;z-index:2147483000;width:min(310px,calc(100vw - 24px));padding:15px 16px 13px;border:1px solid var(--border2);border-radius:23px;background:var(--bg);color:var(--fg);box-shadow:0 12px 40px #0004;box-sizing:border-box;font:inherit;pointer-events:auto}.tivi-coach[hidden]{display:none!important}.tivi-coach small{display:block;color:#ff005c;font-size:10px;font-weight:800;letter-spacing:.11em;margin-bottom:5px}.tivi-coach strong{display:block;font-size:17px;line-height:1.2}.tivi-coach p{margin:6px 0 10px;font-size:13px;line-height:1.45}.tivi-coach button{background:var(--surface2);color:var(--fg);border:0;border-radius:999px;padding:8px 13px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.tivi-coach-target{outline:2px solid #ff005c!important;outline-offset:4px!important}.tivi-coach:before{content:"";position:absolute;width:10px;height:10px;background:var(--bg);border-left:1px solid var(--border2);border-top:1px solid var(--border2);transform:rotate(45deg);left:var(--coach-arrow,50%);top:-6px}.tivi-coach.above:before{top:auto;bottom:-6px;transform:rotate(225deg)}@media(prefers-reduced-motion:no-preference){.tivi-coach:not([hidden]){animation:tiviCoachIn .28s ease both}@keyframes tiviCoachIn{from{opacity:0}to{opacity:1}}#welcomeArt .welcome-float{animation:tiviWelcomeFloat 3s ease-in-out infinite}@keyframes tiviWelcomeFloat{50%{transform:translateY(-7px)}}}';
+document.head.append(css);
+const svg=(body)=>'<svg viewBox="0 0 240 200" aria-hidden="true">'+body+'</svg>';
 const steps=[
- {eyebrow:'01 / 05 · BONJOUR',title:'L’actualité, autrement.',text:'Chaque matin à 6 h, cinq informations vous attendent. Votre booster n’attend que vous.',art:'<span class="welcome-five">5</span>',action:'Je découvre →'},
- {eyebrow:'02 / 05 · LE GESTE',title:'À vous de déchirer !',text:'Faites glisser votre doigt sur la couture du booster, puis découvrez vos cinq cartes.',art:'<div class="welcome-pack"><span>tivi5<span style="color:#ff005c">.</span></span><b>5</b><i>⇢</i></div>',action:'Compris !'},
- {eyebrow:'03 / 05 · VOTRE COMPTE',title:'Votre série, partout.',text:'Créez un compte ou connectez-vous ici, sans quitter le tutoriel. C’est gratuit et facultatif.',art:'<span class="welcome-symbol">🔥</span>',action:'Continuer',secondary:'Pas maintenant'},
- {eyebrow:'04 / 05 · NOTIFICATIONS',title:'L’info vient à vous.',text:'Activez les alertes sur cet appareil, ou choisissez de le faire plus tard. Sur iPhone, ouvrez le site depuis l’écran d’accueil.',art:'<span class="welcome-symbol">🔔</span>',action:'Continuer',secondary:'Plus tard'},
- {eyebrow:'05 / 05 · MÉTÉO',title:'Le ciel de votre ville.',text:'Autorisez votre position ou recherchez directement votre commune. Aucun choix n’est obligatoire.',art:'<span class="welcome-symbol">☀️</span>',action:'Terminer',secondary:'Sans météo'}
+['L’essentiel, chaque jour.','Chaque matin à 6 h, cinq cartes pour comprendre l’actualité. Votre édition vous attend.',svg('<g class="welcome-float"><rect x="57" y="23" width="116" height="154" rx="17" fill="#4197fb" transform="rotate(-13 115 100)"/><rect x="68" y="23" width="116" height="154" rx="17" fill="#ff005c" transform="rotate(12 126 100)"/><rect x="62" y="23" width="116" height="154" rx="17" fill="#092750" stroke="#fff" stroke-opacity=".5"/><text x="120" y="132" text-anchor="middle" fill="white" font-size="90" font-weight="900">5.</text></g>')],
+['Glissez. Découvrez.','Ouvrez votre booster, parcourez les cartes et touchez une actualité pour lire son article.',svg('<g class="welcome-float"><rect x="60" y="17" width="120" height="166" rx="18" fill="#092750"/><rect x="70" y="28" width="100" height="72" rx="10" fill="#4197fb"/><circle cx="142" cy="48" r="13" fill="#ffc700"/><path d="M70 97l34-42 44 42" fill="#274f81"/><path d="M79 119h80m-80 13h58" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M151 157H88m12-11-12 11 12 11" stroke="#ff9abb" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>')],
+['Votre nouveau rituel.','Revenez chaque matin. Au fil des éditions, construisez votre série de lecture.',svg('<g class="welcome-float"><circle cx="120" cy="93" r="72" fill="#4197fb22" stroke="#4197fb" stroke-width="2"/><circle cx="120" cy="93" r="57" fill="#092750"/><path d="M120 45v48h37" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="93" r="5" fill="#ff005c"/><text x="120" y="190" font-size="23" text-anchor="middle" fill="currentColor" font-weight="800">06:00</text></g>')]
 ];
-let i=0,finished=false;
-const original=new Map(),moving=['localLogin','authStatus','verifyPanel','enablePush','pushStatus','weatherLocate','weatherSearch','weatherResults','weatherStatus'];
-function park(){for(const id of moving){const node=by(id);if(node&&!original.has(id)){const anchor=document.createComment('welcome restore '+id);node.before(anchor);original.set(id,anchor);}}}
-function restore(){for(const [id,anchor] of original){const node=by(id);if(node&&anchor.parentNode)anchor.after(node);anchor.remove()}original.clear()}
-function move(id){const node=by(id);if(node){const slot=by('welcomeInline');if(slot)slot.append(node)}}
-function stop(){if(finished)return;finished=true;restore();try{localStorage.setItem('tivi5-welcome-v3','1')}catch(e){}if(d.open)d.close()}
-function next(){if(i>=4){stop();return}i++;draw()}
-function draw(){
- const s=steps[i];by('welcomeStep').textContent=s.eyebrow;by('welcomeTitle').textContent=s.title;by('welcomeText').textContent=s.text;by('welcomeArt').innerHTML=s.art;
- by('welcomeDots').replaceChildren(...steps.map((_,j)=>{const dot=document.createElement('span');dot.className=j===i?'on':'';return dot}));
- restore();park();const slot=by('welcomeInline');slot.replaceChildren();if(i===2){move('localLogin');move('verifyPanel');move('authStatus');}
- if(i===3){move('enablePush');move('pushStatus');}
- if(i===4){move('weatherLocate');move('weatherSearch');move('weatherResults');move('weatherStatus');}
- const signedIn=by('localLogin')?.hidden===true;
- by('welcomeNext').textContent=i===2&&signedIn?'Mon compte est prêt →':s.action;
- by('welcomeSkip').textContent=s.secondary||'Passer';by('welcomeNext').hidden=i===2&&!signedIn;
- const stage=d.querySelector('.welcome-stage');stage.classList.remove('welcome-enter');void stage.offsetWidth;stage.classList.add('welcome-enter');d.scrollTop=0;
-}
-by('welcomeNext').addEventListener('click',()=>next());
-by('welcomeSkip').addEventListener('click',()=>{if(i<2)stop();else next()});
-window.addEventListener('tivi5-account-changed',e=>{if(!d.open||i!==2)return;if(e.detail?.signedIn){by('welcomeNext').hidden=false;by('welcomeNext').textContent='Mon compte est prêt →';by('welcomeText').textContent='Compte connecté ! Vous pouvez continuer le tutoriel.';setTimeout(()=>{if(d.open&&i===2)next()},1000)}});
-window.addEventListener('tivi5-push-ready',()=>{if(d.open&&i===3){by('welcomeText').textContent='Notifications activées sur cet appareil !';setTimeout(()=>{if(d.open&&i===3)next()},1100)}});
-window.addEventListener('tivi5-weather-chosen',e=>{if(d.open&&i===4){by('welcomeText').textContent='Météo configurée pour '+(e.detail?.city||'votre ville')+'.';setTimeout(()=>{if(d.open&&i===4)stop()},1300)}});
-
-/* Swipe horizontally on the presentation itself, never hijack controls or form fields. */
-let swipeStart=null;
-const stage=d.querySelector('.welcome-stage');
-stage.addEventListener('touchstart',e=>{
- if(e.touches.length!==1||e.target.closest('button,input,textarea,select,form,a,.welcome-inline'))return;
- const t=e.touches[0];swipeStart={x:t.clientX,y:t.clientY,at:Date.now()};
-},{passive:true});
-stage.addEventListener('touchend',e=>{
- if(!swipeStart||!e.changedTouches.length)return;
- const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;
- if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
- const target=i+(dx<0?1:-1);
- if(target<0||target>=steps.length)return;
- i=target;draw();
-},{passive:true});
-stage.addEventListener('touchcancel',()=>{swipeStart=null},{passive:true});
-stage.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch'||e.target.closest('button,input,textarea,select,form,a,.welcome-inline'))return;
- swipeStart={x:e.clientX,y:e.clientY,at:Date.now(),pointer:e.pointerId};
-});
-stage.addEventListener('pointerup',e=>{
- if(!swipeStart||swipeStart.pointer!==e.pointerId)return;
- const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;
- if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.25)return;
- const target=i+(dx<0?1:-1);
- if(target<0||target>=steps.length)return;
- i=target;draw();
-});
-stage.addEventListener('pointercancel',()=>{swipeStart=null});
-
-d.addEventListener('cancel',e=>{e.preventDefault();stop()});
-d.addEventListener('close',()=>{if(!finished)stop()});
-let seen=false;try{seen=!!localStorage.getItem('tivi5-welcome-v3')}catch(e){}
-if(!seen){let attempts=0;const timer=setInterval(()=>{if(++attempts>120){clearInterval(timer);return;}if(!document.getElementById('intro')?.hidden||document.querySelector('dialog[open]'))return;clearInterval(timer);park();draw();d.showModal()},400)}
+let step=0;
+function draw(){const s=steps[step];$('welcomeStep').textContent='DÉCOUVRIR · '+(step+1)+' / 3';$('welcomeTitle').textContent=s[0];$('welcomeText').textContent=s[1];$('welcomeArt').innerHTML=s[2];$('welcomeInline').replaceChildren();$('welcomeNext').hidden=false;$('welcomeNext').textContent=step===2?'C’est parti !':'Continuer';$('welcomeSkip').textContent='Passer';$('welcomeDots').replaceChildren(...steps.map((_,j)=>{const e=document.createElement('span');e.className=j===step?'on':'';return e}));const el=d.querySelector('.welcome-stage');el.classList.remove('welcome-enter');void el.offsetWidth;el.classList.add('welcome-enter')}
+function finish(){state.intro=true;save();if(d.open)d.close();schedule()}
+$('welcomeNext').onclick=()=>{if(step===2)finish();else{step++;draw()}};$('welcomeSkip').onclick=finish;d.addEventListener('cancel',e=>{e.preventDefault();finish()});d.addEventListener('close',()=>{state.intro=true;save();schedule()});
+let start=null;d.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('button'))start=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});d.addEventListener('touchend',e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];start=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3){step=Math.max(0,Math.min(2,step+(dx<0?1:-1)));draw()}},{passive:true});d.addEventListener('touchcancel',()=>start=null);
+const box=document.createElement('aside');box.className='tivi-coach';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Aide à la découverte');box.innerHTML='<small>PREMIÈRE FOIS</small><strong></strong><p></p><button type="button">Compris</button>';document.body.append(box);let current=null,target=null,timer=0,mutedUntil=0;
+function visible(e){if(!e||!e.getClientRects().length||e.closest('[hidden]'))return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>12&&r.top<innerHeight-12&&getComputedStyle(e).visibility!=='hidden'}
+function hide(){if(target)target.classList.remove('tivi-coach-target');box.hidden=true;current=null;target=null}
+function done(id){state[id]=true;save();if(current===id)hide();mutedUntil=Date.now()+1400;schedule()}
+box.querySelector('button').onclick=()=>{if(current)done(current)};
+function place(){if(!target||!visible(target)){hide();return}const r=target.getBoundingClientRect(),b=box.getBoundingClientRect(),left=Math.max(12,Math.min(innerWidth-b.width-12,r.left+(r.width-b.width)/2)),above=r.bottom+12+b.height>innerHeight-14&&r.top>b.height+12;box.classList.toggle('above',above);box.style.left=left+'px';box.style.top=Math.max(12,Math.min(innerHeight-b.height-12,above?r.top-b.height-12:r.bottom+12))+'px';box.style.setProperty('--coach-arrow',Math.max(14,Math.min(b.width-18,r.left+r.width/2-left))+'px')}
+function show(id,e,title,copy,modal){if(state[id]||!visible(e))return false;if(current===id&&target===e){place();return true}hide();current=id;target=e;(modal||document.body).append(box);box.querySelector('strong').textContent=title;box.querySelector('p').textContent=copy;box.hidden=false;target.classList.add('tivi-coach-target');place();return true}
+const active=id=>$(id)?.classList.contains('active');
+function check(){timer=0;if(document.hidden||Date.now()<mutedUntil){schedule(1600);return}if(!state.intro){hide();if($('intro')?.hidden&&!document.querySelector('dialog[open]')){step=0;draw();d.showModal()}return}if(d.open||!$('intro')?.hidden){hide();return}const modal=document.querySelector('dialog[open]');if(modal){if(modal.id==='articleView'){state.open=true;save();if(show('return',$('articleClose'),'Revenir aux cartes',coarse?'Glissez vers le bas ou utilisez ce bouton pour revenir.':'Cliquez ici pour revenir à votre édition.',modal))return}if(modal.id==='weatherPanel'){const settings=modal.querySelector('.wx-settings');if(!state.weather&&settings)settings.open=true;if(show('weather',$('weatherLocate'),'Votre météo locale','Utilisez votre position ou recherchez une ville. La localisation est facultative.',modal))return}if(modal.id==='pollResults'&&show('poll',$('pollSwipe'),'Explorer les sondages',coarse?'Glissez pour parcourir les résultats.':'Utilisez les flèches pour parcourir les résultats.',modal))return;hide();return}
+if(active('accueil')){if(!state.pack&&visible($('tearStrip'))&&!$('packStage').classList.contains('opening')&&show('pack',$('tearStrip'),'Votre booster vous attend',coarse?'Faites glisser votre doigt sur la couture pour ouvrir votre édition.':'Faites glisser la couture avec la souris pour ouvrir votre édition.'))return;if(visible($('reading'))){state.pack=true;save();const card=document.querySelector('#carousel .in-view');if(show('open',card,'Derrière chaque carte, un article',coarse?'Touchez cette carte pour découvrir l’information en détail.':'Cliquez sur cette carte pour lire l’article.'))return;if(show('swipe',coarse?card:$('cNext'),'Une autre actualité',coarse?'Glissez vers la gauche pour découvrir la carte suivante.':'Utilisez les flèches pour passer à la carte suivante.'))return}if(visible($('finish'))&&show('complete',$('review'),'Et de une !','Votre première édition est terminée. Revenez demain pour poursuivre votre série. Retrouvez les notifications dans votre espace personnel.'))return}
+if(active('articles')&&show('archive',$('archiveList'),'Les éditions précédentes','Retrouvez les cartes des jours précédents, à votre rythme.'))return;
+if(active('presidential')){if(show('candidates',document.querySelector('#presidential .cand-card'),'Les candidats','Touchez ou cliquez sur une personnalité pour découvrir son parcours.'))return;if(show('election',$('presidentialTitle'),'Présidentielle 2027','Retrouvez les candidats, les sondages et les repères de la campagne.'))return}
+if(active('profil')&&show('profile',$('profileTitle'),'Votre espace personnel','Retrouvez votre série, connectez-vous pour la synchroniser et choisissez vos notifications. Tout reste facultatif.'))return;
+hide()}
+function schedule(delay=350){if(timer)return;timer=setTimeout(check,delay)}
+const observer=new MutationObserver(records=>{if(records.some(r=>!box.contains(r.target)&&r.target!==box&&!(r.type==='attributes'&&r.attributeName==='class'&&r.target===target)))schedule()});observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','aria-current','class']});
+let cardStart=null;document.addEventListener('touchstart',e=>{if(e.target.closest('#carousel'))cardStart=e.touches[0].clientX},{passive:true});document.addEventListener('touchend',e=>{if(cardStart!==null&&Math.abs(e.changedTouches[0].clientX-cardStart)>45)done('swipe');cardStart=null},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('#cNext,#cPrev,#cBars'))done('swipe');if(e.target.closest('#articleClose'))done('return');if(e.target.closest('#weatherLocate,#weatherSearch button'))done('weather');if(e.target.closest('#pollNext,#pollPrev'))done('poll');schedule()},true);
+$('seriesFinale')?.addEventListener('close',()=>{if(!state.complete){state.complete=true;save();if(!state.notify){state.notify=true;save();const p=$('enablePush');if(p&&!p.disabled&&!p.hidden){const panel=document.createElement('div');panel.className='profile-panel';panel.innerHTML='<h2>Votre rendez-vous de 6 h.</h2><p>Recevez votre édition chaque matin si vous le souhaitez.</p><button class="glass-btn" type="button">Découvrir les notifications</button>';panel.querySelector('button').onclick=()=>{document.querySelector('nav.tabs button[data-tab="profil"]')?.click();p.scrollIntoView({block:'center',behavior:'smooth'});panel.remove()};$('finish')?.append(panel)}}}schedule()});
+const replay=document.createElement('button');replay.className='quiet-btn';replay.type='button';replay.textContent='Revoir le guide de découverte';replay.onclick=()=>{state={};save();hide();step=0;draw();if(!d.open)d.showModal()};$('profil')?.append(replay);
+window.addEventListener('resize',()=>{place();schedule()});window.addEventListener('scroll',()=>{if(current)place();schedule()},{passive:true});window.addEventListener('tivi5-route-changed',()=>{hide();schedule()});window.addEventListener('pageshow',()=>schedule());setInterval(()=>schedule(),1500);schedule();
 })();
