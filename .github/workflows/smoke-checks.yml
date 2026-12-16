@@ -6,6 +6,7 @@ on:
       - editions/index.html
       - presidentielle/index.html
       - presidentielle/candidats/index.html
+      - presidentielle/campagne/index.html
       - candidate-directory.js
       - candidate-directory.css
       - candidate-portraits.js

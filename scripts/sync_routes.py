@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 root = Path(__file__).resolve().parents[1]
 source = (root / "index.html").read_bytes()
-for route in ("editions", "presidentielle", "presidentielle/candidats", "profil"):
+for route in ("editions", "presidentielle", "presidentielle/candidats", "presidentielle/campagne", "profil"):
     path = root / route / "index.html"
     if "--check" in sys.argv:
         if not path.exists() or path.read_bytes() != source:
