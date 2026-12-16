@@ -73,6 +73,7 @@ verified={
 
 for c in data:
     id=c['id']
+    if manifest.get(id,{}).get('manual'):continue
     if manifest.get(id,{}).get('path','').startswith('https://'):continue
     if c['portrait'] or (id not in allowed and id not in preferred):continue
     if id in manifest and manifest[id].get('cutout') and id not in preferred:continue
@@ -130,6 +131,7 @@ session=None
 priority={'clara-egger','selma-labib','francis-lalanne','florian-philippot','teddy-riner','olivier-becht','dominique-de-villepin','christian-collovati','jean-francois-legendre'}
 for c in data:
     id=c['id'];record=manifest.get(id,{})
+    if record.get('manual'):continue
     source=c.get('portrait') or record.get('path')
     if not source:continue
     dest=OUT/(id+'-cutout.webp')

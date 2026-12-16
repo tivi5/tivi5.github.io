@@ -275,17 +275,21 @@ window.TIVI5_CANDIDATES = [
     "id": "olivier-becht",
     "first": "Olivier",
     "last": "Becht",
-    "party": "Apparenté Ensemble pour la République",
+    "party": "Le Projet France",
     "age": 50,
     "status": "declaree",
-    "context": "Candidature annoncée le 24 septembre 2026 à Rixheim.",
-    "proposals": [],
+    "context": "Candidature annoncée en septembre 2026 à Rixheim ; livre-programme Le Projet France disponible sur son site.",
+    "proposals": [
+      "Présenter une programmation de long terme sur vingt ans.",
+      "Créer un statut de chercheur-entrepreneur."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#ffc400",
     "end": "#a66b00",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": "https://becht2027.fr/",
+    "proposalSource": "https://becht2027.fr/projet-france/"
   },
   {
     "id": "xavier-bertrand",
@@ -315,15 +319,16 @@ window.TIVI5_CANDIDATES = [
     "party": "Sans étiquette",
     "age": 40,
     "status": "declaree",
-    "context": "Candidature recensée depuis septembre 2025.",
+    "context": "Candidature annoncée dans une vidéo en septembre 2025, sans affiliation à un parti ; déclaration accessible sur son site de campagne.",
     "proposals": [],
     "rank": 0,
     "portrait": null,
     "color": "#788cae",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null,
-    "ageSource": "https://touslescandidats2027.fr/"
+    "official": "https://billetdoux2027.fr/",
+    "ageSource": "https://touslescandidats2027.fr/",
+    "photoReference": "https://billetdoux2027.fr/"
   },
   {
     "id": "karim-bouamrane",
@@ -390,15 +395,19 @@ window.TIVI5_CANDIDATES = [
     "party": "La France adulte",
     "age": 35,
     "status": "declaree",
-    "context": "Candidature recensée par les listes de suivi de campagne.",
-    "proposals": [],
+    "context": "Masseur-kinésithérapeute dans la Manche, fondateur de La France adulte en 2023 ; candidature annoncée et projet de remontée citoyenne publié.",
+    "proposals": [
+      "Mettre en place un dispositif de remontée des propositions citoyennes."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#788cae",
     "end": "#354052",
-    "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null,
-    "ageSource": "https://touslescandidats2027.fr/"
+    "source": "https://touslescandidats2027.fr/candidat/joel-cheve/",
+    "official": "https://www.lafranceadulte.fr/",
+    "ageSource": "https://touslescandidats2027.fr/",
+    "photoReference": "https://www.lafranceadulte.fr/projet/resume-projet-la-france-adulte.pdf",
+    "proposalSource": "https://www.lafranceadulte.fr/projet/resume-projet-la-france-adulte.pdf"
   },
   {
     "id": "christian-collovati",
@@ -460,7 +469,7 @@ window.TIVI5_CANDIDATES = [
     "first": "Clara",
     "last": "Egger",
     "party": "Solution démocratique",
-    "age": null,
+    "age": 38,
     "status": "declaree",
     "context": "Candidature annoncée en avril 2026 ; projet publié en novembre.",
     "proposals": [
@@ -474,7 +483,8 @@ window.TIVI5_CANDIDATES = [
     "end": "#5822b3",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://solutiondemocratique.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/clara-egger"
+    "proposalSource": "https://swipeyourpresident.com/candidats/clara-egger",
+    "ageSource": "https://www.ledauphine.com/politique/2026/05/21/l-ardechoise-clara-egger-est-candidate-a-l-election-presidentielle-pour-retablir-un-equilibre-democratique"
   },
   {
     "id": "anasse-kazib",
@@ -564,21 +574,28 @@ window.TIVI5_CANDIDATES = [
     "party": "À nous maintenant",
     "age": null,
     "status": "declaree",
-    "context": "Candidature recensée par les listes de suivi de campagne.",
-    "proposals": [],
+    "context": "Ancien chef d’entreprise installé à Riez ; candidature annoncée en juillet 2026 au nom d’À nous maintenant.",
+    "proposals": [
+      "Instaurer un dialogue structuré entre le gouvernement et les citoyens, avec des référendums d’initiative citoyenne et gouvernementale.",
+      "Voter des budgets à l’équilibre et lutter contre l’optimisation fiscale.",
+      "Créer un ministère dédié à la revitalisation des territoires, en lien avec les maires."
+    ],
     "rank": 0,
     "portrait": null,
     "color": "#788cae",
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
-    "official": null
+    "official": "https://www.anousmaintenant.fr/",
+    "ageReported": 70,
+    "ageSource": "https://republique2027.fr/candidats/jean-francois-legendre",
+    "proposalSource": "https://www.anousmaintenant.fr/"
   },
   {
     "id": "mira-markovic",
     "first": "Mira",
     "last": "Markovic",
     "party": "Parti animaliste",
-    "age": null,
+    "age": 48,
     "status": "declaree",
     "context": "Candidature annoncée en octobre 2026.",
     "proposals": [
@@ -592,8 +609,7 @@ window.TIVI5_CANDIDATES = [
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
     "official": "https://parti-animaliste.fr/mira-markovic-2027",
     "proposalSource": "https://www.tf1info.fr/politique/elections/presidentielle/mira-markovic-candidate-du-parti-animaliste-a-l-election-presidentielle-nous-pensons-qu-etre-animaliste-c-est-le-futur-progres-social-2472996.html",
-    "ageReported": 48,
-    "ageSource": "https://touslescandidats2027.fr/"
+    "ageSource": "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
   },
   {
     "id": "benoit-mathieu",
@@ -617,7 +633,7 @@ window.TIVI5_CANDIDATES = [
     "first": "Antoine",
     "last": "Mikolajczak",
     "party": "Équinoxe",
-    "age": null,
+    "age": 28,
     "status": "declaree",
     "context": "Désigné par les adhérents d'Équinoxe en juin 2026.",
     "proposals": [
@@ -633,8 +649,7 @@ window.TIVI5_CANDIDATES = [
     "official": "https://parti-equinoxe.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/antoine-mikolajczak",
     "photoReference": "https://parti-equinoxe.fr/contre-budget-2027/",
-    "ageReported": 28,
-    "ageSource": "https://touslescandidats2027.fr/"
+    "ageSource": "https://parti-equinoxe.fr/qui-est-antoine-mikolajczak/"
   },
   {
     "id": "manolo-mlekuz",

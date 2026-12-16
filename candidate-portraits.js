@@ -315,9 +315,10 @@ window.TIVI5_CANDIDATE_PORTRAITS = {
     "modifications": "Portrait officiel"
   },
   "dominique-de-villepin": {
-    "path": "/assets/presidentielle/portraits/dominique-de-villepin-cutout.webp",
-    "cutout": "/assets/presidentielle/portraits/dominique-de-villepin-cutout.webp",
-    "credit": "Photo fournie par TIVI5 (France Inter, photographe non identifié)",
-    "modifications": "Détourage, recadrage et compression WebP"
+    "path": "/assets/presidentielle/portraits/dominique-de-villepin-dec16.webp",
+    "cutout": "/assets/presidentielle/portraits/dominique-de-villepin-dec16.webp",
+    "credit": "Photo fournie par TIVI5 · studio France Inter (photographe non identifié)",
+    "modifications": "Détourage de la photographie originale, recadrage et compression WebP",
+    "manual": true
   }
 };
