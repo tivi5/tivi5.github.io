@@ -1132,6 +1132,33 @@ body > nav.tabs.mobile-docked.lens-dragging button:active{transform:none}
 body > nav.tabs.mobile-docked.lens-dragging button.lens-preview{opacity:1}
 @media(prefers-reduced-motion:reduce){body > nav.tabs.mobile-docked,body > nav.tabs.mobile-docked .mobile-tab-lens,body > nav.tabs.mobile-docked .mobile-lens-glass,body > nav.tabs.mobile-docked .mobile-lens-glass::after{transition:none!important}body > nav.tabs.mobile-docked.lens-dragging .mobile-lens-glass{transform:none}}
 }
+</style><style id="mobile-spring-v62">
+/* Mobile liquid spring: elastic edges, continuous lens deformation. */
+@media (max-width:760px) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+body > nav.tabs.mobile-docked{scale:var(--rail-scale,1) var(--rail-y,1);translate:var(--rail-shift,0px) 0;transition:opacity .28s ease,transform .36s cubic-bezier(.22,.8,.25,1),visibility 0s linear,scale .55s cubic-bezier(.22,1.42,.4,1),translate .55s cubic-bezier(.22,1.42,.4,1)}
+body > nav.tabs.mobile-docked.lens-dragging{transition:scale .09s ease-out,translate .09s ease-out}
+body > nav.tabs.mobile-docked .mobile-tab-lens{transition:transform .55s cubic-bezier(.22,1.32,.36,1),width .45s cubic-bezier(.22,1.22,.36,1)}
+body > nav.tabs.mobile-docked.lens-dragging .mobile-tab-lens{transition:transform .055s linear,width .18s ease-out}
+body > nav.tabs.mobile-docked .mobile-lens-glass{background:linear-gradient(145deg,#ffffff65,#ffffff15 36%,#ffffff08 62%,#ffffff38);box-shadow:inset 0 2px 3px #ffffff70,inset 0 -2px 4px #ffffff24,0 5px 16px #00132b26;transition:transform .58s cubic-bezier(.2,1.55,.38,1),border-radius .4s ease,box-shadow .3s ease}
+body > nav.tabs.mobile-docked.lens-pressed .mobile-lens-glass{transform:scale(1.055,1.08);transition:transform .24s cubic-bezier(.22,1.25,.36,1)}
+body > nav.tabs.mobile-docked.lens-dragging .mobile-lens-glass{transform:scale(var(--liquid-x,1.18),var(--liquid-y,1.22)) skewX(var(--liquid-skew,0deg));transition:transform .19s cubic-bezier(.22,1.25,.36,1);border-radius:44% / 50%;box-shadow:inset 0 2px 4px #ffffff8a,inset 0 -2px 5px #ffffff38,0 7px 22px #00132b32}
+body > nav.tabs.mobile-docked.lens-dragging button .mobile-tab-symbol{translate:var(--icon-pull,0px) 0;transition:translate .12s ease-out,transform .22s ease}
+body > nav.tabs.mobile-docked button .mobile-tab-symbol{transition:translate .5s cubic-bezier(.22,1.4,.36,1),transform .3s ease}
+#weatherIcon svg,#weatherBigIcon svg{overflow:visible;transform-origin:center;animation:wxMobileFloat 3.8s ease-in-out infinite}
+#weatherIcon .wx-sun-rays,#weatherBigIcon .wx-sun-rays{transform-origin:25px 25px;animation:wxMobileSpin 22s linear infinite}
+#weatherIcon .wx-cloud,#weatherBigIcon .wx-cloud{animation:wxMobileCloud 4s ease-in-out infinite}
+#weatherIcon .wx-falling,#weatherBigIcon .wx-falling{animation:wxMobileFall 1.35s ease-in-out infinite}
+#weatherIcon .wx-flash,#weatherBigIcon .wx-flash{animation:wxMobileFlash 3s ease-in-out infinite}
+.weather-panel[open]{animation:wxMobileEnter .52s cubic-bezier(.22,1.25,.36,1) both}
+.weather-panel[open] .wx-current{animation:wxMobileEnter .58s .06s cubic-bezier(.22,1,.36,1) both}
+.weather-panel[open] .wx-hourly,.weather-panel[open] .wx-metrics{animation:wxMobileEnter .55s .14s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes wxMobileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+@keyframes wxMobileSpin{to{transform:rotate(360deg)}}
+@keyframes wxMobileCloud{0%,100%{transform:translateX(-1px)}50%{transform:translateX(1.5px)}}
+@keyframes wxMobileFall{0%{transform:translateY(-2px);opacity:.3}45%{opacity:1}100%{transform:translateY(2px);opacity:.35}}
+@keyframes wxMobileFlash{0%,65%,100%{opacity:1}72%,82%{opacity:.35}77%{opacity:1}}
+@keyframes wxMobileEnter{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 </style><style id="mobile-immersive-deck">
 @media (max-width:760px) and (pointer:coarse) and (orientation:portrait){
 main:has(#accueil.active #reading:not([hidden])){padding-top:8px;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
@@ -1636,12 +1663,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.3',''],['./series-finale.js?v=21.3',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=51','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=21.3',''],['./welcome-v189.js?v=19.1',''],['./reader-auth.js?v=51','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.16.61';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.16.62';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1660,10 +1687,10 @@ function paint(x,w){nav.style.setProperty('--lens-x',x+'px');nav.style.setProper
 function update(){frame=0;if(!mq.matches)return;if(gesture?.dragging){const g=gesture;paint(g.position,g.width);return}const active=nav.querySelector('button[aria-current="true"]:not([hidden])');if(active)paint(active.offsetLeft,active.offsetWidth)}
 function queue(){if(!frame)frame=requestAnimationFrame(update)}
 function reset(){document.body.classList.remove('mobile-nav-scroll-hide');lastY=Math.max(0,scrollY);travel=0}
-function clear(){gesture=null;nav.classList.remove('lens-dragging');nav.querySelectorAll('.lens-preview').forEach(b=>b.classList.remove('lens-preview'));queue()}
+function clear(){gesture=null;nav.classList.remove('lens-dragging','lens-pressed');for(const p of ['--rail-scale','--rail-y','--rail-shift','--icon-pull','--liquid-x','--liquid-y','--liquid-skew'])nav.style.removeProperty(p);nav.querySelectorAll('.lens-preview').forEach(b=>b.classList.remove('lens-preview'));queue()}
 function layout(){clear();if(mq.matches){if(nav.parentElement!==document.body)document.body.append(nav);nav.classList.add('mobile-docked')}else{nav.classList.remove('mobile-docked');if(nav.parentElement!==home)home.append(nav)}reset();queue()}
-function locate(g,x){const pos=x-g.left;let target=g.items[0];for(const item of g.items)if(Math.abs(item.center-pos)<Math.abs(target.center-pos))target=item;g.target=target;g.width=target.w;g.position=Math.max(g.items[0].x,Math.min(g.items.at(-1).x+g.items.at(-1).w-target.w,pos-target.w/2));if(g.preview!==target){g.preview=target;g.items.forEach(item=>item.button.classList.toggle('lens-preview',item===target))}queue()}
-nav.addEventListener('touchstart',e=>{ignoreClick=false;if(!mq.matches||e.touches.length!==1){clear();return}const t=e.touches[0],items=tabs().map(b=>({button:b,x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));if(!items.length)return;gesture={id:t.identifier,x:t.clientX,y:t.clientY,left:nav.getBoundingClientRect().left+nav.clientLeft,items,dragging:false,target:null};reset()},{passive:true});
+function locate(g,x){const pos=x-g.left;let target=g.items[0];for(const item of g.items)if(Math.abs(item.center-pos)<Math.abs(target.center-pos))target=item;g.target=target;g.width=target.w;const lo=g.items[0].x,hi=g.items.at(-1).x+g.items.at(-1).w-target.w,raw=pos-target.w/2,clamped=Math.max(lo,Math.min(hi,raw)),over=raw-clamped,elastic=Math.sign(over)*Math.min(19,Math.abs(over)*.29);g.position=clamped+elastic;const now=performance.now(),velocity=g.lastPos==null?0:Math.max(-2.2,Math.min(2.2,(pos-g.lastPos)/Math.max(8,now-g.lastTime)));g.lastPos=pos;g.lastTime=now;g.speed=(g.speed||0)*.62+velocity*.38;const stretch=Math.min(.15,Math.abs(g.speed)*.075)+Math.min(.10,Math.abs(elastic)/190);nav.style.setProperty('--rail-scale',String(1+Math.abs(elastic)/300));nav.style.setProperty('--rail-y',String(1-Math.abs(elastic)/500));nav.style.setProperty('--rail-shift',elastic*.24+'px');nav.style.setProperty('--icon-pull',elastic*.18+'px');nav.style.setProperty('--liquid-x',String(1.15+stretch));nav.style.setProperty('--liquid-y',String(1.22-stretch*.5));nav.style.setProperty('--liquid-skew',g.speed*2.7+'deg');if(g.preview!==target){g.preview=target;g.items.forEach(item=>item.button.classList.toggle('lens-preview',item===target))}queue()}
+nav.addEventListener('touchstart',e=>{ignoreClick=false;if(!mq.matches||e.touches.length!==1){clear();return}const t=e.touches[0],items=tabs().map(b=>({button:b,x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));if(!items.length)return;gesture={id:t.identifier,x:t.clientX,y:t.clientY,left:nav.getBoundingClientRect().left+nav.clientLeft,items,dragging:false,target:null};nav.classList.add('lens-pressed');reset()},{passive:true});
 nav.addEventListener('touchmove',e=>{const g=gesture;if(!g||e.touches.length!==1)return;const t=Array.from(e.touches).find(t=>t.identifier===g.id);if(!t)return;const dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.dragging){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clear();return}if(Math.abs(dx)<5)return;g.dragging=true;nav.classList.add('lens-dragging')}if(e.cancelable)e.preventDefault();locate(g,t.clientX)},{passive:false});
 nav.addEventListener('touchend',e=>{const g=gesture;if(!g)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;if(!g.dragging){clear();return}if(e.cancelable)e.preventDefault();locate(g,t.clientX);const target=g.target?.button;clear();ignoreClick=true;if(target&&!target.hidden&&target.getAttribute('aria-current')!=='true'){window.TIVI5_HAPTIC?.('tab');target.click()}},{passive:false});
 nav.addEventListener('touchcancel',()=>{ignoreClick=false;clear()},{passive:true});
