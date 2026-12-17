@@ -21,4 +21,28 @@ function clear(){g=null;busy=false;page.style.removeProperty('transform');page.s
 page.addEventListener('touchstart',e=>{if(busy||page.hidden||e.touches.length!==1||document.querySelector('dialog[open]')||e.target.closest('input,select,textarea,summary,button,#checksFilters'))return;const t=e.touches[0],end=reader.querySelector('.checks-end'),bottom=end&&end.getBoundingClientRect().bottom<=(window.visualViewport?.height||innerHeight)+30;const axis=!feed.hidden?'x':bottom&&!reader.hidden?'y':null;if(!axis||axis==='x'&&t.clientX<22)return;g={x:t.clientX,y:t.clientY,axis,t:performance.now(),active:false}},{passive:true});
 page.addEventListener('touchmove',e=>{if(!g||busy||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y,v=g.axis==='x'?dx:-dy,cross=g.axis==='x'?dy:dx;if(!g.active){if(v<-12||Math.abs(cross)>15&&Math.abs(cross)>v){g=null;return}if(v<15||v<Math.abs(cross)*1.5)return;g.active=true}if(e.cancelable)e.preventDefault();if(!reduced.matches){page.style.transform=g.axis==='x'?'translateX('+Math.min(innerWidth*.7,v*.8)+'px)':'translateY('+Math.max(-180,-v*.6)+'px)';page.style.opacity=String(Math.max(.68,1-v/900))}},{passive:false});
 page.addEventListener('touchend',e=>{const s=g;g=null;if(!s?.active)return;const t=e.changedTouches[0],v=s.axis==='x'?t.clientX-s.x:s.y-t.clientY,ok=v>105||v>48&&v/Math.max(1,performance.now()-s.t)>.65;busy=true;suppress=performance.now()+400;const finish=()=>{clear();if(ok&&route()&&!page.hidden)navigate(s.axis==='x'?root:path)};if(reduced.matches){finish();return}page.style.transition='transform .23s cubic-bezier(.22,.8,.25,1),opacity .23s';page.style.transform=ok?(s.axis==='x'?'translateX(100vw)':'translateY(-180px)'):'none';page.style.opacity=ok?'0':'1';setTimeout(finish,230)},{passive:true});page.addEventListener('touchcancel',clear,{passive:true});window.addEventListener('popstate',()=>{clear();sync()});window.addEventListener('tivi5-route-changed',()=>{clear();sync()});window.addEventListener('tivi5-candidate-access',sync);sync();
+// Editorial data changes without an application release: revalidate on entry, resume and every minute.
+let refreshing=false,lastRefresh=0;
+async function refreshChecks(force=false){
+ if(!route()||document.hidden||page.hidden||refreshing||(!force&&Date.now()-lastRefresh<15000))return;
+ refreshing=true;lastRefresh=Date.now();
+ try{
+  const res=await fetch('/checks-data.js?check='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+  if(!res.ok)return;
+  const raw=await res.text(),m=raw.match(/^\s*window\.TIVI5_CHECKS\s*=\s*([\s\S]*?)\s*;?\s*$/);
+  if(!m)return;
+  const next=JSON.parse(m[1].replace(/;\s*$/,''));
+  if(!Array.isArray(next)||next.some(x=>!x||typeof x!=='object'))return;
+  if(JSON.stringify(next)!==JSON.stringify(window.TIVI5_CHECKS||[])){window.TIVI5_CHECKS=next;sync();}
+ }catch{}finally{refreshing=false;}
+}
+window.addEventListener('tivi5-candidate-access',()=>refreshChecks());
+window.addEventListener('tivi5-route-changed',()=>refreshChecks());
+window.addEventListener('popstate',()=>refreshChecks());
+window.addEventListener('pageshow',()=>refreshChecks(true));
+window.addEventListener('online',()=>refreshChecks(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshChecks(true)});
+page.addEventListener('click',()=>refreshChecks());
+q('checksOpen').addEventListener('click',()=>refreshChecks());
+setInterval(()=>refreshChecks(),60000);refreshChecks(true);
 })();
