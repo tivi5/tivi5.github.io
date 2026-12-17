@@ -70,7 +70,7 @@ function renderReader(s){
  const rail=el('div','check-rail');rail.tabIndex=0;rail.setAttribute('aria-label','Article de vérification');
  const pages=[];
  function panel(label,cls=''){
-  const p=el('section','check-page '+cls);p.dataset.page=String(pages.length);const inner=el('div','check-panel-inner');
+  const p=el('div','check-page '+cls);p.setAttribute('role','group');p.dataset.page=String(pages.length);const inner=el('div','check-panel-inner');
   if(label)inner.append(el('div','check-kicker',label));p.append(inner);rail.append(p);pages.push(p);return {p,inner};
  }
  const cover=panel('','check-cover');cover.p.prepend(visual(s,'check-cover-media'));
