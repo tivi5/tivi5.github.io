@@ -111,3 +111,7 @@ body:has(#presidential.active #campaignPage.campaign-reading:not([hidden])) > ma
 body:has(#presidential.active #campaignPage.campaign-reading:not([hidden])) > footer.tivi5-footer{display:none}
 body:has(#presidential.active #campaignPage.campaign-reading:not([hidden])) > nav.tabs.mobile-docked{opacity:0;transform:translate(-50%,calc(100% + env(safe-area-inset-bottom,0px) + 18px));pointer-events:none;visibility:hidden}
 @media(max-width:600px){#campaignPage #campaignList{gap:10px}#campaignPage .campaign-card:not(.featured) .campaign-cover{border-radius:17px}#campaignPage .campaign-card:not(.featured) .campaign-card-copy{padding:10px}#campaignPage .campaign-card:not(.featured) .campaign-cover:before{aspect-ratio:5/4}}
+
+/* V85 — shared presidential label and native-style back gesture. */
+#presidential #candidateDirectory .campaign-header-tag{display:inline-block;background:var(--e-gradient);color:white;padding:6px 10px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.08em}
+@media(pointer:coarse){#candidateDirectory,#campaignPage:not(.campaign-reading){touch-action:pan-y}#candidateDirectory input{touch-action:auto}}

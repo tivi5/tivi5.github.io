@@ -35,5 +35,21 @@ function sync(force=false){const items=published();refreshTeaser(items);if(!isRo
 function navigate(url){const u=new URL(url,location.origin);if(!feed.hidden&&u.searchParams.has('article'))lastFeedScroll=window.scrollY;history.pushState({tab:'presidential'},'',u.pathname+u.search);sync();if(u.searchParams.has('article')||u.pathname===root)window.scrollTo(0,0)}
 function intercept(e,a){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();navigate(a.href)}
 entry.addEventListener('click',e=>{if(!feature.hidden&&!section.hidden)intercept(e,entry)});page.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.origin===location.origin&&(a.pathname===path||a.pathname===root))intercept(e,a)});
+
+// Horizontal return gesture shared by the two presidential landing pages.
+// Never bind to an article or open candidate detail; leave vertical scrolling native.
+function installPresidentialBack(surface,canSwipe,onBack){
+ let g=null,busy=false,animation=null,suppressUntil=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const clear=()=>{g=null;busy=false;animation?.cancel();animation=null;surface.style.removeProperty('transform');surface.style.removeProperty('opacity');surface.style.removeProperty('transition')};
+ surface.addEventListener('touchstart',e=>{if(busy||!canSwipe()||e.touches.length!==1||e.target.closest('input,textarea,select,summary,[contenteditable]'))return;const t=e.touches[0];if(t.clientX<22)return;clear();g={x:t.clientX,y:t.clientY,time:performance.now(),active:false};},{passive:true});
+ surface.addEventListener('touchmove',e=>{if(!g||busy||e.touches.length!==1||!canSwipe())return;const t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.active){if(dx<-12||(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)*.8)){g=null;return}if(dx<13||dx<Math.abs(dy)*1.5)return;g.active=true;surface.style.transition='none'}if(e.cancelable)e.preventDefault();if(!reduce.matches){surface.style.transform='translate3d('+Math.min(innerWidth*.72,Math.max(0,dx*.85))+'px,0,0)';surface.style.opacity=String(Math.max(.68,1-Math.max(0,dx)/innerWidth*.45));}},{passive:false});
+ surface.addEventListener('touchend',e=>{const start=g;g=null;if(!start?.active||!canSwipe())return;const t=e.changedTouches[0];if(!t){clear();return}const dx=t.clientX-start.x,dy=t.clientY-start.y;const commit=dx>Math.min(115,innerWidth*.28)||(dx>48&&dx/Math.max(1,performance.now()-start.time)>.65&&dx>Math.abs(dy)*1.4);suppressUntil=performance.now()+400;busy=true;const finish=()=>{const valid=canSwipe();clear();if(commit&&valid)onBack()};if(reduce.matches||!surface.animate){finish();return}const transform=surface.style.transform||'translate3d(0,0,0)',opacity=surface.style.opacity||'1';animation=surface.animate([{transform,opacity},{transform:commit?'translate3d(100vw,0,0)':'translate3d(0,0,0)',opacity:commit?0:1}],{duration:commit?240:210,easing:'cubic-bezier(.22,.8,.25,1)',fill:'forwards'});animation.finished.then(finish).catch(()=>{});},{passive:true});
+ surface.addEventListener('touchcancel',clear,{passive:true});
+ surface.addEventListener('click',e=>{if(performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('popstate',clear);window.addEventListener('tivi5-route-changed',()=>{if(!canSwipe())clear()});
+}
+
+installPresidentialBack(page,()=>isRoute()&&!page.hidden&&!feed.hidden&&reader.hidden&&!document.querySelector('dialog[open]'),()=>{navigate(root);window.dispatchEvent(new CustomEvent('tivi5-presidential-back',{detail:{from:'campaign'}}));});
 window.addEventListener('tivi5-route-changed',()=>sync());window.addEventListener('tivi5-candidate-access',()=>sync());window.addEventListener('popstate',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},15000);sync();
 })();
