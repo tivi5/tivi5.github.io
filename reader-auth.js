@@ -128,7 +128,7 @@ function renderReleaseFlags(){
  for(const card of page.querySelectorAll('[data-election-feature]')){
   const id=card.dataset.electionFeature;
   card.hidden=!show||!visible(releaseFlags.get(id)||normalize(id),releaseAdmin);
-  if(id==='candidates'||id==='campaign')card.dataset.routeReady=String(releaseAuthReady&&releaseFlags.has(id)&&releaseFlags.has('presidential'));
+  if(id==='candidates'||id==='campaign'||id==='checks')card.dataset.routeReady=String(releaseAuthReady&&releaseFlags.has(id)&&releaseFlags.has('presidential'));
  }
  window.dispatchEvent(new Event('tivi5-candidate-access'));
 }
