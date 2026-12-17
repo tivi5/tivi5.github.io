@@ -29,7 +29,15 @@ window.TIVI5_CHECKS = [
         "date": "2022-05-07",
         "url": "https://www.elysee.fr/emmanuel-macron/2022/05/06/ceremonie-dinvestiture-du-president-de-la-republique"
       }
-    ]
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/President_Emmanuel_Macron_in_May_2025.jpg",
+    "imageCredit": {
+      "author": "Christophe Licoppe / Union européenne – Service audiovisuel",
+      "license": "CC BY 4.0",
+      "caption": "Emmanuel Macron à Paris, mai 2025 (archive)",
+      "url": "https://commons.wikimedia.org/wiki/File:President_Emmanuel_Macron_in_May_2025.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
   },
   {
     "id": "vote-blanc-reconnaissance",
@@ -61,6 +69,14 @@ window.TIVI5_CHECKS = [
         "date": "2026-11-27",
         "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F1940"
       }
-    ]
+    ],
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Urne_%C3%A9lectorale_J3.jpg/960px-Urne_%C3%A9lectorale_J3.jpg",
+    "imageCredit": {
+      "author": "Jamain / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "caption": "Urne électorale à Tourcoing, présidentielle 2022 (archive)",
+      "url": "https://commons.wikimedia.org/wiki/File:Urne_%C3%A9lectorale_J3.jpg",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+    }
   }
 ];
