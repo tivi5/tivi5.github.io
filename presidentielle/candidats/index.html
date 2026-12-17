@@ -1529,7 +1529,7 @@ function renderRollingDigits(el,value,intro=false,animations=null){
  const old=el.dataset.digits||'',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(old===value&&!intro&&el.children.length===value.length)return;
  if(el.children.length!==value.length||!el.classList.contains('rolling-digits')){el.classList.add('rolling-digits');el.replaceChildren(...Array.from(value,c=>{const cell=document.createElement('span');cell.className=c===':'?'clock-colon':'clock-wheel';if(c===':')cell.textContent=':';else{const track=document.createElement('span');track.className='clock-wheel-track';cell.append(track);}cell.setAttribute('aria-hidden','true');return cell;}));}
- let j=0;Array.from(value).forEach((c,i)=>{if(c===':')return;const cell=el.children[i],track=cell.firstElementChild;if(!intro&&old[i]===c&&track.childElementCount)return;track.getAnimations().forEach(a=>a.cancel());const previous=Number(old[i]||0),next=Number(c),count=intro?10+next:old[i]&&old[i]!==c?((previous-next+10)%10||1):0;const start=intro?0:previous;const seq=count?Array.from({length:count+1},(_,n)=>intro?n%10:(start-n+10*100)%10):[next];seq[seq.length-1]=next;track.replaceChildren(...seq.map(d=>{const span=document.createElement('span');span.textContent=d;return span;}));if(count&&!reduce){const height=cell.offsetHeight||parseFloat(getComputedStyle(cell).fontSize)*1.24;const anim=track.animate([{transform:'translateY(0)'},{transform:'translateY('+(-height*count)+'px)'}],{duration:intro?900+j++*90:Math.min(450,240+count*17),easing:'cubic-bezier(.12,.75,.18,1)',fill:'forwards'});if(animations)animations.push(anim);anim.onfinish=()=>{if(track.isConnected&&track.getAnimations().includes(anim)){track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));anim.cancel();}};}else{track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));}});
+ let j=0;Array.from(value).forEach((c,i)=>{if(c===':')return;const cell=el.children[i],track=cell.firstElementChild;if(!intro&&old[i]===c&&track.childElementCount)return;track.getAnimations().forEach(a=>a.cancel());const previous=Number(old[i]||0),next=Number(c),count=intro?10+next:old[i]&&old[i]!==c?((previous-next+10)%10||1):0;const start=intro?0:previous;const seq=count?Array.from({length:count+1},(_,n)=>intro?n%10:(start-n+10*100)%10):[next];seq[seq.length-1]=next;track.replaceChildren(...seq.map(d=>{const span=document.createElement('span');span.textContent=d;return span;}));if(count&&!reduce){const height=track.firstElementChild?.getBoundingClientRect().height||cell.getBoundingClientRect().height||parseFloat(getComputedStyle(cell).fontSize)*1.24;const anim=track.animate([{transform:'translateY(0)'},{transform:'translateY('+(-height*count)+'px)'}],{duration:intro?900+j++*90:Math.min(450,240+count*17),easing:'cubic-bezier(.12,.75,.18,1)',fill:'forwards'});if(animations)animations.push(anim);anim.onfinish=()=>{if(track.isConnected&&track.getAnimations().includes(anim)){track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));anim.cancel();}};}else{track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));}});
  el.dataset.digits=value;el.setAttribute('aria-label',value);
 }
 if(saved?.opened&&(nowParis().getHours()>=6||new URLSearchParams(location.search).has('edition')))showReading();
@@ -1669,12 +1669,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.4',''],['./series-finale.js?v=22',''],['./welcome-v189.js?v=24',''],['./reader-auth.js?v=54','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.5',''],['./series-finale.js?v=22',''],['./welcome-v189.js?v=24',''],['./reader-auth.js?v=55','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.16.85';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.16.86';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1825,10 +1825,17 @@ for(const panel of document.querySelectorAll('#profil details.profile-setting'))
 #profil.profile-arriving .profile-stat-section{animation:profileArrival75 .48s .12s cubic-bezier(.22,.8,.22,1) both}
 #profil.profile-arriving .profile-settings-title,#profil.profile-arriving .profile-setting,#profil.profile-arriving #profileGuideSlot{animation:profileArrival75 .48s .19s cubic-bezier(.22,.8,.22,1) both}
 #profil.profile-arriving .studio-entry{animation:profileArrival75 .38s .02s cubic-bezier(.22,.8,.22,1) both}
-#profil .series-number.rolling-digits{justify-content:flex-start;line-height:1!important;letter-spacing:0!important}
-#profil .series-number .clock-wheel{height:1.04em;line-height:1.04em}
-#profil .series-number .clock-wheel-track,#profil .series-number .clock-wheel-track span{height:auto;line-height:1.04em}
-#profil .series-number .clock-wheel-track span{height:1.04em}
+#profil .series-number,#profil .series-number.rolling-digits{display:flex;align-items:center;justify-content:center;line-height:1.12!important;height:1.12em;min-height:1.12em;letter-spacing:0!important;font-variant-numeric:tabular-nums}
+#profil .series-number .clock-wheel{height:1.12em;line-height:1.12em;flex:none;width:.64em}
+#profil .series-number .clock-wheel-track{height:auto;line-height:1.12em}
+#profil .series-number .clock-wheel-track span{height:1.12em;line-height:1.12em}
+#profil .week-day b{position:relative;box-sizing:border-box;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--fg-dim)}
+#profil .week-day b svg{width:53%;height:53%;display:block}
+#profil .week-day.done b{background:linear-gradient(145deg,#ff784c,#ff005c)!important;border-color:transparent;color:#fff!important;box-shadow:0 3px 9px #ff005c24;animation:none}
+#profil .week-day.today b{outline:none;border:1.5px solid var(--special)}
+#profil .week-day.today.done b{outline:2px solid #ff005c66;outline-offset:3px;border-color:transparent}
+#profil .week-day:not(.done) b:after{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+#profil .week-day.today>span{color:var(--fg);font-weight:800}
 #profil .studio-entry{margin:0 0 14px}
 @keyframes profileArrival75{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#profil.profile-arriving > *,#profil.profile-arriving .profile-series,#profil.profile-arriving .profile-stat-section,#profil.profile-arriving .profile-settings-title,#profil.profile-arriving .profile-setting,#profil.profile-arriving #profileGuideSlot,#profil.profile-arriving .studio-entry{animation:none!important}}
@@ -1839,7 +1846,7 @@ for(const panel of document.querySelectorAll('#profil details.profile-setting'))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let active=false,ready=false,value='0',played=false,timer=0,raf=0;
  function visible(){return (profile.classList.contains('active')||document.documentElement.dataset.routeBoot==='profil')&&!dashboard.hidden}
- function plain(v){number.classList.remove('rolling-digits');delete number.dataset.digits;number.textContent=v;number.setAttribute('aria-label',v)}
+ function plain(v){number.querySelectorAll('.clock-wheel-track').forEach(t=>t.getAnimations().forEach(a=>{a.onfinish=null;a.cancel()}));number.classList.remove('rolling-digits');delete number.dataset.digits;number.textContent=v;number.setAttribute('aria-label',v)}
  function play(intro){if(!visible()||!ready||reduced.matches||typeof renderRollingDigits!=='function'){plain(value);return}renderRollingDigits(number,value,intro);played=true}
  window.TIVI5_PROFILE_NUMBER=(v,isReady)=>{const changed=v!==value,wasReady=ready;value=v;ready=isReady;if(!ready||!visible()){if(changed||wasReady!==ready||number.dataset.digits!==undefined)plain(v);played=false;return}if(!played){play(true)}else if(changed)play(false)};
  function enter(){
