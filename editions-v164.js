@@ -2,6 +2,157 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-17",
+      "label": "édition du jeudi 17 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Ukraine : plus de mille prisonniers échangés mercredi",
+          "fact": "Le 16 décembre, la Russie et l’Ukraine ont chacune remis 502 prisonniers à l’autre camp, au Bélarus, en présence de représentants américains.",
+          "why": "Ces libérations permettent à des familles de retrouver leurs proches, mais les combats continuent et aucun accord de paix n’a été conclu.",
+          "sources": [
+            [
+              "AFP · 17 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/ukraine-et-russie-echangent-des-centaines-de-prisonniers-sous-l-oeil-des-emissaires-americains-9c675c1b0e8142be9e54f67a66bfa8ae"
+            ],
+            [
+              "TV5MONDE · 17 décembre",
+              "https://information.tv5monde.com/international/ukraine-et-russie-echangent-des-centaines-de-prisonniers-sous-loeil-des-emissaires-americains-2849140"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "1 004",
+            "context": "Personnes libérées mercredi, selon l’AFP."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Exchange%20of%20prisoners%20event%20with%20people%20welcoming%20them%20home%20in%20Ukraine%20on%2023%20May%202025%20-%209.jpg?width=1280",
+          "imageCredit": {
+            "author": "President Of Ukraine",
+            "caption": "Retour de prisonniers en Ukraine le 23 mai 2025 (archive, pas l’échange de mercredi).",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Exchange_of_prisoners_event_with_people_welcoming_them_home_in_Ukraine_on_23_May_2025_-_9.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Parcoursup : les formations 2027 dévoilées cet après-midi",
+          "fact": "La carte des formations post-bac doit ouvrir ce jeudi après-midi. Les candidats pourront consulter les fiches des établissements et découvrir de nouvelles formations, dont le bachelor agro.",
+          "why": "Cette première étape permet de préparer son orientation avant la formulation des vœux. Il ne s’agit pas encore de la phase de candidature.",
+          "sources": [
+            [
+              "Ministère de l’Éducation nationale · 16 décembre",
+              "https://www.education.gouv.fr/parcoursup-2027-une-session-plus-transparente-et-plus-lisible-s-ouvre-le-17-decembre-507411"
+            ],
+            [
+              "Parcoursup · calendrier officiel",
+              "https://www.parcoursup.gouv.fr/calendrier"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "17 décembre",
+            "context": "Ouverture prévue de la carte des formations."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lycee%20Parc%202024.jpg?width=1280",
+          "imageCredit": {
+            "author": "DMontagne en résidence",
+            "caption": "Lycée du Parc à Lyon, décembre 2024 (illustration).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lycee_Parc_2024.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Paul Seixas confirme son retour sur le Tour de France",
+          "fact": "Le coureur français a annoncé mercredi qu’il disputera la Grande Boucle en 2027. Il avait terminé quatrième lors de sa première participation en 2026.",
+          "why": "Le cycliste de 20 ans vise désormais une place sur le podium, un objectif personnel qui ne préjuge pas du résultat de la course.",
+          "sources": [
+            [
+              "TF1 Info · 16 décembre",
+              "https://www.tf1info.fr/sport/cyclisme-je-veux-monter-sur-le-podium-paul-seixas-confirme-sa-participation-au-tour-de-france-2027-2483037.html"
+            ],
+            [
+              "Reuters · 16 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/cyclisme-paul-seixas-au-depart-du-tour-de-france-2027-9e27ae435edf32caea78739d21dd5f7f"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "4e",
+            "context": "Son classement final au Tour 2026."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TDF2026-0%2042%20Paul%20Seixas.jpg?width=1280",
+          "imageCredit": {
+            "author": "MFonzatti",
+            "caption": "Paul Seixas lors de la présentation des équipes à Barcelone, juillet 2026 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:TDF2026-0_42_Paul_Seixas.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La Poste : les négociations sur le réseau restent bloquées",
+          "fact": "La direction de La Poste a indiqué mercredi au Sénat que les discussions avec l’État et les représentants des communes n’avaient pas encore abouti à un nouveau contrat de présence territoriale.",
+          "why": "Ce contrat concerne l’organisation des services postaux de proximité, notamment dans les petites communes. Les négociations ne signifient pas que des fermetures précises ont été décidées.",
+          "sources": [
+            [
+              "Banque des Territoires · 16 décembre",
+              "https://www.banquedesterritoires.fr/presence-postale-faute-daccord-avec-les-maires-la-poste-defend-la-transformation-de-son-reseau"
+            ],
+            [
+              "Le Figaro · 16 décembre",
+              "https://www.lefigaro.fr/flash-eco/avenir-des-bureaux-de-poste-pas-d-accord-trouve-entre-les-maires-et-la-poste-20261216"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "31 décembre",
+            "context": "Échéance du contrat en cours."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Briac-sur-Mer-Facade-LaPoste-PTT.jpg?width=1280",
+          "imageCredit": {
+            "author": "Tangopaso",
+            "caption": "Bureau de poste de Saint-Briac-sur-Mer en 2021 (illustration).",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Saint-Briac-sur-Mer-Facade-LaPoste-PTT.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Syrie : quatre Casques bleus tués sur le Golan",
+          "fact": "L’ONU a annoncé la mort de quatre membres népalais de sa force de maintien de la paix après un tir israélien mercredi. L’armée israélienne a déclaré que la frappe était involontaire.",
+          "why": "La mission de l’ONU surveille la séparation des forces israéliennes et syriennes sur le Golan. La sécurité de ses personnels est essentielle à son mandat.",
+          "sources": [
+            [
+              "ONU · 16 décembre",
+              "https://peacekeeping.un.org/en/news/four-nepalese-peacekeepers-killed-after-israeli-military-strikes-un-position-in-the-golan"
+            ],
+            [
+              "Le Figaro · 16 décembre",
+              "https://www.lefigaro.fr/international/quatre-casques-bleus-tues-en-syrie-par-un-tir-israelien-l-ue-salue-l-ouverture-d-une-enquete-en-israel-20261216"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "UNDOF",
+            "context": "Force des Nations unies chargée d’observer le dégagement."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/UNDOF%20(13215481934).jpg?width=1280",
+          "imageCredit": {
+            "author": "Irish Defence Forces",
+            "caption": "Membres irlandais de la mission UNDOF en mars 2014 (archive, sans lien avec les victimes).",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:UNDOF_(13215481934).jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "label": "édition du mercredi 16 décembre · actualités du matin",
       "stories": [
