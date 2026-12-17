@@ -203,3 +203,90 @@ body:has(#checksPage.checks-reading:not([hidden])) > nav.tabs.mobile-docked{opac
  .check-copy{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.check-on-cover .check-reader-chevron{animation:none}.check-progress-segment,.check-reader-top{transition:none}}
+
+
+/* V92 — Atmosphère présidentielle, accents éditoriaux légers.
+   Les dégradés radiaux doux évitent un filtre de flou coûteux pendant les swipes. */
+#checksReader{
+ --checks-blue:#1235ba;
+ --checks-violet:#66219b;
+ --checks-pink:#ff005c;
+ --checks-ink:color-mix(in srgb,var(--fg) 78%,var(--checks-violet));
+ --checks-panel:color-mix(in srgb,var(--surface) 88%,var(--checks-violet) 12%);
+}
+#checksReader .check-cover-media:after{
+ background:linear-gradient(180deg,#06132118 0%,transparent 24%,#10194a45 44%,#20103ddd 72%,#100c25f5 100%),
+ radial-gradient(ellipse at 85% 85%,#ff005c66,transparent 58%),
+ radial-gradient(ellipse at 10% 78%,#1235ba72,transparent 56%);
+}
+#checksReader .check-page:not(.check-cover){
+ --check-blue-pos:8% 2%;
+ --check-violet-pos:94% 48%;
+ --check-pink-pos:22% 100%;
+ background:
+ radial-gradient(ellipse at var(--check-blue-pos),#1235ba29,transparent 61%),
+ radial-gradient(ellipse at var(--check-violet-pos),#66219b21,transparent 64%),
+ radial-gradient(ellipse at var(--check-pink-pos),#ff005c1c,transparent 59%),
+ var(--bg);
+ border-color:color-mix(in srgb,var(--border) 76%,#66219b 24%);
+}
+#checksReader .check-page.check-context{--check-blue-pos:85% 0%;--check-violet-pos:0% 50%;--check-pink-pos:85% 100%}
+#checksReader .check-page.check-facts{--check-blue-pos:0% 75%;--check-violet-pos:85% 10%;--check-pink-pos:92% 95%}
+#checksReader .check-page.check-limits{--check-blue-pos:96% 95%;--check-violet-pos:5% 10%;--check-pink-pos:100% 15%}
+#checksReader .check-page.check-sources{--check-blue-pos:0% 0%;--check-violet-pos:94% 65%;--check-pink-pos:5% 100%}
+#checksReader .check-page:not(.check-cover) .check-kicker{
+ display:flex;align-items:center;gap:8px;color:var(--checks-ink);font-weight:850;font-size:11px;letter-spacing:.115em
+}
+#checksReader .check-kicker:before{
+ content:'';width:23px;height:3px;flex:none;border-radius:4px;background:var(--e-gradient)
+}
+#checksReader .check-quote-text{
+ border-left:3px solid transparent;
+ border-image:var(--e-gradient) 1;
+ padding-left:20px;
+ color:var(--fg);
+}
+#checksReader .check-attribution{padding-left:23px;color:var(--checks-ink);font-weight:650}
+#checksReader .check-key-box{
+ background:linear-gradient(125deg,#1235ba12,#66219b13 51%,#ff005c10),color-mix(in srgb,var(--bg) 68%,var(--surface) 32%);
+ border:1px solid color-mix(in srgb,var(--border) 73%,#66219b 27%);
+ border-radius:22px;padding:17px 20px;margin-top:8px;
+}
+#checksReader .check-key-number{
+ color:var(--checks-ink);
+}
+#checksReader .check-number-column:nth-child(3n+1){color:color-mix(in srgb,var(--fg) 60%,#1235ba 40%)}
+#checksReader .check-number-column:nth-child(3n+2){color:color-mix(in srgb,var(--fg) 60%,#66219b 40%)}
+#checksReader .check-number-column:nth-child(3n){color:color-mix(in srgb,var(--fg) 60%,#ff005c 40%)}
+#checksReader .check-facts .check-panel-inner{--check-verdict:#9298aa}
+#checksReader .check-facts:has([data-verdict="vrai"]) .check-panel-inner{--check-verdict:#23a875}
+#checksReader .check-facts:has([data-verdict="a-nuancer"]) .check-panel-inner{--check-verdict:#e2a020}
+#checksReader .check-facts:has([data-verdict="trompeur"]) .check-panel-inner{--check-verdict:#ed783d}
+#checksReader .check-facts:has([data-verdict="faux"]) .check-panel-inner{--check-verdict:#e94b64}
+#checksReader .check-facts .check-copy{
+ background:color-mix(in srgb,var(--bg) 82%,var(--check-verdict) 18%);
+ padding:17px 20px;border-radius:17px;border-left:3px solid var(--check-verdict);width:100%;box-sizing:border-box
+}
+#checksReader .check-limit-box{
+ background:color-mix(in srgb,var(--bg) 88%,#66219b 12%);
+ border-radius:17px;padding:17px 20px;border-left:3px solid #9255bc;
+ width:100%;box-sizing:border-box
+}
+#checksReader .check-source-link{
+ background:color-mix(in srgb,var(--bg) 90%,#1235ba 10%);
+ border:1px solid color-mix(in srgb,var(--border) 82%,#1235ba 18%);
+ border-radius:15px;padding:13px 15px;
+ transition:background .2s ease
+}
+#checksReader .check-source-link:active{background:color-mix(in srgb,var(--bg) 82%,#66219b 18%)}
+@media(max-width:700px){
+ #checksReader .check-page:not(.check-cover){border:0}
+ #checksReader .check-page .check-panel-inner{gap:15px}
+ #checksReader .check-cover .check-panel-inner{gap:10px}
+ #checksReader .check-quote-text{padding-left:15px}
+ #checksReader .check-attribution{padding-left:18px}
+ #checksReader .check-key-box{padding:14px 17px}
+ #checksReader .check-facts .check-copy,#checksReader .check-limit-box{padding:14px 16px}
+ #checksReader .check-source-link{padding:12px 14px}
+ #checksReader:not(.check-on-cover) .check-progress-segment.is-seen{background:var(--e-gradient);opacity:1}
+}
