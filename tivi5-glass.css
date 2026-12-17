@@ -1,0 +1,100 @@
+/* TIVI5 V93 — original web glass material. Only functional controls, never editorial content.
+   The native Apple rendering engine is not available in a browser. */
+:root {
+  --tg-surface: color-mix(in srgb,var(--bg) 72%,transparent);
+  --tg-rim: color-mix(in srgb,var(--fg) 19%,transparent);
+  --tg-light: rgba(255,255,255,.62);
+  --tg-reflection: rgba(255,255,255,.15);
+  --tg-shadow: color-mix(in srgb,#00142e 24%,transparent);
+  --tg-spring: cubic-bezier(.22,1.28,.36,1);
+  --tg-glint: radial-gradient(ellipse at var(--tg-light-x,31%) 0%,rgba(255,255,255,.36),transparent 58%);
+  --tg-fill: linear-gradient(155deg,var(--tg-reflection),transparent 49%,rgba(65,151,251,.10) 100%);
+}
+/* A single material for navigation and standalone actions. */
+nav.tabs:not(.mobile-docked),
+.article-view .article-nav #articleClose,
+#weatherPanel #weatherClose,
+#presidential :is(.campaign-back,.cand-close),
+#candidateDetail #candidateDetailClose,
+#pollResults #pollClose,
+#pollResults .poll-nav button,
+.series-finale .finale-close,
+#checksReader :is(.check-reader-close,.check-reader-step),
+.popup-close {
+  background:var(--header-bg);
+  background:var(--tg-glint),var(--tg-fill),var(--tg-surface);
+  border:1px solid var(--tg-rim);
+  box-shadow:inset 0 1px 1px var(--tg-light),inset 0 -1px 1px rgba(255,255,255,.12),0 4px 13px var(--tg-shadow);
+  -webkit-backdrop-filter:blur(15px) saturate(1.45);
+  backdrop-filter:blur(15px) saturate(1.45);
+}
+nav.tabs:not(.mobile-docked) {border-radius:999px}
+nav.tabs:not(.mobile-docked) button[aria-current="true"] {
+  color:var(--fg);
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(65,151,251,.16)),var(--surface2);
+  box-shadow:inset 0 1px 1px var(--tg-light),inset 0 -1px 1px var(--tg-rim);
+}
+/* White icons over photographic or saturated covers need their own contrast. */
+#candidateDetail #candidateDetailClose,
+#pollResults #pollClose,
+#pollResults .poll-nav button,
+#checksPage .check-on-cover .check-reader-close,
+.popup-close {
+  --tg-surface:rgba(7,22,51,.55);
+  --tg-rim:rgba(255,255,255,.32);
+  --tg-light:rgba(255,255,255,.48);
+  color:#fff;
+}
+.series-finale .finale-close {--tg-surface:rgba(255,242,220,.76);color:#06235b}
+.article-view .article-nav {background:linear-gradient(180deg,color-mix(in srgb,var(--reader-accent,#4197fb) 18%,var(--tg-surface)),var(--tg-surface));-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+/* Preserve button sizes, focus, disabled state and the existing swipe handlers. */
+.article-view .article-nav #articleClose:active {transform:none}
+.article-view .article-nav #articleClose:focus-visible {outline:2px solid #4197fb;outline-offset:3px}
+:is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,.check-reader-close,.check-reader-step,.popup-close,.finale-close) {
+  transition:scale .32s var(--tg-spring),box-shadow .24s ease,background-color .24s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+:is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,.check-reader-close,.check-reader-step,.popup-close,.finale-close):not(:disabled):active {
+  scale:.94;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.65),inset 0 -2px 6px rgba(65,151,251,.20),0 2px 6px var(--tg-shadow);
+}
+:is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,.check-reader-close,.check-reader-step,.popup-close,.finale-close):focus-visible {
+  outline:2px solid #4197fb;outline-offset:3px;
+}
+@media (max-width:760px) and (pointer:coarse) {
+  body > nav.tabs.mobile-docked {
+    background:var(--tg-glint),linear-gradient(165deg,rgba(255,255,255,.13),transparent 48%,rgba(65,151,251,.08)),color-mix(in srgb,var(--bg) 66%,transparent);
+    border-color:var(--tg-rim);
+    box-shadow:inset 0 1px 1px var(--tg-light),inset 0 -1.5px 2px rgba(255,255,255,.15),0 9px 28px var(--tg-shadow);
+    -webkit-backdrop-filter:blur(18px) saturate(1.6);
+    backdrop-filter:blur(18px) saturate(1.6);
+  }
+  body > nav.tabs.mobile-docked .mobile-lens-glass {
+    background:radial-gradient(ellipse at var(--tg-lens-light,35%) 5%,rgba(255,255,255,.45),transparent 62%),linear-gradient(155deg,rgba(255,255,255,.19),rgba(65,151,251,.07) 58%,rgba(255,255,255,.19)),var(--surface);
+    border-color:color-mix(in srgb,var(--fg) 12%,rgba(255,255,255,.24));
+    box-shadow:inset 0 1px 2px rgba(255,255,255,.74),inset 0 -1px 2px rgba(255,255,255,.25),0 3px 11px var(--tg-shadow);
+  }
+  body > nav.tabs.mobile-docked .mobile-lens-glass::after {
+    opacity:.64;
+    background:linear-gradient(117deg,rgba(255,255,255,.77),transparent 25%,transparent 78%,rgba(255,255,255,.5));
+  }
+  body > nav.tabs.mobile-docked.lens-dragging .mobile-lens-glass {
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.85),inset 0 -2px 4px rgba(255,255,255,.35),0 5px 15px var(--tg-shadow);
+  }
+  body > nav.tabs.mobile-docked button {opacity:.82}
+  body > nav.tabs.mobile-docked button[aria-current="true"] {opacity:1}
+}
+@media (max-width:760px) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+  body > nav.tabs.mobile-docked.lens-pressed .mobile-lens-glass {transform:scale(1.05,1.07)}
+  body > nav.tabs.mobile-docked.lens-dragging .mobile-lens-glass {
+    transform:scale(var(--tg-lens-sx,1.08),var(--tg-lens-sy,1.07)) skewX(var(--tg-lens-skew,0deg));
+    transition:transform .12s ease-out,box-shadow .18s ease;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,.check-reader-close,.check-reader-step,.popup-close,.finale-close):active {scale:1}
+}
+@media (prefers-reduced-transparency:reduce) {
+  :root {--tg-surface:var(--bg);--tg-glint:linear-gradient(transparent,transparent);--tg-fill:linear-gradient(transparent,transparent)}
+  body > nav.tabs.mobile-docked,nav.tabs:not(.mobile-docked),.article-view .article-nav {background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
