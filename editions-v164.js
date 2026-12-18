@@ -2,6 +2,157 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-18",
+      "label": "édition du vendredi 18 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "TikTok : Bruxelles inflige une amende de 1,91 milliard d’euros",
+          "fact": "Le 17 décembre, la Commission européenne a sanctionné TikTok pour des manquements au règlement européen sur les services numériques. Elle estime que certaines fonctions favorisent une utilisation excessive de l’application. TikTok conteste la décision et annonce un recours.",
+          "why": "La décision vise à mieux protéger la santé et le bien-être des utilisateurs, notamment des mineurs. TikTok doit présenter un plan de mise en conformité d’ici fin mai 2027.",
+          "sources": [
+            [
+              "Commission européenne · 17 décembre",
+              "https://ec.europa.eu/commission/presscorner/detail/fr/ip_26_2854"
+            ],
+            [
+              "Reuters · 17 décembre",
+              "https://www.boursorama.com/bourse/actualites/tiktok-s-est-vu-infliger-une-amende-record-de-2-milliards-de-dollars-par-l-ue-pour-ses-dispositifs-nocifs-et-addictifs-30507cd11acb410235b785798c8a109f"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "1,91 Md€",
+            "context": "Montant de l’amende annoncée par la Commission."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TikTok%20app.jpg?width=1280",
+          "imageCredit": {
+            "author": "Solen Feyissa",
+            "caption": "Application TikTok sur un téléphone, 9 juillet 2020 (illustration d’archive).",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:TikTok_app.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Toulouse passe devant Lyon et devient la troisième ville de France",
+          "fact": "Les chiffres de l’Insee publiés jeudi placent Toulouse au troisième rang des communes françaises, avec 523 875 habitants au 1er janvier 2025, contre 518 921 à Lyon. Paris et Marseille restent en tête.",
+          "why": "Le classement des trois premières communes n’avait pas changé depuis 1901. Les besoins en logements, transports et services publics évoluent avec la population. L’agglomération lyonnaise reste toutefois plus peuplée que celle de Toulouse.",
+          "sources": [
+            [
+              "Insee · 17 décembre",
+              "https://www.insee.fr/fr/statistiques/9195882"
+            ],
+            [
+              "AFP / TV5MONDE · 17 décembre",
+              "https://information.tv5monde.com/economie/toulouse-3e-ville-de-france-devant-lyon-la-population-nationale-progresse-2849317"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "523 875",
+            "context": "Habitants de la commune de Toulouse au 1er janvier 2025."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toulouse%20Place%20du%20Capitole%207.jpg?width=1280",
+          "imageCredit": {
+            "author": "FrDr",
+            "caption": "Place du Capitole à Toulouse, 7 septembre 2023 (archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Toulouse_Place_du_Capitole_7.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "États-Unis : le Congrès annule le veto de Donald Trump sur le dossier Epstein",
+          "fact": "Le 17 décembre, les deux chambres du Congrès ont surmonté le veto présidentiel sur un texte renforçant la transparence dans l’affaire Jeffrey Epstein. Le texte acquiert ainsi force de loi.",
+          "why": "La loi permet notamment de contester en justice la rétention de certains documents. Le ministère de la Justice américain a évoqué de possibles recours. Ce vote ne signifie pas que tous les documents seront immédiatement rendus publics.",
+          "sources": [
+            [
+              "AFP · 17 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/affaire-epstein-le-congres-contourne-le-veto-de-trump-et-lui-inflige-un-revers-humiliant-1399c7b5927ffbf4c62d77002241b3e9"
+            ],
+            [
+              "Associated Press · 17 décembre",
+              "https://apnews.com/article/de06349c70ec020b657821abf48e9105"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "98 voix contre 1",
+            "context": "Vote au Sénat pour surmonter le veto, après un vote de 415 voix contre 5 à la Chambre."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/US%20Capitol%20Building%20June%202025.jpg?width=1280",
+          "imageCredit": {
+            "author": "RobertPlausible",
+            "caption": "Le Capitole des États-Unis, 18 juin 2025 (archive).",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:US_Capitol_Building_June_2025.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Sécurité routière : la mortalité recule de 26 % en novembre",
+          "fact": "Selon les estimations provisoires de l’Observatoire national interministériel de la sécurité routière, 203 personnes sont décédées sur les routes de France métropolitaine en novembre 2026, contre 275 un an auparavant.",
+          "why": "La baisse mensuelle est encourageante mais ne suffit pas à établir une tendance durable. Outre-mer, le bilan provisoire est de 20 décès, contre 13 en novembre 2025.",
+          "sources": [
+            [
+              "ONISR · baromètre de novembre 2026",
+              "https://www.onisr.securite-routiere.gouv.fr/etat-de-linsecurite-routiere/suivis-mensuels-et-analyses-trimestrielles/barometre-mensuel-en-metropole-et-outre-mer/barometre-novembre-2026"
+            ],
+            [
+              "AFP · 17 décembre",
+              "https://www.boursorama.com/actualite-economique/actualites/mortalite-routiere-le-nombre-de-tues-en-baisse-de-26-en-novembre-en-france-metropolitaine-59a8f4b15494996c5b1d03356e89a0c7"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "−26 %",
+            "context": "Évolution du nombre de personnes tuées en métropole sur un an, au mois de novembre."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaucresson%20-%2092420%20-%202024.07.07%20-%20Entr%C3%A9e%20du%20duplex%20A86%20%C2%A9%20Anthony%20Levrot.jpg?width=1280",
+          "imageCredit": {
+            "author": "Anthony Levrot, Wikimedia Commons",
+            "caption": "L’entrée du duplex A86 à Vaucresson, 7 juillet 2024 (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Vaucresson_-_92420_-_2024.07.07_-_Entr%C3%A9e_du_duplex_A86_%C2%A9_Anthony_Levrot.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Mondial 2030 : la FIFA élargit les barrages intercontinentaux",
+          "fact": "Le Conseil de la FIFA a décidé le 16 décembre de porter le tournoi de barrages intercontinentaux à huit sélections pour deux places au Mondial 2030. L’Afrique disposera de deux places dans ce tournoi.",
+          "why": "Avec ses neuf places directes, dont celle du Maroc, pays coorganisateur, le continent africain pourrait compter jusqu’à onze participants. Les deux places supplémentaires ne sont pas garanties.",
+          "sources": [
+            [
+              "FIFA · 16 décembre",
+              "https://inside.fifa.com/fr/organisation/fifa-council/media-releases/conseil-evolution-important-competitions-football-development"
+            ],
+            [
+              "TV5MONDE · 17 décembre",
+              "https://information.tv5monde.com/sport/barrages-pour-la-coupe-du-monde-2030-la-fifa-change-de-format-et-ouvre-la-voie-un-mondial-11-equipes-africaines-2849296"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "8 équipes",
+            "context": "Nombre de sélections au tournoi de barrages intercontinentaux, pour deux qualifications."
+          },
+          "image": "https://commons.wikimedia.org/wiki/Special:FilePath/FIFA%20World%20Cup%20Trophy%20photo%20by%20Djuradj%20Vujcic.jpg?width=1280",
+          "imageCredit": {
+            "author": "photo by Djuradj Vujcic",
+            "caption": "Trophée de la Coupe du monde présenté à Toronto, 26 mai 2026 (illustration).",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "label": "édition du jeudi 17 décembre · actualités du matin",
       "stories": [
