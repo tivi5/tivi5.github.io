@@ -25,8 +25,23 @@ def verify(day):
         if len(today)!=1:return False
         stories=today[0]['stories']
         if len(stories)!=5:return False
-        if not all(all(isinstance(s.get(k),str) and s[k].strip() for k in ('title','fact','why')) and isinstance(s.get('sources'),list) and s['sources'] for s in stories):return False
-        return len({s['title'].strip() for s in stories})==5
+        # Match the editorial watchdog: no push for an incomplete booster.
+        def https(value):
+            if not isinstance(value,str):return False
+            u=urllib.parse.urlparse(value)
+            return u.scheme=='https' and bool(u.netloc)
+        for story in stories:
+            if not all(isinstance(story.get(k),str) and story[k].strip() for k in ('cat','title','fact','why','image')):return False
+            key=story.get('key')
+            if not isinstance(key,dict) or not key.get('type'):return False
+            sources=story.get('sources')
+            if not isinstance(sources,list) or len(sources)<2:return False
+            if not all(isinstance(s,list) and len(s)>=2 and isinstance(s[0],str) and s[0].strip() and https(s[1]) for s in sources):return False
+            if len({s[1] for s in sources})<2:return False
+            credit=story.get('imageCredit')
+            if not isinstance(credit,dict) or not all(isinstance(credit.get(k),str) and credit[k].strip() for k in ('author','caption','license','url','licenseUrl')):return False
+            if not all(https(credit[k]) for k in ('url','licenseUrl')):return False
+        return len({s['title'].strip().casefold() for s in stories})==5
     except Exception as e:
         print('Publication check blocked:',type(e).__name__)
         return False
