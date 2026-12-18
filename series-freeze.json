@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "startDate": "2026-12-19",
+  "autoMissing": true,
+  "maxBalance": 3,
+  "milestones": [
+    30,
+    100,
+    365
+  ],
+  "collective": [],
+  "gifts": []
+}

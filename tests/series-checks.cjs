@@ -1,7 +1,7 @@
 const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
 const src=fs.readFileSync('reader-auth.js','utf8');
 const readLine=name=>{const line=src.split('\n').find(x=>x.startsWith('const '+name+'='));assert(line,'Missing '+name);return line;};
-const a=src.indexOf('function seriesStats('),b=src.indexOf('\nconst editionDay=',a);
+const a=src.indexOf('function seriesStats('),b=src.indexOf('\nlet freezePolicy=',a);
 assert(a>=0&&b>a,'Missing seriesStats');
 const context={};
 vm.runInNewContext(readLine('shiftDay')+'\n'+readLine('cleanReads')+'\n'+src.slice(a,b)+'\nglobalThis.streak=seriesStats;',context);
@@ -17,3 +17,15 @@ assert.equal(stats({'2026-12-10':[0,1,2,3,4,99]}).streak,1,'Out of range reads i
 assert.equal(stats({'2026-12-11':complete}).streak,0,'Future days ignored');
 assert.equal(stats({'2026-12-07':complete,'2026-12-08':complete,'2026-12-10':complete}).bestStreak,2,'Historical record retained');
 console.log('PASS: 9 tests de series.');
+const opt={startDate:'2026-12-01',maxBalance:3,milestones:[2],collective:[],gifts:[],autoMissing:true,published:new Set(['2026-12-07','2026-12-08','2026-12-10']),verifiedThrough:'2026-12-09'};
+let protectedStats=context.streak({'2026-12-08':complete,'2026-12-10':complete},'2026-12-10',opt);
+assert.equal(protectedStats.streak,2,'Missing edition keeps series');assert.equal(protectedStats.frozen['2026-12-09'],'collective');assert.equal(protectedStats.balance,1,'milestone awarded only on actual read');
+let withGift={...opt,milestones:[],published:new Set(['2026-12-08','2026-12-09','2026-12-10']),gifts:[{date:'2026-12-08',count:1}]};
+protectedStats=context.streak({'2026-12-08':complete,'2026-12-10':complete},'2026-12-10',withGift);
+assert.equal(protectedStats.streak,2);assert.equal(protectedStats.frozen['2026-12-09'],'personal');assert.equal(protectedStats.balance,0);
+protectedStats=context.streak({'2026-12-08':complete},'2026-12-09',withGift);assert.equal(protectedStats.balance,1,'Today not consumed early');
+protectedStats=context.streak({'2026-12-08':complete,'2026-12-10':complete},'2026-12-10',{...withGift,collective:['2026-12-09']});assert.equal(protectedStats.balance,1,'Collective first');assert.equal(protectedStats.frozen['2026-12-09'],'collective');
+protectedStats=context.streak({'2026-12-08':complete},'2026-12-10',{...withGift,gifts:[{date:'2026-12-08',count:3},{date:'2026-12-08',count:3}]});assert.equal(protectedStats.balance,2,'Maximum reserve 3');
+protectedStats=context.streak({'2026-12-08':complete,'2026-12-10':complete},'2026-12-10',{...opt,verifiedThrough:'2026-12-08'});assert.equal(protectedStats.streak,1,'Unverified catalogue does not infer a freeze');
+protectedStats=context.streak({'2026-12-07':complete,'2026-12-10':complete},'2026-12-10',{...withGift,gifts:[],collective:['2026-12-09'],autoMissing:false});assert.equal(protectedStats.streak,1,'Protection cannot resurrect earlier broken series absent retroactive date');
+console.log('PASS: 7 tests de gel de série.');

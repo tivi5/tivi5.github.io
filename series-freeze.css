@@ -1,0 +1,10 @@
+/* V99 — protection de série */
+#profil .series-freeze{margin:18px 0 0;padding:14px 15px;border:1px solid color-mix(in srgb,#4197fb 35%,var(--border));border-radius:18px;background:linear-gradient(125deg,#4197fb20,#b4e5ff12);text-align:left}
+.series-freeze-top{display:flex;align-items:center;gap:10px;color:var(--fg)}
+.series-freeze-top svg{width:24px;height:24px;color:#4197fb;flex:none}
+.series-freeze-top strong{font-size:13px;font-weight:800;flex:1}
+.series-freeze-top b{font-size:24px;line-height:1;font-weight:900;color:var(--fg)}
+#seriesFreezeMessage{font-size:11px;color:var(--fg-dim);margin:7px 0 0;line-height:1.55}
+#profil .week-day.frozen b{color:#06235b!important;background:#9bdcff!important;box-shadow:inset 0 0 0 1px #fff8;font-size:19px}
+#profil .series-freeze[data-used="personal"],#profil .series-freeze[data-used="collective"]{background:linear-gradient(125deg,#4197fb38,#b4e5ff24)}
+@media(prefers-reduced-motion:no-preference){#profil .series-freeze[data-used="personal"] svg,#profil .series-freeze[data-used="collective"] svg{animation:freeze-glow 2.4s ease-in-out 2}@keyframes freeze-glow{50%{filter:drop-shadow(0 0 8px #95dfff);transform:rotate(15deg)}}}
