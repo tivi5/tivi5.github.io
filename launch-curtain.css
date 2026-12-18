@@ -15,19 +15,19 @@ html[data-prelaunch] #launchCurtain{display:flex!important;position:relative;z-i
 #launchCurtain .launch-brand span,#launchCurtain .launch-title .pink{color:var(--special)}
 #launchCurtain .launch-title{font-size:clamp(40px,9vw,88px);font-weight:900;letter-spacing:-.06em;line-height:1.08;text-wrap:balance;color:var(--fg);animation:v9Text .65s .08s both}
 #launchCurtain .launch-lead{font-size:clamp(14px,2.4vw,20px);max-width:42ch;color:var(--fg-dim);line-height:1.55;margin:0 0 15px;animation:v9Text .7s .2s both}
-#launchCurtain .launch-clock{width:min(100%,580px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;animation:v9Text .65s .32s both}
-#launchCurtain .launch-clock>div{min-width:0;position:relative}
-#launchCurtain .launch-clock>div:not(:last-child)::after{content:':';position:absolute;right:-.14em;top:.03em;font-size:clamp(34px,10.5vw,76px);font-weight:900;line-height:1.24;color:var(--launch-count);opacity:.72}
-#launchCurtain .launch-clock strong{display:flex;justify-content:center;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:900;font-size:clamp(34px,10.5vw,76px);line-height:1.24;letter-spacing:-.05em;color:var(--launch-count)}
-#launchCurtain .launch-clock>div>span{display:block;font-size:clamp(10px,2.8vw,13px);color:var(--fg-dim);font-weight:500;line-height:1.2}
+#launchCurtain .launch-clock{width:min(100%,580px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:v9Text .65s .32s both}
+#launchCurtain .launch-day{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--launch-count);font-weight:750;font-size:clamp(17px,4.4vw,25px);line-height:1.24}
+#launchCurtain .launch-day strong{display:flex;align-items:center;font-size:inherit;font-weight:900;font-variant-numeric:tabular-nums}
+#launchCurtain .launch-time{display:flex;justify-content:center;align-items:center;gap:0;color:var(--launch-count);font-weight:900;font-size:clamp(42px,12.2vw,85px);letter-spacing:-.05em;line-height:1.24;font-variant-numeric:tabular-nums;white-space:nowrap}
+#launchCurtain .launch-time strong{display:flex;align-items:center;justify-content:center;font:inherit;color:inherit;line-height:inherit;white-space:nowrap}
+#launchCurtain .launch-colon{display:block;width:.26em;line-height:1.24;text-align:center;letter-spacing:0;font:inherit;flex:none}
 #launchCurtain .launch-wheel{display:block;width:.64em;height:1.24em;line-height:1.24em;overflow:hidden;text-align:center;flex:0 0 .64em;letter-spacing:0}
 #launchCurtain .launch-wheel-track{display:block;line-height:1.24em;letter-spacing:0}
 #launchCurtain .launch-wheel-track>span{display:block;height:1.24em;line-height:1.24em}
 #launchCurtain .launch-date{font-size:clamp(12px,3vw,15px);font-weight:500;color:var(--fg-dim);margin:7px 0 12px;animation:v9Text .6s .45s both}
-#launchCurtain .launch-actions{display:grid;gap:3px;width:min(100%,295px);animation:v9Text .6s .55s both}
+#launchCurtain .launch-actions{display:grid;gap:3px;width:min(100%,340px);animation:v9Text .6s .55s both}
 #launchCurtain button{min-height:45px;font-family:inherit;font-weight:700;font-size:13px;border-radius:999px;border:0;padding:10px 20px;color:var(--fg);background:transparent;cursor:pointer;transition:scale .3s cubic-bezier(.22,1.3,.36,1),background .25s ease}
 #launchCurtain .launch-primary{color:var(--fg);background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border2);box-shadow:inset 0 1px 0 var(--border2),0 8px 24px var(--shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-#launchCurtain #launchLogin{color:var(--fg-dim);font-size:12px}
 #launchCurtain button:active{scale:.96}
 #launchCurtain button:focus-visible,#launchCurtain a:focus-visible{outline:2px solid var(--launch-count);outline-offset:3px}
 #launchCurtain .launch-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:11px;color:var(--fg-dim);margin-top:5px;animation:v9Text .6s .65s both}
@@ -41,8 +41,8 @@ html[data-prelaunch="setup"] #launchCurtain .launch-brand{margin-bottom:0}
 html[data-prelaunch="setup"] #launchCurtain .launch-title{font-size:clamp(27px,6vw,42px)}
 html[data-prelaunch="setup"] #launchCurtain .launch-lead,html[data-prelaunch="setup"] #launchCurtain .launch-links,html[data-prelaunch="setup"] #launchCurtain .launch-actions{display:none}
 html[data-prelaunch="setup"] #launchCurtain .launch-clock{width:min(100%,320px);gap:4px}
-html[data-prelaunch="setup"] #launchCurtain .launch-clock strong,html[data-prelaunch="setup"] #launchCurtain .launch-clock>div:not(:last-child)::after{font-size:27px}
-html[data-prelaunch="setup"] #launchCurtain .launch-clock>div>span{font-size:10px}
+html[data-prelaunch="setup"] #launchCurtain .launch-time{font-size:34px}
+html[data-prelaunch="setup"] #launchCurtain .launch-day{font-size:14px}
 html[data-prelaunch="setup"] #launchCurtain .launch-date{margin:0;font-size:12px}
 html[data-prelaunch="setup"] body > main{position:relative;z-index:1}
 html[data-prelaunch="setup"] body > main{display:block!important;max-width:600px;width:100%;margin:auto;padding:0 16px max(22px,env(safe-area-inset-bottom))!important}
@@ -53,8 +53,16 @@ html[data-prelaunch="setup"] #profileDashboard > :not(#profileNotifications):not
 html[data-prelaunch="setup"] #profil .profile-panel{margin:8px 0 14px}
 html[data-prelaunch="setup"] #profil .profile-setting{margin:10px 0}
 #launchSetupHelp{display:none}
-html[data-prelaunch="setup"] #launchSetupHelp{display:block!important;margin:10px 0 14px;padding:14px 16px;border:1px solid var(--border);border-radius:18px;background:var(--surface);font-size:13px;line-height:1.55;color:var(--fg)}
-#launchSetupHelp p+p{margin-top:9px}
+html[data-prelaunch="setup"] #launchSetupHelp{display:block!important;max-width:440px;margin:6px auto 16px;padding:0 12px;text-align:center;font-size:13px;line-height:1.55;color:var(--fg-dim)}
+#launchSetupHelp p+p,#launchGuide p{margin-top:8px}
+#launchSetupHelp #launchAccountHelp{font-weight:650;color:var(--fg)}
+#launchGuide{margin:8px 0 12px}
+#launchGuide p{max-width:38ch;margin-inline:auto}
+#launchGuide [hidden]{display:none!important}
+#launchSetupHelp #launchBack{display:inline-flex;min-height:36px;align-items:center;justify-content:center;font-size:12px;color:var(--fg-dim)}
+html[data-prelaunch="setup"] #profil .profile-panel,html[data-prelaunch="setup"] #profil .profile-setting{max-width:440px;margin-inline:auto!important}
+html[data-prelaunch="setup"] #profileNotifications .pref:has(#prefReminder),html[data-prelaunch="setup"] #profileNotifications .pref:has(#prefSpecial),html[data-prelaunch="setup"] #profileNotifications .reminder-hour{display:none!important}
+@media(max-width:600px){html[data-prelaunch="waiting"] #launchCurtain{padding-inline:16px;min-height:100svh}#launchCurtain .launch-wrap{gap:12px}#launchCurtain .launch-title{font-size:clamp(38px,9.5vw,56px)}#launchCurtain .launch-lead{max-width:31ch;margin-bottom:12px}html[data-prelaunch="setup"] #launchCurtain .launch-title{font-size:32px}html[data-prelaunch="setup"] #launchSetupHelp{padding-inline:7px}}
 #launchSetupHelp a{color:var(--fg);text-decoration:underline}
 #launchInstall{margin-top:12px;border:1px solid var(--border2);border-radius:99px;background:var(--surface2);color:var(--fg);padding:9px 14px;font:inherit;font-weight:700}
 html[data-prelaunch] dialog[open]{display:none!important}
