@@ -6,7 +6,7 @@ window.TIVI5_CANDIDATES = [
     "party": "Rassemblement national",
     "age": 58,
     "status": "conditionnelle",
-    "context": "Candidature confirmée le 7 juillet 2026 ; pourvoi en cassation en cours.",
+    "context": "Candidature confirmée le 7 juillet 2026, conditionnée par l’issue du contentieux d’éligibilité. QPC non renvoyée le 16 décembre ; examen du pourvoi en cassation le 4 mars 2027.",
     "proposals": [
       "Ramener progressivement l'âge de départ à la retraite vers 62 ans, avec un départ à 60 ans pour certaines carrières longues.",
       "Réduire les impôts de production.",
@@ -16,7 +16,7 @@ window.TIVI5_CANDIDATES = [
     "portrait": "/assets/presidentielle/candidates/12.png",
     "color": "#073aff",
     "end": "#08058b",
-    "source": "https://swipeyourpresident.com/candidats/marine-le-pen",
+    "source": "https://www.tf1info.fr/justice-faits-divers/proces-des-assistants-parlementaires-du-rn-la-cour-de-cassation-rejette-la-qpc-deposee-par-marine-le-pen-son-pourvoi-examine-le-4-mars-2027-2483085.html",
     "official": null,
     "proposalSource": "https://swipeyourpresident.com/candidats/marine-le-pen"
   },
@@ -373,8 +373,8 @@ window.TIVI5_CANDIDATES = [
     "last": "Cazeneuve",
     "party": "La Convention",
     "age": 63,
-    "status": "conditionnelle",
-    "context": "Sources divergentes sur la formalisation de sa candidature ; projet présenté.",
+    "status": "retiree",
+    "context": "Le 16 décembre 2026, il indique que sa candidature n’est plus d’actualité et annonce vouloir soutenir Raphaël Glucksmann, sous réserve de son programme. Renoncement à sa propre candidature, sans candidature officielle au sens électoral.",
     "proposals": [
       "Rétablir l'impôt sur la fortune.",
       "Réduire les impôts de production.",
@@ -384,7 +384,7 @@ window.TIVI5_CANDIDATES = [
     "portrait": null,
     "color": "#ff4290",
     "end": "#b1005e",
-    "source": "https://2027enclair.fr/candidats",
+    "source": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ma-candidature-nest-pas-dactualite-bernard-cazeneuve-officialisera-son-soutien-a-raphael-glucksmann-vendredi-9d193990-f96f-11f1-bc35-f5b0b2963f67",
     "official": "https://www.la-convention.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve"
   },
