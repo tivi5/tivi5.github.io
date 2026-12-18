@@ -30,6 +30,7 @@ on:
       - tests/checks-editorial.cjs
       - studio/index.html
       - backend/public-push-send.py
+      - backend/daily-push.py
       - tests/series-checks.cjs
       - .github/workflows/smoke-checks.yml
   workflow_dispatch:
@@ -81,6 +82,34 @@ jobs:
           for(const s of e.stories){assert.ok(s.title&&s.fact&&s.why&&s.sources.length);if(s.key?.results){assert.ok(s.key.results.every(r=>r.scores?.length===2&&r.teams?.length===2));}}
           console.log('Edition checks OK:',e.date);
           JS
+      - name: Test morning push editorial gate without sending
+        run: |
+          python - <<'PY'
+          import copy,json
+          from pathlib import Path
+          from importlib.machinery import SourceFileLoader
+          daily=SourceFileLoader('daily','backend/daily-push.py').load_module()
+          raw=Path('editions-v164.js').read_text(encoding='utf-8')
+          data=json.loads(raw.split('=',1)[1].strip().rstrip(';'))
+          day=data['editions'][0]['date']
+          def check(candidate,expected,name):
+              daily.fetch=lambda path: '<script src="./editions-v164.js"></script>' if not path else 'window.TIVI5_EDITIONS = '+json.dumps(candidate)+';'
+              assert daily.verify(day)==expected,name
+              print(name,expected)
+          # Historical smoke runs may use old fixtures without photographer credits.
+          # The publication gate is strict for new editions; test with the real current edition.
+          check(data,True,'complete latest edition')
+          for name,mutation in [
+              ('missing image',lambda d:d['editions'][0]['stories'][0].pop('image')),
+              ('missing credit',lambda d:d['editions'][0]['stories'][0].pop('imageCredit')),
+              ('duplicate source',lambda d:d['editions'][0]['stories'][0]['sources'].__setitem__(1,d['editions'][0]['stories'][0]['sources'][0])),
+              ('four cards',lambda d:d['editions'][0]['stories'].pop()),
+              ('duplicate edition',lambda d:d['editions'].append(d['editions'][0])),
+              ('previous edition only',lambda d:d['editions'].pop(0)),
+              ('duplicate title',lambda d:d['editions'][0]['stories'][1].__setitem__('title',d['editions'][0]['stories'][0]['title'].upper()))
+          ]:
+              specimen=copy.deepcopy(data);mutation(specimen);check(specimen,False,name)
+          PY
       - name: Check motion and finale regressions
         run: |
           node - <<'JS'
