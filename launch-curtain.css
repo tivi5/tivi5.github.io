@@ -1,0 +1,48 @@
+/* Pré-lancement TIVI5 : uniquement les routes lecteurs, jusqu'au 25 décembre. */
+#launchCurtain{display:none}
+html[data-prelaunch] body{--bg:#081a42;--bg2:#17254e;--fg:#f8f8ff;--fg-dim:#d6ddee;--fg-dimmer:#aab8d2;--surface:#ffffff0d;--surface2:#ffffff1a;--border:#ffffff22;--border2:#ffffff42;--header-bg:#0a1e4fd9;--shadow:#030a2b66;background:radial-gradient(ellipse at 12% 2%,#284baf 0%,transparent 53%),radial-gradient(ellipse at 99% 64%,#9b286f65,transparent 58%),linear-gradient(145deg,#081a42,#191634 70%,#471d52);color:var(--fg);min-height:100dvh;overflow:auto!important}
+html[data-prelaunch] body > :not(#launchCurtain):not(main):not(script):not(style):not(link){display:none!important}
+html[data-prelaunch="waiting"] body > main{display:none!important}
+html[data-prelaunch] #launchCurtain{display:flex!important;position:relative;min-height:100dvh;align-items:center;justify-content:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+#launchCurtain .launch-wrap{width:min(100%,650px);position:relative;display:grid;justify-items:center;gap:20px;animation:launchIn .65s cubic-bezier(.22,1,.36,1) both}
+#launchCurtain .launch-brand{font-size:clamp(28px,6vw,43px);font-weight:900;letter-spacing:-.065em;line-height:1}
+#launchCurtain .launch-brand span{color:#ff477e}
+#launchCurtain .launch-title{font-size:clamp(36px,8.5vw,70px);font-weight:850;letter-spacing:-.065em;line-height:1.04;text-wrap:balance}
+#launchCurtain .launch-title em{font-style:normal;color:#f8b5ed}
+#launchCurtain .launch-lead{font-size:clamp(14px,3.8vw,18px);max-width:48ch;color:#e0e5f4;line-height:1.6}
+#launchCurtain .launch-date{font-size:13px;font-weight:650;letter-spacing:.015em}
+#launchCurtain .launch-clock{width:min(100%,490px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#launchCurtain .launch-clock div{min-width:0;padding:16px 3px 11px;border:1px solid #ffffff39;border-radius:20px;background:linear-gradient(150deg,#ffffff22,#ffffff09);box-shadow:inset 0 1px 1px #ffffff42;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#launchCurtain .launch-clock strong{display:block;font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(28px,7vw,49px);line-height:1;letter-spacing:-.05em}
+#launchCurtain .launch-clock span{display:block;font-size:11px;color:#d4d9ec;margin-top:8px}
+#launchCurtain .launch-actions{display:grid;gap:10px;width:min(100%,350px)}
+#launchCurtain button{min-height:48px;font:inherit;font-weight:700;border-radius:999px;border:1px solid #ffffff45;padding:11px 20px;color:white;background:#ffffff14;cursor:pointer}
+#launchCurtain .launch-primary{background:linear-gradient(125deg,#4358db,#b1369d 72%,#ee286d);box-shadow:0 6px 26px #0f0b3d55,inset 0 1px 1px #ffffff44}
+#launchCurtain button:active{scale:.97}
+#launchCurtain .launch-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:11px;color:#cbd2e7}
+#launchCurtain .launch-links a{text-decoration:underline;text-underline-offset:3px}
+#launchCurtain .launch-state{font-size:12px;color:#d6ddee;min-height:18px}
+#launchCurtain [hidden]{display:none!important}
+html[data-prelaunch="setup"] #launchCurtain{min-height:0;padding-bottom:12px}
+html[data-prelaunch="setup"] #launchCurtain .launch-wrap{gap:12px}
+html[data-prelaunch="setup"] #launchCurtain .launch-title{font-size:clamp(26px,6vw,42px)}
+html[data-prelaunch="setup"] #launchCurtain .launch-lead,html[data-prelaunch="setup"] #launchCurtain .launch-links,html[data-prelaunch="setup"] #launchCurtain .launch-actions{display:none}
+html[data-prelaunch="setup"] #launchCurtain .launch-clock{width:min(100%,320px);gap:5px}
+html[data-prelaunch="setup"] #launchCurtain .launch-clock div{padding:9px 3px;border-radius:13px}
+html[data-prelaunch="setup"] #launchCurtain .launch-clock strong{font-size:24px}
+html[data-prelaunch="setup"] #launchCurtain .launch-clock span{margin-top:4px;font-size:10px}
+html[data-prelaunch="setup"] body > main{display:block!important;max-width:600px;width:100%;margin:auto;padding:0 16px max(22px,env(safe-area-inset-bottom))!important}
+html[data-prelaunch="setup"] body > main > section:not(#profil){display:none!important}
+html[data-prelaunch="setup"] body > main > #profil{display:block!important;visibility:visible!important;margin:0 auto}
+html[data-prelaunch="setup"] #profil > :is(#profileTitle,.profile-intro,.profile-guide-guest,.profile-refresh){display:none!important}
+html[data-prelaunch="setup"] #profileDashboard > :not(#profileNotifications):not(#profileAccount){display:none!important}
+html[data-prelaunch="setup"] #profil .profile-panel{margin:8px 0 14px}
+html[data-prelaunch="setup"] #profil .profile-setting{margin:10px 0}
+#launchSetupHelp{display:none}
+html[data-prelaunch="setup"] #launchSetupHelp{display:block!important;margin:10px 0 14px;padding:14px 16px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff0c;font-size:13px;line-height:1.55;color:#e2e8fa}
+#launchSetupHelp p+p{margin-top:9px}
+#launchSetupHelp a{color:white;text-decoration:underline}
+#launchInstall{margin-top:12px;border:1px solid #ffffff45;border-radius:99px;background:#ffffff18;color:#fff;padding:9px 14px;font:inherit;font-weight:700}
+html[data-prelaunch] dialog[open]{display:none!important}
+@keyframes launchIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#launchCurtain .launch-wrap{animation:none}}

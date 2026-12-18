@@ -16,9 +16,18 @@ def packed(**kw):
     return {'fields':{k:({'integerValue':str(v)} if isinstance(v,int) else {'stringValue':v}) for k,v in kw.items()}}
 def patch(path,doc,**kw):
     return request(path,'PATCH',packed(**kw),[('currentDocument.updateTime',doc['updateTime'])]+[('updateMask.fieldPaths',k) for k in kw])
+LAUNCH_AT=datetime.fromisoformat('2026-12-25T05:00:00+00:00')
+BETA_CUTOFF=datetime.fromisoformat('2026-12-18T17:20:00+00:00')
+def launch_allows(user,now=None):
+    now=now or datetime.now(timezone.utc)
+    if now>=LAUNCH_AT:return True
+    raw=user.get('createTime') or fields(user).get('createdAt',{}).get('timestampValue','')
+    try:return datetime.fromisoformat(raw.replace('Z','+00:00'))<BETA_CUTOFF
+    except (ValueError,TypeError,AttributeError):return False
 def eligible(category,public):
     seen=set()
     for user in audit.pages('users'):
+        if not launch_allows(user):continue
         prefs=fields(user).get('notifications',{}).get('mapValue',{}).get('fields',{})
         if prefs.get(category,{}).get('booleanValue') is not True:continue
         uid=user['name'].rsplit('/',1)[1]
