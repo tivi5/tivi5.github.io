@@ -1,0 +1,146 @@
+name: TIVI5 - Contrôle de réussite quotidienne
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/editorial-watchdog.yml
+  schedule:
+    - cron: '25 4,5,6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: tivi5-editorial-watchdog
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine Paris date and audit window
+        id: window
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo('Europe/Paris'))
+          # UTC schedules cover summer/winter. Do not mark an unpublished morning as failed before 06:00.
+          check = now.hour >= 6
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"check={'yes' if check else 'no'}\nday={now.date().isoformat()}\n")
+          print('Paris time:', now.isoformat(), 'audit:', check)
+          PY
+      - name: Check real public edition, five cards and credits
+        if: steps.window.outputs.check == 'yes'
+        env:
+          DAY: ${{ steps.window.outputs.day }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          from importlib.machinery import SourceFileLoader
+          from urllib.parse import urlparse
+          daily = SourceFileLoader('daily', 'backend/daily-push.py').load_module()
+          day = os.environ['DAY']
+          def fail(message):
+              print('::error::' + message)
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                  f.write('## ÉCHEC ÉDITORIAL — ' + day + '\n' + message + '\n')
+              raise SystemExit(1)
+          def required(ok, message):
+              if not ok:
+                  fail(message)
+          def parse(raw, location):
+              m = re.fullmatch(r'\s*window\.TIVI5_EDITIONS\s*=\s*(.*?)\s*;?\s*', raw, re.S)
+              required(m is not None, location + ': fichier éditorial invalide')
+              try:
+                  data = json.loads(m.group(1))
+                  required(data.get('schema') == 1, location + ': schéma incorrect')
+                  editions = data['editions']
+                  today = [e for e in editions if e.get('date') == day]
+                  required(len(today) == 1, location + ': édition du jour absente ou en doublon')
+                  stories = today[0]['stories']
+                  required(isinstance(stories, list) and len(stories) == 5, location + ': cinq cartes requises')
+                  titles = []
+                  for i, s in enumerate(stories, 1):
+                      prefix = f'{location}, carte {i}: '
+                      required(all(isinstance(s.get(k), str) and s[k].strip() for k in ('cat', 'title', 'fact', 'why', 'image')), prefix + 'texte ou photo manquant')
+                      titles.append(s['title'].strip().casefold())
+                      required(isinstance(s.get('key'), dict) and bool(s['key'].get('type')), prefix + 'élément clé absent')
+                      sources = s.get('sources')
+                      required(isinstance(sources, list) and len(sources) >= 2, prefix + 'deux sources requises')
+                      required(all(isinstance(x, list) and len(x) >= 2 and isinstance(x[0], str) and x[0].strip() and isinstance(x[1], str) and urlparse(x[1]).scheme == 'https' and urlparse(x[1]).netloc for x in sources), prefix + 'source invalide')
+                      required(len({x[1] for x in sources}) >= 2, prefix + 'sources en doublon')
+                      credit = s.get('imageCredit')
+                      required(isinstance(credit, dict) and all(isinstance(credit.get(k), str) and credit[k].strip() for k in ('author','caption','license','url','licenseUrl')), prefix + 'crédit ou licence manquant')
+                      required(all(urlparse(credit[k]).scheme == 'https' and urlparse(credit[k]).netloc for k in ('url','licenseUrl')), prefix + 'lien de crédit invalide')
+                  required(len(set(titles)) == 5, location + ': titres en doublon')
+                  return today[0]
+              except (ValueError, KeyError, TypeError, AttributeError) as e:
+                  fail(location + ': données illisibles (' + type(e).__name__ + ')')
+          def edition_path(html):
+              m = re.search(r'<script\s+src=["\']\./(editions[^"\'?]+\.js)(?:\?[^"\']*)?["\']', html)
+              required(m is not None, 'script éditorial actif introuvable')
+              return m.group(1)
+          local_path = edition_path(Path('index.html').read_text(encoding='utf-8'))
+          local = parse(Path(local_path).read_text(encoding='utf-8'), 'GitHub main')
+          try:
+              live_path = edition_path(daily.fetch(''))
+              live = parse(daily.fetch(live_path), 'Site public')
+          except Exception as e:
+              fail('Site public inaccessible: ' + type(e).__name__)
+          required(local == live, 'Le site public ne sert pas la même édition que GitHub main (déploiement/cache à contrôler)')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write('## PUBLICATION CONFIRMÉE — ' + day + '\nCinq cartes, sources, crédits, édition publique identique au dépôt.\n')
+          print('Publication confirmée:', day)
+          PY
+      - name: Authenticate existing notification service (read-only audit)
+        if: steps.window.outputs.check == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
+          service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+      - name: Verify the unique notification campaign without sending
+        if: steps.window.outputs.check == 'yes'
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          DAY: ${{ steps.window.outputs.day }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.error
+          from importlib.machinery import SourceFileLoader
+          sender = SourceFileLoader('sender', 'backend/public-push-send.py').load_module()
+          day = os.environ['DAY']
+          cid = 'booster-' + day
+          def fail(message):
+              print('::error::' + message)
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+                  f.write('## ÉCHEC NOTIFICATION — ' + day + '\n' + message + '\n')
+              raise SystemExit(1)
+          try:
+              # A single GET of the already existing campaign; never create, claim, patch or send.
+              f = sender.fields(sender.request('pushCampaigns/' + cid))
+          except urllib.error.HTTPError as e:
+              fail('Campagne absente ou inaccessible: HTTP ' + str(e.code))
+          status = sender.string(f, 'status')
+          if sender.string(f, 'editionDate') != day or sender.string(f, 'audience') != 'morning':
+              fail('Campagne incohérente avec l’édition du jour')
+          if status != 'completed':
+              fail('Campagne non terminée: ' + (status or 'statut absent'))
+          if not all('integerValue' in f.get(k, {}) for k in ('accepted','failed','skipped')):
+              fail('Compteurs de diffusion absents')
+          result = {k: sender.number(f, k) for k in ('accepted','failed','skipped')}
+          print(json.dumps({'campaign': cid, 'status': status, **result}))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('## NOTIFICATION — ' + day + '\nCampagne unique terminée : ' + json.dumps(result) + '\nAcceptation technique, pas preuve de réception sur les téléphones.\n')
+          if result['failed']:
+              fail('Des échecs de remise sont enregistrés')
+          PY
