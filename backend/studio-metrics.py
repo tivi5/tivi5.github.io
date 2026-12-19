@@ -84,5 +84,7 @@ def main():
         except Exception:data={'status':'unavailable'}
         save(name,dict(data,updatedAt=stamp))
         print(name,data['status'])
+        if name=='accounts':print('authentication',data.get('authStatus','unavailable'),data.get('authCode',''))
 if __name__=='__main__':main()
+
 
