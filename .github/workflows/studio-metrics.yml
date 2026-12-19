@@ -1,0 +1,33 @@
+name: Studio - actualiser les statistiques
+on:
+  push:
+    branches: [main]
+    paths:
+      - backend/studio-metrics.py
+      - .github/workflows/studio-metrics.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: studio-metrics-only
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Google Cloud authentication
+        id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
+          service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+      - name: Actualiser les agrégats Studio sans envoyer de notifications
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+        run: python3 backend/studio-metrics.py
