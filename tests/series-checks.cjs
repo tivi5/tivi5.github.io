@@ -29,3 +29,9 @@ protectedStats=context.streak({'2026-12-08':complete},'2026-12-10',{...withGift,
 protectedStats=context.streak({'2026-12-08':complete,'2026-12-10':complete},'2026-12-10',{...opt,verifiedThrough:'2026-12-08'});assert.equal(protectedStats.streak,1,'Unverified catalogue does not infer a freeze');
 protectedStats=context.streak({'2026-12-07':complete,'2026-12-10':complete},'2026-12-10',{...withGift,gifts:[],collective:['2026-12-09'],autoMissing:false});assert.equal(protectedStats.streak,1,'Protection cannot resurrect earlier broken series absent retroactive date');
 console.log('PASS: 7 tests de gel de série.');
+
+const liveGift={...withGift,gifts:[{date:'2026-12-10',count:2}]};
+assert.equal(context.streak({},'2026-12-10',{...liveGift,accountStart:'2026-12-10'}).balance,2,'Gift can precede first read');
+assert.equal(context.streak({},'2026-12-11',{...liveGift,accountStart:'2026-12-11'}).balance,0,'New accounts do not receive earlier gifts');
+assert.equal(context.streak({},'2026-12-10',{...liveGift,gifts:[...liveGift.gifts,{date:'2026-12-10',count:2}],accountStart:'2026-12-10'}).balance,3,'Combined personal and collective gifts respect maximum');
+console.log('PASS: 3 tests de distribution.');

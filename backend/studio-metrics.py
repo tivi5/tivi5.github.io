@@ -45,12 +45,44 @@ def notifications():
     # Each reminder has two reservation records; count endpoint records only once
     # once explicit record kind is present. Older records cannot be distinguished.
     return {'status':'ok','subscribers':counts,'editionDate':day,'editionValid':m.daily.verify(day),'campaigns':campaigns[:30]}
+def accounts():
+    day=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
+    profiles=set(); completed=0; morning=0; new=0
+    for u in m.audit.pages('users'):
+        uid=u['name'].rsplit('/',1)[1]; profiles.add(uid); f=m.fields(u)
+        preferences=f.get('notifications',{}).get('mapValue',{}).get('fields',{})
+        morning+=preferences.get('morning',{}).get('booleanValue') is True
+        readings=f.get('readingProgress',{}).get('mapValue',{}).get('fields',{}).get(day,{}).get('arrayValue',{}).get('values',[])
+        completed+=len({int(v['integerValue']) for v in readings if 'integerValue' in v and v['integerValue'] in ('0','1','2','3','4')})==5
+        created=f.get('createdAt',{}).get('timestampValue') or u.get('createTime','')
+        try:new+=datetime.fromisoformat(created.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris')).date().isoformat()==day
+        except (ValueError,TypeError):pass
+    data={'status':'ok','profiles':len(profiles),'completedToday':completed,'newProfilesToday':new,'morningProfiles':morning,'authStatus':'unavailable'}
+    try:
+        total=verified=without=0; page=''; seen=set()
+        while True:
+            params={'maxResults':1000}
+            if page:params['nextPageToken']=page
+            url='https://identitytoolkit.googleapis.com/v1/projects/tivi5-e81fa/accounts:batchGet?'+urllib.parse.urlencode(params)
+            req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACCESS']})
+            with urllib.request.urlopen(req,timeout=20) as r:payload=json.load(r)
+            for user in payload.get('users',[]):
+                total+=1;verified+=user.get('emailVerified') is True;without+=user.get('localId') not in profiles
+            page=payload.get('nextPageToken','')
+            if not page:break
+            if page in seen:raise ValueError('Repeated page token')
+            seen.add(page)
+        data.update(authStatus='ok',authTotal=total,authVerified=verified,authWithoutProfile=without)
+    except urllib.error.HTTPError as e:data.update(authStatus='api_error',authCode=e.code)
+    except Exception:pass
+    return data
 def main():
     stamp=datetime.now(timezone.utc).isoformat()
-    for name,fn in [('notifications',notifications),('audience',audience)]:
+    for name,fn in [('notifications',notifications),('audience',audience),('accounts',accounts)]:
         try:data=fn()
         except urllib.error.HTTPError as e:data={'status':'api_error','code':e.code}
         except Exception:data={'status':'unavailable'}
         save(name,dict(data,updatedAt=stamp))
         print(name,data['status'])
 if __name__=='__main__':main()
+

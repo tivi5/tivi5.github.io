@@ -1,0 +1,29 @@
+// Add inside match /databases/{database}/documents, without replacing existing rules.
+// This uses the existing isStudioAdmin() helper (verified e-mail + studioAdmin custom claim).
+// In your EXISTING match /users/{userId} add the following single line:
+// allow list: if isStudioAdmin() && request.query.limit <= 50;
+// Keep all its existing create/update/delete/get rules unchanged.
+// No new permissions on pushDevices or any private credentials.
+
+function studioV12GrantShape() {
+  return request.resource.data.keys().hasOnly(['gifts','collective','updatedAt'])
+    && request.resource.data.keys().hasAll(['gifts','collective','updatedAt'])
+    && request.resource.data.gifts is list && request.resource.data.gifts.size() <= 400
+    && request.resource.data.collective is list && request.resource.data.collective.size() <= 400
+    && request.resource.data.updatedAt == request.time;
+}
+match /studioFreeze/{configId} {
+  allow get: if configId == 'global' && request.auth != null && request.auth.token.email_verified == true;
+  allow list, delete: if false;
+  allow create, update: if configId == 'global' && isStudioAdmin() && studioV12GrantShape();
+}
+match /readerFreeze/{uid} {
+  allow get: if isStudioAdmin() || (request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true);
+  allow list, delete: if false;
+  allow create, update: if isStudioAdmin() && studioV12GrantShape()
+    && request.resource.data.collective.size() == 0
+    && exists(/databases/$(database)/documents/users/$(uid));
+}
+// studioMetrics/accounts uses the existing admin-only studioMetrics rule.
+// If that rule is limited to known document names, add 'accounts' to its allowlist.
+// Test signed-out, ordinary users, admin, cross-account reads and unauthorized list/write.
