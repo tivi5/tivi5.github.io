@@ -2,8 +2,8 @@
 function status(text){const e=$('launchState');if(e&&e.textContent!==text)e.textContent=text}
 function gate(){
  if(Date.now()>=s.launch)return false;
- const a=s.account,c=Date.parse(a?.createdAt||'');
- return !(s.resolved&&a?.signedIn&&a.verified&&Number.isFinite(c)&&c<s.cutoff);
+ const a=s.account;
+ return !(s.resolved&&a?.signedIn&&a.verified&&a.owner===true);
 }
 function roll(el,value){
  if(el.dataset.digits===value)return;
@@ -41,8 +41,9 @@ function guide(){
 }
 function render(){
  if(!gate()){document.title=originalTitle;setupCopy(false);delete root.dataset.prelaunch;$('launchCurtain')?.setAttribute('hidden','');$('launchSetupHelp')?.setAttribute('hidden','');return}
- if(!s.resolved){status('Vérification de votre session…')}else if(!s.account?.signedIn){status('');}else if(s.account.verified){status('Votre compte est prêt. Configurez vos notifications.')}else status('Confirmez votre adresse e-mail pour préparer votre accès.');
- document.title='tivi5 — rendez-vous le 25 décembre';root.dataset.prelaunch=setup?'setup':'waiting';setupCopy(setup);
+ if(!s.resolved){status('Vérification de votre session…')}else if(!s.account?.signedIn){status('');}else if(s.account.verified){status('Votre compte est prêt pour le 25 décembre.')}else status('Confirmez votre adresse e-mail pour préparer votre accès.');
+ if($('launchSignup'))$('launchSignup').textContent=s.account?.signedIn?'Préparer mes notifications':'Créer un compte ou se connecter';
+ document.title='Les 5 essentiels — première édition le 25 décembre';root.dataset.prelaunch=setup?'setup':'waiting';setupCopy(setup);
  $('launchCurtain')?.removeAttribute('hidden');$('launchSetupHelp')?.removeAttribute('hidden');
  if(setup&&s.account?.verified&&$('profileNotifications'))$('profileNotifications').open=true;
  if($('launchAccountHelp'))$('launchAccountHelp').textContent=s.account?.verified?'Dernière étape : les notifications.':s.account?.signedIn?'Vérifiez votre adresse e-mail.':'Préparez votre accès au lancement.';guide();
@@ -52,8 +53,7 @@ function init(){
  if(Date.now()>=s.launch){delete root.dataset.prelaunch;return;}
  $('launchSignup')?.addEventListener('click',openSetup);$('launchBack')?.addEventListener('click',e=>{e.preventDefault();setup=false;render();window.scrollTo(0,0)});
  $('launchInstall')?.addEventListener('click',async()=>{if(!install)return;const prompt=install;install=null;$('launchInstall').hidden=true;try{await prompt.prompt();await prompt.userChoice}catch{}});
- s.render=()=>{if(s.account?.signedIn&&gate())setup=true;render()};
- if(s.account?.signedIn&&gate())setup=true;
+ s.render=()=>{render()};
  render();tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();render()}});window.addEventListener('pageshow',()=>{tick();render()});
 }
 window.addEventListener('beforeinstallprompt',e=>{if(!root.dataset.prelaunch)return;e.preventDefault();install=e;guide()});
