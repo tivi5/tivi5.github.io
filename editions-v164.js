@@ -2,6 +2,157 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-19",
+      "label": "édition du samedi 19 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Budget 2027 adopté avant les fêtes",
+          "fact": "La France a son budget pour 2027. Vendredi 18 décembre, l’Assemblée nationale a adopté les textes budgétaires au terme des débats de fin d’année.",
+          "why": "L’État et la Sécurité sociale disposent ainsi d’un cadre pour leurs recettes et leurs dépenses de l’année prochaine.",
+          "sources": [
+            [
+              "Le Monde · 19 décembre",
+              "https://www.lemonde.fr/politique/article/2026/12/19/budget-2027-sebastien-lecornu-survit-a-la-censure-et-fait-adopter-les-textes-grace-a-la-bienveillance-du-rn_6823252_823448.html"
+            ],
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/economie/budget/video-au-lendemain-de-l-adoption-du-budget-pour-2027-roland-lescure-assure-qu-on-a-rassure-les-marches-et-repondu-aux-crises_8336274.html#xtor=RSS-3-[lestitres]"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "2027",
+            "context": "Année couverte par les textes budgétaires."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Fa%C3%A7ade_Palais_Bourbon_3.jpg/1280px-Fa%C3%A7ade_Palais_Bourbon_3.jpg",
+          "imageCredit": {
+            "author": "ZeusUpsistos",
+            "caption": "Façade du Palais Bourbon à Paris (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_Palais_Bourbon_3.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "SFR fait un pas de plus vers son rachat",
+          "fact": "Bouygues Telecom, Iliad, la maison mère de Free, et Orange ont signé avec Altice un accord pour racheter SFR. Les négociations ont duré plusieurs mois.",
+          "why": "Trois concurrents de SFR sont associés dans cette opération. La signature du contrat marque une étape distincte du transfert effectif des activités.",
+          "sources": [
+            [
+              "Le Monde · 19 décembre",
+              "https://www.lemonde.fr/economie/article/2026/12/19/bouygues-telecom-free-et-orange-concluent-un-accord-final-avec-patrick-drahi-pour-racheter-sfr_6823398_3234.html"
+            ],
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/economie/telecom/rachat-de-sfr/bouygues-telecom-iliad-orange-et-altice-signent-un-accord-engageant-en-vue-de-la-vente-de-sfr-toujours-soumise-a-autorisation_8336298.html#xtor=RSS-3-[lestitres]"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3",
+            "context": "Opérateurs réunis pour le rachat."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Cell_tower_aerial.jpg/1280px-Cell_tower_aerial.jpg",
+          "imageCredit": {
+            "author": "Wikideas1",
+            "caption": "Vue aérienne d’une antenne de téléphonie mobile (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Cell_tower_aerial.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Un vol Paris–Miami dérouté en Islande",
+          "fact": "Un avion d’Air France parti de Paris pour Miami a dû atterrir en urgence vendredi soir à Keflavík, en Islande. Les passagers ont été pris en charge sur place.",
+          "why": "Au lieu de poursuivre leur traversée vers les États-Unis, les voyageurs devaient être ramenés à Paris samedi, selon la compagnie.",
+          "sources": [
+            [
+              "Le Monde · 19 décembre",
+              "https://www.lemonde.fr/economie/article/2026/12/19/un-avion-d-air-france-reliant-paris-a-miami-a-atterri-en-urgence-en-islande_6823402_3234.html"
+            ],
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/economie/transports/un-vol-d-air-france-reliant-paris-a-miami-a-atterri-en-urgence-en-islande-a-la-suite-du-declenchement-d-une-alarme-en-soute_8336226.html#xtor=RSS-3-[lestitres]"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "19 décembre",
+            "context": "Date annoncée pour le retour à Paris."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Keflav%C3%ADk_International_Airport_%28seen_from_runway%29.jpg/1280px-Keflav%C3%ADk_International_Airport_%28seen_from_runway%29.jpg",
+          "imageCredit": {
+            "author": "Olga Ernst",
+            "caption": "Aéroport de Keflavík en Islande (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Keflav%C3%ADk_International_Airport_%28seen_from_runway%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Luigi Mangione condamné à 35 ans de prison",
+          "fact": "À New York, Luigi Mangione a été condamné vendredi à 35 ans de prison dans l’affaire de la mort de Brian Thompson, dirigeant de l’assureur américain UnitedHealthcare.",
+          "why": "La peine intervient deux ans après la mort du patron de l’assurance santé, abattu en pleine rue à Manhattan en décembre 2024.",
+          "sources": [
+            [
+              "Le Monde · 18 décembre",
+              "https://www.lemonde.fr/international/article/2026/12/18/etats-unis-luigi-mangione-condamne-a-trente-cinq-ans-de-prison-dans-l-affaire-du-meurtre-du-patron-d-unitedhealthcare-a-new-york-en-2024_6822898_3210.html"
+            ],
+            [
+              "franceinfo · 18 décembre",
+              "https://www.franceinfo.fr/faits-divers/justice-proces/luigi-mangione-condamne-a-35-ans-de-prison-pour-le-meurtre-d-un-patron-d-assurance-sante-americain-en-pleine-rue-a-new-york-en-2024_8335845.html#xtor=RSS-3-[lestitres]"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "35 ans",
+            "context": "Peine de prison prononcée à New York."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/1280px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "Dllu",
+            "caption": "Manhattan vu du Rockefeller Center à New York (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "En Chine, l’avant-première de « Dune 3 » est annulée",
+          "fact": "L’avant-première officielle en Chine de « Dune. Troisième partie » a été annulée après une polémique autour d’un costume inspiré du dalaï-lama.",
+          "why": "L’annonce concerne la projection organisée avant la sortie du film. Elle ne permet pas de conclure à une interdiction du film dans les salles chinoises.",
+          "sources": [
+            [
+              "Le Monde · 19 décembre",
+              "https://www.lemonde.fr/culture/article/2026/12/19/dune-troisieme-partie-l-avant-premiere-officielle-annulee-en-chine-apres-une-polemique-sur-un-costume-inspire-du-dalai-lama_6823396_3246.html"
+            ],
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/culture/cinema/l-avant-premiere-officielle-de-dune-3-annulee-en-chine-apres-une-polemique-autour-d-un-costume-inspire-du-dalai-lama_8336250.html#xtor=RSS-3-[lestitres]"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3ᵉ volet",
+            "context": "Film de la saga concerné par l’annulation."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Sala_de_cine.jpg/1280px-Sala_de_cine.jpg",
+          "imageCredit": {
+            "author": "Jorge Simonet",
+            "caption": "Salle de cinéma (illustration d’archive).",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Sala_de_cine.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "label": "édition du vendredi 18 décembre · actualités du matin",
       "stories": [
