@@ -6,7 +6,7 @@ window.TIVI5_EDITIONS = {
       "label": "édition du samedi 19 décembre · actualités du matin",
       "stories": [
         {
-          "cat": "info",
+          "cat": "politique",
           "title": "Budget 2027 adopté avant les fêtes",
           "fact": "La France a son budget pour 2027. Vendredi 18 décembre, l’Assemblée nationale a adopté les textes budgétaires au terme des débats de fin d’année.",
           "why": "L’État et la Sécurité sociale disposent ainsi d’un cadre pour leurs recettes et leurs dépenses de l’année prochaine.",
