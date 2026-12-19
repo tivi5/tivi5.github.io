@@ -73,7 +73,17 @@ def accounts():
             if page in seen:raise ValueError('Repeated page token')
             seen.add(page)
         data.update(authStatus='ok',authTotal=total,authVerified=verified,authWithoutProfile=without)
-    except urllib.error.HTTPError as e:data.update(authStatus='api_error',authCode=e.code)
+    except urllib.error.HTTPError as e:
+        reason='unknown'
+        try:
+            error=json.loads(e.read(8192)).get('error',{})
+            import re
+            for candidate in [str(error.get('message','')).split(':',1)[0].strip(),str(error.get('status',''))]:
+                if re.fullmatch(r'[A-Z][A-Z0-9_]{2,80}',candidate):
+                    reason=candidate
+                    break
+        except Exception:pass
+        data.update(authStatus='api_error',authCode=e.code,authReason=reason)
     except Exception:pass
     return data
 def main():
@@ -84,7 +94,7 @@ def main():
         except Exception:data={'status':'unavailable'}
         save(name,dict(data,updatedAt=stamp))
         print(name,data['status'])
-        if name=='accounts':print('authentication',data.get('authStatus','unavailable'),data.get('authCode',''))
+        if name=='accounts':print('authentication',data.get('authStatus','unavailable'),data.get('authCode',''),data.get('authReason',''))
 if __name__=='__main__':main()
 
 

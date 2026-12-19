@@ -25,7 +25,7 @@ jobs:
           workload_identity_provider: projects/516529622011/locations/global/workloadIdentityPools/tivi5-github/providers/github-actions
           service_account: tivi5-notifications@tivi5-e81fa.iam.gserviceaccount.com
           token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/analytics.readonly
       - name: Actualiser les agrégats Studio sans envoyer de notifications
         env:
           ACCESS: ${{ steps.auth.outputs.access_token }}
