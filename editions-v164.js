@@ -2,6 +2,169 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-20",
+      "label": "édition du dimanche 20 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Incendie chez Safran à Molsheim : le bilan passe à cinq blessés légers",
+          "fact": "Notre alerte de samedi faisait état de quatre blessés légers après l’incendie chez Safran à Molsheim, dans le Bas-Rhin. Le bilan actualisé dans la soirée fait état de cinq blessés légers.",
+          "why": "Les pompiers ont éteint le foyer principal sur ce site classé Seveso. Les autorités ont levé la consigne de confinement des riverains.",
+          "sources": [
+            [
+              "Dernières Nouvelles d’Alsace · 19 décembre",
+              "https://www.dna.fr/faits-divers-justice/2026/12/19/important-incendie-en-cours-dans-l-usine-safran-de-nombreux-secours-sur-place"
+            ],
+            [
+              "Le Figaro · 19 décembre",
+              "https://www.lefigaro.fr/societes/un-incendie-en-cours-sur-un-site-industriel-de-safran-en-alsace-classe-seveso-20261219"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "5 blessés",
+            "context": "Tous ont été légèrement touchés."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Molsheim_Metzig_16.JPG/1280px-Molsheim_Metzig_16.JPG",
+          "imageCredit": {
+            "author": "© Ralph Hammann – Wikimedia Commons",
+            "caption": "La Metzig, dans le centre de Molsheim. Photo d’archive de la commune.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Molsheim_Metzig_16.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Manifestations du 19 décembre : 73 000 personnes dans les rues selon la police",
+          "fact": "Des dizaines de milliers de personnes ont manifesté samedi en France, notamment contre la vie chère. La police a recensé 73 000 participants dans le pays.",
+          "why": "Le ministre de l’Intérieur, Laurent Nuñez, a aussi annoncé 662 interpellations. La journée a toutefois été moins violente que celle du 17 octobre.",
+          "sources": [
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/societe/manifestations/mobilisation-du-19-decembre-73-000-manifestants-en-france-selon-la-police-100-000-selon-un-syndicat-etudiant_8336841.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/actualite-france/en-direct-manifestations-du-19-decembre-70-000-policiers-et-gendarmes-mobilises-les-centres-villes-interdits-aux-manifestants-pour-eviter-un-nouveau-17-octobre-20261219"
+            ],
+            [
+              "Le Monde · 20 décembre",
+              "https://www.lemonde.fr/politique/article/2026/12/20/mobilisations-du-19-decembre-partout-en-france-des-manifestations-empechees-et-eclatees-en-corteges-spontanes_6823480_823448.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "662",
+            "context": "Interpellations annoncées à l’échelle nationale."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Place_de_la_Republique%2C_Monument_for_Gloire_de_la_Republique_Francaise_%282%29.JPG/1280px-Place_de_la_Republique%2C_Monument_for_Gloire_de_la_Republique_Francaise_%282%29.JPG",
+          "imageCredit": {
+            "author": "Britchi Mirela",
+            "caption": "Monument à la République, à Paris. Photo d’archive de septembre 2011.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Place_de_la_Republique%2C_Monument_for_Gloire_de_la_Republique_Francaise_%282%29.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Mer Noire : la Roumanie accuse la Russie après des frappes sur trois navires",
+          "fact": "Des drones ont frappé trois navires marchands vendredi en mer Noire. Samedi, le président roumain Nicușor Dan a accusé la Russie d’être à l’origine des attaques.",
+          "why": "Les frappes ont touché des bateaux de commerce près des côtes roumaines. L’accusation portée par Bucarest soulève la question de la sécurité du trafic civil dans cette partie de la mer Noire.",
+          "sources": [
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/monde/europe/trois-navires-marchands-attaques-par-des-drones-en-mer-noire-la-roumanie-accuse-moscou_8336589.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "20 Minutes · 19 décembre",
+              "https://www.20minutes.fr/monde/ukraine/4271102-20261219-guerre-ukraine-trois-cargos-vises-drones-mer-noire-bucarest-accuse-russie?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "3 navires",
+            "context": "Bâtiments marchands touchés vendredi."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Dig_portuar.jpg/1280px-Dig_portuar.jpg",
+          "imageCredit": {
+            "author": "Sîmbotin",
+            "caption": "Digue du port de Constanța, en Roumanie. Illustration d’archive sur la mer Noire.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Dig_portuar.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "François Walthéry, le père de « Natacha », est mort à 80 ans",
+          "fact": "Le dessinateur belge François Walthéry est mort samedi à Liège, à 80 ans. Il avait donné vie à Natacha, une hôtesse de l’air à qui ses voyages réservent bien des aventures.",
+          "why": "En 1970, les lecteurs du journal Spirou ont découvert avec Natacha une héroïne aux commandes de sa propre série d’aventures.",
+          "sources": [
+            [
+              "franceinfo · 19 décembre",
+              "https://www.franceinfo.fr/culture/bd/le-dessinateur-francois-walthery-createur-de-natacha-et-figure-majeure-de-l-histoire-du-journal-spirou-est-mort-a-l-age-de-80-ans_8336715.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 19 décembre",
+              "https://www.lefigaro.fr/bd/mort-de-francois-walthery-le-papa-de-natacha-qui-suscita-les-premiers-emois-des-lecteurs-de-spirou-20261219"
+            ],
+            [
+              "Le Monde · 19 décembre",
+              "https://www.lemonde.fr/disparitions/article/2026/12/19/francois-walthery-auteur-de-bande-dessinee-et-pere-de-natacha-est-mort_6823441_3382.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "1970",
+            "context": "Première apparition de Natacha dans Spirou."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Fran%C3%A7ois_Walth%C3%A9ry_en_conf%C3%A9rence_-_Juin_2018_-_Paris.jpg/1280px-Fran%C3%A7ois_Walth%C3%A9ry_en_conf%C3%A9rence_-_Juin_2018_-_Paris.jpg",
+          "imageCredit": {
+            "author": "Bruno Barral",
+            "caption": "François Walthéry en conférence à Paris en juin 2018. Photo d’archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Walth%C3%A9ry_en_conf%C3%A9rence_-_Juin_2018_-_Paris.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "À Bordeaux, plus de 30 000 spectateurs pour un match de sixième division",
+          "fact": "Les Girondins ont retrouvé samedi le stade Chaban-Delmas le temps d’un match. Devant 30 310 spectateurs, ils ont battu les Croisés de Bayonne 3-0.",
+          "why": "Bordeaux évolue en Régional 1, le sixième échelon du football français. Le retour du club dans son ancien stade a établi un record d’affluence pour le football amateur en France.",
+          "sources": [
+            [
+              "Le Figaro · 19 décembre",
+              "https://www.lefigaro.fr/sports/football/foot-nouveau-record-d-affluence-pour-les-girondins-de-bordeaux-lors-de-leur-retour-a-chaban-delmas-20261219"
+            ],
+            [
+              "L’Équipe · 19 décembre",
+              "https://www.lequipe.fr/Football/Actualites/Pour-son-retour-a-chaban-delmas-bordeaux-reunit-30-310-spectateurs-en-regional-1-et-bat-le-record-dans-l-histoire-du-foot-amateur/1752156#at_medium=RSS_feeds"
+            ],
+            [
+              "Le Monde · 20 décembre",
+              "https://www.lemonde.fr/sport/article/2026/12/20/plus-de-30-000-spectateurs-au-stade-chaban-delmas-pour-un-match-de-sixieme-division-les-girondins-de-bordeaux-etablissent-un-nouveau-record_6823579_3242.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "30 310",
+            "context": "Spectateurs réunis à Chaban-Delmas."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Stade_Chaban-Delmas_Rugby.jpg/1280px-Stade_Chaban-Delmas_Rugby.jpg",
+          "imageCredit": {
+            "author": "R4gn0r0ck",
+            "caption": "Le stade Chaban-Delmas à Bordeaux, préparé pour un match de rugby. Photo d’archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Stade_Chaban-Delmas_Rugby.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-19",
       "label": "édition du samedi 19 décembre · actualités du matin",
       "stories": [
