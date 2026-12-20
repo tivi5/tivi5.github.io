@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#071a3c"><title>TIVI5 · Booster laboratoire</title>
+<style>
+*{box-sizing:border-box}html{background:#071a3c;color:#f5f5ec;font-family:Arial,Helvetica,sans-serif;color-scheme:dark}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 40%,#1a4582 0%,#0b234c 43%,#07162f 80%);display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 16px max(16px,env(safe-area-inset-bottom))}button,a{font:inherit;-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #70b8ff;outline-offset:4px}header{width:min(100%,850px);display:flex;align-items:center;justify-content:space-between;padding:15px 2px 0;gap:12px}.brand{font-weight:950;font-size:26px;letter-spacing:-.08em;color:#f5f5ec;text-decoration:none}.brand i{font-style:normal;color:#ff005c}.lab{font-size:11px;font-weight:650;color:#b4c6df;letter-spacing:.04em}.exit{font-size:13px;font-weight:700;color:#d4e4fd;text-decoration:none;padding:10px 0}.intro{width:min(100%,700px);text-align:center;margin:15px auto 0}.intro h1{font-size:clamp(23px,5.6vw,35px);letter-spacing:-.055em;margin:0;font-weight:900}.intro p{font-size:13px;color:#aabedc;margin:7px 0 0}.stage{position:relative;width:min(100%,720px);height:clamp(300px,59svh,590px);margin:0 auto;overflow:hidden;isolation:isolate;display:grid;place-items:center}.stage:before{content:'';position:absolute;inset:10% 3%;background:radial-gradient(ellipse,#538dfb22,transparent 65%);pointer-events:none}.stage:after{content:'';position:absolute;bottom:6%;left:30%;right:30%;height:4%;border-radius:50%;background:#0007;filter:blur(13px);z-index:-1}.stage canvas{width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px;position:absolute;inset:0}.stage canvas:active{cursor:grabbing}.stage.opened canvas{opacity:0;pointer-events:none;transition:opacity .28s}.stage.fallback canvas{display:none}.fallback-pack{position:absolute;width:min(55vw,235px);aspect-ratio:0.61;display:none;background:radial-gradient(circle at center,#3d90e8 0 33%,#ffc700 33.2% 41%,#ff6b00 41.2% 49%,#ff005c 49.2% 57%,#eee 58%);border:1px solid #fff9;border-radius:4px;box-shadow:0 12px 36px #0007;overflow:hidden;touch-action:none;text-align:center;color:#08214d;transition:transform .28s}.fallback .fallback-pack{display:grid;place-content:center}.fallback-pack:before,.fallback-pack:after{content:'';position:absolute;inset:0 0 auto;height:7%;background:repeating-linear-gradient(110deg,#b3b5b5 0 2px,#efefee 2px 4px);border-bottom:1px solid #fff}.fallback-pack:after{inset:auto 0 0}.fallback-pack b{font-size:99px;color:white;line-height:.9}.fallback-pack strong{font-size:24px}.fallback-pack .fb-logo{position:absolute;top:11%;left:8%;font-weight:900}.fallback-pack .fb-foil{position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#fff7 45%,transparent 65%);mix-blend-mode:screen;pointer-events:none}.fallback.opened .fallback-pack{opacity:0;pointer-events:none}.cards{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;visibility:hidden}.opened .cards{visibility:visible}.sample{position:absolute;width:clamp(87px,29vw,175px);aspect-ratio:.77;border-radius:14px;border:2px solid #ffffffa6;background:linear-gradient(155deg,var(--c),#09224c);box-shadow:0 12px 26px #0006;display:grid;place-content:center;text-align:center;opacity:0;transform:translate(0,40px) rotate(0) scale(.8);color:white}.sample strong{font-size:clamp(22px,6vw,54px);font-weight:900}.sample small{font-size:clamp(9px,2.4vw,14px);font-weight:750}.opened .sample{animation:fan .7s cubic-bezier(.16,.84,.21,1) var(--d) forwards}@keyframes fan{to{opacity:1;transform:translate(calc(var(--i) * 28%),var(--drop,0px)) rotate(calc(var(--i) * 10deg)) scale(1)}}.sample:nth-child(1){--i:-2;--drop:24px;--d:.06s;--c:#ff6b00;z-index:1}.sample:nth-child(2){--i:-1;--drop:12px;--d:.12s;--c:#4197fb;z-index:2}.sample:nth-child(3){--i:0;--d:.18s;--c:#ff005c;z-index:5}.sample:nth-child(4){--i:1;--drop:12px;--d:.24s;--c:#ffc700;z-index:3}.sample:nth-child(5){--i:2;--drop:24px;--d:.30s;--c:#4197fb;z-index:1}.controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;max-width:520px;width:100%;margin:0 auto}.btn{border-radius:999px;border:1px solid #fff3;background:#ffffff13;color:#f5f5ec;padding:12px 19px;font-weight:800;font-size:14px;min-height:44px}.btn.primary{background:#f5f5ec;color:#08214d;border-color:#fff;min-width:120px}.btn:active{transform:scale(.97)}.hint{color:#b4c7e4;font-size:13px;text-align:center;margin:14px 0 5px;line-height:1.45;max-width:420px;min-height:39px}.notice{font-size:11px;color:#8298b9;text-align:center;margin:5px 0 0}#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-height:650px){.intro{margin-top:5px}.stage{height:clamp(260px,52svh,520px)}.intro p{display:none}.hint{margin-top:8px}}@media(prefers-reduced-motion:reduce){.opened .sample{animation-duration:.01s;animation-delay:0s}.stage canvas,.fallback-pack{transition:none}}
+</style></head>
+<body><header><a class="brand" href="/">tivi5<i>.</i></a><span class="lab">LABORATOIRE · PROTOTYPE</span><a class="exit" href="/">Fermer ×</a></header>
+<div class="intro"><h1>Le booster prend vie.</h1><p>Une expérience de matière et de lumière.</p></div>
+<div class="stage" id="stage"><canvas id="foil" aria-label="Booster 3D TIVI5 interactif. Faites glisser pour le tourner ou glissez sur le haut pour le déchirer." tabindex="0"></canvas>
+<div class="fallback-pack" id="fallback"><span class="fb-logo">tivi5.</span><b>5</b><strong>essentiels</strong><span class="fb-foil"></span></div>
+<div class="cards" id="cards" aria-hidden="true"><div class="sample"><strong>01</strong><small>politique</small></div><div class="sample"><strong>02</strong><small>actualité</small></div><div class="sample"><strong>03</strong><small>les essentiels.</small></div><div class="sample"><strong>04</strong><small>sport</small></div><div class="sample"><strong>05</strong><small>actualité</small></div></div></div>
+<div class="controls"><button class="btn" id="flip" type="button">↻ Retourner</button><button class="btn primary" id="open" type="button">Ouvrir</button><button class="btn" id="reset" type="button" hidden>Rejouer</button></div>
+<p class="hint" id="hint">Faites pivoter le booster, puis déchirez le haut de gauche à droite.</p><p class="notice">Démonstration indépendante · aucun impact sur vos éditions et votre série.</p><span id="status" role="status" aria-live="polite"></span>
+<script>
+(()=>{'use strict';
+const canvas=document.getElementById('foil'),stage=document.getElementById('stage'),flip=document.getElementById('flip'),open=document.getElementById('open'),reset=document.getElementById('reset'),hint=document.getElementById('hint'),status=document.getElementById('status'),cards=document.getElementById('cards'),fallback=document.getElementById('fallback'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let gl,program,buf,idxBuf,front,back,uniform,drawCount=0,frame=0,last=0,rotation=0,targetRot=0,pitch=0,targetPitch=0,progress=0,fall=0,drag=null,opening=false,opened=false,autoStart=0,completeStart=0,lightX=0,lightY=0,lastTap=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,now=()=>performance.now();
+function textureCanvas(isBack){
+ const cv=document.createElement('canvas');cv.width=768;cv.height=1248;const c=cv.getContext('2d'),w=cv.width,h=cv.height;
+ const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#faf9ef');g.addColorStop(.52,'#dcded8');g.addColorStop(1,'#f8f6ea');c.fillStyle=g;c.fillRect(0,0,w,h);
+ // Fine printed foil grain, seeded and independent of animation.
+ let seed=815;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ for(let i=0;i<18000;i++){c.fillStyle=rand()>.5?'rgba(255,255,255,.09)':'rgba(40,47,54,.05)';c.fillRect(rand()*w,rand()*h,1+rand()*2,1+rand()*2)}
+ function text(t,x,y,size,color='#06235b',weight=800,align='left'){c.fillStyle=color;c.font=weight+' '+size+'px Arial, sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y)}
+ function disk(cx,cy,r,color){c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+ if(!isBack){
+  c.save();c.beginPath();c.rect(0,114,w,h-224);c.clip();const cx=w/2,cy=h*.49;
+  disk(cx,cy,450,'#ff005c');disk(cx,cy,396,'#ff6b00');disk(cx,cy,342,'#ffc700');disk(cx,cy,285,'#3d90e8');
+  // The actual TIVI5 palette and concentric motif, reinterpreted as printed foil.
+  c.restore();text('tivi5',48,158,56);disk(180,172,8,'#ff005c');text('5',w/2,cy-14,380,'#f8f7ed',900,'center');text('essentiels',w/2,cy+151,89,'#06235b',900,'center');
+  text('l’actualité en 5 cartes',w/2,1070,35,'#06235b',800,'center');
+  text('VOTRE RENDEZ-VOUS · 6H',w/2,1115,22,'#06235b',700,'center');
+  disk(w-78,162,43,'#f6f5eb');c.beginPath();c.arc(w-78,162,43,0,Math.PI*2);c.strokeStyle='#06235b';c.lineWidth=2;c.stroke();text('5',w-78,153,41,'#06235b',900,'center');text('cartes',w-78,181,15,'#06235b',700,'center');
+ }else{
+  c.fillStyle='#4197fb';c.fillRect(0,115,w,630);c.fillStyle='#06235b';c.fillRect(0,745,w,h-745);
+  text('tivi5.',55,174,57,'#fff');text('5',70,403,240,'#fff');text('CARTES',75,550,48,'#fff');text('PAR SACHET',75,604,30,'#fff');
+  const x=440;text('À L’INTÉRIEUR',x,211,27,'#fff');text('Cinq cartes pour',x,265,24,'#fff',600);text('comprendre l’actualité',x,301,24,'#fff',600);text('chaque matin.',x,337,24,'#fff',600);
+  text('VOTRE ÉDITION',x,458,28,'#fff');text('06 H 00',x,508,45,'#fff');text('POLITIQUE',x,593,24,'#fff');text('ACTUALITÉ',x,633,24,'#fff');text('SPORT',x,673,24,'#fff');
+  text('les 5 essentiels.',w/2,852,49,'#fff',900,'center');text('LA FORCE DE L’INFO',w/2,910,23,'#fff',700,'center');
+  c.fillStyle='#f8f7ed';c.fillRect(493,960,205,74);for(let i=0;i<68;i++){c.fillStyle='#06235b';let a=1+rand()*3;c.fillRect(502+i*2.7,967,a,55)}
+  text('PROTOTYPE · TIVI5',w/2,1102,22,'#fff',700,'center');
+  c.fillStyle='rgba(240,241,234,.45)';c.fillRect(w/2-18,0,36,h);for(let y=0;y<h;y+=5){c.fillStyle=y%10===0?'#ffffff55':'#27394d33';c.fillRect(w/2-18,y,36,2)}
+ }
+ // Crimped foil on both ends; individually engraved diagonal ribs.
+ [0,h-82].forEach(y=>{const seal=c.createLinearGradient(0,y,w,y+82);seal.addColorStop(0,'#8a949d');seal.addColorStop(.18,'#f8fbf8');seal.addColorStop(.42,'#a5abb0');seal.addColorStop(.72,'#eff1ec');seal.addColorStop(1,'#b7bfc1');c.fillStyle=seal;c.fillRect(0,y,w,82);c.lineWidth=3;for(let x=-15;x<w;x+=15){for(let j=0;j<82;j+=14){c.strokeStyle=((x+j)%3===0?'#ffffffb0':'#35465855');c.beginPath();c.moveTo(x,y+j);c.lineTo(x+7,y+j+6);c.lineTo(x+15,y+j);c.stroke()}}});
+ c.setLineDash([14,12]);c.strokeStyle='#06235b88';c.lineWidth=3;c.beginPath();c.moveTo(20,115);c.lineTo(w-20,115);c.stroke();c.setLineDash([]);
+ return cv;
+}
+const vs=`precision mediump float;attribute vec2 aUV;uniform vec2 uRot;uniform float uAspect,uSide,uProgress,uPart,uFall,uTime,uPress;varying vec2 vUV;varying vec3 vN,vP;varying float vSeal;
+const float PI=3.14159265;float sq(float a){return a*a;}
+vec3 surface(vec2 q){
+ float x=q.x*2.-1.,y=q.y*2.-1.;float edge=pow(max(0.,1.-x*x),.68);float pillow=max(0.,sin(q.y*PI));float seal=smoothstep(.86,.95,abs(y));
+ float rip=(sin(29.*x+7.*y+sin(25.*y)*.8)*.010+sin(53.*x-11.*y)*.004)*(0.35+0.65*pow(abs(y),3.));
+ float crease=.045*sin(10.*x+8.*y)*exp(-sq((abs(y)-.76)*12.))+.019*sin(x*35.+y*4.)*exp(-abs(x)*3.);
+ float crimp=.012*sin(110.*q.x)*seal;
+ float z=uSide*(.014+.15*edge*pillow+rip+crease+crimp-dragPress(q));
+ return vec3(x*.79*(1.-.018*sin(y*5.)),y*1.28,z);
+}
+float dragPress(vec2 q){return 0.;}
+vec3 rotate(vec3 p){float a=uRot.x,b=uRot.y;vec3 v=vec3(cos(a)*p.x+sin(a)*p.z,p.y,-sin(a)*p.x+cos(a)*p.z);return vec3(v.x,cos(b)*v.y-sin(b)*v.z,sin(b)*v.y+cos(b)*v.z);}
+void main(){vUV=aUV;vec3 p=surface(aUV);vec3 dx=surface(aUV+vec2(.002,0.))-p,dy=surface(aUV+vec2(0.,.002))-p;vec3 n=normalize(cross(dx,dy))*uSide;
+ if(uPart>.5){float k=max(0.,uProgress-aUV.x),f=uFall;p.y+=.16*k+f*.9;p.x-=f*.48;p.z+=.15*k+f*.28;p.y+=sin(aUV.x*8.)*.075*k;}
+ else {float bend=exp(-sq((aUV.y-.9)*12.))*exp(-sq((aUV.x-uProgress)*8.))*sin(uProgress*PI);p.z+=uSide*bend*.11;p.y-=bend*.035;}
+ p=rotate(p);vP=p;vN=rotate(n);vSeal=smoothstep(.86,.95,abs(aUV.y*2.-1.));float w=4.8-p.z;gl_Position=vec4(p.x*3.1/uAspect,p.y*3.1,w*.6-.13,w);
+}`;
+const fs=`precision mediump float;uniform sampler2D uMap;uniform float uSide,uProgress,uPart,uFall;uniform vec2 uLight;varying vec2 vUV;varying vec3 vN,vP;varying float vSeal;
+void main(){
+ float tear=.907+sin(vUV.x*97.)*.004+sin(vUV.x*35.)*.006;
+ if(uPart>.5){if(vUV.y<tear||vUV.x>uProgress)discard;}else{if(vUV.y>tear&&vUV.x<uProgress)discard;}
+ vec2 v=vec2(uSide>0.?vUV.x:1.-vUV.x,1.-vUV.y);
+ vec3 ink=texture2D(uMap,v).rgb;
+ vec3 n=normalize(vN);n=normalize(n+vec3(sin(vUV.x*192.+vUV.y*77.)*.037,cos(vUV.y*173.-vUV.x*12.)*.018,0.));
+ vec3 eye=normalize(vec3(0.,0.,4.8)-vP);
+ vec3 l=normalize(vec3(-.8+uLight.x*.85,1.3+uLight.y*.5,2.3));vec3 l2=normalize(vec3(1.7,-.35,1.5));
+ float spec=pow(max(0.,dot(n,normalize(l+eye))),24.);float sheen=pow(max(0.,dot(n,normalize(l2+eye))),46.);
+ float band=pow(max(0.,1.-abs(n.x-.16-uLight.x*.12)*3.2),5.)*.26;
+ float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.5);
+ float dif=.61+.34*max(0.,dot(n,l))+.15*max(0.,dot(n,l2));
+ vec3 refl=vec3(.70,.86,1.)*spec*.55+vec3(1.,.86,.75)*sheen*.48+vec3(.7,.82,1.)*band;
+ vec3 color=ink*dif+refl*(.55+vSeal*.45)+rim*vec3(.07,.13,.2);
+ // Subtle iridescence on illuminated printed rings, not on all text.
+ float chroma=max(ink.r,max(ink.g,ink.b))-min(ink.r,min(ink.g,ink.b));color+=chroma*spec*.13*vec3(.6,.05,.34);
+ if(uPart>.5)color*=1.-uFall*.45;
+ gl_FragColor=vec4(color,1.);
+}`;
+// Shader helper must be declared before surface on strict GLSL ES drivers.
+const vertexSource=vs.replace('float dragPress(vec2 q){return 0.;}','').replace('vec3 surface(vec2 q){','float dragPress(vec2 q){return 0.;}\nvec3 surface(vec2 q){');
+function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+function tex(c){let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t}
+function init(){
+ gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});if(!gl)throw Error('WebGL indisponible');
+ program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);const nx=72,ny=96,a=[],indices=[];for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++)a.push(x/nx,y/ny);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let q=y*(nx+1)+x;indices.push(q,q+1,q+nx+1,q+1,q+nx+2,q+nx+1)}drawCount=indices.length;
+ buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'aUV');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ idxBuf=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+ front=tex(textureCanvas(false));back=tex(textureCanvas(true));uniform={};['uRot','uAspect','uSide','uProgress','uPart','uFall','uTime','uPress','uLight','uMap'].forEach(k=>uniform[k]=gl.getUniformLocation(program,k));gl.uniform1i(uniform.uMap,0);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+}
+function size(){if(!gl)return;const dpr=Math.min(devicePixelRatio||1,1.8),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h)}}
+function render(t){
+ frame=0;size();let n=now();const dt=Math.min(32,n-last||16);last=n;
+ if(opening&&autoStart){progress=clamp(Math.max(progress,(n-autoStart)/540),0,1);if(progress>=1){autoStart=0;completeStart=n}}
+ if(completeStart){fall=clamp((n-completeStart)/390,0,1);if(fall>=1){completeStart=0;finish();return}}
+ const ease=reduce.matches?1:1-Math.pow(.84,dt/16);rotation=lerp(rotation,targetRot,ease);pitch=lerp(pitch,targetPitch,ease);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(uniform.uRot,rotation,pitch);gl.uniform1f(uniform.uAspect,canvas.width/canvas.height);gl.uniform1f(uniform.uProgress,progress);gl.uniform1f(uniform.uFall,fall);gl.uniform2f(uniform.uLight,lightX,lightY);
+ for(let part=0;part<=1;part++){if(part===1&&progress===0)continue;gl.uniform1f(uniform.uPart,part);for(let side of [-1,1]){gl.uniform1f(uniform.uSide,side);gl.bindTexture(gl.TEXTURE_2D,side===1?front:back);gl.drawElements(gl.TRIANGLES,drawCount,gl.UNSIGNED_SHORT,0)}}
+ if(!opened&&!document.hidden&&(opening||drag||Math.abs(rotation-targetRot)>.001||Math.abs(pitch-targetPitch)>.001))frame=requestAnimationFrame(render);
+}
+function start(){if(!gl||opened||frame||document.hidden)return;frame=requestAnimationFrame(t=>{frame=0;render(t)})}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
+function finish(){if(opened)return;opened=true;opening=false;stop();stage.classList.add('opened');cards.setAttribute('aria-hidden','false');flip.hidden=true;open.hidden=true;reset.hidden=false;hint.textContent='Les cinq cartes de démonstration sont révélées !';status.textContent='Booster ouvert. Cinq cartes de démonstration.';reset.focus({preventScroll:true})}
+function doOpen(){if(opened||opening)return;opening=true;drag=null;targetRot=Math.round(rotation/(Math.PI*2))*Math.PI*2;targetPitch=0;hint.textContent='Ouverture du sachet…';if(!gl||reduce.matches){finish();return}autoStart=now();start()}
+function replay(){stop();opening=false;opened=false;drag=null;autoStart=completeStart=0;targetRot=rotation=targetPitch=pitch=progress=fall=lightX=lightY=0;stage.classList.remove('opened');cards.setAttribute('aria-hidden','true');flip.hidden=false;open.hidden=false;reset.hidden=true;hint.textContent='Faites pivoter le booster, puis déchirez le haut de gauche à droite.';fallback.style.transform='';status.textContent='Booster refermé.';start();open.focus({preventScroll:true})}
+function turn(){if(opening||opened)return;targetRot=Math.round(targetRot/Math.PI)*Math.PI+Math.PI;targetPitch=0;if(!gl)fallback.style.transform='rotateY('+targetRot+'rad)';start()}
+flip.onclick=turn;open.onclick=doOpen;reset.onclick=replay;
+canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();targetRot+=(e.key==='ArrowLeft'?-.4:.4);start()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();doOpen()}});
+function pointerPos(e){let r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height}}
+canvas.addEventListener('pointerdown',e=>{if(opening||opened)return;const p=pointerPos(e),packW=p.h*.51,packH=p.h*.83,left=(p.w-packW)/2,top=(p.h-packH)/2,frontFacing=Math.abs(Math.cos(rotation))>.75;
+ let tear=frontFacing&&p.y>top-16&&p.y<top+packH*.22&&p.x>left-24&&p.x<left+packW+24;
+ drag={id:e.pointerId,x:p.x,y:p.y,rot:targetRot,pitch:targetPitch,tear,origin:clamp((p.x-left)/packW,0,1),base:progress,left,packW};
+ if(tear){drag.origin=clamp((p.x-left)/packW,0,1);hint.textContent='Continuez jusqu’au bord opposé pour ouvrir.'}
+ canvas.setPointerCapture(e.pointerId);start();
+});
+canvas.addEventListener('pointermove',e=>{let p=pointerPos(e);lightX=clamp(p.x/p.w*2-1,-1,1);lightY=clamp(1-p.y/p.h*2,-1,1);if(!drag||drag.id!==e.pointerId||opening){if(!drag&&!opened&&!opening&&e.pointerType==='mouse'&&!reduce.matches){targetPitch=lightY*.055;start()}return}
+ if(drag.tear){const dist=Math.abs(p.x-drag.x)/(drag.packW*.74);progress=clamp(drag.base+dist,0,1);if(progress>=.97){progress=1;opening=true;completeStart=now();drag=null;if(reduce.matches)finish();}}
+ else{targetRot=drag.rot+(p.x-drag.x)*.012;targetPitch=clamp(drag.pitch-(p.y-drag.y)*.006,-.40,.40)}
+ start();
+});
+function end(e){if(!drag||drag.id!==e.pointerId)return;const wasTear=drag.tear;drag=null;if(!wasTear)targetPitch=0;else if(!opening)hint.textContent='Reprenez la déchirure ou touchez Ouvrir.';start()}
+canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
+fallback.addEventListener('pointerup',doOpen);canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();gl=null;stage.classList.add('fallback');hint.textContent='Mode léger : touchez le booster pour l’ouvrir.';if(opening)finish()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{frame=0;start()}});window.addEventListener('resize',()=>{size();start()});
+try{init();start()}catch(e){console.warn('Booster WebGL:',e);gl=null;stage.classList.add('fallback');hint.textContent='Mode léger : touchez le booster pour l’ouvrir.'}
+})();
+</script></body></html>
