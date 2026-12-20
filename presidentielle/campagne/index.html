@@ -1194,7 +1194,7 @@ html[data-reader-archive] #accueil:has(#reading:not([hidden])) .edition-head #ed
 #archiveReturn{display:inline-block;font-size:12px;font-weight:700;color:var(--fg-dim);text-decoration:none;padding:6px 0 0}
 #archiveReturn[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#archiveTransition{animation:none!important}}
-</style><link rel="stylesheet" href="/daily-hub.css?v=10"></head>
+</style><link rel="stylesheet" href="/daily-hub.css?v=11"></head>
 <body>
 <div id="archiveTransition" hidden role="status" aria-live="polite">
  <div class="archive-transition-inner"><span class="archive-transition-kicker">archives.</span><strong id="archiveTransitionDate"></strong><span class="archive-transition-logo">tivi5<span>.</span></span></div>
@@ -1767,12 +1767,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.6',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=9',''],['./welcome-v189.js?v=27',''],['./reader-auth.js?v=62','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.6',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=10',''],['./welcome-v189.js?v=27',''],['./reader-auth.js?v=62','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.20.117';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.20.118';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1794,14 +1794,14 @@ function reset(){document.body.classList.remove('mobile-nav-scroll-hide');lastY=
 function clear(){gesture=null;nav.classList.remove('lens-dragging','lens-pressed');for(const p of ['--rail-scale','--rail-y','--rail-shift','--icon-pull','--liquid-x','--liquid-y','--liquid-skew','--tg-light-x','--tg-lens-light','--tg-lens-sx','--tg-lens-sy','--tg-lens-skew'])nav.style.removeProperty(p);nav.querySelectorAll('.lens-preview').forEach(b=>b.classList.remove('lens-preview'));queue()}
 function layout(){clear();if(mq.matches){if(nav.parentElement!==document.body)document.body.append(nav);nav.classList.add('mobile-docked');nav.classList.remove('desktop-glass-ready')}else{nav.classList.remove('mobile-docked');if(nav.parentElement!==home)home.append(nav)}reset();queue()}
 function locate(g,x){const pos=x-g.left;let target=g.items[0];for(const item of g.items)if(Math.abs(item.center-pos)<Math.abs(target.center-pos))target=item;g.target=target;g.width=target.w;const lo=g.items[0].x,hi=g.items.at(-1).x+g.items.at(-1).w-target.w,raw=pos-target.w/2,clamped=Math.max(lo,Math.min(hi,raw)),over=raw-clamped,elastic=Math.sign(over)*Math.min(19,Math.abs(over)*.29);g.position=clamped+elastic;const now=performance.now(),velocity=g.lastPos==null?0:Math.max(-2.2,Math.min(2.2,(pos-g.lastPos)/Math.max(8,now-g.lastTime)));g.lastPos=pos;g.lastTime=now;g.speed=(g.speed||0)*.62+velocity*.38;const stretch=Math.min(.13,Math.abs(g.speed)*.045+Math.abs(elastic)*.002);nav.style.setProperty('--tg-light-x',Math.max(0,Math.min(100,pos/Math.max(1,nav.clientWidth)*100))+'%');nav.style.setProperty('--tg-lens-light',Math.max(17,Math.min(83,50+g.speed*14))+'%');nav.style.setProperty('--tg-lens-sx',(1.06+stretch).toFixed(3));nav.style.setProperty('--tg-lens-sy',(1.08-stretch*.38).toFixed(3));nav.style.setProperty('--tg-lens-skew',(g.speed*1.7).toFixed(2)+'deg');nav.style.setProperty('--rail-scale',String(1+Math.abs(elastic)/440));nav.style.setProperty('--rail-y',String(1-Math.abs(elastic)/500));nav.style.setProperty('--rail-shift',elastic*.50+'px');nav.style.setProperty('--icon-pull',elastic*.12+'px');if(g.preview!==target){g.preview=target;g.items.forEach(item=>item.button.classList.toggle('lens-preview',item===target))}queue()}
-nav.addEventListener('touchstart',e=>{if(!mq.matches)return;ignoreClick=false;if(e.touches.length!==1){clear();return}const t=e.touches[0],items=tabs().map(b=>({button:b,x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));if(!items.length)return;gesture={id:t.identifier,x:t.clientX,y:t.clientY,left:nav.getBoundingClientRect().left+nav.clientLeft,items,dragging:false,target:null};nav.classList.add('lens-pressed');reset()},{passive:true});
-nav.addEventListener('touchmove',e=>{if(!mq.matches)return;const g=gesture;if(!g||e.touches.length!==1)return;const t=Array.from(e.touches).find(t=>t.identifier===g.id);if(!t)return;const dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.dragging){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clear();return}if(Math.abs(dx)<5)return;g.dragging=true;nav.classList.add('lens-dragging')}if(e.cancelable)e.preventDefault();locate(g,t.clientX)},{passive:false});
-nav.addEventListener('touchend',e=>{if(!mq.matches)return;const g=gesture;if(!g)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;if(!g.dragging){clear();return}if(e.cancelable)e.preventDefault();locate(g,t.clientX);const target=g.target?.button;clear();ignoreClick=true;if(target&&!target.hidden&&target.getAttribute('aria-current')!=='true'){window.TIVI5_HAPTIC?.('tab');target.click()}},{passive:false});
-nav.addEventListener('touchcancel',()=>{if(!mq.matches)return;ignoreClick=false;clear()},{passive:true});
+nav.addEventListener('touchstart',e=>{ignoreClick=false;ignoreDesktopUntil=0;if(e.touches.length!==1){clear();return}const t=e.touches[0],items=tabs().map(b=>({button:b,x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));if(!items.length)return;gesture={id:t.identifier,x:t.clientX,y:t.clientY,left:nav.getBoundingClientRect().left+nav.clientLeft,items,dragging:false,target:null,nativeTouch:true};nav.classList.add('lens-pressed');reset()},{passive:true});
+nav.addEventListener('touchmove',e=>{const g=gesture;if(!g?.nativeTouch||e.touches.length!==1)return;const t=Array.from(e.touches).find(t=>t.identifier===g.id);if(!t)return;const dx=t.clientX-g.x,dy=t.clientY-g.y;if(!g.dragging){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clear();return}if(Math.abs(dx)<5)return;g.dragging=true;nav.classList.add('lens-dragging')}if(e.cancelable)e.preventDefault();locate(g,t.clientX)},{passive:false});
+nav.addEventListener('touchend',e=>{const g=gesture;if(!g?.nativeTouch)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);if(!t)return;if(!g.dragging){clear();return}if(e.cancelable)e.preventDefault();locate(g,t.clientX);const target=g.target?.button;clear();ignoreClick=true;ignoreDesktopUntil=performance.now()+450;if(target&&!target.hidden&&target.getAttribute('aria-current')!=='true'){window.TIVI5_HAPTIC?.('tab');target.click()}},{passive:false});
+nav.addEventListener('touchcancel',()=>{if(!gesture?.nativeTouch)return;ignoreClick=false;clear()},{passive:true});
 // Same lens physics for desktop and tablet: pointer events cover mouse, pen and touch.
 let ignoreDesktopUntil=0;
 nav.addEventListener('pointerdown',e=>{
- if(mq.matches||!e.isPrimary||e.button!==0)return;
+ if(!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||(mq.matches&&e.pointerType==='mouse'))return;
  ignoreDesktopUntil=0;
  const items=tabs().map(b=>({button:b,x:b.offsetLeft,w:b.offsetWidth,center:b.offsetLeft+b.offsetWidth/2}));
  if(!items.length)return;
@@ -1810,14 +1810,14 @@ nav.addEventListener('pointerdown',e=>{
  nav.classList.add('lens-pressed');
 });
 window.addEventListener('pointermove',e=>{
- const g=gesture;if(mq.matches||!g?.desktop||e.pointerId!==g.id)return;
+ const g=gesture;if(!g?.desktop||e.pointerId!==g.id)return;
  const dx=e.clientX-g.x,dy=e.clientY-g.y;
  if(!g.dragging){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){clear();return}if(Math.abs(dx)<6)return;g.dragging=true;nav.classList.add('lens-dragging');try{nav.setPointerCapture(e.pointerId)}catch{}}
  if(e.cancelable)e.preventDefault();locate(g,e.clientX);
 },{passive:false});
 function desktopEnd(e,cancel=false){
  const g=gesture;if(!g?.desktop||e.pointerId!==g.id)return;
- if(g.dragging&&!cancel){locate(g,e.clientX);const target=g.target?.button;clear();ignoreDesktopUntil=performance.now()+450;if(target&&!target.hidden&&target.getAttribute('aria-current')!=='true'){window.TIVI5_HAPTIC?.('tab');target.click()}}
+ if(g.dragging&&!cancel){locate(g,e.clientX);const target=g.target?.button;clear();ignoreClick=true;ignoreDesktopUntil=performance.now()+450;if(target&&!target.hidden&&target.getAttribute('aria-current')!=='true'){window.TIVI5_HAPTIC?.('tab');target.click()}}
  else clear();
  try{if(nav.hasPointerCapture(e.pointerId))nav.releasePointerCapture(e.pointerId)}catch{}
 }
@@ -1826,8 +1826,8 @@ window.addEventListener('pointercancel',e=>desktopEnd(e,true));
 nav.addEventListener('lostpointercapture',e=>desktopEnd(e,true));
 nav.addEventListener('pointermove',e=>{if(mq.matches||gesture||e.pointerType!=='mouse')return;const r=nav.getBoundingClientRect();nav.style.setProperty('--tg-light-x',Math.max(0,Math.min(100,(e.clientX-r.left)/Math.max(1,r.width)*100))+'%')},{passive:true});
 nav.addEventListener('pointerleave',()=>{if(!gesture&&!mq.matches)nav.style.removeProperty('--tg-light-x')});
-nav.addEventListener('click',e=>{if(!mq.matches){if(e.isTrusted&&e.detail!==0&&performance.now()<ignoreDesktopUntil){e.preventDefault();e.stopImmediatePropagation();ignoreDesktopUntil=0}return}if(ignoreClick&&e.isTrusted&&e.detail!==0){ignoreClick=false;e.preventDefault();e.stopImmediatePropagation();return}const b=e.target.closest('button[data-tab]');if(b&&!b.hidden&&b.getAttribute('aria-current')!=='true'&&e.isTrusted)window.TIVI5_HAPTIC?.('tab')},true);
-window.addEventListener('tivi5-route-changed',()=>{clear();reset();queue()});window.addEventListener('resize',()=>{clear();queue()},{passive:true});window.addEventListener('pageshow',layout);
+nav.addEventListener('click',e=>{if(!mq.matches){if(e.isTrusted&&(e.detail!==0||e.pointerType==='touch')&&performance.now()<ignoreDesktopUntil){e.preventDefault();e.stopImmediatePropagation();ignoreDesktopUntil=0}return}if(ignoreClick&&e.isTrusted&&(e.detail!==0||e.pointerType==='touch')){ignoreClick=false;e.preventDefault();e.stopImmediatePropagation();return}const b=e.target.closest('button[data-tab]');if(b&&!b.hidden&&b.getAttribute('aria-current')!=='true'&&e.isTrusted)window.TIVI5_HAPTIC?.('tab')},true);
+window.addEventListener('tivi5-route-changed',()=>{clear();reset();queue()});window.addEventListener('resize',()=>{if(!gesture)clear();queue()},{passive:true});window.addEventListener('pageshow',layout);
 window.addEventListener('scroll',()=>{if(!mq.matches||gesture)return;const y=Math.max(0,scrollY),d=y-lastY;lastY=y;if(y<40){reset();return}if(Math.abs(d)<2)return;travel=(Math.sign(travel)===Math.sign(d)?travel:0)+d;if(travel>55){document.body.classList.add('mobile-nav-scroll-hide');travel=0}else if(travel< -22){document.body.classList.remove('mobile-nav-scroll-hide');travel=0}},{passive:true});
 nav.addEventListener('focusin',reset);if(mq.addEventListener)mq.addEventListener('change',layout);else mq.addListener(layout);
 new MutationObserver(queue).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current','hidden']});if('ResizeObserver'in window)new ResizeObserver(queue).observe(nav);layout();
@@ -2085,4 +2085,4 @@ body:not(.special-demo) #accueil:has(#packStage:not([hidden])) .edition-head .ey
  .pack-shell .back-right small{font-size:calc(var(--pack-w) * .025)}
  #accueil .foil-hint{max-width:330px}
 }
-</style></body></html>
+</style><style id="tivi5-touch-v118">nav.tabs,nav.tabs button[data-tab],nav.tabs button[data-tab] *{touch-action:none!important;-webkit-user-select:none;user-select:none}nav.tabs{overscroll-behavior:contain}</style></body></html>
