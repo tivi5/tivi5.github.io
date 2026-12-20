@@ -1753,7 +1753,7 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.20.106';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.20.107';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -2010,7 +2010,7 @@ body:has(#accueil.active #waitScreen.morning:not([hidden])) .bg{
 .editorial-special .back-smallrings{background:radial-gradient(circle,#ff005c 0 47%,#ff70a5 48% 64%,#ffc4db 65% 80%,#a80045 81%)}
 .editorial-special .back-right b{color:#a30042}
 .editorial-special .back-right i{background:#ff005c!important}
-</style><script src="/booster-foil.js?v=1" defer></script><style id="tivi5-large-screen-v106">
+</style><script src="/booster-foil.js?v=2" defer></script><style id="tivi5-large-screen-v106">
 /* Preserve mobile geometry and the existing carousel centering. Adapt desktop and tablet to height as well as width. */
 @media(min-width:761px){
  main:has(#accueil.active #reading:not([hidden])){padding-top:clamp(8px,2vh,20px);padding-bottom:32px}
@@ -2036,4 +2036,34 @@ nav.tabs.desktop-glass-ready:not(.mobile-docked).lens-dragging button{cursor:gra
 nav.tabs.desktop-glass-ready:not(.mobile-docked).lens-dragging .mobile-tab-lens{transition:transform .055s linear,width .18s ease-out}
 nav.tabs.desktop-glass-ready:not(.mobile-docked).lens-dragging .mobile-lens-glass{transform:scale(var(--tg-lens-sx,1.08),var(--tg-lens-sy,1.07)) skewX(var(--tg-lens-skew,0deg));transition:transform .12s ease-out;box-shadow:inset 0 2px 3px #ffffffd9,inset 0 -2px 4px #ffffff59,0 5px 15px var(--tg-shadow)}
 @media(prefers-reduced-motion:reduce){nav.tabs:not(.mobile-docked),nav.tabs:not(.mobile-docked) .mobile-tab-lens,nav.tabs:not(.mobile-docked) .mobile-lens-glass{transition:none!important}nav.tabs:not(.mobile-docked),nav.tabs:not(.mobile-docked) .mobile-lens-glass{transform:none!important}}
+</style><style id="tivi5-booster-finish-v107">
+/* The dated eyebrow is already the edition date. Keep the simulation notice, archive label and day header. */
+body:not(.special-demo) #accueil:has(#packStage:not([hidden])) .edition-head #editionSub{display:none}
+body:not(.special-demo) #accueil:has(#packStage:not([hidden])) .edition-head .eyebrow{margin-bottom:5px}
+/* Optical kerning for the streak odometers only; each digit retains its full animation viewport. */
+#profil #seriesNumber.rolling-digits .clock-wheel+.clock-wheel,#seriesFinale #finaleNumber.rolling-digits .clock-wheel+.clock-wheel{margin-left:-.105em}
+#profil #seriesNumber:not(.rolling-digits),#seriesFinale #finaleNumber:not(.rolling-digits){letter-spacing:-.06em!important}
+@media(min-width:761px){
+ .pack-shell{--pack-w:min(clamp(255px,29vw,302px),max(244px,calc((100vh - 365px) / 1.63)));--pack-w:min(clamp(255px,29vw,302px),max(244px,calc((100dvh - 365px) / 1.63)));width:var(--pack-w);height:calc(var(--pack-w) * 1.63);margin:10px 0 15px}
+ #accueil:has(#packStage:not([hidden])) .pack-stage{padding-top:12px;gap:8px}
+ .pack-shell .pack-face{inset:calc(var(--pack-w) * .111) 0 calc(var(--pack-w) * .107)}
+ .pack-shell .pack-top,.pack-shell .pack-bottom{height:calc(var(--pack-w) * .102)}
+ .pack-shell .pack-five{font-size:calc(var(--pack-w) * .50)}
+ .pack-shell .pack-name{font-size:calc(var(--pack-w) * .131)}
+ :is(.special-demo,.editorial-special) .pack-shell .pack-name{font-size:calc(var(--pack-w) * .1025)}
+ .pack-shell .official-pack-logo{width:calc(var(--pack-w) * .205);height:calc(var(--pack-w) * .16);left:calc(var(--pack-w) * .049)}
+ .pack-shell .official-back-logo{width:calc(var(--pack-w) * .193);height:calc(var(--pack-w) * .152)}
+ .pack-shell .foil-count{width:calc(var(--pack-w) * .135);height:calc(var(--pack-w) * .135);font-size:calc(var(--pack-w) * .029);right:calc(var(--pack-w) * .049)}
+ .pack-shell .foil-count b{font-size:calc(var(--pack-w) * .0615)}
+ .pack-shell .foil-slogan{font-size:calc(var(--pack-w) * .041)}
+ .pack-shell .foil-edition,.pack-shell .foil-edition b{font-size:calc(var(--pack-w) * .033)}
+ .pack-shell .foil-preview{font-size:calc(var(--pack-w) * .025)}
+ .pack-shell .back-layout{inset:calc(var(--pack-w) * .209) calc(var(--pack-w) * .049) calc(var(--pack-w) * .152);gap:calc(var(--pack-w) * .086)}
+ .pack-shell .back-five{font-size:calc(var(--pack-w) * .303)}
+ .pack-shell .back-cards,.pack-shell .back-right{font-size:calc(var(--pack-w) * .033)}
+ .pack-shell .back-smallrings{width:calc(var(--pack-w) * .25)}
+ .pack-shell .back-stamp,.pack-shell .back-right b{font-size:calc(var(--pack-w) * .029)}
+ .pack-shell .back-right small{font-size:calc(var(--pack-w) * .025)}
+ #accueil .foil-hint{max-width:330px}
+}
 </style></body></html>
