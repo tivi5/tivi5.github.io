@@ -21,16 +21,24 @@ def metric(rows,i=0):return sum(int(r['metricValues'][i]['value']) for r in rows
 def audience():
     prop=os.environ.get('GA4_PROPERTY_ID','').strip()
     if not prop.isdigit():return {'status':'not_configured'}
-    try:
-        # Today is in the Analytics property's timezone; expose that distinction in UI.
-        today=ga(prop,'runReport',{'dateRanges':[{'startDate':'today','endDate':'today'}],'metrics':[{'name':x} for x in ('activeUsers','screenPageViews','sessions','newUsers')]})
-        days=ga(prop,'runReport',{'dateRanges':[{'startDate':'6daysAgo','endDate':'today'}],'dimensions':[{'name':'date'}],'metrics':[{'name':'activeUsers'},{'name':'screenPageViews'}],'orderBys':[{'dimension':{'dimensionName':'date'}}]})
-        hours=ga(prop,'runReport',{'dateRanges':[{'startDate':'today','endDate':'today'}],'dimensions':[{'name':'hour'}],'metrics':[{'name':'activeUsers'}],'orderBys':[{'dimension':{'dimensionName':'hour'}}]})
-        realtime=ga(prop,'runRealtimeReport',{'metrics':[{'name':'activeUsers'}]})
-        rows=today.get('rows',[])
-        return {'status':'ok','active30min':metric(realtime.get('rows',[])),'todayUsers':metric(rows,0),'todayViews':metric(rows,1),'todaySessions':metric(rows,2),'todayNew':metric(rows,3),'days':[{'date':r['dimensionValues'][0]['value'],'users':int(r['metricValues'][0]['value']),'views':int(r['metricValues'][1]['value'])} for r in days.get('rows',[])],'hours':[{'hour':r['dimensionValues'][0]['value'],'users':int(r['metricValues'][0]['value'])} for r in hours.get('rows',[])]}
-    except urllib.error.HTTPError as e:return {'status':'api_error','code':e.code}
-    except Exception:return {'status':'unavailable'}
+    result={'status':'ok','active30min':None,'todayUsers':None,'todayViews':None,'todaySessions':None,'todayNew':None,'days':[],'hours':[]}
+    errors=[]
+    def report(label,method,body,read):
+        try:
+            result.update(read(ga(prop,method,body).get('rows',[])))
+        except urllib.error.HTTPError as e:
+            errors.append({'report':label,'code':e.code})
+        except Exception:
+            errors.append({'report':label})
+    report('Aujourd’hui','runReport',{'dateRanges':[{'startDate':'today','endDate':'today'}],'metrics':[{'name':x} for x in ('activeUsers','screenPageViews','sessions','newUsers')]},lambda rows:dict(zip(('todayUsers','todayViews','todaySessions','todayNew'),(metric(rows,i) for i in range(4)))))
+    report('7 jours','runReport',{'dateRanges':[{'startDate':'6daysAgo','endDate':'today'}],'dimensions':[{'name':'date'}],'metrics':[{'name':'activeUsers'},{'name':'screenPageViews'}],'orderBys':[{'dimension':{'dimensionName':'date'}}]},lambda rows:{'days':[{'date':r['dimensionValues'][0]['value'],'users':int(r['metricValues'][0]['value']),'views':int(r['metricValues'][1]['value'])} for r in rows]})
+    report('Heures','runReport',{'dateRanges':[{'startDate':'today','endDate':'today'}],'dimensions':[{'name':'hour'}],'metrics':[{'name':'activeUsers'}],'orderBys':[{'dimension':{'dimensionName':'hour'}}]},lambda rows:{'hours':[{'hour':r['dimensionValues'][0]['value'],'users':int(r['metricValues'][0]['value'])} for r in rows]})
+    report('Temps réel','runRealtimeReport',{'metrics':[{'name':'activeUsers'}]},lambda rows:{'active30min':metric(rows)})
+    if errors:result['errors']=errors
+    if len(errors)==4:
+        result['status']='api_error' if any(e.get('code') for e in errors) else 'unavailable'
+        result['code']=next((e['code'] for e in errors if 'code' in e),None)
+    return result
 def notifications():
     key=m.fields(m.request('studioPrivate/webPushKey'))
     public=m.string(key,'public')
@@ -94,6 +102,7 @@ def main():
         except Exception:data={'status':'unavailable'}
         save(name,dict(data,updatedAt=stamp))
         print(name,data['status'])
+        if name=='audience':print('analytics',data.get('code',''),data.get('errors',[]))
         if name=='accounts':print('authentication',data.get('authStatus','unavailable'),data.get('authCode',''),data.get('authReason',''))
 if __name__=='__main__':main()
 

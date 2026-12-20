@@ -5,6 +5,8 @@ on:
     paths:
       - backend/studio-metrics.py
       - .github/workflows/studio-metrics.yml
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,5 +31,5 @@ jobs:
       - name: Actualiser les agrégats Studio sans envoyer de notifications
         env:
           ACCESS: ${{ steps.auth.outputs.access_token }}
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '568619757' }}
         run: python3 backend/studio-metrics.py
