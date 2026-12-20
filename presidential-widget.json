@@ -2,5 +2,6 @@
   "votingStartsAt": null,
   "resultsAt": null,
   "liveEndsAt": null,
-  "live": false
+  "live": false,
+  "firstRoundDate": "2027-04-18"
 }
