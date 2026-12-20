@@ -1,0 +1,12 @@
+// Dans le match EXISTANT /users/{userId} : ajouter 'homeLayout' aux clés autorisées
+// dans hasOnly([...]) pour la création/mise à jour, sans changer les permissions.
+// Ajouter également cette condition à la validation des documents :
+//
+// && (!('homeLayout' in request.resource.data)
+//     || (request.resource.data.homeLayout is string
+//         && request.resource.data.homeLayout.size() <= 1000))
+//
+// Les règles d'authentification, de propriété et les autres validations restent inchangées.
+// Si cette mise à jour n'est pas appliquée, les widgets sont conservés localement.
+// Le champ ne contient que les formats et types de widgets, aucune information météo ou personnelle.
+// La suppression du profil supprime également cette préférence.

@@ -1,0 +1,59 @@
+(()=>{'use strict';
+const $=id=>document.getElementById(id),hub=$('dailyHub');if(!hub)return;
+const names={weather:'Météo',series:'Série',poll:'Présidentielle',clock:'Prochaine édition'},defaults=()=>[[{type:'weather',size:2},{type:'series',size:2}],[{type:'poll',size:2},{type:'clock',size:2}]];
+let election=null;let owner='guest',layout=defaults(),editing=false,selected=null,addRow=0,seenPoll='',remoteStatus='',lastAlert=null,drag=null,press=0,ignoreClick=false;
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const key=()=> 'tivi5-hub-layout-v1:'+owner,seenKey=()=> 'tivi5-hub-poll-v1:'+owner;
+const valid=v=>Array.isArray(v)&&v.length===2&&v.every(row=>Array.isArray(row)&&row.length<=4&&row.every(w=>w&&Object.hasOwn(names,w.type)&&[1,2,4].includes(w.size))&&row.reduce((n,w)=>n+w.size,0)<=4);
+const clone=v=>JSON.parse(JSON.stringify(v));
+function load(){const saved=get(key());layout=valid(saved)?saved:defaults();seenPoll=get(seenKey())||'';}
+load();
+const floors=[$('hubFloor1'),$('hubFloor2')],alertSlot=$('hubAlertSlot'),editor=$('hubEditor'),editBtn=$('hubEdit'),status=$('hubStatus'),size=$('hubSize'),type=$('hubType'),rowSelect=$('hubRow');
+const make=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+function save(){put(key(),layout);window.TIVI5_HUB_SYNC?.save(clone(layout));}
+window.TIVI5_HUB_PREFS={account(id){if(owner===id)return;owner=id||'guest';load();editing=false;selected=null;draw();},receive(v){if(!valid(v))return;layout=clone(v);put(key(),layout);selected=null;draw()},local(){return get(key())},status(message){remoteStatus=message||'';if(editing)editorStatus()}};
+function count(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const t=(21600-(+p.hour*3600+ +p.minute*60+ +p.second)+86400)%86400;return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')}
+const pollAllowed=()=>!$('presidential').hidden&&!$('pollOpen').closest('article').hidden;
+const pollSignature=()=>document.querySelector('.poll-archive-label')?.textContent.trim()+'|'+[...$('pollOpen').querySelectorAll('b')].map(e=>e.textContent).join('|');
+function nav(tab){document.querySelector('nav.tabs [data-tab="'+tab+'"]')?.click()}
+function electionMode(){if(!election)return null;const t=Date.now(),start=Date.parse(election.votingStartsAt),end=Date.parse(election.resultsAt),finish=Date.parse(election.liveEndsAt);if(!Number.isFinite(start)||!Number.isFinite(end)||!Number.isFinite(finish)||!(start<end&&end<finish))return null;if(t>=start&&t<end)return {title:'Aujourd’hui, on vote.',sub:'Rendez-vous à '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).format(new Date(end)),remaining:end-t};if(t>=end&&t<finish&&election.live===true)return {title:'Soirée électorale',sub:'Suivre le direct ↗'};return null}
+async function loadElection(){try{const r=await fetch('/presidential-widget.json',{cache:'no-store'});if(r.ok){election=await r.json();refresh()}}catch{}}
+function openWidget(w){if(w.type==='weather')$('weatherPill').click();if(w.type==='series')nav('profil');if(w.type==='poll'&&pollAllowed()){nav('presidential');if(!electionMode())$('pollOpen').click();}if(w.type==='clock')nav('articles')}
+function tileContent(tile,w){
+ const data=window.TIVI5_SERIES_STATE, label=make('span','hub-label',names[w.type]);tile.append(label);
+ const line=make('div','hub-line'),val=make('strong','hub-value'),sub=make('span','hub-sub');line.append(val);
+ if(w.type==='weather'){val.textContent=$('weatherTemp').textContent;const icon=make('span','hub-wicon');const source=$('weatherIcon');if(source)for(const child of source.children)icon.append(child.cloneNode(true));line.append(icon);sub.textContent=$('weatherDetails').hidden?'Choisir ma ville':$('weatherCity').textContent;tile.append(line,sub);if(w.size===4)tile.append(make('span','hub-sub hub-extra',$('weatherCondition').textContent+' · '+$('weatherRange').textContent));}
+ else if(w.type==='series'){val.textContent=data?.verified&&data.ready?String(data.streak):'—';line.append(make('span','hub-flame','🔥'));sub.textContent=data?.verified?'jours de suite':'Se connecter';tile.append(line);if(w.size!==1&&data?.verified){const week=make('span','hub-week');for(const day of $('seriesWeek').children){const dot=make('i',day.classList.contains('done')?'done':day.classList.contains('frozen')?'frozen':'');dot.title=day.title;week.append(dot)}tile.append(week)}tile.append(sub);}
+ else if(w.type==='clock'){val.textContent=count();val.dataset.count='1';sub.textContent='Rendez-vous à 6h';tile.append(line,sub);}
+ else if(w.type==='poll'){if(!pollAllowed()){val.textContent='À venir';tile.append(line,make('span','hub-sub','Élection 2027'));return}
+ const mode=electionMode();if(mode){val.textContent=mode.title;tile.append(line);if(mode.remaining!==undefined){const t=Math.max(0,Math.ceil(mode.remaining/1000));tile.append(make('strong','hub-sub',[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')))}tile.append(make('span','hub-sub',mode.sub));return}
+ const sig=pollSignature();if(seenPoll!==sig){val.textContent='Nouveau sondage';tile.append(line,make('span','hub-sub','À découvrir ↗'));return}
+ const deck=make('div','hub-poll-deck');for(const c of $('pollOpen').querySelectorAll('.poll-mini')){const card=make('span');card.style.cssText=c.style.cssText;const img=c.querySelector('img');if(img){const copy=make('img');copy.src=img.getAttribute('src')||img.dataset.src||'';copy.alt='';card.append(copy)}card.append(make('b','',c.querySelector('b').textContent));deck.append(card)}tile.append(deck);if(w.size===4)tile.append(make('span','hub-sub','Toluna Harris Interactive · moyennes TIVI5'));}
+}
+function editorStatus(msg){const chosen=selected&&layout[selected.r]?.[selected.i];status.textContent=msg||((chosen?'Modifier '+names[chosen.type]: 'Choisissez un widget à ajouter.')+(remoteStatus?' · '+remoteStatus:''));size.value=String(chosen?.size||2);type.value=chosen?.type||'weather';rowSelect.value=String(selected?.r??addRow);$('hubRemove').disabled=!chosen;$('hubMoveLeft').disabled=!chosen;$('hubMoveRight').disabled=!chosen;$('hubApply').textContent=chosen?'Appliquer':'Ajouter';}
+function draw(){if(!hub)return;for(let r=0;r<2;r++){const frag=document.createDocumentFragment();layout[r].forEach((w,i)=>{const tile=make('button','hub-tile');tile.type='button';tile.dataset.r=String(r);tile.dataset.i=String(i);tile.dataset.type=w.type;tile.dataset.size=String(w.size);tile.style.setProperty('--span',w.size);tile.setAttribute('aria-label',names[w.type]+(editing?' · modifier':''));if(editing)tile.setAttribute('aria-pressed',String(selected?.r===r&&selected?.i===i));tileContent(tile,w);tile.onclick=()=>{if(ignoreClick){ignoreClick=false;return}if(editing){selected={r,i};draw()}else openWidget(w)};frag.append(tile)});if(editing){const free=4-layout[r].reduce((n,w)=>n+w.size,0);for(let n=0;n<free;n++){const b=make('button','hub-slot','+');b.type='button';b.setAttribute('aria-label','Ajouter un widget au niveau '+(r+1));b.onclick=()=>{selected=null;addRow=r;draw()};frag.append(b)}}floors[r].replaceChildren(frag)}
+ hub.classList.toggle('hub-editing',editing);editor.hidden=!editing;editBtn.textContent=editing?'OK':'Personnaliser';if(editing)editorStatus();syncAlert();}
+function setEdit(v){editing=v;selected=null;draw()}
+editBtn.onclick=()=>setEdit(!editing);
+$('hubApply').onclick=()=>{const r=Number(rowSelect.value),w={type:type.value,size:Number(size.value)},next=clone(layout);let i=next[r].length;if(selected){const old=selected;next[old.r].splice(old.i,1);if(old.r===r)i=old.i}if(next[r].reduce((n,w)=>n+w.size,0)+w.size>4){editorStatus('Cet étage est plein. Libérez de la place ou choisissez un format plus petit.');return}next[r].splice(i,0,w);layout=next;selected={r,i};save();draw()};
+$('hubRemove').onclick=()=>{if(!selected)return;layout[selected.r].splice(selected.i,1);selected=null;save();draw()};
+function move(dir){if(!selected)return;const {r,i}=selected,j=i+dir;if(j<0||j>=layout[r].length)return;const row=layout[r];[row[i],row[j]]=[row[j],row[i]];selected={r,i:j};save();draw()}
+$('hubMoveLeft').onclick=()=>move(-1);$('hubMoveRight').onclick=()=>move(1);$('hubReset').onclick=()=>{layout=defaults();selected=null;save();draw()};
+$('hubAdd').onclick=()=>{selected=null;draw();type.focus()};
+hub.addEventListener('pointerdown',e=>{const t=e.target.closest('.hub-tile');if(!t||e.button!==0)return;const r=+t.dataset.r,i=+t.dataset.i;if(editing){drag={r,i,x:e.clientX,y:e.clientY,id:e.pointerId};return}press=setTimeout(()=>{ignoreClick=true;setEdit(true);selected={r,i};draw();setTimeout(()=>ignoreClick=false,700)},520);drag={x:e.clientX,y:e.clientY,id:e.pointerId,long:true}});
+document.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9){clearTimeout(press);drag.moved=true}});
+function endDrag(e){clearTimeout(press);const g=drag;drag=null;if(!g||g.long||!g.moved||e.type==='pointercancel')return;const target=document.elementFromPoint(e.clientX,e.clientY),floor=target?.closest('.hub-floor'),tile=target?.closest('.hub-tile');if(!floor||floor.hidden)return;let r=floor===floors[0]?0:1,i=tile?+tile.dataset.i:layout[r].length;const next=clone(layout),w=next[g.r].splice(g.i,1)[0];if(!w)return;if(next[r].reduce((n,w)=>n+w.size,0)+w.size>4){editorStatus('Cet étage est plein.');return}next[r].splice(i,0,w);layout=next;selected={r,i};ignoreClick=true;setTimeout(()=>ignoreClick=false,100);save();draw()}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);window.addEventListener('scroll',()=>clearTimeout(press),{passive:true});
+function syncAlert(){const card=document.querySelector('.breaking-card');const active=!!card&&!card.hidden&&!hub.hidden;const was=lastAlert;lastAlert=active;if(active){if(card.parentElement!==alertSlot)alertSlot.append(card);floors[1].hidden=true;alertSlot.hidden=false;}else{if(card?.parentElement===alertSlot)$('accueil').prepend(card);floors[1].hidden=false;alertSlot.hidden=true;if(was){floors[1].classList.remove('hub-restored');void floors[1].offsetWidth;floors[1].classList.add('hub-restored')}}}
+window.addEventListener('tivi5-breaking-state',syncAlert);
+$('hubReview').onclick=()=>window.TIVI5_HUB_READER?.review();
+$('hubBack').onclick=()=>window.TIVI5_HUB_READER?.returnHome();
+window.TIVI5_HUB_UI={show(){hub.hidden=false;hub.classList.remove('hub-appear');void hub.offsetWidth;hub.classList.add('hub-appear');draw()},hide(){hub.hidden=true;setEdit(false);syncAlert()}};
+function refresh(){if(hub.hidden||editing||document.hidden)return;floors.forEach((f,r)=>{if(f.hidden)return;[...f.querySelectorAll('.hub-tile')].forEach((tile,i)=>{const w=layout[r][i];if(w){tile.replaceChildren();tileContent(tile,w)}})});syncAlert()}
+let name='';window.addEventListener('tivi5-auth-greeting',e=>{name=e.detail?.name||'';greeting()});
+function greeting(){$('hubGreeting').textContent=window.TIVI5_GREETING?.text(name)||'Bonjour !'}
+window.addEventListener('tivi5-series-state',refresh);window.addEventListener('tivi5-candidate-access',refresh);
+$('pollResults').addEventListener('close',()=>{if(pollAllowed()){seenPoll=pollSignature();put(seenKey(),seenPoll);refresh()}});
+setInterval(()=>{if(!hub.hidden){hub.querySelectorAll('[data-count]').forEach(x=>x.textContent=count());greeting()}},1000);setInterval(refresh,15000);loadElection();setInterval(()=>{if(!document.hidden)loadElection()},60000);
+greeting();draw();window.dispatchEvent(new Event('tivi5-hub-ready'));
+})();
