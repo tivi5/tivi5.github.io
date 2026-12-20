@@ -1093,7 +1093,7 @@ nav.tabs button[hidden],#presidential[hidden],#presidential [hidden]{display:non
 @keyframes electionIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 @media(max-width:390px){nav.tabs button[data-tab="presidential"]{font-size:11px;padding-inline:8px}#presidential .election-card{padding:14px}#presidential .election-hero{padding-inline:16px;min-height:260px}}
 @media(prefers-reduced-motion:reduce){#presidential .election-card,#presidential .election-iris{animation:none}}
-</style><style>#presidential .election-polls{overflow:visible;padding:18px 16px 14px}#presidential .election-polls .poll-deck{padding:27px 0 18px;min-height:0}#presidential .poll-mini{flex:0 0 39%;max-width:180px;height:auto;aspect-ratio:4/5;padding:0;background:var(--party);border:2px solid #fff9;border-radius:16px;justify-content:flex-end;transform:rotate(var(--angle));box-shadow:0 12px 25px #06235b35}#presidential .poll-mini+.poll-mini{margin-left:-13px}#presidential .poll-mini:nth-child(2){z-index:3;transform:translateY(-13px) scale(1.09)}#presidential .poll-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#presidential .poll-mini strong{position:relative;padding:6px;color:white;font-size:clamp(18px,5vw,30px);text-shadow:0 2px 6px #0009}#presidential .poll-mini:has(img:not([hidden])) strong{visibility:hidden}#presidential .poll-pending{border:0;padding:0;margin:6px 0;font-size:10px}#presidential .election-polls .election-card-top{display:none}#presidential .election-polls h2{margin:0 0 6px}#pollResults .poll-swipe{gap:15px;overflow-x:auto;perspective:900px}#pollResults .poll-full-card{background:var(--party);padding:0;transform:scale(.92) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}#pollResults .poll-full-card.is-current{transform:scale(1) rotate(0)}#pollResults .poll-original{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pollResults .poll-full-info{margin:0;margin-top:auto;position:relative;padding:18px;background:linear-gradient(transparent,#06235b99)}#pollResults .poll-full-info small{display:block}#pollResults .poll-full-card:has(img:not([hidden])) .poll-full-info strong{display:none}#pollResults .poll-full-card.is-current .poll-full-info strong{animation:pollScoreIn .5s both}@keyframes pollScoreIn{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#pollResults .poll-full-card{transition:none;transform:none!important}#pollResults .poll-full-card.is-current .poll-full-info strong{animation:none}}</style><link rel="stylesheet" href="./poll-deck.css?v=16"><style id="tivi5-alert-pink">
+</style><style>#presidential .election-polls{overflow:visible;padding:18px 16px 14px}#presidential .election-polls .poll-deck{padding:27px 0 18px;min-height:0}#presidential .poll-mini{flex:0 0 39%;max-width:180px;height:auto;aspect-ratio:4/5;padding:0;background:var(--party);border:2px solid #fff9;border-radius:16px;justify-content:flex-end;transform:rotate(var(--angle));box-shadow:0 12px 25px #06235b35}#presidential .poll-mini+.poll-mini{margin-left:-13px}#presidential .poll-mini:nth-child(2){z-index:3;transform:translateY(-13px) scale(1.09)}#presidential .poll-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#presidential .poll-mini strong{position:relative;padding:6px;color:white;font-size:clamp(18px,5vw,30px);text-shadow:0 2px 6px #0009}#presidential .poll-mini:has(img:not([hidden])) strong{visibility:hidden}#presidential .poll-pending{border:0;padding:0;margin:6px 0;font-size:10px}#presidential .election-polls .election-card-top{display:none}#presidential .election-polls h2{margin:0 0 6px}#pollResults .poll-swipe{gap:15px;overflow-x:auto;perspective:900px}#pollResults .poll-full-card{background:var(--party);padding:0;transform:scale(.92) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}#pollResults .poll-full-card.is-current{transform:scale(1) rotate(0)}#pollResults .poll-original{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#pollResults .poll-full-info{margin:0;margin-top:auto;position:relative;padding:18px;background:linear-gradient(transparent,#06235b99)}#pollResults .poll-full-info small{display:block}#pollResults .poll-full-card:has(img:not([hidden])) .poll-full-info strong{display:none}#pollResults .poll-full-card.is-current .poll-full-info strong{animation:pollScoreIn .5s both}@keyframes pollScoreIn{from{opacity:0;transform:translateY(12px) scale(.8)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#pollResults .poll-full-card{transition:none;transform:none!important}#pollResults .poll-full-card.is-current .poll-full-info strong{animation:none}}</style><link rel="stylesheet" href="./poll-deck.css?v=17"><style id="tivi5-alert-pink">
 :root{--alert-pink:#ff005c}
 .tag.alerte,.tag.special,.c-card.alerte .revealed-category,.c-card.special .revealed-category{background:#ff005c;color:#fff}
 .c-card.alerte,.c-card.special{--accent:#ff005c!important;border-color:#ff005c99!important}
@@ -1179,8 +1179,48 @@ main:has(#accueil.active #reading:not([hidden])){padding-top:8px;padding-bottom:
 #accueil:has(#reading:not([hidden])) .revealed-text strong{font-size:clamp(19px,5.3vw,29px);line-height:1.12}
 #accueil:has(#reading:not([hidden])) .revealed-text{gap:9px}
 }
+</style><style id="tivi5-archive-transition-104">
+#archiveTransition{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(ellipse at 30% 20%,#4197fb2b,transparent 65%),radial-gradient(ellipse at 75% 85%,#ff005c20,transparent 65%),var(--bg);color:var(--fg);text-align:center;touch-action:none}
+#archiveTransition[hidden]{display:none!important}
+#archiveTransition.archive-in{animation:archiveOverlayIn .3s ease both}
+#archiveTransition.archive-out{animation:archiveOverlayOut .32s ease both!important;pointer-events:none}
+.archive-transition-inner{display:grid;justify-items:center;gap:14px;width:min(100%,520px)}
+.archive-transition-kicker{font-size:clamp(23px,6vw,35px);font-weight:850;letter-spacing:-.05em;color:var(--fg-dim)}
+#archiveTransitionDate{font-size:clamp(32px,9vw,66px);line-height:1.04;font-weight:900;letter-spacing:-.055em;text-wrap:balance}
+.archive-transition-logo{font-size:21px;font-weight:900;letter-spacing:-.04em;margin-top:8px}.archive-transition-logo span{color:#ff005c}
+@keyframes archiveOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes archiveOverlayOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.035)}}
+html[data-reader-archive] #accueil:has(#reading:not([hidden])) .edition-head #editionDate{display:block;color:var(--fg-dim);margin:7px 0 0;font-size:12px}
+#archiveReturn{display:inline-block;font-size:12px;font-weight:700;color:var(--fg-dim);text-decoration:none;padding:6px 0 0}
+#archiveReturn[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){#archiveTransition{animation:none!important}}
 </style></head>
-<body><section id="launchCurtain" hidden aria-labelledby="launchTitle"><div class="launch-wrap"><div class="launch-brand"><img src="/app-icon-512.png" alt="" width="68" height="68">tivi5<span>.</span></div><h1 id="launchTitle" class="launch-title">les 5 essentiels<span class="pink">.</span></h1><p class="launch-lead">5 infos. 3 minutes. Chaque matin.<br>Politique, actualité et sport : ouvrez votre booster et allez à l’essentiel.</p><div class="launch-edition">Première édition · 25 décembre à 6h</div><div class="launch-clock" role="group" aria-label="Temps avant le lancement"><div class="launch-day"><strong id="launchDays">—</strong><span id="launchDayLabel">jours</span></div><div class="launch-time"><strong id="launchHours">—</strong><span class="launch-colon" aria-hidden="true">:</span><strong id="launchMinutes">—</strong><span class="launch-colon" aria-hidden="true">:</span><strong id="launchSeconds">—</strong></div></div><div class="launch-date">Avant votre premier booster</div><div class="launch-actions"><button type="button" class="launch-primary" id="launchSignup">Créer un compte ou se connecter</button></div><p id="launchState" class="launch-state" role="status">Vérification de votre session…</p><nav class="launch-links" aria-label="Informations"><a href="/confidentialite.html">Vie privée</a><a href="/mentions-legales.html">Mentions légales</a><a href="/credits-teaser.html">Crédits du teaser</a></nav></div></section>
+<body>
+<div id="archiveTransition" hidden role="status" aria-live="polite">
+ <div class="archive-transition-inner"><span class="archive-transition-kicker">archives.</span><strong id="archiveTransitionDate"></strong><span class="archive-transition-logo">tivi5<span>.</span></span></div>
+</div>
+<script>
+(()=>{const el=document.getElementById('archiveTransition'),dateEl=document.getElementById('archiveTransitionDate'),inner=el.firstElementChild,reduce=matchMedia('(prefers-reduced-motion: reduce)'),key='tivi5-archive-transition';
+ let navigating=false,fadeTimer;
+ const format=date=>new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(date+'T12:00:00'));
+ const hide=()=>{clearTimeout(fadeTimer);el.classList.remove('archive-in','archive-out');el.hidden=true;inner.getAnimations().forEach(a=>a.cancel());navigating=false};
+ const finish=()=>{if(el.hidden||navigating)return;clearTimeout(fadeTimer);el.classList.add('archive-out');fadeTimer=setTimeout(hide,320)};
+ window.TIVI5_ARCHIVE_TRANSITION={open(date,cell){
+  if(navigating)return;navigating=true;
+  const url=new URL('/',location.origin);url.searchParams.set('edition',date);
+  if(reduce.matches){location.assign(url);return}
+  dateEl.textContent=format(date);el.hidden=false;el.classList.add('archive-in');
+  const source=cell?.getBoundingClientRect(),target=inner.getBoundingClientRect();
+  if(source&&target.width&&typeof inner.animate==='function'){
+   const x=source.left+source.width/2-target.left-target.width/2,y=source.top+source.height/2-target.top-target.height/2;
+   inner.animate([{transform:'translate('+x+'px,'+y+'px) scale(.16)',opacity:.25},{transform:'translate(0,0) scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.82,.22,1)',fill:'both'});
+  }
+  setTimeout(()=>{try{sessionStorage.setItem(key,JSON.stringify({date,at:Date.now()}))}catch{}location.assign(url)},540);
+ },finish};
+ try{const state=JSON.parse(sessionStorage.getItem(key)||'null'),wanted=new URLSearchParams(location.search).get('edition');sessionStorage.removeItem(key);if(!reduce.matches&&state?.date===wanted&&Date.now()-state.at<20000){dateEl.textContent=format(wanted);el.hidden=false;fadeTimer=setTimeout(finish,2600)}}catch{}
+ window.addEventListener('pageshow',e=>{if(e.persisted)hide()});
+})();
+</script><section id="launchCurtain" hidden aria-labelledby="launchTitle"><div class="launch-wrap"><div class="launch-brand"><img src="/app-icon-512.png" alt="" width="68" height="68">tivi5<span>.</span></div><h1 id="launchTitle" class="launch-title">les 5 essentiels<span class="pink">.</span></h1><p class="launch-lead">5 infos. 3 minutes. Chaque matin.<br>Politique, actualité et sport : ouvrez votre booster et allez à l’essentiel.</p><div class="launch-edition">Première édition · 25 décembre à 6h</div><div class="launch-clock" role="group" aria-label="Temps avant le lancement"><div class="launch-day"><strong id="launchDays">—</strong><span id="launchDayLabel">jours</span></div><div class="launch-time"><strong id="launchHours">—</strong><span class="launch-colon" aria-hidden="true">:</span><strong id="launchMinutes">—</strong><span class="launch-colon" aria-hidden="true">:</span><strong id="launchSeconds">—</strong></div></div><div class="launch-date">Avant votre premier booster</div><div class="launch-actions"><button type="button" class="launch-primary" id="launchSignup">Créer un compte ou se connecter</button></div><p id="launchState" class="launch-state" role="status">Vérification de votre session…</p><nav class="launch-links" aria-label="Informations"><a href="/confidentialite.html">Vie privée</a><a href="/mentions-legales.html">Mentions légales</a><a href="/credits-teaser.html">Crédits du teaser</a></nav></div></section>
 
 
 <div class="bg" aria-hidden="true"></div><dialog class="article-view" id="articleView" aria-label="Lecture de l’article"></dialog>
@@ -1209,7 +1249,7 @@ main:has(#accueil.active #reading:not([hidden])){padding-top:8px;padding-bottom:
 
 <!-- ══ ACCUEIL ══ -->
 <section id="accueil" class="active">
-<div class="edition-head"><div class="eyebrow" id="editionDate"></div><h1 class="ptitle">les 5 essentiels.</h1><p class="psub" id="editionSub"></p></div>
+<div class="edition-head"><div class="eyebrow" id="editionDate"></div><h1 class="ptitle">les 5 essentiels.</h1><p class="psub" id="editionSub"></p><a id="archiveReturn" href="/" hidden>revenir à l’édition du jour ↗</a></div>
 <div id="waitScreen" class="wait-screen" hidden><div id="waitContent"><h2 class="wait-title"><span id="waitGreeting">bonne nuit</span><span class="pink">.</span></h2><p class="wait-message" id="waitMessage"></p><div class="wait-count" id="waitCount">00:00:00</div><p class="wait-label">rendez-vous à 6h.</p><button class="quiet-btn" id="previousEdition">revoir l’édition précédente ↗</button></div></div><script>
 (()=>{const update=()=>{if(document.documentElement.dataset.tivi5NightBoot!=='yes')return;const p=window.TIVI5_NIGHT_BOOT(),hour=+p.hour;if(hour>=6){delete document.documentElement.dataset.tivi5NightBoot;return}const w=document.getElementById('waitScreen');w.hidden=false;w.classList.toggle('morning',hour>=5);if(!w.dataset.bootAnimated){w.dataset.bootAnimated='1';document.getElementById('waitContent').classList.add('wait-enter');}document.getElementById('waitGreeting').textContent=hour<5?'bonne nuit':'bonjour';document.getElementById('waitMessage').textContent=hour<5?'La rédaction prépare vos 5 essentiels.':'Vos 5 essentiels finissent de s’écrire.';const seconds=21600-hour*3600-(+p.minute)*60-(+p.second);document.getElementById('waitCount').textContent=[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(v=>String(v).padStart(2,'0')).join(':');};update();const timer=setInterval(()=>{if(document.documentElement.dataset.tivi5NightBoot!=='yes'){clearInterval(timer);return}update()},1000);})();
 </script><div id="packStage" class="pack-stage">
@@ -1275,7 +1315,7 @@ const editionData=window.TIVI5_EDITIONS;const parisDay=(()=>{const p=Object.from
 // V19.5: expose edition eligibility before the remaining UI and animation boot.
 window.TIVI5_READER_EDITION={date:activeEdition.date,get eligible(){return window.TIVI5_READER_SPECIAL_MODE!==true&&!/démonstration/i.test(activeEdition.label||'')&&activeEdition.stories.length===5;}};const today=new Date(activeEdition.date+'T12:00:00');const editionLabel='édition du '+new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(today);
 function refreshPackEditionDate(){const label=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'long',year:'numeric'}).format(today);const node=document.getElementById('packEditionDate');if(node&&node.textContent!==label)node.textContent=label;const back=document.getElementById('packBackDate');if(back&&back.textContent!==label)back.textContent=label;}refreshPackEditionDate();setInterval(refreshPackEditionDate,60000);
-const key=dateKey(today); $('editionDate').textContent=dateLabel(today);
+const key=dateKey(today); const isArchive=!!requested&&requested===activeEdition.date; if(isArchive){document.documentElement.dataset.readerArchive='yes';$('archiveReturn').hidden=false;} $('editionDate').textContent=(isArchive?'archive · ':'')+dateLabel(today);
 function tick(){const n=nowParis(); renderRollingDigits($('clockTime'),n.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));$('clockDate').textContent=dateLabel(n);if(!$('introTime').dataset.rolling)renderRollingDigits($('introTime'),($('clockTime').dataset.digits||$('clockTime').textContent));$('introDate').textContent=$('clockDate').textContent; const next=new Date(n);next.setHours(6,0,0,0);if(n>=next)next.setDate(next.getDate()+1);const t=Math.max(0,Math.floor((next-n)/1000));$('editionSub').textContent=n.getHours()<6?`édition précédente · prochaine à 6h (${String(Math.floor(t/3600)).padStart(2,'0')}:${String(Math.floor(t/60)%60).padStart(2,'0')}:${String(t%60).padStart(2,'0')}) · démo`:editionLabel;}
 tick();
 const stories=activeEdition.stories;
@@ -1544,7 +1584,7 @@ function renderArchiveList(entries){
   for(let day=1;day<=days;day++){
    const date=new Date(y,m,day,12), k=dateKey(date), e=byDate.get(k);
    const cell=make(e?'button':'div','archive-cal-day'+(e?' has-edition':'')+(k===parisDay?' is-today':''));
-   if(e){count++;cell.type='button';cell.setAttribute('aria-label',fullDate.format(date)+' · '+e.label);cell.title=fullDate.format(date)+' · '+e.label;cell.onclick=e.open}
+   if(e){count++;cell.type='button';cell.setAttribute('aria-label',fullDate.format(date)+' · '+e.label);cell.title=fullDate.format(date)+' · '+e.label;cell.onclick=()=>e.open(cell)}
    else{cell.setAttribute('aria-label',fullDate.format(date)+' · aucune édition')}
    if(k===parisDay)cell.setAttribute('aria-current','date');
    cell.append(make('span','archive-cal-number',day));
@@ -1561,7 +1601,7 @@ function renderArchiveList(entries){
  next.onclick=()=>{if(month<current){month++;draw();if(next.disabled)select.focus()}};
  select.onchange=()=>{month=Number(select.value);draw()};draw();
 }
-renderArchiveList(eligible.map(e=>({date:new Date(e.date+'T12:00:00'),label:e.label+' · 5 cartes',categories:e.stories.map(s=>s.cat),open:()=>{if(e.date===activeEdition.date){openAvailableEdition();}else location.href='?edition='+encodeURIComponent(e.date);}})));
+renderArchiveList(eligible.map(e=>({date:new Date(e.date+'T12:00:00'),label:e.label+' · 5 cartes',categories:e.stories.map(s=>s.cat),open:cell=>window.TIVI5_ARCHIVE_TRANSITION.open(e.date,cell)})));
 // Shared fixed-width odometer. Both header and countdown use identical digit geometry.
 function renderRollingDigits(el,value,intro=false,animations=null){
  const old=el.dataset.digits||'',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1627,7 +1667,7 @@ function showNotice(type){
 }
 document.querySelectorAll('[data-notice]').forEach(b=>b.onclick=()=>showNotice(b.dataset.notice));
 showNotice('morning');
-if(requested&&tabFromPath()==='accueil'){waitMode='day';bypass=true;openAvailableEdition();}else{updateWaiting();}delete document.documentElement.dataset.tivi5NightBoot;setInterval(()=>{if(!requested)updateWaiting()},1000);
+if(requested&&tabFromPath()==='accueil'){waitMode='day';bypass=true;openAvailableEdition();requestAnimationFrame(()=>setTimeout(()=>window.TIVI5_ARCHIVE_TRANSITION?.finish(),200));}else{updateWaiting();}delete document.documentElement.dataset.tivi5NightBoot;setInterval(()=>{if(!requested)updateWaiting()},1000);
 function restoreLiveHome(){if(requested||preview!=='real'||specialMode)return;const hour=nowParis().getHours();if(hour>=6)return;bypass=false;waitMode='';updateWaiting();}
 document.querySelector('[data-tab="accueil"]').addEventListener('click',restoreLiveHome);
 try{sessionStorage.removeItem('tivi5-refresh-view')}catch{};window.TIVI5_ROUTE?.resume();
@@ -1712,7 +1752,7 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.20.103';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.20.104';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}

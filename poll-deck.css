@@ -141,3 +141,13 @@
 #presidential .poll-mini b{z-index:3}
 #pollResults .poll-flight .poll-mini-art{overflow:visible;clip-path:inset(-42% 0 0 0 round 0 0 17px 17px)}
 #pollResults .poll-flight img.poll-mini-cutout{inset:auto auto 0 0;width:100%;height:135%;object-fit:cover;object-position:center bottom}
+
+/* Smaller preview cards, clear space below the section heading and bigger scores. */
+#presidential .poll-deck{margin-top:30px}
+#presidential .poll-mini{top:55%;max-width:164px}
+#presidential .poll-mini:nth-child(1){width:38%}
+#presidential .poll-mini:nth-child(2){width:46%}
+#presidential .poll-mini:nth-child(3){width:32%}
+#presidential .poll-mini b{font-size:clamp(25px,9vw,43px);font-weight:900;letter-spacing:-.065em;bottom:9%;text-shadow:0 2px 9px #000b}
+#presidential .poll-mini b small{font-size:.64em}
+#pollResults .poll-flight b{font-weight:900;font-size:clamp(25px,9vw,43px)}
