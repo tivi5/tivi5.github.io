@@ -293,3 +293,59 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-tile[data-type="poll"][data-size="4"] .hub-poll-deck{gap:7px}
  #dailyHub .hub-three .hub-calendar-month{font-size:11px}
 }
+
+/* V115 · proportions indépendantes, détails flottants et semainier fidèle au profil */
+#dailyHub .hub-floor{width:100%;min-width:0;box-sizing:border-box}
+#dailyHub .hub-series-week{width:100%;flex:none;gap:clamp(2px,.7cqw,6px);padding:3px 1px 5px;box-sizing:border-box}
+#dailyHub .hub-series-day{display:grid;grid-template-rows:auto auto;justify-items:center;gap:4px;min-width:0;line-height:1;font-size:clamp(9px,1.8cqw,12px);color:var(--fg-dim)}
+#dailyHub .hub-series-day>span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip}
+#dailyHub .hub-series-day>b{position:relative;display:grid;place-items:center;box-sizing:border-box;width:min(100%,clamp(17px,4.2cqw,31px));height:auto;aspect-ratio:1/1;border:1px solid var(--border);border-radius:50%;background:var(--surface2);color:var(--fg-dim);flex:none}
+#dailyHub .hub-series-day>b svg{width:53%;height:53%;display:block}
+#dailyHub .hub-series-day.done>b{background:linear-gradient(145deg,#ff784c,#ff005c);border-color:transparent;color:#fff;box-shadow:0 3px 9px #ff005c24}
+#dailyHub .hub-series-day.frozen>b{background:#4197fb;border-color:transparent;color:white}
+#dailyHub .hub-series-day.today>b{border:1.5px solid var(--special)}
+#dailyHub .hub-series-day.today.done>b{outline:2px solid #ff005c66;outline-offset:2px;border-color:transparent}
+#dailyHub .hub-series-day:not(.done):not(.frozen)>b:after{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+#dailyHub .hub-series-day.today>span{color:var(--fg);font-weight:800}
+#dailyHub .hub-calendar-badge{display:grid;place-items:center;flex:none;min-width:40px;width:clamp(45px,11cqw,76px);border:1px solid var(--border);background:var(--bg);border-radius:12px;overflow:hidden;box-shadow:0 3px 10px #00132b12}
+#dailyHub .hub-calendar-badge small{background:#ff005c;color:white;text-transform:uppercase;font-size:10px;font-weight:800;width:100%;text-align:center;padding:3px 0}
+#dailyHub .hub-calendar-badge .hub-value{font-size:clamp(23px,6cqw,40px);padding:4px 0}
+#dailyHub .hub-calendar-month{font-weight:800}
+#dailyHub .hub-calendar-week{width:100%;flex:none;gap:3px}
+#dailyHub .hub-calendar-date{font-size:clamp(9px,2.4cqw,13px)}
+#dailyHub .hub-history-stack{width:clamp(32px,10cqw,66px);height:clamp(30px,9cqw,60px);margin-left:auto;position:relative;flex:none}
+#dailyHub .hub-history-stack i{display:grid;place-items:center;position:absolute;inset:8% 17%;border:1px solid #ffffff99;border-radius:5px;color:white;background:#ff005c;transform:rotate(-19deg) translateX(-8%);box-shadow:0 3px 7px #00132b30}
+#dailyHub .hub-history-stack i:nth-child(2){background:#ffc700;transform:rotate(0deg)}
+#dailyHub .hub-history-stack i:nth-child(3){background:#4197fb;transform:rotate(17deg) translateX(8%)}
+#dailyHub .hub-history-stack b{font-style:normal;font-size:clamp(12px,4cqw,23px)}
+#dailyHub .hub-tile[data-type="weather"][data-size="2"] .hub-wicon{width:clamp(45px,12cqw,86px);height:clamp(45px,12cqw,86px);max-width:45%;flex-shrink:0}
+#dailyHub .hub-tile[data-type="weather"][data-size="4"] .hub-wicon{width:clamp(54px,15cqw,100px);height:clamp(54px,15cqw,100px);max-width:48%}
+#dailyHub .hub-detail{border:1px solid var(--border2);border-radius:28px;padding:0;width:min(460px,calc(100vw - 28px));max-height:85dvh;overflow:auto;background:var(--bg);color:var(--fg);box-shadow:0 24px 70px #0005;container-type:inline-size}
+#dailyHub .hub-detail::backdrop{background:#00132b66;backdrop-filter:blur(8px)}
+#dailyHub .hub-detail-shell{padding:18px;display:grid;gap:15px}
+#dailyHub .hub-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#dailyHub .hub-detail-head h2{font-size:24px;letter-spacing:-.04em;margin:0}
+#dailyHub .hub-detail-close{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--surface2);color:var(--fg);font:inherit;font-size:26px;cursor:pointer}
+#dailyHub .hub-detail .hub-detail-card{min-height:180px;height:auto;aspect-ratio:auto;gap:12px;padding:17px;cursor:default}
+#dailyHub .hub-detail .hub-detail-card:active{transform:none}
+#dailyHub .hub-detail .hub-detail-card .hub-label{display:none}
+#dailyHub .hub-detail .hub-poll-deck{height:170px;min-height:170px}
+#dailyHub .hub-detail-action{padding:13px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:inherit;font-weight:800;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#dailyHub .hub-detail[open]{animation:hubDetailIn .32s cubic-bezier(.22,.8,.2,1) both}@keyframes hubDetailIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+@media(max-width:760px){
+ #dailyHub .hub-floor{grid-auto-rows:auto;align-items:stretch}
+ #dailyHub .hub-floor.hub-mixed-pair,#dailyHub .hub-floor.hub-three{grid-auto-rows:minmax(var(--hub-combo-height),auto)}
+ #dailyHub .hub-floor.hub-mixed-pair>.hub-tile,#dailyHub .hub-floor.hub-three>.hub-tile{height:auto;min-height:var(--hub-combo-height)}
+ #dailyHub .hub-floor:not(.hub-three):not(.hub-mixed-pair)>.hub-tile[data-size="2"]{aspect-ratio:auto;min-height:max(128px,37cqw)}
+ #dailyHub .hub-floor.hub-single-rectangle>.hub-tile[data-size="2"]{grid-column:1/-1;min-height:128px}
+ #dailyHub .hub-floor:not(.hub-mixed-pair)>.hub-tile[data-size="2"][data-type="series"]{min-height:142px}
+ #dailyHub .hub-floor.hub-mixed-pair:has([data-type="series"][data-size="2"])>.hub-tile{min-height:max(138px,var(--hub-combo-height))}
+ #dailyHub .hub-series-day{font-size:9px;gap:3px}
+ #dailyHub .hub-series-day>b{width:min(100%,21px)}
+ #dailyHub .hub-series-amount{flex-wrap:wrap;gap:2px 5px}
+ #dailyHub .hub-tile[data-type="series"]>.hub-line{flex:none}
+ #dailyHub .hub-calendar-badge{width:clamp(36px,11cqw,46px);border-radius:8px}
+ #dailyHub .hub-calendar-badge small{font-size:8px}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-line{flex-wrap:wrap;gap:4px}
+ #dailyHub .hub-tile[data-type="weather"][data-size="2"] .hub-wicon{width:clamp(46px,15cqw,65px);height:clamp(46px,15cqw,65px)}
+}
