@@ -41,6 +41,7 @@ function visual(s,cls){
  }
  return wrap;
 }
+window.TIVI5_CHECK_LATEST=()=>!feature.hidden&&!section.hidden?items()[0]||null:null;
 function renderFeed(all){
  if(filter!=='all'&&!all.some(s=>s.verdict===filter))filter='all';
  filters.replaceChildren();filters.hidden=!all.length;

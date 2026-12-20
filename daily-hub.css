@@ -349,3 +349,43 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-line{flex-wrap:wrap;gap:4px}
  #dailyHub .hub-tile[data-type="weather"][data-size="2"] .hub-wicon{width:clamp(46px,15cqw,65px);height:clamp(46px,15cqw,65px)}
 }
+
+/* V116 — hauteur commune sur téléphone, fenêtres centrées et rotation présidentielle */
+#dailyHub .hub-series-week .hub-series-day.done>b{background:linear-gradient(145deg,#ff784c,#ff005c)!important;border-color:transparent!important;color:#fff!important}
+#dailyHub .hub-series-week .hub-series-day.frozen:not(.done)>b{background:#4197fb!important;border-color:transparent!important;color:#fff!important}
+#dailyHub .hub-series-week .hub-series-day.today.done>b{outline:2px solid #ff005c66!important;outline-offset:2px}
+#dailyHub .hub-calendar-summary{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:0;min-width:0}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7px;align-items:center}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-week{width:100%;height:auto;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-date{width:100%;max-height:32px;aspect-ratio:auto;height:clamp(20px,7cqw,32px)}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-badge{width:clamp(39px,10cqw,68px)}
+#dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-badge .hub-value{font-size:clamp(22px,6cqw,35px);padding:3px 0}
+#dailyHub .hub-detail{position:fixed;inset:0;margin:auto!important;height:max-content;max-height:min(85dvh,720px);max-width:calc(100vw - 28px);overscroll-behavior:contain}
+#dailyHub .hub-detail.hub-swipe-moving,#pollResults.hub-swipe-moving{transform:translateY(var(--hub-swipe-offset,0px))!important;transition:none!important;animation:none!important}
+#dailyHub .hub-poll-tag{font-size:10px;font-weight:800;color:var(--fg-dim);text-transform:uppercase;letter-spacing:.04em}
+#dailyHub .hub-poll-news{font-size:clamp(14px,3.8cqw,27px);line-height:1.12;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}
+#dailyHub .hub-poll-dots{display:flex;justify-content:center;align-items:center;gap:4px;flex:none;height:5px}
+#dailyHub .hub-poll-dots i{width:4px;height:4px;border-radius:999px;background:var(--fg-dim);opacity:.35}
+#dailyHub .hub-poll-dots i.on{width:12px;background:var(--fg);opacity:.85}
+#dailyHub .hub-tile[data-poll-slide="countdown"] .hub-value{font-size:clamp(28px,8cqw,53px)}
+@media(max-width:760px){
+ #dailyHub{--hub-phone-row:max(150px,40cqw)}
+ #dailyHub:has(.hub-two-squares){--hub-phone-row:max(150px,calc((100cqw - 9px)/2))}
+ #dailyHub .hub-floor,#dailyHub .hub-floor.hub-mixed-pair,#dailyHub .hub-floor.hub-three{grid-auto-rows:var(--hub-phone-row);align-items:stretch}
+ #dailyHub .hub-floor>.hub-tile,#dailyHub .hub-floor.hub-mixed-pair>.hub-tile,#dailyHub .hub-floor.hub-three>.hub-tile{height:100%!important;min-height:0!important;aspect-ratio:auto!important;align-self:stretch}
+ #dailyHub .hub-floor>.hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-summary{grid-template-columns:minmax(0,1fr) auto}
+ #dailyHub .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-month{font-size:clamp(12px,4cqw,18px)}
+ #dailyHub .hub-tile[data-type="poll"][data-size="1"] .hub-poll-news{font-size:clamp(11px,3.15cqw,15px);-webkit-line-clamp:4}
+ #dailyHub .hub-tile[data-type="poll"][data-size="1"] .hub-poll-tag{font-size:9px}
+}
+@media(pointer:coarse){#dailyHub .hub-detail{touch-action:pan-y}#dailyHub .hub-detail-head{touch-action:none}}
+
+/* Same native sondage carousel, in a centered overlay only when launched from the home widget. */
+#pollResults.hub-poll-modal{position:fixed;inset:0;margin:auto!important;width:min(510px,calc(100vw - 28px));height:min(720px,85dvh);max-width:calc(100vw - 28px);max-height:85dvh;border:1px solid var(--border2);border-radius:29px;background:#102954;box-shadow:0 24px 70px #0005;overflow:hidden}
+#pollResults.hub-poll-modal[open]{padding:52px 14px 65px;gap:8px}
+#pollResults.hub-poll-modal .poll-swipe{width:min(calc(100% - 22px),calc((min(720px,85dvh) - 145px) * .8),420px)}
+#pollResults.hub-poll-modal .poll-modal-head{top:12px;left:15px;right:15px}
+#pollResults.hub-poll-modal .poll-method{top:25px;right:66px}
+#pollResults.hub-poll-modal .poll-modal-source{bottom:8px;padding:0 12px}
+#pollResults.hub-poll-modal .poll-nav{bottom:24px;width:min(80%,350px)}
