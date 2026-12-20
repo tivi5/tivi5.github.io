@@ -148,3 +148,42 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-three .hub-poll-deck b,#dailyHub .hub-three .hub-tile[data-size="1"] .hub-poll-deck b{font-size:clamp(7px,2.15cqw,10px);bottom:3px}
  #dailyHub .hub-three .hub-slot{min-height:55px}
 }
+
+/* V112 — real square, horizontal rectangles, full-width; phone only geometry. */
+#dailyHub .hub-poll-deck img{width:100%;height:96%;max-height:none;bottom:0;left:0;object-fit:contain;object-position:center bottom;transform:scale(1.035);transform-origin:center bottom}
+#dailyHub.hub-morphing .hub-tile{transform-origin:0 0;backface-visibility:hidden}
+@media(max-width:760px){
+ #dailyHub .hub-floor,#dailyHub .hub-floor.hub-three{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;grid-auto-rows:auto;align-items:start}
+ #dailyHub .hub-floor .hub-tile[data-size="1"]{grid-column:span 2;aspect-ratio:1;min-height:0;height:auto}
+ #dailyHub .hub-floor .hub-tile[data-size="2"]{grid-column:span 3;aspect-ratio:1.55;min-height:112px;height:auto;padding:12px}
+ #dailyHub .hub-floor .hub-tile[data-size="4"]{grid-column:span 6;aspect-ratio:2.14;min-height:148px;height:auto}
+ #dailyHub .hub-two-squares .hub-tile[data-size="1"],#dailyHub .hub-one-square .hub-tile[data-size="1"]{grid-column:span 3;aspect-ratio:1;padding:13px;border-radius:22px;gap:6px}
+ #dailyHub .hub-mixed-pair .hub-tile[data-size="2"]{grid-column:span 4;aspect-ratio:1.88;min-height:112px}
+ #dailyHub .hub-floor .hub-slot:not(:only-child){display:none!important}
+ #dailyHub .hub-floor .hub-slot:only-child{grid-column:span 6;height:auto;min-height:64px}
+ #dailyHub .hub-floor .hub-tile[data-size="1"]{padding:10px;gap:4px;overflow:hidden}
+ #dailyHub .hub-two-squares .hub-tile[data-size="1"],#dailyHub .hub-one-square .hub-tile[data-size="1"]{padding:13px;gap:6px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"]{border-radius:17px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-label{font-size:clamp(10px,2.9cqw,12px);line-height:1.1}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-sub{font-size:clamp(9px,2.65cqw,11px);line-height:1.12}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-value{font-size:clamp(22px,6.6cqw,30px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"][data-type="clock"] .hub-value{font-size:clamp(15px,4.7cqw,21px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-clock-icon{font-size:18px;top:7px;right:7px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"][data-type="clock"] .hub-label{padding-right:17px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"][data-type="weather"] .hub-wicon{width:clamp(27px,10cqw,44px);height:clamp(27px,10cqw,44px);max-width:45%}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-flame{font-size:19px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"][data-type="poll"] .hub-value{font-size:clamp(13px,3.8cqw,19px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-poll-deck{gap:2px;min-height:30px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-poll-deck>span{min-height:30px;border-radius:5px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square) .hub-tile[data-size="1"] .hub-poll-deck b{font-size:clamp(7px,2.15cqw,10px);bottom:3px}
+ #dailyHub .hub-tile[data-size="2"] .hub-value{font-size:clamp(26px,7.5cqw,36px)}
+ #dailyHub .hub-tile[data-size="2"][data-type="clock"] .hub-value{font-size:clamp(21px,6cqw,29px)}
+ #dailyHub .hub-tile[data-size="2"][data-type="poll"] .hub-value{font-size:clamp(16px,4.8cqw,23px)}
+ #dailyHub .hub-tile[data-size="2"] .hub-week{gap:4px}
+ #dailyHub .hub-tile[data-size="2"] .hub-week i{width:11px}
+ #dailyHub .hub-tile[data-size="2"] .hub-poll-deck{min-height:41px}
+ #dailyHub .hub-tile[data-size="2"] .hub-poll-deck>span{min-height:38px}
+ #dailyHub .hub-tile[data-size="2"] .hub-poll-deck b{font-size:11px}
+ #dailyHub .hub-tile[data-size="2"] .hub-sub{font-size:11px}
+}
+@media(max-width:350px){#dailyHub .hub-floor,#dailyHub .hub-floor.hub-three{gap:7px}#dailyHub .hub-floor:not(.hub-one-square):not(.hub-two-squares) .hub-tile[data-size="1"]{padding:7px}#dailyHub .hub-floor .hub-tile[data-size="2"]{min-height:102px;padding:9px}}
