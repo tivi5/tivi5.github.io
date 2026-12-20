@@ -492,3 +492,42 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-three .hub-tile[data-type="poll"][data-size="1"] .hub-poll-news-copy .hub-sub{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){#dailyHub .hub-floor .hub-poll-dots i.on::after{transition:none}}
+
+/* V119 — countdown sized by its actual available width, square calendar and two-edge portrait fade. */
+#dailyHub .hub-poll-body[data-poll-slide="countdown"]{justify-content:center;align-items:stretch;overflow:visible}
+#dailyHub .hub-poll-body .hub-line.hub-j-line{container-type:inline-size;width:100%;min-width:0;gap:3px;align-items:center;justify-content:flex-start;flex:none;overflow:visible}
+#dailyHub .hub-poll-body .hub-j-line .hub-j-prefix{font-size:clamp(13px,15cqw,35px)!important;line-height:1.2;flex:0 0 auto;white-space:nowrap;letter-spacing:-.075em;font-weight:900}
+#dailyHub .hub-poll-body .hub-j-line .hub-j-digits{font-size:clamp(19px,27cqw,64px)!important;line-height:1.16!important;font-variant-numeric:tabular-nums;flex:0 0 auto;white-space:nowrap;display:inline-flex!important;align-items:center;overflow:visible}
+#dailyHub .hub-poll-body .hub-j-digits.rolling-digits .clock-wheel{width:.58em;flex:0 0 .58em;height:1.16em;line-height:1.16em}
+#dailyHub .hub-poll-body .hub-j-digits.rolling-digits .clock-wheel-track,#dailyHub .hub-poll-body .hub-j-digits.rolling-digits .clock-wheel-track span{line-height:1.16em}
+#dailyHub .hub-poll-body .hub-j-digits.rolling-digits .clock-wheel-track span{height:1.16em}
+#dailyHub .hub-poll-body .hub-j-digits.rolling-digits .clock-wheel+.clock-wheel{margin-left:-.055em}
+#dailyHub .hub-poll-body[data-poll-slide="countdown"]>.hub-sub{white-space:normal;overflow:visible;line-height:1.22;text-overflow:clip;max-width:100%}
+#dailyHub .hub-floor .hub-poll-dots{flex-direction:column}
+#dailyHub .hub-floor .hub-poll-dots i::after{transform-origin:center top}
+/* Independent left and bottom fade, including the upper-left edge. */
+#dailyHub .hub-floor .hub-poll-news-photo,#dailyHub .hub-detail .hub-detail-card .hub-poll-news-photo{
+ mask-image:radial-gradient(ellipse at 100% 0%,#000 0%,#000 25%,#0009 48%,transparent 79%);
+ -webkit-mask-image:radial-gradient(ellipse at 100% 0%,#000 0%,#000 25%,#0009 48%,transparent 79%);
+}
+@supports((mask-composite:intersect) or (-webkit-mask-composite:source-in)){
+ #dailyHub .hub-floor .hub-poll-news-photo,#dailyHub .hub-detail .hub-detail-card .hub-poll-news-photo{
+  mask-image:linear-gradient(to right,transparent 0%,#0002 20%,#000a 48%,#000 76%),linear-gradient(to top,transparent 0%,#0005 22%,#000 67%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#0002 20%,#000a 48%,#000 76%),linear-gradient(to top,transparent 0%,#0005 22%,#000 67%);
+  mask-composite:intersect;-webkit-mask-composite:source-in;
+ }
+}
+#dailyHub .hub-calendar-badge{box-sizing:border-box;aspect-ratio:1/1;min-width:0;flex:0 0 auto;display:grid;grid-template-rows:32% 68%;place-items:stretch;overflow:hidden}
+#dailyHub .hub-calendar-badge small{display:grid;place-items:center;align-self:stretch;width:100%;height:100%;box-sizing:border-box;padding:0;line-height:1}
+#dailyHub .hub-calendar-badge .hub-value{display:grid;place-items:center;min-height:0;padding:0!important;line-height:1!important;letter-spacing:-.05em}
+#weatherPanel.hub-swipe-moving{transform:translateY(var(--hub-swipe-offset,0px))!important;transition:none!important;animation:none!important}
+@media(max-width:760px){
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-calendar-badge{--calendar-icon:clamp(42px,12cqw,53px);width:var(--calendar-icon);height:var(--calendar-icon);min-width:var(--calendar-icon)}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="2"] .hub-calendar-badge{--calendar-icon:clamp(43px,13cqw,56px);width:var(--calendar-icon);height:var(--calendar-icon);min-width:var(--calendar-icon)}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="4"] .hub-calendar-badge{--calendar-icon:clamp(43px,13cqw,56px);width:var(--calendar-icon);height:var(--calendar-icon);min-width:var(--calendar-icon)}
+ #dailyHub .hub-floor .hub-calendar-badge .hub-value{font-size:clamp(20px,6cqw,28px)!important}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-calendar-summary{gap:4px}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-line{gap:3px}
+ #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-sub{font-size:clamp(9px,2.7cqw,12px);line-height:1.12}
+ #dailyHub .hub-poll-body[data-poll-slide="countdown"]>.hub-sub{font-size:clamp(9px,2.9cqw,13px)}
+}
