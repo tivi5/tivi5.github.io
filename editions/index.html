@@ -1194,7 +1194,7 @@ html[data-reader-archive] #accueil:has(#reading:not([hidden])) .edition-head #ed
 #archiveReturn{display:inline-block;font-size:12px;font-weight:700;color:var(--fg-dim);text-decoration:none;padding:6px 0 0}
 #archiveReturn[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#archiveTransition{animation:none!important}}
-</style><link rel="stylesheet" href="/daily-hub.css?v=3"></head>
+</style><link rel="stylesheet" href="/daily-hub.css?v=4"></head>
 <body>
 <div id="archiveTransition" hidden role="status" aria-live="polite">
  <div class="archive-transition-inner"><span class="archive-transition-kicker">archives.</span><strong id="archiveTransitionDate"></strong><span class="archive-transition-logo">tivi5<span>.</span></span></div>
@@ -1613,6 +1613,7 @@ function renderRollingDigits(el,value,intro=false,animations=null){
  let j=0;Array.from(value).forEach((c,i)=>{if(c===':')return;const cell=el.children[i],track=cell.firstElementChild;if(!intro&&old[i]===c&&track.childElementCount)return;track.getAnimations().forEach(a=>a.cancel());const previous=Number(old[i]||0),next=Number(c),count=intro?10+next:old[i]&&old[i]!==c?((previous-next+10)%10||1):0;const start=intro?0:previous;const seq=count?Array.from({length:count+1},(_,n)=>intro?n%10:(start-n+10*100)%10):[next];seq[seq.length-1]=next;track.replaceChildren(...seq.map(d=>{const span=document.createElement('span');span.textContent=d;return span;}));if(count&&!reduce){const shift=-100*count/(count+1);const anim=track.animate([{transform:'translateY(0)'},{transform:'translateY('+shift+'%)'}],{duration:intro?900+j++*90:Math.min(450,240+count*17),easing:'cubic-bezier(.12,.75,.18,1)',fill:'forwards'});if(animations)animations.push(anim);anim.onfinish=()=>{if(track.isConnected&&track.getAnimations().includes(anim)){track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));anim.cancel();}};}else{track.replaceChildren(Object.assign(document.createElement('span'),{textContent:c}));}});
  el.dataset.digits=value;el.setAttribute('aria-label',value);
 }
+window.TIVI5_RENDER_ROLLING_DIGITS=renderRollingDigits;
 if(saved?.opened&&(nowParis().getHours()>=6||new URLSearchParams(location.search).has('edition')))showReading();
 let introLaunched=false,introGreeting='';window.addEventListener('tivi5-auth-greeting',e=>{introGreeting=e.detail?.name||''});
 function maybeStartDailyIntro(){if(introLaunched||packOpened||requested||document.hidden||document.documentElement.dataset.packSync||location.pathname!=='/'||nowParis().getHours()<6||activeEdition.date!==dateKey(nowParis())||matchMedia('(prefers-reduced-motion: reduce)').matches)return;introLaunched=true;
@@ -1766,12 +1767,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.5',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=3',''],['./welcome-v189.js?v=25',''],['./reader-auth.js?v=61','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=20.5',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=4',''],['./welcome-v189.js?v=25',''],['./reader-auth.js?v=61','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.20.110';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.20.111';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
