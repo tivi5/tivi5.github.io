@@ -18,3 +18,51 @@
 .hub-alert{margin-bottom:14px}.hub-alert .breaking-card{width:100%;margin:0}.hub-appear{animation:hub-arrive .55s cubic-bezier(.2,.8,.2,1) both}.hub-appear #hubFloor2{animation:hub-arrive .5s .1s both}.hub-restored{animation:hub-arrive .36s ease both}
 @keyframes hub-arrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes hub-wiggle{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}@media(prefers-reduced-motion:reduce){#dailyHub *,#dailyHub{animation:none!important;transition:none!important}}
 @media(max-width:480px){.hub-heading{margin-bottom:15px}.hub-review{font-size:11px}.hub-tool{font-size:11px;padding:7px 10px}.hub-tile{gap:2px}.hub-editor-controls{gap:5px}}
+
+/* V109 — touch-first dashboard, with the read edition directly below it. */
+#dailyHub{max-width:880px;margin-bottom:clamp(28px,5vw,52px)}
+#accueil:has(#dailyHub:not([hidden])) .edition-head{padding-top:18px;border-top:1px solid var(--border);max-width:880px;margin:0 auto 10px;text-align:left}
+#accueil:has(#dailyHub:not([hidden])) .edition-head h1{font-size:clamp(27px,5vw,38px);letter-spacing:-.045em}
+#accueil:has(#dailyHub:not([hidden])) #replay,#accueil:has(#dailyHub:not([hidden])) #hubBack{display:none!important}
+main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36px);padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#accueil:has(#dailyHub:not([hidden])) #reading .carousel-outer{padding-top:12px}
+#dailyHub .hub-heading p{font-size:14px;line-height:1.35}
+#dailyHub .hub-tool{min-height:44px;font-size:13px;padding:10px 15px}
+#dailyHub .hub-editor{margin:0 0 16px}
+#dailyHub .hub-editor select{min-height:44px;font-size:14px}
+#dailyHub .hub-editor-controls{gap:8px}
+#dailyHub .hub-slot{min-height:56px}
+#dailyHub .hub-floor:empty{display:none}
+@media(max-width:760px){
+ #dailyHub{margin-bottom:30px}
+ #dailyHub .hub-heading{align-items:flex-start;margin-bottom:18px;gap:8px}
+ #dailyHub .hub-heading h1{font-size:clamp(28px,7vw,39px)}
+ #dailyHub .hub-heading p{font-size:13px;max-width:235px}
+ #dailyHub .hub-heading .hub-tool{padding:9px 13px;font-size:12px;flex-shrink:0}
+ #dailyHub .hub-floor{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:11px;min-height:0;margin-bottom:11px}
+ #dailyHub .hub-tile{grid-column:span 1;aspect-ratio:auto;min-height:142px;padding:13px;border-radius:22px;gap:6px;justify-content:space-between}
+ #dailyHub .hub-tile[data-size="1"]{aspect-ratio:1;min-height:0}
+ #dailyHub .hub-tile[data-size="2"]{aspect-ratio:1.16;min-height:135px}
+ #dailyHub .hub-tile[data-size="4"]{grid-column:span 2;aspect-ratio:2.05;min-height:158px}
+ #dailyHub .hub-label{font-size:12px;line-height:1.15;letter-spacing:0;white-space:normal;overflow:visible}
+ #dailyHub .hub-value,#dailyHub .hub-tile[data-size="1"] .hub-value{font-size:clamp(28px,9cqw,42px);line-height:1.04}
+ #dailyHub .hub-sub,#dailyHub .hub-tile[data-size="1"] .hub-sub{font-size:12px;line-height:1.2}
+ #dailyHub .hub-tile[data-type="clock"] .hub-value,#dailyHub .hub-tile[data-type="clock"][data-size="1"] .hub-value{font-size:clamp(23px,6.6cqw,32px)}
+ #dailyHub .hub-tile[data-type="poll"] .hub-value,#dailyHub .hub-tile[data-type="poll"][data-size="1"] .hub-value{font-size:clamp(18px,5.1cqw,25px);line-height:1.1}
+ #dailyHub .hub-tile[data-size="1"] .hub-week,#dailyHub .hub-tile[data-size="1"] .hub-wicon,#dailyHub .hub-tile[data-size="1"] .hub-flame{display:flex}
+ #dailyHub .hub-wicon{width:37px;height:37px;flex-shrink:0;max-width:36%}
+ #dailyHub .hub-flame{font-size:26px}
+ #dailyHub .hub-week{gap:5px}
+ #dailyHub .hub-week i{width:13px}
+ #dailyHub .hub-poll-deck{min-height:54px}
+ #dailyHub .hub-poll-deck>span{min-height:52px}
+ #dailyHub .hub-poll-deck b,#dailyHub .hub-tile[data-size="1"] .hub-poll-deck b{font-size:13px}
+ #dailyHub .hub-tile[data-size="4"] .hub-poll-deck>span{max-width:74px}
+ #dailyHub .hub-editor-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dailyHub .hub-editor-controls>*{min-width:0;width:100%;text-align:center}
+ #dailyHub .hub-editor-controls #hubType{grid-column:span 2}
+ #dailyHub .hub-editor-controls #hubApply{background:var(--fg);color:var(--bg)}
+ #dailyHub .hub-slot{min-height:60px}
+}
+@media(max-width:350px){#dailyHub .hub-tile{padding:10px;min-height:125px}#dailyHub .hub-label,#dailyHub .hub-sub{font-size:11px}#dailyHub .hub-week{gap:3px}#dailyHub .hub-week i{width:11px}#dailyHub .hub-heading h1{font-size:25px}}
+@media(min-width:761px){#dailyHub .hub-heading{margin-bottom:24px}#dailyHub .hub-label{font-size:13px}#dailyHub .hub-sub{font-size:14px}#dailyHub .hub-tile[data-size="1"] .hub-week{display:flex}}
