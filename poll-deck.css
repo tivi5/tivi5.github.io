@@ -132,3 +132,12 @@
 #pollResults .poll-modal-source{font-size:10px;padding:0 6px}
 
 .poll-no-photo .poll-portrait-placeholder{position:absolute;inset:30% 0 auto;text-align:center;font-size:clamp(60px,22vw,140px);font-weight:900;color:#ffffff66}.poll-no-photo .poll-live-score{opacity:1}.poll-no-photo .poll-reveal{opacity:1!important}
+
+/* Explicitly reset the old top inset. Crop the shoulders to the card, allow the head above it. */
+#presidential .poll-mini{overflow:visible}
+#presidential .poll-mini-art{overflow:visible;clip-path:inset(-42% 0 0 0 round 0 0 14px 14px)}
+#presidential .poll-mini img.poll-mini-cutout{inset:auto auto 0 0;width:100%;height:135%;object-fit:cover;object-position:center bottom;border-radius:0}
+#presidential .poll-mini .poll-party-circle{width:94%;left:3%;top:16%}
+#presidential .poll-mini b{z-index:3}
+#pollResults .poll-flight .poll-mini-art{overflow:visible;clip-path:inset(-42% 0 0 0 round 0 0 17px 17px)}
+#pollResults .poll-flight img.poll-mini-cutout{inset:auto auto 0 0;width:100%;height:135%;object-fit:cover;object-position:center bottom}

@@ -23,3 +23,15 @@
 .archive-cal-hint{margin:18px 0 0;text-align:center}
 @media(max-width:420px){.archive-calendar{padding:10px;border-radius:20px}.archive-calendar-head{grid-template-columns:38px minmax(0,1fr) 38px;gap:3px}.archive-cal-arrow{width:38px;height:38px}.archive-cal-count{margin-bottom:14px}.archive-cal-card{transform:translate(-50%,-50%) translateX(calc((var(--i) - 2)*3px)) rotate(calc((var(--i) - 2)*10deg))}}
 @media(prefers-reduced-motion:reduce){.archive-cal-day.has-edition{transition:none;transform:none!important}}
+
+/* Make all seven columns use the available phone width. */
+@media(max-width:600px){
+ #articles #archiveList{margin:12px -9px 0;max-width:none}
+ #articles .archive-calendar{padding:14px 7px;border-radius:23px}
+ #articles .archive-cal-weekdays,#articles .archive-cal-grid{gap:3px}
+ #articles .archive-cal-day,#articles .archive-cal-blank{min-height:clamp(56px,15.2vw,84px)}
+ #articles .archive-cal-number{font-size:clamp(13px,3.7vw,17px)}
+ #articles .archive-cal-cards{width:94%;height:clamp(25px,7vw,38px)}
+ #articles .archive-cal-month{font-size:clamp(17px,4.5vw,24px)}
+ #articles .archive-cal-count{font-size:13px}
+}
