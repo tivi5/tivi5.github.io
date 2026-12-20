@@ -42,7 +42,7 @@ function textureCanvas(isBack){
   c.fillStyle='rgba(240,241,234,.45)';c.fillRect(w/2-18,0,36,h);for(let y=0;y<h;y+=5){c.fillStyle=y%10===0?'#ffffff55':'#27394d33';c.fillRect(w/2-18,y,36,2)}
  }
  // Crimped foil on both ends; individually engraved diagonal ribs.
- [0,h-82].forEach(y=>{const seal=c.createLinearGradient(0,y,w,y+82);seal.addColorStop(0,'#8a949d');seal.addColorStop(.18,'#f8fbf8');seal.addColorStop(.42,'#a5abb0');seal.addColorStop(.72,'#eff1ec');seal.addColorStop(1,'#b7bfc1');c.fillStyle=seal;c.fillRect(0,y,w,82);c.lineWidth=3;for(let x=-15;x<w;x+=15){for(let j=0;j<82;j+=14){c.strokeStyle=((x+j)%3===0?'#ffffffb0':'#35465855');c.beginPath();c.moveTo(x,y+j);c.lineTo(x+7,y+j+6);c.lineTo(x+15,y+j);c.stroke()}}});
+ [0,h-82].forEach(y=>{const seal=c.createLinearGradient(0,y,w,y+82);seal.addColorStop(0,'#8a949d');seal.addColorStop(.18,'#f8fbf8');seal.addColorStop(.42,'#a5abb0');seal.addColorStop(.72,'#eff1ec');seal.addColorStop(1,'#b7bfc1');c.fillStyle=seal;c.fillRect(0,y,w,82);c.lineWidth=3;for(let x=-15;x<w;x+=15){for(let j=0;j<82;j+=14){c.strokeStyle=((x+j)%3===0?'#ffffff75':'#35465835');c.beginPath();c.moveTo(x,y+j);c.lineTo(x+7,y+j+6);c.lineTo(x+15,y+j);c.stroke()}}});
  c.setLineDash([14,12]);c.strokeStyle='#06235b88';c.lineWidth=3;c.beginPath();c.moveTo(20,115);c.lineTo(w-20,115);c.stroke();c.setLineDash([]);
  return cv;
 }
@@ -50,36 +50,43 @@ const vs=`precision mediump float;attribute vec2 aUV;uniform vec2 uRot;uniform f
 const float PI=3.14159265;float sq(float a){return a*a;}
 vec3 surface(vec2 q){
  float x=q.x*2.-1.,y=q.y*2.-1.;float edge=pow(max(0.,1.-x*x),.68);float pillow=max(0.,sin(q.y*PI));float seal=smoothstep(.86,.95,abs(y));
- float rip=(sin(29.*x+7.*y+sin(25.*y)*.8)*.010+sin(53.*x-11.*y)*.004)*(0.35+0.65*pow(abs(y),3.));
- float crease=.045*sin(10.*x+8.*y)*exp(-sq((abs(y)-.76)*12.))+.019*sin(x*35.+y*4.)*exp(-abs(x)*3.);
- float crimp=.012*sin(110.*q.x)*seal;
- float z=uSide*(.014+.15*edge*pillow+rip+crease+crimp-dragPress(q));
- return vec3(x*.79*(1.-.018*sin(y*5.)),y*1.28,z);
+ // A fresh, taut packet: smooth central panel, small folds only in the welds and side edges.
+ float edgeZone=smoothstep(.82,.99,abs(x));
+ float endZone=smoothstep(.76,.96,abs(y));
+ float rip=(sin(21.*x+5.*y)*.0015+sin(31.*y+x*3.)*.0012)*max(edgeZone,endZone);
+ float crease=.0035*sin(9.*x+4.*y)*exp(-sq((abs(y)-.84)*18.))*edgeZone;
+ float crimp=.0016*sin(96.*q.x)*seal;
+ float z=uSide*max(.012,.024+.070*edge*pillow+rip+crease+crimp-dragPress(q));
+ return vec3(x*.79*(1.-.002*sin(y*5.)),y*1.28,z);
 }
 float dragPress(vec2 q){return 0.;}
 vec3 rotate(vec3 p){float a=uRot.x,b=uRot.y;vec3 v=vec3(cos(a)*p.x+sin(a)*p.z,p.y,-sin(a)*p.x+cos(a)*p.z);return vec3(v.x,cos(b)*v.y-sin(b)*v.z,sin(b)*v.y+cos(b)*v.z);}
 void main(){vUV=aUV;vec3 p=surface(aUV);vec3 dx=surface(aUV+vec2(.002,0.))-p,dy=surface(aUV+vec2(0.,.002))-p;vec3 n=normalize(cross(dx,dy))*uSide;
- if(uPart>.5){float k=max(0.,uProgress-aUV.x),f=uFall;p.y+=.16*k+f*.9;p.x-=f*.48;p.z+=.15*k+f*.28;p.y+=sin(aUV.x*8.)*.075*k;}
- else {float bend=exp(-sq((aUV.y-.9)*12.))*exp(-sq((aUV.x-uProgress)*8.))*sin(uProgress*PI);p.z+=uSide*bend*.11;p.y-=bend*.035;}
+ if(uPart>.5){float k=max(0.,uProgress-aUV.x),f=uFall;p.y+=.11*k+f*.9;p.x-=f*.48;p.z+=.10*k+f*.28;p.y+=sin(aUV.x*8.)*.025*k;}
+ else {float bend=exp(-sq((aUV.y-.9)*12.))*exp(-sq((aUV.x-uProgress)*8.))*sin(uProgress*PI);p.z+=uSide*bend*.045;p.y-=bend*.012;}
  p=rotate(p);vP=p;vN=rotate(n);vSeal=smoothstep(.86,.95,abs(aUV.y*2.-1.));float w=4.8-p.z;gl_Position=vec4(p.x*3.1/uAspect,p.y*3.1,w*.6-.13,w);
 }`;
 const fs=`precision mediump float;uniform sampler2D uMap;uniform float uSide,uProgress,uPart,uFall;uniform vec2 uLight;varying vec2 vUV;varying vec3 vN,vP;varying float vSeal;
 void main(){
- float tear=.907+sin(vUV.x*97.)*.004+sin(vUV.x*35.)*.006;
+ float tear=.907+sin(vUV.x*97.)*.0018+sin(vUV.x*35.)*.0025;
  if(uPart>.5){if(vUV.y<tear||vUV.x>uProgress)discard;}else{if(vUV.y>tear&&vUV.x<uProgress)discard;}
  vec2 v=vec2(uSide>0.?vUV.x:1.-vUV.x,1.-vUV.y);
  vec3 ink=texture2D(uMap,v).rgb;
- vec3 n=normalize(vN);n=normalize(n+vec3(sin(vUV.x*192.+vUV.y*77.)*.037,cos(vUV.y*173.-vUV.x*12.)*.018,0.));
+ float edgeMask=smoothstep(.79,.995,abs(vUV.x*2.-1.));float weld=max(vSeal,edgeMask*.75);
+ vec3 n=normalize(vN);n=normalize(n+vec3(sin(vUV.x*192.+vUV.y*77.)*.009,cos(vUV.y*173.-vUV.x*12.)*.006,0.)*weld);
  vec3 eye=normalize(vec3(0.,0.,4.8)-vP);
  vec3 l=normalize(vec3(-.8+uLight.x*.85,1.3+uLight.y*.5,2.3));vec3 l2=normalize(vec3(1.7,-.35,1.5));
- float spec=pow(max(0.,dot(n,normalize(l+eye))),24.);float sheen=pow(max(0.,dot(n,normalize(l2+eye))),46.);
- float band=pow(max(0.,1.-abs(n.x-.16-uLight.x*.12)*3.2),5.)*.26;
+ float spec=pow(max(0.,dot(n,normalize(l+eye))),18.);float sheen=pow(max(0.,dot(n,normalize(l2+eye))),32.);
  float rim=pow(1.-clamp(dot(n,eye),0.,1.),2.5);
- float dif=.61+.34*max(0.,dot(n,l))+.15*max(0.,dot(n,l2));
- vec3 refl=vec3(.70,.86,1.)*spec*.55+vec3(1.,.86,.75)*sheen*.48+vec3(.7,.82,1.)*band;
- vec3 color=ink*dif+refl*(.55+vSeal*.45)+rim*vec3(.07,.13,.2);
- // Subtle iridescence on illuminated printed rings, not on all text.
- float chroma=max(ink.r,max(ink.g,ink.b))-min(ink.r,min(ink.g,ink.b));color+=chroma*spec*.13*vec3(.6,.05,.34);
+ float dif=.82+.14*max(0.,dot(n,l))+.05*max(0.,dot(n,l2));
+ float chroma=max(ink.r,max(ink.g,ink.b))-min(ink.r,min(ink.g,ink.b));
+ // Selective metallic ink on the coloured outer rings; the blue face and lettering stay satin.
+ float r=length(vec2((v.x-.5)*.6154,v.y-.49));
+ float rings=smoothstep(.225,.247,r)*(1.-smoothstep(.350,.366,r))*smoothstep(.20,.45,chroma)*step(0.,uSide);
+ float sw=(v.x-.55+v.y*.33+uLight.x*.28-n.x*.45)*5.;float sweep=exp(-sw*sw);
+ vec3 metal=vec3(.72,.86,1.)*spec*.24+vec3(1.,.89,.77)*sheen*.24+vec3(.85,.94,1.)*sweep*.12;
+ vec3 color=ink*dif+metal*(weld*.82+rings*.53)+rim*vec3(.025,.045,.07)*weld;
+ color+=rings*spec*.08*vec3(.35,.03,.38);
  if(uPart>.5)color*=1.-uFall*.45;
  gl_FragColor=vec4(color,1.);
 }`;
@@ -89,7 +96,7 @@ function shader(type,src){let sh=gl.createShader(type);gl.shaderSource(sh,src);g
 function tex(c){let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t}
 function init(){
  gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,preserveDrawingBuffer:false,powerPreference:'low-power'});if(!gl)throw Error('WebGL indisponible');
- program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ program=gl.createProgram();const precision=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision>0?'highp':'mediump';gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource.replace('precision mediump float;','precision '+precision+' float;')));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs.replace('precision mediump float;','precision '+precision+' float;')));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  gl.useProgram(program);const nx=72,ny=96,a=[],indices=[];for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++)a.push(x/nx,y/ny);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let q=y*(nx+1)+x;indices.push(q,q+1,q+nx+1,q+1,q+nx+2,q+nx+1)}drawCount=indices.length;
  buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'aUV');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
  idxBuf=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
@@ -115,13 +122,13 @@ flip.onclick=turn;open.onclick=doOpen;reset.onclick=replay;
 canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();targetRot+=(e.key==='ArrowLeft'?-.4:.4);start()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();doOpen()}});
 function pointerPos(e){let r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top,w:r.width,h:r.height}}
 canvas.addEventListener('pointerdown',e=>{if(opening||opened)return;const p=pointerPos(e),packW=p.h*.51,packH=p.h*.83,left=(p.w-packW)/2,top=(p.h-packH)/2,frontFacing=Math.abs(Math.cos(rotation))>.75;
- let tear=frontFacing&&p.y>top-16&&p.y<top+packH*.22&&p.x>left-24&&p.x<left+packW+24;
+ let tear=frontFacing&&p.y>top-10&&p.y<top+packH*.19&&p.x>left-24&&p.x<left+packW+24&&(p.x<left+packW*.22||p.x>left+packW*.78);
  drag={id:e.pointerId,x:p.x,y:p.y,rot:targetRot,pitch:targetPitch,tear,origin:clamp((p.x-left)/packW,0,1),base:progress,left,packW};
  if(tear){drag.origin=clamp((p.x-left)/packW,0,1);hint.textContent='Continuez jusqu’au bord opposé pour ouvrir.'}
  canvas.setPointerCapture(e.pointerId);start();
 });
 canvas.addEventListener('pointermove',e=>{let p=pointerPos(e);lightX=clamp(p.x/p.w*2-1,-1,1);lightY=clamp(1-p.y/p.h*2,-1,1);if(!drag||drag.id!==e.pointerId||opening){if(!drag&&!opened&&!opening&&e.pointerType==='mouse'&&!reduce.matches){targetPitch=lightY*.055;start()}return}
- if(drag.tear){const dist=Math.abs(p.x-drag.x)/(drag.packW*.74);progress=clamp(drag.base+dist,0,1);if(progress>=.97){progress=1;opening=true;completeStart=now();drag=null;if(reduce.matches)finish();}}
+ if(drag.tear&&Math.abs(p.y-drag.y)>18&&Math.abs(p.y-drag.y)>Math.abs(p.x-drag.x)*1.3){drag.tear=false;hint.textContent='Faites pivoter le booster, puis déchirez le haut de gauche à droite.';} if(drag.tear){const dist=Math.abs(p.x-drag.x)/(drag.packW*.74);progress=clamp(drag.base+dist,0,1);if(progress>=.97){progress=1;opening=true;completeStart=now();drag=null;if(reduce.matches)finish();}}
  else{targetRot=drag.rot+(p.x-drag.x)*.012;targetPitch=clamp(drag.pitch-(p.y-drag.y)*.006,-.40,.40)}
  start();
 });
