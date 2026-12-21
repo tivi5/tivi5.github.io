@@ -159,7 +159,24 @@ const studioLink=document.createElement('a');
 studioLink.href='/studio/';studioLink.className='glass-btn studio-entry';studioLink.textContent='Ouvrir TIVI5 Studio ↗';studioLink.hidden=true;
 document.getElementById('profileDashboard')?.prepend(studioLink);
 let studioEpoch=0;
-onAuthStateChanged(auth,async user=>{const n=++studioEpoch;studioLink.hidden=true;if(!user)return;try{const result=await user.getIdTokenResult(true);if(n===studioEpoch&&auth.currentUser?.uid===user.uid)studioLink.hidden=!(result.claims.studioAdmin===true&&result.claims.email_verified===true);}catch{}});
+onAuthStateChanged(auth,async user=>{
+ const n=++studioEpoch;studioLink.hidden=true;
+ const owner=!!user?.emailVerified&&user.email?.toLowerCase()==='paulallouis10@gmail.com';
+ if(!owner)window.TIVI5_ROUTE?.liveAccess(false);
+ if(!user)return;
+ try{
+  const result=await user.getIdTokenResult(true);
+  if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
+  const admin=result.claims.studioAdmin===true&&result.claims.email_verified===true;
+  studioLink.hidden=!admin;
+  if(owner&&admin&&result.claims.email?.toLowerCase()==='paulallouis10@gmail.com'){
+   const lab=await import('./live-lab.js?v=1');
+   if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
+   lab.mount(document.getElementById('live'));
+   window.TIVI5_ROUTE?.liveAccess(true);
+  }else window.TIVI5_ROUTE?.liveAccess(false);
+ }catch{if(n===studioEpoch)window.TIVI5_ROUTE?.liveAccess(false)}
+});
 
 // Feature availability: public metadata only; private preview requires verified Studio claim.
 import {FEATURES,normalize,visible} from './backend/feature-flags.mjs?v=1';

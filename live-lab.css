@@ -1,0 +1,23 @@
+/* Only the authenticated preview changes the navigation. */
+html body nav.tabs button[data-tab="live"][hidden],html body #live[hidden]{display:none!important}
+nav.tabs:has(button[data-tab="live"]:not([hidden])) button[data-tab="live"]{white-space:nowrap}
+@media(max-width:760px){body > nav.tabs.mobile-docked:has(button[data-tab="live"]:not([hidden])) button[data-tab="presidential"]{font-size:clamp(8px,2.4vw,11px)!important}}
+#live{max-width:980px;margin:0 auto}
+#live .live-lab-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+#live .live-lab-heading h1{margin:0}
+#live .live-lab-private{font-size:11px;font-weight:650;color:var(--fg-dim);border:1px solid var(--border);border-radius:999px;padding:7px 12px;white-space:nowrap}
+#live .live-lab-screen{position:relative;display:grid;place-items:center;aspect-ratio:16/9;min-height:180px;overflow:hidden;isolation:isolate;border-radius:clamp(18px,3vw,30px);color:#f5f5ef;background:#06235b;border:1px solid #ffffff36;box-shadow:0 12px 48px #06235b30}
+#live .live-lab-screen:before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(ellipse at 68% 28%,#4197fb77,transparent 45%),radial-gradient(ellipse at 30% 72%,#ff005c55,transparent 43%),#06235b;animation:tivi5-live-light 14s ease-in-out infinite alternate;animation-play-state:paused}
+#live.active .live-lab-screen:before{animation-play-state:running}
+@keyframes tivi5-live-light{from{transform:translate(-5%,-3%) scale(1)}to{transform:translate(5%,3%) scale(1.13)}}
+#live .live-lab-brand{display:flex;align-items:baseline;gap:.22em;font-size:clamp(42px,8vw,104px);font-weight:900;letter-spacing:-.08em;line-height:1}
+#live .live-lab-brand b{color:#ff005c;font-weight:900}
+#live .live-lab-brand em{font-size:.52em;font-style:normal;letter-spacing:-.04em}
+#live .live-lab-status{position:absolute;top:clamp(12px,2.4vw,24px);left:clamp(12px,2.4vw,24px);display:flex;align-items:center;gap:7px;font-size:clamp(9px,1.3vw,12px);font-weight:700;color:#f5f5efb0}
+#live .live-lab-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#a9b5ca}
+#live .live-lab-caption{position:absolute;bottom:clamp(12px,2.7vw,28px);font-size:clamp(11px,1.6vw,15px);color:#f5f5efb0}
+#live .live-lab-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0}
+#live .live-lab-meta h2{font-size:clamp(17px,2.3vw,23px);font-weight:800;letter-spacing:-.04em}
+#live .live-lab-meta p{font-size:13px;color:var(--fg-dim);margin-top:5px}
+#live .live-lab-clock{font-weight:800;font-variant-numeric:tabular-nums;font-size:clamp(17px,2.4vw,23px);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#live .live-lab-screen:before{animation:none}}
