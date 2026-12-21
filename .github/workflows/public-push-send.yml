@@ -38,12 +38,58 @@ on:
 permissions:
   contents: read
   id-token: write
-concurrency:
-  group: public-push-send
-  cancel-in-progress: false
 jobs:
+  publication:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 35
+    concurrency:
+      group: tivi5-booster-wait
+      cancel-in-progress: false
+    outputs:
+      day: ${{ steps.wait.outputs.day }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: wait
+        name: Check publication and prepare the 06:00 Paris slot
+        run: |
+          python3 -u - <<'PY'
+          import json, os, runpy, time
+          from datetime import datetime
+          from pathlib import Path
+          daily = runpy.run_path('backend/daily-push.py')
+          now = datetime.now(daily['PARIS'])
+          day = now.date().isoformat()
+          target = now.replace(hour=6, minute=0, second=0, microsecond=0)
+          raw = Path('editions-v164.js').read_text(encoding='utf-8')
+          editions = json.loads(raw.split('=', 1)[1].strip().rstrip(';'))['editions']
+          if now.hour >= 12 or (target-now).total_seconds() > 1800 or sum(e['date']==day for e in editions) != 1:
+              print('Outside publication window or no unique edition for today')
+              raise SystemExit(0)
+          # Release shortly before 06:00 for runner startup, authentication and dependencies.
+          deadline = target.timestamp() - 60
+          while time.time() < deadline - 35:
+              if daily['verify'](day):
+                  print('Public edition verified before 06:00', day)
+                  break
+              time.sleep(max(0, min(30, deadline - time.time())))
+          time.sleep(max(0, deadline - time.time()))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              print('day=' + day, file=out)
+          PY
   send:
-    if: github.event_name == 'schedule' || github.event_name == 'push' || inputs.confirm == true
+    needs: publication
+    if: >-
+      ${{ !cancelled() && (github.event_name == 'schedule' ||
+      (github.event_name == 'push' && needs.publication.result == 'success' && needs.publication.outputs.day != '') ||
+      (github.event_name == 'workflow_dispatch' && inputs.confirm == true)) }}
+    concurrency:
+      group: public-push-send
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -67,25 +113,49 @@ jobs:
           AUDIENCE: ${{ inputs.audience }}
           DUE: ${{ inputs.due }}
           CAMPAIGN_ID: ${{ inputs.campaign_id }}
+          PUBLICATION_DAY: ${{ needs.publication.outputs.day }}
           EVENT: ${{ github.event_name }}
         run: |
           cd backend
-          python3 - <<'PY'
+          python3 -u - <<'PY'
           import os, time, urllib.error
           from importlib.machinery import SourceFileLoader
           m=SourceFileLoader('sender','public-push-send.py').load_module()
+          from datetime import datetime
+          def paris_now():
+              return datetime.now(m.daily.PARIS)
           if os.environ['EVENT']=='push':
-              from datetime import datetime
-              now=datetime.now(m.daily.PARIS)
-              if not 6<=now.hour<12:raise SystemExit(0)
-              day=now.date().isoformat()
-              for attempt in range(12):
-                  if m.daily.verify(day):
-                      m.daily.prepare(m)
-                      m.main()
-                      raise SystemExit(0)
-                  if attempt<11:time.sleep(15)
-              print('Daily push withheld: public edition not yet verified; scheduled fallback remains active')
+              now=paris_now()
+              if now.date().isoformat()!=os.environ['PUBLICATION_DAY']:
+                  raise SystemExit(0)
+              target=now.replace(hour=6,minute=0,second=0,microsecond=0)
+              delay=(target-now).total_seconds()
+              if delay>90 or now.hour>=12:
+                  raise SystemExit(0)
+              if delay>0:
+                  time.sleep(delay)
+              now=paris_now()
+              if now.date()!=target.date() or not 6<=now.hour<12:
+                  raise SystemExit(0)
+          if os.environ['EVENT'] in ('push','schedule') and 6<=paris_now().hour<12:
+              # All three public checks (preflight, creation, claim) tolerate transient HTTP failures.
+              verify_once=m.daily.verify
+              def verify_with_retry(day):
+                  for attempt in range(4):
+                      if verify_once(day):
+                          return True
+                      if attempt<3:
+                          time.sleep(10)
+                  return False
+              m.daily.verify=verify_with_retry
+              print('Morning check',paris_now().isoformat(),os.environ['EVENT'])
+          if os.environ['EVENT']=='push':
+              day=os.environ['PUBLICATION_DAY']
+              if not m.daily.verify(day):
+                  raise SystemExit('Public edition not verified; scheduled fallback remains active')
+              m.daily.prepare(m)
+              m.main()
+              print('Morning check finished',paris_now().isoformat())
               raise SystemExit(0)
           if os.environ['EVENT']=='schedule':
               m.daily.prepare(m)
