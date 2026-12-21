@@ -56,7 +56,8 @@ def prepare(m):
     if not verify(day):
         print('Booster withheld: no valid public edition for',day);return
     catalog=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).catalog.morning))",str(Path(__file__).resolve().parent.parent/'notification-copy.js')],text=True))
-    item=catalog[now.date().toordinal()%len(catalog)]
+    item=({'iosTitle':'Tout commence aujourd’hui. 🩷','body':'Vos tout premiers 5 essentiels vous attendent. Découvrez une nouvelle façon de vous informer.'}
+          if day=='2026-12-25' else catalog[now.date().toordinal()%len(catalog)])
     try:m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=item['iosTitle'],body=item['body'],audience='morning',status='queued',dueEpoch=int(time.time()),editionDate=day),{'currentDocument.exists':'false'})
     except urllib.error.HTTPError as e:
         if e.code not in (409,412):raise

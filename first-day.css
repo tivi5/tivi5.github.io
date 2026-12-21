@@ -1,0 +1,8 @@
+.first-day-collector .pack,.first-day-collector .pack-back{background:radial-gradient(ellipse at 100% 10%,#efc67d99,transparent 58%),radial-gradient(ellipse at 0% 100%,#c9974877,transparent 56%),#f4f4e9!important}
+.first-day-collector .pack-top,.first-day-collector .pack-bottom{background:repeating-linear-gradient(90deg,#ffffff33 0 2px,#7b4b1b33 2px 3px),linear-gradient(180deg,#9c763b,#ffedb5 25%,#c39751 50%,#fff0bd 73%,#b18748)!important}
+.first-day-collector .foil-preview{font-weight:800!important;opacity:1!important;color:#77511c!important}
+.first-day-badge{display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid #c99d5266;background:linear-gradient(125deg,#d2ac6329,#e9cf9010);border-radius:20px;margin:12px 0;color:var(--fg,#06235b)}
+.first-day-badge strong{font-size:clamp(13px,3vw,16px);font-weight:800}.first-day-badge p{font-size:12px;line-height:1.35;color:var(--fg-dim);margin:3px 0 0}
+.first-day-medal,.inaugural-medal{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 20%,#28467d,#06235b 65%);border:3px solid #d5ab60;box-shadow:inset 0 0 0 3px #06235b,inset 0 0 0 4px #cda45c,0 5px 12px #93712630;color:#f5dc9c;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;width:76px;line-height:1.1}
+.first-day-medal small,.inaugural-medal small{font-size:8px;font-weight:700;letter-spacing:.08em}.first-day-medal b,.inaugural-medal b{font-size:27px;font-weight:900;letter-spacing:-.08em}.first-day-medal b span,.inaugural-medal b span{color:#ff005c}
+.first-day-finale{max-width: min(390px,90vw);text-align:left;color:#06235b;margin:3px auto}.first-day-finale .first-day-medal{width:62px}.first-day-finale .first-day-medal b{font-size:23px}.first-day-finale p{color:#455c7b}

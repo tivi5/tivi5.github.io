@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const source=fs.readFileSync('inaugural.js','utf8'),permanent=fs.readFileSync('first-day.js','utf8');
+let now=Date.parse('2026-12-24T23:00:00Z'),owner=false,verified=false,added=0;
+const el=()=>({hidden:true,style:{},classList:{add(){}},querySelector(){return null},append(){},prepend(){},after(){},addEventListener(){}});
+const profile=el(),badge=el(),button=el();
+let current=null;const document={readyState:'complete',body:el(),getElementById(id){return id==='profileDashboard'?profile:id==='firstDayBadge'?badge:null},createElement(tag){return tag==='button'?button:el()},addEventListener(){}};
+const window={addEventListener(){},TIVI5_LAUNCH:{get account(){return {owner,verified}}},TIVI5_READER_EDITION:{date:'2026-12-25'}};
+const context={window,document,Date:{now:()=>now,parse:Date.parse},setInterval(){},URLSearchParams,location:{search:''}};
+vm.runInNewContext(source,context);assert.equal(button.hidden,true);
+vm.runInNewContext(permanent,context);window.TIVI5_FIRST_DAY.badge(true);assert.equal(badge.hidden,true);
+now=Date.parse('2026-12-25T05:00:00Z');window.TIVI5_FIRST_DAY.badge(false);assert.equal(badge.hidden,true);window.TIVI5_FIRST_DAY.badge(true);assert.equal(badge.hidden,false);
+now=Date.parse('2026-12-26T05:00:00Z');window.TIVI5_FIRST_DAY.badge(true);assert.equal(badge.hidden,false);
+assert.ok(source.includes('if(!live()||window.TIVI5_READER_EDITION?.date!==DAY'));assert.ok(source.includes('new URLSearchParams(location.search).has(\'edition\')'));
+console.log('PASS: date gate, public preview hidden, confirmed badge retained, archive exclusion.');
