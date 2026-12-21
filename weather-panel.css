@@ -1,0 +1,102 @@
+/* TIVI5 weather — original animated atmospheric scene. */
+#weatherPanel{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 38px);overscroll-behavior:contain;scrollbar-width:thin}
+#weatherPanel .wx-shell{padding:21px}
+#weatherPanel .wx-top{gap:10px}
+#weatherPanel .wx-shell h2{font-size:clamp(23px,5vw,31px);font-weight:850;letter-spacing:-.05em;margin:8px 0 15px}
+#weatherPanel h3{margin:0;font-size:15px;line-height:1.35;letter-spacing:-.02em;color:var(--fg);font-weight:800}
+#weatherPanel [hidden]{display:none!important}
+#weatherPanel .wx-current{position:relative;display:flex;align-items:flex-end;min-height:218px;padding:24px;overflow:hidden;isolation:isolate;border-radius:26px;border:1px solid #ffffff37;background:#345d8d;color:#fff;box-shadow:0 10px 24px #06235b16}
+#weatherPanel .wx-current-copy{position:relative;z-index:2;max-width:94%;text-shadow:0 2px 12px #05234370}
+#weatherPanel #weatherBigTemp{font-size:clamp(58px,11vw,79px);line-height:1;font-weight:900;letter-spacing:-.075em;font-variant-numeric:tabular-nums}
+#weatherPanel #weatherCondition{display:block;font-size:19px;font-weight:750;margin:7px 0 0}
+#weatherPanel #weatherRange{font-size:13px;font-weight:550;margin-top:3px;color:#fff}
+#weatherPanel #weatherBigIcon{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;filter:none;z-index:-1;background:linear-gradient(155deg,#3287d6,#82cbf3 60%,#c6e8ed);transition:background .5s ease}
+#weatherPanel #weatherBigIcon:after{content:"";position:absolute;inset:0;z-index:7;background:linear-gradient(90deg,#173b6d84,transparent 70%),linear-gradient(0deg,#041c435c,transparent 65%);pointer-events:none}
+#weatherPanel #weatherBigIcon[data-kind="sun"]{background:linear-gradient(155deg,#1879ce 3%,#46b5f0 59%,#f2d9a1)}
+#weatherPanel #weatherBigIcon[data-kind="part"]{background:linear-gradient(150deg,#2c82c6,#70bce7 58%,#d1e2e8)}
+#weatherPanel #weatherBigIcon[data-kind="cloud"]{background:linear-gradient(150deg,#617f9d,#9bb4c9 60%,#c9d4db)}
+#weatherPanel #weatherBigIcon[data-kind="fog"]{background:linear-gradient(155deg,#748c9e,#b4c6cf 55%,#e0e5e8)}
+#weatherPanel #weatherBigIcon[data-kind="rain"]{background:linear-gradient(155deg,#324e71,#62839f 60%,#91adbb)}
+#weatherPanel #weatherBigIcon[data-kind="snow"]{background:linear-gradient(155deg,#718caa,#b7d1e6 63%,#eaf4fb)}
+#weatherPanel #weatherBigIcon[data-kind="storm"]{background:linear-gradient(150deg,#1c294a,#3f526d 58%,#6f7a94)}
+#weatherPanel #weatherBigIcon[data-night="true"]{background:linear-gradient(155deg,#071d43,#173765 58%,#4d678f)}
+#weatherPanel #weatherBigIcon[data-night="true"][data-kind="rain"],#weatherPanel #weatherBigIcon[data-night="true"][data-kind="storm"]{background:linear-gradient(145deg,#0c1830,#253952 60%,#4c6077)}
+.wx-sky-orb{position:absolute;right:13%;top:12%;width:clamp(68px,26%,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 42% 42%,#fffbe6 10%,#ffedaa 65%,#ffd777 100%);box-shadow:0 0 25px 8px #fff3ac8c,0 0 75px 30px #ffc45949;opacity:0;z-index:1;transform-origin:center}
+.wx-sky[data-kind="sun"] .wx-sky-orb,.wx-sky[data-kind="part"] .wx-sky-orb,.wx-sky[data-kind="moon"] .wx-sky-orb,.wx-sky[data-kind="nightcloud"] .wx-sky-orb{opacity:1}
+.wx-sky[data-night="true"] .wx-sky-orb{background:radial-gradient(circle at 24% 22%,#c4cbd77f 0 7%,transparent 8%),radial-gradient(circle at 70% 64%,#aebbd158 0 11%,transparent 12%),radial-gradient(circle at 40% 56%,#c5ceda80 0 5%,transparent 6%),radial-gradient(circle at 40% 35%,#fffef1,#d4e0fa 70%,#acc1ea);box-shadow:0 0 35px 7px #cddfff55,0 0 70px 20px #a0bbf328;width:clamp(54px,19%,86px)}
+.wx-sky-stars{position:absolute;inset:0;opacity:0;z-index:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 90%,transparent),radial-gradient(1px 1px at 26% 38%,#fff 90%,transparent),radial-gradient(1.4px 1.4px at 45% 13%,#fff 90%,transparent),radial-gradient(1px 1px at 79% 31%,#fff 90%,transparent),radial-gradient(1.5px 1.5px at 92% 10%,#fff 90%,transparent),radial-gradient(1px 1px at 68% 7%,#fff 90%,transparent),radial-gradient(1px 1px at 57% 47%,#fff 90%,transparent),radial-gradient(1px 1px at 93% 59%,#fff 90%,transparent),radial-gradient(1px 1px at 36% 5%,#fff 90%,transparent)}
+.wx-sky[data-kind="moon"] .wx-sky-stars,.wx-sky[data-kind="nightcloud"] .wx-sky-stars{opacity:.75}
+.wx-sky-cloud{position:absolute;z-index:3;opacity:0;pointer-events:none;width:95%;height:73%;right:-24%;top:15%;background:radial-gradient(ellipse at 29% 56%,#fcfdff 0 15%,#d9e8f4c9 34%,transparent 55%),radial-gradient(ellipse at 49% 37%,#fff 0 16%,#e4edf5e6 33%,transparent 50%),radial-gradient(ellipse at 70% 52%,#fff 0 13%,#c7d9e8d9 35%,transparent 54%),radial-gradient(ellipse at 49% 75%,#c4d6e8e0 0 25%,#dbe6f2a0 39%,transparent 61%);filter:blur(3px);transform:rotate(-8deg)}
+.wx-sky-cloud-back{width:125%;right:-19%;top:-10%;opacity:0;z-index:2;transform:rotate(8deg) scale(1.1);filter:blur(6px)}
+.wx-sky[data-kind="part"] .wx-sky-cloud-front,.wx-sky[data-kind="nightcloud"] .wx-sky-cloud-front{opacity:.76;top:31%}
+.wx-sky[data-kind="part"] .wx-sky-cloud-back,.wx-sky[data-kind="nightcloud"] .wx-sky-cloud-back{opacity:.38}
+.wx-sky:is([data-kind="cloud"],[data-kind="fog"],[data-kind="rain"],[data-kind="snow"],[data-kind="storm"]) .wx-sky-cloud-front{opacity:.92}
+.wx-sky:is([data-kind="cloud"],[data-kind="fog"],[data-kind="rain"],[data-kind="snow"],[data-kind="storm"]) .wx-sky-cloud-back{opacity:.85}
+.wx-sky:is([data-kind="rain"],[data-kind="storm"]) .wx-sky-cloud{filter:brightness(.63) saturate(.72) blur(4px)}
+.wx-sky[data-night="true"] .wx-sky-cloud{filter:brightness(.48) saturate(.85) blur(4px)}
+.wx-sky-mist{position:absolute;inset:0;z-index:5;opacity:0;background:linear-gradient(0deg,#e1edf0a1 0%,transparent 36%,#dce9ef95 45%,transparent 59%,#edf4f66e 70%,transparent 82%);filter:blur(7px)}
+.wx-sky[data-kind="fog"] .wx-sky-mist{opacity:.9}
+.wx-sky-fall{position:absolute;inset:0;z-index:4;overflow:hidden;display:none}
+.wx-sky:is([data-kind="rain"],[data-kind="storm"],[data-kind="snow"]) .wx-sky-fall{display:block}
+.wx-sky-fall i{position:absolute;left:var(--x);top:-30%;width:1.6px;height:29px;border-radius:12px;background:linear-gradient(transparent,#e0f2ffbd);transform:rotate(15deg);opacity:.65}
+.wx-sky[data-kind="snow"] .wx-sky-fall i{width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:.8;box-shadow:0 0 3px #fff8}
+#weatherPanel .wx-hour-panel,#weatherPanel .wx-days-panel{border:1px solid var(--border);background:var(--surface);border-radius:20px;margin-top:13px;padding:14px 13px 10px;overflow:hidden}
+.wx-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wx-scroll-tools{display:flex;gap:5px}
+.wx-scroll-tools button{border:1px solid var(--border);background:var(--surface2);color:var(--fg);border-radius:50%;width:31px;height:31px;font:700 23px/1 Poppins,sans-serif;cursor:pointer}
+.wx-scroll-tools button:disabled{opacity:.28;cursor:default}
+#weatherPanel .wx-hourly{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--border2) transparent;overscroll-behavior-x:contain;touch-action:pan-x pan-y;border:0;padding:12px 0 8px}
+#weatherPanel .wx-hour{flex:0 0 61px;min-width:0;scroll-snap-align:start;gap:3px;padding:8px 3px;border-radius:13px;white-space:nowrap}
+#weatherPanel .wx-hour.is-now{background:var(--surface2);border:1px solid var(--border)}
+#weatherPanel .wx-hour small{font-size:10px;font-weight:600;line-height:1.4}
+#weatherPanel .wx-hour-icon{width:38px;height:38px}
+#weatherPanel .wx-hour b{font-size:17px;font-weight:800}
+#weatherPanel .wx-hour-rain{color:var(--info);font-size:11px;font-weight:650;min-height:17px}
+#weatherPanel .wx-hour-date{font-size:9px;color:var(--fg-dim);line-height:1;min-height:10px}
+#weatherPanel .wx-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:13px 0}
+.wx-stat{min-height:114px;padding:13px 12px;border-radius:18px;border:1px solid var(--border);background:var(--surface);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;gap:5px;align-items:center}
+.wx-stat-icon{grid-column:2;grid-row:1;align-self:start;display:block;width:34px;height:34px;color:#4197fb}
+.wx-stat-icon svg{width:100%;height:100%;overflow:visible}
+.wx-stat-weatherFeels{color:#ff9273}
+.wx-stat-label{grid-column:1;grid-row:1;font-size:11px;color:var(--fg-dim);font-weight:700;line-height:1.15}
+#weatherPanel .wx-stat strong{grid-column:1/3;grid-row:2;font-weight:800;font-size:clamp(20px,4.7vw,25px);letter-spacing:-.045em;line-height:1.15;white-space:nowrap}
+.wx-stat small{grid-column:1/3;grid-row:3;color:var(--fg-dim);font-size:10px;line-height:1.25;align-self:end}
+.wx-sun-times{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+.wx-sun-time{display:flex;gap:10px;align-items:center;min-width:0}
+.wx-sun-time>span{display:grid;place-items:center;flex:none;width:32px;height:32px;font-size:27px;color:#f6bf55;line-height:1;overflow:hidden;border-bottom:1px solid var(--border2)}
+.wx-set-symbol{color:#fa8d5d!important}
+.wx-sun-time small{display:block;font-size:10px;color:var(--fg-dim);line-height:1.3}
+.wx-sun-time strong{font-size:18px;font-weight:800}
+.wx-days-panel h3{margin-bottom:7px!important}
+.wx-day-row{display:grid;grid-template-columns:83px 33px 31px 1fr 31px;gap:7px;align-items:center;min-height:44px;border-bottom:1px solid var(--border);font-size:12px}
+.wx-day-row:last-child{border:0}
+.wx-day-row .wx-day-label{font-weight:650;text-transform:capitalize}
+.wx-day-icon{width:31px;height:31px;position:relative}
+.wx-day-icon svg{width:100%;height:100%}
+.wx-day-low{color:var(--fg-dim);text-align:right}
+.wx-day-high{text-align:right;font-weight:800}
+.wx-day-track{height:5px;border-radius:99px;background:var(--surface2);position:relative;overflow:hidden}
+.wx-day-track i{position:absolute;top:0;bottom:0;left:var(--lo);width:var(--range);border-radius:99px;background:linear-gradient(90deg,#4197fb,#ffd05b)}
+#weatherPanel #weatherStatus{margin-top:12px}
+@media(max-width:480px){#weatherPanel{max-height:calc(100dvh - 28px)}#weatherPanel .wx-shell{padding:16px}#weatherPanel .wx-current{min-height:192px;padding:19px;border-radius:22px}.wx-stat{padding:12px 10px;min-height:100px}.wx-stat-icon{width:28px;height:28px}.wx-stat-label{font-size:10px}.wx-day-row{grid-template-columns:65px 28px 25px 1fr 25px;gap:5px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+#weatherPanel[open] .wx-sky-orb{animation:wxSkyGlow 8s ease-in-out infinite alternate}
+#weatherPanel[open] .wx-sky-cloud-front{animation:wxSkyDrift 13s ease-in-out infinite alternate}
+#weatherPanel[open] .wx-sky-cloud-back{animation:wxSkyDriftBack 21s ease-in-out infinite alternate}
+#weatherPanel[open] .wx-sky-mist{animation:wxSkyMist 10s ease-in-out infinite alternate}
+#weatherPanel[open] .wx-sky-fall i{animation:wxSkyRain var(--duration) linear infinite;animation-delay:var(--delay)}
+#weatherPanel[open] .wx-sky[data-kind="snow"] .wx-sky-fall i{animation-name:wxSkySnow}
+#weatherPanel[open] .wx-stat-weatherWind svg{animation:wxMetricWind 2.8s ease-in-out infinite}
+#weatherPanel[open] .wx-stat-weatherRain svg,#weatherPanel[open] .wx-stat-weatherHumidity svg{animation:wxMetricDrop 3s ease-in-out infinite}
+#weatherPanel[open] .wx-thermo-fill{animation:wxMetricThermo 2s ease-in-out infinite}
+}
+@keyframes wxSkyGlow{to{transform:scale(1.06);filter:brightness(1.08)}}
+@keyframes wxSkyDrift{from{transform:translateX(-11%) rotate(-8deg)}to{transform:translateX(7%) rotate(-4deg)}}
+@keyframes wxSkyDriftBack{from{transform:translateX(9%) rotate(8deg) scale(1.1)}to{transform:translateX(-12%) rotate(4deg) scale(1.15)}}
+@keyframes wxSkyMist{to{transform:translateY(-8%) scale(1.06)}}
+@keyframes wxSkyRain{from{transform:translate(24px,0) rotate(15deg)}to{transform:translate(-45px,340px) rotate(15deg)}}
+@keyframes wxSkySnow{from{transform:translate(0,0)}to{transform:translate(30px,340px)}}
+@keyframes wxMetricWind{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes wxMetricDrop{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes wxMetricThermo{0%,100%{opacity:.55}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.wx-sky-fall i{top:var(--still);animation:none!important}}
