@@ -1194,7 +1194,7 @@ html[data-reader-archive] #accueil:has(#reading:not([hidden])) .edition-head #ed
 #archiveReturn{display:inline-block;font-size:12px;font-weight:700;color:var(--fg-dim);text-decoration:none;padding:6px 0 0}
 #archiveReturn[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){#archiveTransition{animation:none!important}}
-</style><link rel="stylesheet" href="/daily-hub.css?v=12"><style>html body nav.tabs button[data-tab="live"][hidden],html body #live[hidden]{display:none!important}</style><link rel="stylesheet" href="/live-lab.css?v=2"><link rel="stylesheet" href="/weather-panel.css?v=3"></head>
+</style><link rel="stylesheet" href="/daily-hub.css?v=13"><style>html body nav.tabs button[data-tab="live"][hidden],html body #live[hidden]{display:none!important}</style><link rel="stylesheet" href="/live-lab.css?v=2"><link rel="stylesheet" href="/weather-panel.css?v=3"></head>
 <body>
 <div id="archiveTransition" hidden role="status" aria-live="polite">
  <div class="archive-transition-inner"><span class="archive-transition-kicker">archives.</span><strong id="archiveTransitionDate"></strong><span class="archive-transition-logo">tivi5<span>.</span></span></div>
@@ -1775,12 +1775,12 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=22',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=13',''],['./welcome-v189.js?v=27',''],['./reader-auth.js?v=64','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=22',''],['./series-finale.js?v=22',''],['/daily-hub.js?v=14',''],['./welcome-v189.js?v=27',''],['./reader-auth.js?v=64','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(type==='module')el.addEventListener('error',()=>{window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.21.126';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.21.127';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -1996,7 +1996,7 @@ for(const panel of document.querySelectorAll('#profil details.profile-setting'))
  reduced.addEventListener?.('change',()=>{if(reduced.matches){profile.classList.remove('profile-arriving');plain(value)}});
  enter();
 })();
-</script><link rel="stylesheet" href="/campaign.css?v=7"><script src="/campaign.js?v=9"></script><link rel="stylesheet" href="/checks.css?v=4"><script src="/checks-data.js?v=3"></script><script src="/checks.js?v=6"></script><link rel="stylesheet" href="/tivi5-glass.css?v=2"><link rel="stylesheet" href="/archive-calendar.css?v=2"><link rel="stylesheet" href="/series-freeze.css?v=2"><style id="tivi5-visual-polish-103">
+</script><link rel="stylesheet" href="/campaign.css?v=7"><script src="/article-reader.js?v=1"></script><script src="/campaign.js?v=10"></script><link rel="stylesheet" href="/checks.css?v=5"><script src="/checks-data.js?v=3"></script><script src="/checks.js?v=7"></script><link rel="stylesheet" href="/tivi5-glass.css?v=2"><link rel="stylesheet" href="/archive-calendar.css?v=2"><link rel="stylesheet" href="/series-freeze.css?v=2"><style id="tivi5-visual-polish-103">
 /* Touch feedback without losing keyboard accessibility. */
 :is(button,a,summary,[role="button"],[tabindex]){-webkit-tap-highlight-color:transparent}
 html[data-reader-input="pointer"] :is(button,a,summary,[role="button"],[tabindex]):not(input,textarea,select,[contenteditable]):focus{outline:none!important}

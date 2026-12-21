@@ -41,7 +41,8 @@ function visual(s,cls){
  }
  return wrap;
 }
-window.TIVI5_CHECK_LATEST=()=>!feature.hidden&&!section.hidden?items()[0]||null:null;
+window.TIVI5_CHECK_ITEMS=()=>!feature.hidden&&!section.hidden?items():[];
+window.TIVI5_CHECK_LATEST=()=>window.TIVI5_CHECK_ITEMS()[0]||null;
 function renderFeed(all){
  if(filter!=='all'&&!all.some(s=>s.verdict===filter))filter='all';
  filters.replaceChildren();filters.hidden=!all.length;
@@ -49,7 +50,7 @@ function renderFeed(all){
   if(id!=='all'&&!all.some(s=>s.verdict===id))continue;
   const b=el('button','checks-filter',label);b.type='button';b.setAttribute('aria-pressed',String(filter===id));b.onclick=()=>{filter=id;renderFeed(all)};filters.append(b);
  }
- list.replaceChildren();
+ list.replaceChildren();window.TIVI5_EDITORIAL_READER.preload(all.map(x=>imageInfo(x)?.src).filter(Boolean));
  if(!all.length){
   const empty=el('div','checks-empty');empty.append(el('strong','','Les faits d’abord.'),el('p','','Les premières vérifications seront publiées dès que les preuves auront été suffisamment recoupées.'));list.append(empty);return;
  }
@@ -84,15 +85,7 @@ function numberRoll(value){
 }
 
 function renderReader(s){
- deckCleanup();reader.replaceChildren();reader.classList.add('check-on-cover');reader.classList.remove('check-on-last');
- const info=imageInfo(s),top=el('div','check-reader-top'),close=anchor('',path,'check-reader-close');close.setAttribute('aria-label','Retour aux vérifications');
- const progress=el('div','check-progress');top.append(close,progress);
- const rail=el('div','check-rail');rail.tabIndex=0;rail.setAttribute('aria-label','Article de vérification');
- const pages=[];
- function panel(label,cls=''){
-  const p=el('div','check-page '+cls);p.setAttribute('role','group');p.dataset.page=String(pages.length);const inner=el('div','check-panel-inner');
-  if(label)inner.append(el('div','check-kicker',label));p.append(inner);rail.append(p);pages.push(p);return {p,inner};
- }
+ deckCleanup();const info=imageInfo(s),{panel,mount,pages}=window.TIVI5_EDITORIAL_READER.create(reader,{path,returnLabel:'Retour aux vérifications',id:s.id,kind:'check'});
  const cover=panel('','check-cover');cover.p.prepend(visual(s,'check-cover-media'));
  cover.inner.append(badge(s),el('h2','',s.title),el('div','check-cover-meta',date(s.date)));
  if(info)cover.inner.append(el('span','check-cover-caption',/archive/i.test(info.caption)?'Photo d’archive':'Photo d’illustration'));
@@ -107,32 +100,10 @@ function renderReader(s){
  for(const x of s.sources){const a=external(x.label+' ↗',x.url);a.className='check-source-link';a.append(el('small','',date(x.date)));sources.inner.append(a);}
  if(info){const credit=el('div','check-credit');credit.append(el('span','','Photo : '+info.author+' · '+info.caption+' · recadrage d’affichage.'),external('Image originale',info.url),external(info.license,info.licenseUrl));sources.inner.append(credit);}
  sources.inner.append(el('p','check-disclosure','Rédaction assistée par intelligence artificielle.'),anchor('Retour aux vérifications',path,'check-finish'));
- const controls=el('div','check-reader-controls'),next=el('button','check-reader-next');next.type='button';next.setAttribute('aria-label','Page suivante');const hint=el('span','check-reader-hint','Glisser vers le haut');next.append(el('span','check-reader-chevron'),hint);controls.append(next);
- reader.append(top,rail,controls);
- const segments=pages.map(()=>el('span','check-progress-segment'));progress.append(...segments);progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Progression de lecture');progress.setAttribute('aria-valuemin','1');progress.setAttribute('aria-valuemax',String(pages.length));
- let current=-1,frame=0;const mobile=matchMedia('(max-width: 700px)');let observer=null;if(number&&'IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){number.play();observer.disconnect();}},{threshold:.35});observer.observe(number.n);}
- function update(){
-  frame=0;if(!mobile.matches)return;
-  const pos=rail.scrollTop+rail.clientHeight*.36;let active=0;for(let i=0;i<pages.length;i++)if(pages[i].offsetTop<=pos)active=i;
-  if(active===current)return;current=active;
-  segments.forEach((b,i)=>b.classList.toggle('is-seen',i<=active));progress.setAttribute('aria-valuenow',String(active+1));reader.classList.toggle('check-on-cover',active===0);reader.classList.toggle('check-on-last',active===pages.length-1);
-  hint.textContent=active===pages.length-1?'Terminer':active===0?'Glisser vers le haut':'';next.setAttribute('aria-label',active===pages.length-1?'Retour aux vérifications':'Page suivante');
-  if(!reduced.matches){const inner=pages[active].querySelector('.check-panel-inner');[...inner.children].forEach((child,i)=>child.animate?.([{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:440,delay:Math.min(i*45,180),easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));}
-  if(context.p===pages[active]&&number&&!observer)number.play();
- }
- const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update)};
- function go(i){if(i>=pages.length){navigate(path);return;}rail.scrollTo({top:pages[Math.max(0,i)].offsetTop,behavior:reduced.matches?'instant':'smooth'});}
- next.onclick=()=>go(current+1);
- let endGesture=null;
- rail.addEventListener('touchstart',e=>{endGesture=mobile.matches&&current===pages.length-1&&rail.scrollTop>=rail.scrollHeight-rail.clientHeight-8&&e.touches.length===1&&!e.target.closest('a,button')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});
- rail.addEventListener('touchend',e=>{const start=endGesture;endGesture=null;if(!start)return;const t=e.changedTouches[0];if(start.y-t.clientY>85&&Math.abs(t.clientX-start.x)<(start.y-t.clientY)*.6)navigate(path);},{passive:true});
- rail.addEventListener('touchcancel',()=>{endGesture=null;},{passive:true});
- rail.addEventListener('scroll',onScroll,{passive:true});mobile.addEventListener('change',onScroll);
- rail.addEventListener('keydown',e=>{if(!mobile.matches||e.target!==rail)return;if(['ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)){e.preventDefault();go(current+(['ArrowDown','PageDown'].includes(e.key)?1:-1));}});
- deckCleanup=()=>{cancelAnimationFrame(frame);observer?.disconnect();mobile.removeEventListener('change',onScroll);rail.removeEventListener('scroll',onScroll);};
- requestAnimationFrame(()=>{rail.scrollTop=0;update();if(!mobile.matches&&number&&!observer)number.play();});
+ deckCleanup=mount({navigate,onActive:i=>{if(number&&pages[i]===context.p)number.play()}});
+ window.TIVI5_EDITORIAL_READER.preload(items().filter(x=>x.id!==s.id).map(x=>imageInfo(x)?.src).filter(Boolean));
 }
-function sync(){if(!route()||!section.classList.contains('active')){deckCleanup();page.hidden=true;wait.hidden=true;page.classList.remove('checks-reading');section.classList.remove('checks-route');signature='';return}section.classList.add('checks-route');if(section.hidden||feature.hidden||feature.dataset.routeReady!=='true'){page.hidden=true;wait.hidden=false;signature='';if(!section.hidden&&feature.hidden&&feature.dataset.routeReady==='true'){history.replaceState({tab:'presidential'},'',root);sync()}return}wait.hidden=true;page.hidden=false;const all=items(),id=new URLSearchParams(location.search).get('check'),s=all.find(x=>x.id===id),sig=JSON.stringify([id,s||all]);if(sig===signature)return;signature=sig;feed.hidden=!!s;reader.hidden=!s;page.classList.toggle('checks-reading',!!s);back.href=s?path:root;back.setAttribute('aria-label',s?'Retour aux vérifications':'Retour à la présidentielle');if(s){renderReader(s);previous=s.id}else{deckCleanup();renderFeed(all);if(previous){const old=previous;previous='';requestAnimationFrame(()=>{window.scrollTo(0,scroll);Array.from(list.querySelectorAll('a')).find(a=>a.dataset.checkId===old)?.focus({preventScroll:true})})}}}
+function sync(){if(!route()||!section.classList.contains('active')){deckCleanup();page.hidden=true;wait.hidden=true;page.classList.remove('checks-reading');section.classList.remove('checks-route');signature='';return}section.classList.add('checks-route');if(section.hidden||feature.hidden||feature.dataset.routeReady!=='true'){deckCleanup();page.hidden=true;wait.hidden=false;signature='';if(!section.hidden&&feature.hidden&&feature.dataset.routeReady==='true'){history.replaceState({tab:'presidential'},'',root);sync()}return}wait.hidden=true;page.hidden=false;const all=items(),id=new URLSearchParams(location.search).get('check'),s=all.find(x=>x.id===id),sig=JSON.stringify([id,s||all]);if(sig===signature)return;signature=sig;feed.hidden=!!s;reader.hidden=!s;page.classList.toggle('checks-reading',!!s);back.href=s?path:root;back.setAttribute('aria-label',s?'Retour aux vérifications':'Retour à la présidentielle');if(s){renderReader(s);previous=s.id}else{deckCleanup();renderFeed(all);if(previous){const old=previous;previous='';requestAnimationFrame(()=>{window.scrollTo(0,scroll);Array.from(list.querySelectorAll('a')).find(a=>a.dataset.checkId===old)?.focus({preventScroll:true})})}}}
 function navigate(href){const u=new URL(href,location.origin);if(!feed.hidden&&u.searchParams.has('check'))scroll=window.scrollY;history.pushState({tab:'presidential'},'',u.pathname+u.search);sync();if(u.searchParams.has('check')||u.pathname===root)window.scrollTo(0,0)}
 let g=null,busy=false,suppress=0;
 function click(e){if(performance.now()<suppress){e.preventDefault();return}const a=e.target.closest('a');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||a.origin!==location.origin||![path,root].includes(a.pathname))return;e.preventDefault();navigate(a.href)}
@@ -144,7 +115,7 @@ page.addEventListener('touchend',e=>{const s=g;g=null;if(!s?.active)return;const
 // Editorial data changes without an application release: revalidate on entry, resume and every minute.
 let refreshing=false,lastRefresh=0;
 async function refreshChecks(force=false){
- if(!route()||document.hidden||page.hidden||refreshing||(!force&&Date.now()-lastRefresh<15000))return;
+ if(document.hidden||feature.hidden||section.hidden||refreshing||(!force&&Date.now()-lastRefresh<15000))return;
  refreshing=true;lastRefresh=Date.now();
  try{
   const res=await fetch('/checks-data.js?check='+Date.now(),{cache:'no-store',credentials:'same-origin'});
@@ -153,7 +124,7 @@ async function refreshChecks(force=false){
   if(!m)return;
   const next=JSON.parse(m[1].replace(/;\s*$/,''));
   if(!Array.isArray(next)||next.some(x=>!x||typeof x!=='object'))return;
-  if(JSON.stringify(next)!==JSON.stringify(window.TIVI5_CHECKS||[])){window.TIVI5_CHECKS=next;sync();}
+  if(JSON.stringify(next)!==JSON.stringify(window.TIVI5_CHECKS||[])){window.TIVI5_CHECKS=next;sync();window.dispatchEvent(new Event('tivi5-editorial-updated'));}
  }catch{}finally{refreshing=false;}
 }
 window.addEventListener('tivi5-candidate-access',()=>refreshChecks());

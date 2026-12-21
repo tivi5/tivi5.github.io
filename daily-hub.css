@@ -531,3 +531,18 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-floor .hub-tile[data-type="calendar"][data-size="1"] .hub-sub{font-size:clamp(9px,2.7cqw,12px);line-height:1.12}
  #dailyHub .hub-poll-body[data-poll-slide="countdown"]>.hub-sub{font-size:clamp(9px,2.9cqw,13px)}
 }
+
+/* V127 clock: the title and icon no longer determine the counter's alignment. */
+#dailyHub .hub-tile[data-type="clock"]{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;container-type:inline-size}
+#dailyHub .hub-tile[data-type="clock"]>.hub-label{position:absolute;top:clamp(8px,2cqw,17px);left:clamp(8px,2cqw,18px);right:27%;padding-right:0;max-width:none}
+#dailyHub .hub-clock-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;width:100%;padding:0;margin:0;text-align:center}
+#dailyHub .hub-clock-content .hub-line{width:100%;justify-content:center;align-items:center;gap:0}
+#dailyHub .hub-clock-content .hub-value{font-size:clamp(15px,15cqw,48px)!important;line-height:1.04;letter-spacing:-.06em;max-width:100%;font-variant-numeric:tabular-nums}
+#dailyHub .hub-clock-content .hub-sub{text-align:center;max-width:100%;white-space:nowrap;line-height:1.2}
+#dailyHub .hub-tile[data-type="clock"][data-size="2"] .hub-value{font-size:clamp(19px,14cqw,48px)!important}
+#dailyHub .hub-tile[data-type="clock"][data-size="4"] .hub-value{font-size:clamp(27px,11cqw,68px)!important}
+#dailyHub .hub-detail-card[data-type="clock"] .hub-clock-icon{display:none}
+#dailyHub .hub-detail-card[data-type="clock"] .hub-value{font-size:clamp(30px,13cqw,72px)!important}
+#dailyHub .hub-detail-card[data-type="clock"] .hub-clock-content{gap:12px}
+#dailyHub .hub-detail-card[data-type="clock"] .hub-sub{font-size:14px}
+@media(max-width:480px){#dailyHub .hub-tile[data-type="clock"][data-size="1"] .hub-value{font-size:clamp(14px,15cqw,32px)!important}#dailyHub .hub-clock-content{gap:4px}#dailyHub .hub-tile[data-type="clock"]>.hub-label{font-size:clamp(8px,9cqw,12px)}}
