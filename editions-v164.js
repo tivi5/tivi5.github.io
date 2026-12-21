@@ -2,6 +2,165 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-21",
+      "label": "édition du lundi 21 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "sport",
+          "title": "Handball : les Bleues décrochent leur deuxième titre européen",
+          "fact": "La France a battu l’Allemagne 28 à 18, dimanche à Katowice, en Pologne, en finale de l’Euro féminin de handball.",
+          "why": "Après avoir éliminé la Norvège en demi-finale, les Bleues retrouvent le sommet européen huit ans après leur premier sacre, en 2018.",
+          "sources": [
+            [
+              "franceinfo · 20 décembre",
+              "https://www.franceinfo.fr/sports/handball/championnat-d-europe/l-equipe-de-france-sacree-championne-d-europe-de-handball-apres-un-recital-contre-l-allemagne-en-finale_8337648.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/sports/handball/euro-de-handball-impressionnantes-les-bleues-s-offrent-un-deuxieme-titre-continental-20261220"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "28–18",
+            "context": "Score de la finale France–Allemagne."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/At_Katowice_2024_430_-_Spodek.jpg/1280px-At_Katowice_2024_430_-_Spodek.jpg",
+          "imageCredit": {
+            "author": "Photograph by Mike Peel (www.mikepeel.net)",
+            "caption": "La salle du Spodek à Katowice, en Pologne, en août 2024. Photo d’archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:At_Katowice_2024_430_-_Spodek.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Emmanuel Macron attendu ce lundi au Liban",
+          "fact": "Le président français doit se rendre au Liban ce 21 décembre pour rencontrer les militaires français de la Force intérimaire des Nations unies au Liban, la Finul.",
+          "why": "Le contingent prépare son retrait progressif. Une résolution votée vendredi permet toutefois à la force de l’ONU de poursuivre certaines missions au-delà de la fin de l’année.",
+          "sources": [
+            [
+              "franceinfo · 20 décembre",
+              "https://www.franceinfo.fr/politique/emmanuel-macron/emmanuel-macron-attendu-lundi-au-liban-pour-une-visite-officielle_8337612.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/international/liban-emmanuel-macron-se-rendra-aupres-des-troupes-francaises-lundi-20261220"
+            ],
+            [
+              "Le Monde · 21 décembre",
+              "https://www.lemonde.fr/international/article/2026/12/21/emmanuel-macron-et-le-liban-des-ambitions-aux-desillusions-quelque-chose-s-est-brise_6823943_3210.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "21 décembre",
+            "context": "Date annoncée pour la visite présidentielle."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg/1280px-Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg",
+          "imageCredit": {
+            "author": "Lebnen18",
+            "caption": "La cathédrale Saint-Georges et la mosquée Mohammad al-Amine dans le centre de Beyrouth. Photo d’archive.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Saint_George_Maronite_Cathedral_and_Mohammad_Al-Amin_Mosque_by_Lebnen18.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Projet d’attentat : deux jeunes mis en examen en novembre",
+          "fact": "Deux jeunes de 17 et 18 ans sont soupçonnés d’avoir préparé une attaque visant des responsables politiques et des médias. Les autorités ont confirmé dimanche des éléments de cette enquête antiterroriste.",
+          "why": "Parmi les cibles évoquées figure le siège parisien de La France insoumise. Les deux suspects, interpellés le 18 novembre, restent présumés innocents.",
+          "sources": [
+            [
+              "franceinfo · 20 décembre",
+              "https://www.franceinfo.fr/faits-divers/terrorisme/ce-que-l-on-sait-du-projet-d-attentat-de-deux-jeunes-soupconnes-d-appartenir-a-la-mouvance-du-nihilisme-violent-et-qui-voulaient-s-en-prendre-a-des-politiques-et-des-medias_8337537.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/actualite-france/deux-jeunes-hommes-de-17-et-18-ans-mis-en-examen-pour-un-projet-terroriste-ciblant-des-personnalites-politiques-des-medias-siege-lfi-20261220"
+            ],
+            [
+              "Le Monde · 20 décembre",
+              "https://www.lemonde.fr/societe/article/2026/12/20/deux-adolescents-ecroues-pour-avoir-elabore-un-projet-d-attaque-terroriste-visant-notamment-le-siege-de-la-france-insoumise_6823737_3224.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "17 et 18 ans",
+            "context": "Âge des deux suspects."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Rue_du_Bastion_Paris.jpg/1280px-Rue_du_Bastion_Paris.jpg",
+          "imageCredit": {
+            "author": "Cahtls",
+            "caption": "Rue du Bastion, à Paris, en novembre 2020. Illustration d’archive du quartier judiciaire.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Rue_du_Bastion_Paris.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Piratage du Crédit Mutuel Arkéa : neuf suspects présentés à un juge",
+          "fact": "Neuf personnes ont été présentées vendredi à un juge d’instruction dans l’enquête sur le piratage du Crédit Mutuel Arkéa. Cinq ont été placées en détention provisoire.",
+          "why": "L’enquête porte à la fois sur l’intrusion dans les systèmes de la banque, le vol de fonds et le blanchiment présumé de l’argent dérobé.",
+          "sources": [
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/economie/le-piratage-du-credit-mutuel-arkea-reevalue-a-220-millions-d-euros-20261220"
+            ],
+            [
+              "Le Monde · 21 décembre",
+              "https://www.lemonde.fr/societe/article/2026/12/21/neuf-personnes-mises-en-examen-apres-la-cyberattaque-au-credit-mutuel-arkea-pour-un-prejudice-estime-a-une-centaine-de-millions-d-euros_6823843_3224.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "5 personnes",
+            "context": "Placées en détention provisoire dans cette enquête."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Siege-credit-mutuel-arkea.jpg/1280px-Siege-credit-mutuel-arkea.jpg",
+          "imageCredit": {
+            "author": "Jul.H",
+            "caption": "Siège du Crédit Mutuel Arkéa en novembre 2007. Photo d’archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Siege-credit-mutuel-arkea.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Tempête Diane : un homme porté disparu à Saint-Sébastien",
+          "fact": "Au Pays basque espagnol, un homme est tombé dans l’Urumea à Saint-Sébastien pendant la tempête Diane. Il était porté disparu dimanche.",
+          "why": "Les mauvaises conditions météorologiques ont contraint les secours à suspendre les recherches dimanche, dans l’attente d’une accalmie.",
+          "sources": [
+            [
+              "franceinfo · 20 décembre",
+              "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/en-images-vagues-hautes-de-20-m-rafales-de-vent-depassant-110-km-h-la-tempete-diane-a-balaye-le-littoral-atlantique_8337324.html#xtor=RSS-3-[lestitres]"
+            ],
+            [
+              "Le Figaro · 20 décembre",
+              "https://www.lefigaro.fr/meteo/un-blesse-et-un-disparu-des-vents-de-plus-de-100-km-h-les-images-de-la-tempete-diane-qui-a-balaye-l-espagne-20261220"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Urumea",
+            "context": "Fleuve dans lequel l’homme est tombé."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Panorama_from_Monte_Igueldo_%285106955283%29.jpg/1280px-Panorama_from_Monte_Igueldo_%285106955283%29.jpg",
+          "imageCredit": {
+            "author": "Tom Page",
+            "caption": "Saint-Sébastien vue du mont Igueldo, en septembre 2010. Photo d’archive prise hors tempête.",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Panorama_from_Monte_Igueldo_%285106955283%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "label": "édition du dimanche 20 décembre · actualités du matin",
       "stories": [
