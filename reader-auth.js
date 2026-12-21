@@ -170,7 +170,7 @@ onAuthStateChanged(auth,async user=>{
   const admin=result.claims.studioAdmin===true&&result.claims.email_verified===true;
   studioLink.hidden=!admin;
   if(owner&&admin&&result.claims.email?.toLowerCase()==='paulallouis10@gmail.com'){
-   const lab=await import('./live-lab.js?v=1');
+   const lab=await import('./live-lab.js?v=2');
    if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
    lab.mount(document.getElementById('live'));
    window.TIVI5_ROUTE?.liveAccess(true);
