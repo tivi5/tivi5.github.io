@@ -2,6 +2,173 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-22",
+      "label": "édition du mardi 22 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "politique",
+          "title": "Au Liban, Emmanuel Macron propose une relève pour les Casques bleus",
+          "fact": "Sur la base de Deir Kifa, au Liban, Emmanuel Macron a appelé lundi à déployer une « nouvelle mission multinationale » pour accompagner l’armée libanaise. Le président français s’adressait aux militaires français de la Force intérimaire des Nations unies au Liban, la Finul.",
+          "why": "Le mandat de la Finul expire à la fin du mois. Son retrait sera progressif. Emmanuel Macron veut éviter un « vide sécuritaire ». Il a aussi demandé le départ des troupes israéliennes du territoire libanais.",
+          "sources": [
+            [
+              "franceinfo · 21 décembre 2026",
+              "https://www.franceinfo.fr/politique/emmanuel-macron/au-liban-emmanuel-macron-appelle-au-deploiement-d-une-nouvelle-mission-multinationale-apres-la-finul_8339099.html"
+            ],
+            [
+              "Le Figaro · 21 décembre 2026",
+              "https://www.lefigaro.fr/international/commemorations-expression-de-la-reconnaissance-de-la-france-emmanuel-macron-en-visite-au-liban-avant-le-depart-des-casques-bleus-20261221"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Fin décembre",
+            "context": "Échéance du mandat de la Finul."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/2011.3.2_%EB%A0%88%EB%B0%94%EB%85%BC_%EB%B6%80%EB%A5%B4%EC%A6%88%EB%9D%BC%ED%95%A0_%EC%A7%80%EC%97%AD%EC%97%90%EC%84%9C_%EA%B0%90%EC%8B%9C%EC%A0%95%EC%B0%B0_%EC%9E%91%EC%A0%84_%EC%8B%9C%ED%96%89%EC%A4%91%EC%9D%B8_%EC%9E%91%EC%A0%84_%EB%B3%91%EB%A0%A5_%287188935273%29.jpg/1280px-2011.3.2_%EB%A0%88%EB%B0%94%EB%85%BC_%EB%B6%80%EB%A5%B4%EC%A6%88%EB%9D%BC%ED%95%A0_%EC%A7%80%EC%97%AD%EC%97%90%EC%84%9C_%EA%B0%90%EC%8B%9C%EC%A0%95%EC%B0%B0_%EC%9E%91%EC%A0%84_%EC%8B%9C%ED%96%89%EC%A4%91%EC%9D%B8_%EC%9E%91%EC%A0%84_%EB%B3%91%EB%A0%A5_%287188935273%29.jpg",
+          "imageCredit": {
+            "author": "Republic of Korea Armed Forces",
+            "caption": "Casques bleus sud-coréens en observation au Liban en 2011. Archive de la Finul, antérieure à la visite française.",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:2011.3.2_%EB%A0%88%EB%B0%94%EB%85%BC_%EB%B6%80%EB%A5%B4%EC%A6%88%EB%9D%BC%ED%95%A0_%EC%A7%80%EC%97%AD%EC%97%90%EC%84%9C_%EA%B0%90%EC%8B%9C%EC%A0%95%EC%B0%B0_%EC%9E%91%EC%A0%84_%EC%8B%9C%ED%96%89%EC%A4%91%EC%9D%B8_%EC%9E%91%EC%A0%84_%EB%B3%91%EB%A0%A5_%287188935273%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Soldes d’hiver : le gouvernement annonce une semaine de plus",
+          "fact": "Les soldes d’hiver qui débutent le 6 janvier devraient durer cinq semaines au lieu de quatre. Sébastien Lecornu a annoncé lundi que le ministre du Commerce signerait l’arrêté avant Noël.",
+          "why": "Le gouvernement veut donner plus de temps aux commerçants pour écouler leurs stocks après les dégradations de cet automne. Cette prolongation complète les mesures prises ces dernières semaines pour faciliter l’ouverture des magasins le dimanche et accompagner les commerces touchés.",
+          "sources": [
+            [
+              "BFM Business · 21 décembre 2026",
+              "https://www.bfmtv.com/economie/consommation/sebastien-lecornu-annonce-que-les-soldes-d-hiver-seront-prolongees-d-une-semaine-afin-de-soutenir-les-commercants-apres-un-automne-difficile_AV-202612210595.html"
+            ],
+            [
+              "franceinfo · 21 décembre 2026",
+              "https://www.franceinfo.fr/economie/soldes/les-soldes-d-hiver-seront-prolonges-d-une-semaine-pour-soutenir-les-commercants-annonce-le-premier-ministre_8339024.html"
+            ],
+            [
+              "Le Monde · 21 décembre 2026",
+              "https://www.lemonde.fr/economie/article/2026/12/21/les-soldes-d-hiver-seront-prolonges-d-une-semaine-en-soutien-aux-commercants-touches-par-les-degradations-cet-automne_6824126_3234.html"
+            ],
+            [
+              "Sébastien Lecornu · 21 décembre 2026",
+              "https://x.com/SebLecornu/status/2135073094318371210"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "5 semaines",
+            "context": "Durée annoncée pour les soldes d’hiver."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ambience_de_solde.jpg/1280px-Ambience_de_solde.jpg",
+          "imageCredit": {
+            "author": "Medjaï",
+            "caption": "Rayons d’un magasin pendant les soldes, en juin 2009. Photo d’illustration.",
+            "license": "Domaine public (cession par l’auteur)",
+            "url": "https://commons.wikimedia.org/wiki/File:Ambience_de_solde.jpg",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ambience_de_solde.jpg#Licensing"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "À Saqqarah, deux sarcophages sur la piste de la famille de Ramsès II",
+          "fact": "Au sud du Caire, des archéologues ont découvert un tombeau qui pourrait avoir accueilli deux proches de Ramsès II. Les sarcophages en granit rose retrouvés à Saqqarah sont attribués à la reine Isis-Néféret, épouse du pharaon, et à leur fils Khâemouaset.",
+          "why": "Le prince était destiné à succéder à son père. La découverte réunirait ainsi dans un même lieu de sépulture une reine et celui qui avait été désigné comme héritier du trône.",
+          "sources": [
+            [
+              "franceinfo · 21 décembre 2026",
+              "https://www.franceinfo.fr/monde/afrique/egypte/une-decouverte-magnifique-les-tombes-d-une-epouse-de-ramses-ii-et-de-son-fils-retrouvees-au-sud-du-caire_8339183.html"
+            ],
+            [
+              "Le Figaro · 21 décembre 2026",
+              "https://www.lefigaro.fr/culture/patrimoine/egypte-decouverte-d-une-tombe-de-la-famille-de-ramses-ii-20261221"
+            ],
+            [
+              "Le Monde · 21 décembre 2026",
+              "https://www.lemonde.fr/sciences/article/2026/12/21/en-egypte-decouverte-exceptionnelle-d-une-tombe-liee-a-la-famille-de-ramses-ii_6824119_1650684.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Deux",
+            "context": "Sarcophages attribués à la reine et à son fils."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Khaemwaset_Cairo_Museum%2C_JE_36720.jpg/1280px-Khaemwaset_Cairo_Museum%2C_JE_36720.jpg",
+          "imageCredit": {
+            "author": "Udimu",
+            "caption": "Représentation de Khâemouaset trouvée à Karnak, musée du Caire, mars 2026. Cette œuvre est distincte des objets découverts à Saqqarah.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Khaemwaset_Cairo_Museum%2C_JE_36720.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Handball : Ludovic Fabregas retrouve les Bleus après son opération",
+          "fact": "Opéré du coude droit le 10 décembre, le capitaine Ludovic Fabregas fait partie des vingt joueurs convoqués pour préparer le Mondial 2027. Le pivot suivra un programme individuel avec les Bleus pour adapter sa reprise.",
+          "why": "Les Français disputeront le Tournoi de France à Lyon-Décines du 8 au 10 janvier. Ils auront ensuite quatre jours avant leur entrée en lice au Mondial, face au Koweït à Stuttgart, en Allemagne.",
+          "sources": [
+            [
+              "FFHandball · 21 décembre 2026",
+              "https://www.ffhandball.fr/actualite/equipe-de-france/edfm-mondial-ihf-2027-un-groupe-de-20-joueurs-pour-la-preparation/"
+            ],
+            [
+              "Le Figaro · 21 décembre 2026",
+              "https://www.lefigaro.fr/sports/handball/hand-le-retour-en-bleu-du-capitaine-ludovic-fabregas-pour-preparer-le-mondial-2027-20261221"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "14 janvier",
+            "context": "Premier match des Bleus au Mondial."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Ludovic_Fabregas_3_20180301.jpg/1280px-Ludovic_Fabregas_3_20180301.jpg",
+          "imageCredit": {
+            "author": "Wenflou",
+            "caption": "Ludovic Fabregas au tir lors de PSG–Montpellier, le 1er mars 2018. Archive de championnat.",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Ludovic_Fabregas_3_20180301.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Lance Henriksen, l’androïde Bishop dans « Aliens », est mort à 86 ans",
+          "fact": "Avant de devenir le visage de l’androïde Bishop, Lance Henriksen avait déjà tourné pour James Cameron. En 1984, l’acteur américain jouait un policier dans « Terminator ». Deux ans plus tard, le réalisateur lui confiait le rôle de Bishop dans « Aliens, le retour ».",
+          "why": "À la télévision, le public l’a retrouvé dans un registre différent. Dans la série « Millennium », il incarnait Frank Black, un ancien profiler du FBI.",
+          "sources": [
+            [
+              "franceinfo · 21 décembre 2026",
+              "https://www.franceinfo.fr/culture/cinema/l-acteur-americain-lance-henriksen-figure-du-cinema-de-genre-des-annees-1980-est-mort-a-l-age-de-86-ans_8338835.html"
+            ],
+            [
+              "The Guardian · 21 décembre 2026",
+              "https://www.theguardian.com/culture/2026/dec/21/lance-henriksen-dies-actor-aliens-terminator-dead-aged-86"
+            ],
+            [
+              "BBC News · 21 décembre 2026",
+              "https://www.bbc.co.uk/news/articles/cmr44019er32o?at_medium=RSS&at_campaign=rss"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "1986",
+            "context": "Année de sortie d’« Aliens, le retour »."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Lance_Henriksen_Dragon_Con_%28cropped%29.jpg/1280px-Lance_Henriksen_Dragon_Con_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "Cplbeaudoin",
+            "caption": "Lance Henriksen à la Dragon Con d’Atlanta en 2008. Portrait d’archive recadré sur Wikimedia Commons.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lance_Henriksen_Dragon_Con_%28cropped%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "label": "édition du lundi 21 décembre · actualités du matin",
       "stories": [
