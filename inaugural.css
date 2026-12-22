@@ -48,3 +48,12 @@
 #inauguralDialog[data-scene="2"] .inaugural-medal b{font-size:54px}
 @media(max-width:600px){#inauguralDialog[data-scene="1"],#inauguralDialog[data-scene="2"]{width:100%;max-width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}#inauguralDialog[data-scene="1"] .inaugural-inner,#inauguralDialog[data-scene="2"] .inaugural-inner{min-height:100%;padding:max(26px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom))}#inauguralDialog[data-scene="1"] .inaugural-close,#inauguralDialog[data-scene="2"] .inaugural-close{top:max(15px,env(safe-area-inset-top))}}
 @media(prefers-reduced-motion:reduce){#inauguralDialog[data-scene="1"] .inaugural-sparks,#inauguralDialog[data-scene="2"] .inaugural-sparks{animation:none}}
+/* V133 — collector scene has quiet silver lighting, separate from the festive opening. */
+#inauguralDialog[data-scene="2"]{background:radial-gradient(ellipse at 86% 13%,#a1bdd255,transparent 64%),radial-gradient(ellipse at 15% 80%,#d1c9df66,transparent 60%),#f4f4eb}
+#inauguralDialog[data-scene="2"] .inaugural-sparks{background:radial-gradient(ellipse at 50% 46%,#d6e0e54d,transparent 64%);animation:none}
+#inauguralDialog[data-scene="2"] .inaugural-date{color:#506580}
+#inauguralDialog[data-scene="2"] .inaugural-medal{width:min(270px,72vw);border:1px solid #fff9;border-radius:19px;aspect-ratio:1.55;box-shadow:inset 0 0 0 1px #fff8,inset 0 -2px 4px #778ca45c,0 18px 42px #08234e30;gap:10px}
+#inauguralDialog[data-scene="2"] .inaugural-medal:before{inset:8px}
+#inauguralDialog[data-scene="2"] .inaugural-medal small{font-size:11px;letter-spacing:.12em}
+#inauguralDialog[data-scene="2"] .inaugural-medal b{font-size:55px;letter-spacing:-.08em}
+#inauguralDialog[data-scene="2"] .inaugural-medal:after{background:linear-gradient(115deg,transparent 31%,#fdfcff18 39%,#fff9 47%,#c9eff433 51%,transparent 59%);animation:first-day-metal-sheen 1.8s .45s ease-out both}

@@ -546,3 +546,68 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
 #dailyHub .hub-detail-card[data-type="clock"] .hub-clock-content{gap:12px}
 #dailyHub .hub-detail-card[data-type="clock"] .hub-sub{font-size:14px}
 @media(max-width:480px){#dailyHub .hub-tile[data-type="clock"][data-size="1"] .hub-value{font-size:clamp(14px,15cqw,32px)!important}#dailyHub .hub-clock-content{gap:4px}#dailyHub .hub-tile[data-type="clock"]>.hub-label{font-size:clamp(8px,9cqw,12px)}}
+
+/* V133 — independent composition for phone, not a scaled desktop.
+   Keep the existing grid, placement, edit gestures and persisted sizes. */
+@media(max-width:600px){
+ main:has(#accueil.active #dailyHub:not([hidden])){padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+ #dailyHub{width:100%;margin-inline:auto;--hub-phone-row:max(150px,43cqw)}
+ #dailyHub:has(.hub-two-squares),#dailyHub:has(.hub-one-square){--hub-phone-row:max(150px,calc((100cqw - 9px)/2))}
+ #dailyHub .hub-floor{margin-bottom:10px}
+ #dailyHub .hub-floor>.hub-tile{--tile-value:clamp(29px,9.3cqw,42px);--tile-label:clamp(12px,3.8cqw,15px);--tile-sub:clamp(11px,3.25cqw,13px);padding:12px;gap:7px;border-radius:22px}
+ #dailyHub .hub-floor>.hub-tile[data-size="4"]{--tile-value:clamp(39px,12cqw,55px);--tile-label:15px;--tile-sub:13px;padding:15px 16px}
+ #dailyHub .hub-floor.hub-mixed-pair>.hub-tile[data-size="2"]{--tile-value:clamp(34px,10.4cqw,48px);padding:12px}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-size="1"]{--tile-value:clamp(26px,8cqw,35px);--tile-label:clamp(10px,3.35cqw,13px);--tile-sub:clamp(10px,2.9cqw,12px);padding:9px;gap:5px;border-radius:19px}
+ #dailyHub .hub-floor>.hub-tile>.hub-label{font-size:var(--tile-label)!important;letter-spacing:0;line-height:1.15;flex:none}
+ #dailyHub .hub-floor>.hub-tile .hub-value{font-size:var(--tile-value);letter-spacing:-.055em;line-height:1.04}
+ #dailyHub .hub-floor>.hub-tile .hub-sub{font-size:var(--tile-sub);line-height:1.2}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-size="1"] .hub-sub{font-size:var(--tile-sub)}
+ /* A full-width widget reads horizontally; a compact one gives its key figure priority. */
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"] .hub-clock-content{justify-content:center;gap:8px;align-self:stretch}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"] .hub-clock-icon{opacity:.82;font-size:19px;top:10px;right:9px}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"]>.hub-label{padding-right:22px;white-space:normal;max-width:100%}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"][data-size="2"] .hub-value{font-size:clamp(21px,15cqw,38px)!important}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"][data-size="4"] .hub-value{font-size:clamp(36px,14cqw,58px)!important}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"][data-size="1"] .hub-value{font-size:clamp(15px,15cqw,33px)!important}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"] .hub-sub{white-space:normal;text-align:center}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-amount{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-amount .hub-sub{font-size:var(--tile-sub);font-weight:600;white-space:normal}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-line{gap:7px}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-flame{width:clamp(23px,9cqw,38px);height:auto;flex:none}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-type="series"][data-size="1"] .hub-series-flame{width:clamp(19px,6.6cqw,28px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:3px 1px 5px}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-day{font-size:clamp(9px,2.7cqw,11px);gap:4px}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-day>b{width:min(100%,24px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"][data-size="4"] .hub-series-amount{flex-direction:row;align-items:baseline;gap:8px}
+ #dailyHub .hub-floor>.hub-tile[data-type="weather"] .hub-weather-foot{gap:3px}
+ #dailyHub .hub-floor>.hub-tile[data-type="weather"] .hub-line{gap:3px;align-items:center}
+ #dailyHub .hub-floor>.hub-tile[data-type="weather"] .hub-wicon{width:clamp(36px,13cqw,55px);height:auto;aspect-ratio:1;flex-shrink:0;max-width:45%}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-type="weather"][data-size="1"] .hub-wicon{width:clamp(27px,9cqw,40px);height:auto;aspect-ratio:1}
+ #dailyHub .hub-floor>.hub-tile[data-type="weather"][data-size="4"] .hub-wicon{width:clamp(48px,16cqw,70px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"]{padding-right:16px}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"] .hub-poll-deck{gap:4px;min-height:0}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"] .hub-poll-deck>span{min-height:0;max-height:none;min-width:0;flex:1}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"][data-size="4"] .hub-poll-deck b{font-size:clamp(15px,4.7cqw,20px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"][data-size="2"] .hub-poll-deck b{font-size:clamp(10px,3.3cqw,14px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-type="poll"][data-size="1"] .hub-poll-deck{gap:2px}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"] .hub-poll-news-copy .hub-poll-news{font-size:clamp(13px,3.8cqw,17px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="poll"][data-size="4"] .hub-poll-news-copy .hub-poll-news{font-size:clamp(18px,5.2cqw,24px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-type="poll"][data-size="1"] .hub-poll-news-copy .hub-poll-news{font-size:clamp(11px,3.1cqw,13px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="calendar"][data-size="1"] .hub-calendar-badge{--calendar-icon:clamp(49px,15cqw,63px)}
+ #dailyHub .hub-floor>.hub-tile[data-type="calendar"][data-size="1"] .hub-calendar-summary{justify-items:center;text-align:center;gap:5px}
+ #dailyHub .hub-floor>.hub-tile[data-type="calendar"][data-size="1"] .hub-line{justify-content:center;flex-direction:column;gap:6px;min-width:0}
+ #dailyHub .hub-floor>.hub-tile[data-type="calendar"][data-size="1"] .hub-calendar-month{font-size:var(--tile-sub);white-space:nowrap;max-width:100%}
+ #dailyHub .hub-floor>.hub-tile .hub-calendar-badge .hub-value{font-size:clamp(23px,7cqw,32px)!important}
+ #dailyHub .hub-floor>.hub-tile[data-type="history"] .hub-history-stack{width:clamp(33px,11cqw,46px);height:clamp(29px,10cqw,43px)}
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-type="history"][data-size="1"] .hub-history-stack{display:none}
+}
+@media(max-width:350px){
+ #dailyHub .hub-floor:not(.hub-two-squares):not(.hub-one-square)>.hub-tile[data-size="1"]{padding:7px}
+ #dailyHub .hub-floor>.hub-tile[data-type="series"] .hub-series-day>span{font-size:8px}
+}
+@media(max-width:600px){
+ #dailyHub .hub-floor>.hub-tile:is([data-type="weather"],[data-type="series"],[data-type="history"]) .hub-value{font-size:var(--tile-value)!important}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"]>.hub-label{left:10px;right:27px;top:10px;padding-right:0}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"] .hub-clock-content{padding-top:10px}
+ #dailyHub .hub-floor>.hub-tile[data-type="clock"] .hub-clock-icon{font-size:17px}
+}

@@ -9,7 +9,7 @@ function decorate(shell){
 function artwork(date){if(date!==DAY||Date.now()<START)return;decorate(document.getElementById('packShell'));window.TIVI5_FOIL?.artwork()}
 function badge(earned){
  const p=document.getElementById('profileDashboard');if(!p)return;let b=document.getElementById('firstDayBadge');
- if(!b){b=document.createElement('div');b.id='firstDayBadge';b.className='first-day-badge';b.hidden=true;b.innerHTML='<div class="first-day-medal" aria-hidden="true"><small>TIVI5</small><b>J1<span>.</span></b><small>25.12.2026</small></div><div><strong>Lecteur du premier jour</strong><p>Vous étiez là quand tout a commencé.</p></div>';const anchor=document.getElementById('seriesFreeze');anchor?anchor.after(b):p.append(b)}
+ if(!b){b=document.createElement('div');b.id='firstDayBadge';b.className='first-day-badge';b.hidden=true;b.innerHTML='<div class="first-day-medal" aria-hidden="true"><small>ÉDITION INAUGURALE</small><b>tivi5<span>.</span></b><small>25.12.2026</small></div><div><strong>Membre fondateur</strong><p>Vous étiez là quand tout a commencé.</p></div>';const anchor=document.getElementById('seriesFreeze');anchor?anchor.after(b):p.append(b)}
  b.hidden=!(earned&&Date.now()>=START);
  const finale=document.getElementById('seriesFinale'),panel=finale?.querySelector('.finale-inner');if(panel){let f=document.getElementById('firstDayFinale');if(!f){f=b.cloneNode(true);f.id='firstDayFinale';f.classList.add('first-day-finale');panel.querySelector('#finaleReturn')?.before(f)}f.hidden=b.hidden||Date.now()>=Date.parse('2026-12-25T23:00:00Z')||window.TIVI5_READER_EDITION?.date!==DAY;}
 }
