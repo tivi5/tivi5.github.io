@@ -17,3 +17,34 @@
 @keyframes inaugural-enter{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}@keyframes inaugural-sparks{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#inauguralDialog[open],.inaugural-content,.inaugural-sparks{animation:none!important}.inaugural-demo-pack .pack-rig{transition:none}}
 .inaugural-demo-pack{position:relative}.inaugural-flight-card{position:absolute;z-index:5;left:50%;top:38%;width:74px;height:104px;display:grid;place-items:center;border:2px solid #fff9;border-radius:12px;color:#fff;font-size:34px;font-weight:900;box-shadow:0 10px 24px #06235b35;pointer-events:none}
+/* V132 — genuine shared foil renderer and restrained luminous particles. */
+.inaugural-demo-pack .tivi5-foil-canvas{position:absolute;left:-32%;top:-23%;width:164%;height:146%;display:block;pointer-events:none;z-index:10;transform:none!important;filter:drop-shadow(0 13px 15px #00132b35)}
+.inaugural-demo-pack .tivi5-foil-canvas[hidden]{display:none!important}
+.inaugural-demo-pack .foil-3d-ready .pack-rig{opacity:0!important;visibility:hidden!important}
+.inaugural-demo-pack .pack-shell{touch-action:none;cursor:grab}
+.inaugural-tear-hit{position:absolute;z-index:14;left:0;right:0;top:3%;height:15%;border:0;background:transparent;touch-action:none;cursor:ew-resize}
+.inaugural-mute{border:0;border-radius:99px;background:#06235b0d;color:#06235b;padding:10px 12px;font:700 12px Poppins,sans-serif;cursor:pointer;min-height:44px}
+.inaugural-actions{flex-wrap:wrap}
+.inaugural-ambient{position:absolute;inset:-3%;pointer-events:none;z-index:12;overflow:visible}
+.inaugural-particle{position:absolute;display:block;width:var(--spark-size,5px);height:var(--spark-size,5px);background:var(--spark-color,#fff7d1);border-radius:50%;box-shadow:0 0 7px var(--spark-color,#fff7d1),0 0 2px #fff;pointer-events:none;will-change:transform,opacity}
+.inaugural-particle.star{border-radius:0;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px #fff8cc)}
+.inaugural-ambient .inaugural-particle{animation:inaugural-twinkle var(--spark-duration,3s) var(--spark-delay,0s) ease-in-out infinite}
+@keyframes inaugural-twinkle{0%,100%{opacity:.04;transform:translate(0,3px) scale(.25) rotate(0)}36%{opacity:.9;transform:translate(2px,-3px) scale(1) rotate(25deg)}65%{opacity:.24;transform:translate(-3px,-7px) scale(.5) rotate(45deg)}}
+.inaugural-flight-sparks{position:fixed;inset:0;pointer-events:none;z-index:12000;overflow:clip}
+.inaugural-flight-card{z-index:15;box-shadow:0 12px 30px #06235b35, inset 0 0 15px #ffffff42}
+.inaugural-sparks{background:radial-gradient(ellipse at 50% 48%,#eccb8130,transparent 58%);animation:inaugural-halo 5s ease-in-out infinite}
+@keyframes inaugural-halo{0%,100%{opacity:.5;transform:scale(.88)}50%{opacity:.85;transform:scale(1.08)}}
+.inaugural-medal{position:relative;overflow:hidden}
+.inaugural-medal:after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 32%,#fff5b92b 40%,#fffbe08c 47%,transparent 55%);transform:translateX(-85%);animation:inaugural-shine 1.65s .55s ease-out both;pointer-events:none}
+@keyframes inaugural-shine{to{transform:translateX(85%)}}
+@media(prefers-reduced-motion:reduce){.inaugural-ambient,.inaugural-flight-sparks,.inaugural-medal:after{display:none!important}}
+#inauguralDialog[data-scene="1"],#inauguralDialog[data-scene="2"]{width:min(94vw,730px);background:radial-gradient(ellipse at 87% 20%,#ead39c91,transparent 58%),radial-gradient(ellipse at 9% 85%,#f8e4ba,transparent 53%),#f4f4eb}
+#inauguralDialog[data-scene="1"] .inaugural-inner,#inauguralDialog[data-scene="2"] .inaugural-inner{min-height:min(570px,86dvh);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(25px,6vw,60px)}
+#inauguralDialog[data-scene="1"] .inaugural-content,#inauguralDialog[data-scene="2"] .inaugural-content{width:100%;gap:21px}
+#inauguralDialog[data-scene="1"] .inaugural-brand,#inauguralDialog[data-scene="2"] .inaugural-brand{margin-bottom:28px}
+#inauguralDialog[data-scene="1"] .inaugural-sparks,#inauguralDialog[data-scene="2"] .inaugural-sparks{background:repeating-radial-gradient(ellipse at 50% 49%,transparent 0 62px,#ba945a16 63px 64px,transparent 65px 106px);inset:-40%;animation:inaugural-halo 5s ease-in-out infinite}
+#inauguralDialog[data-scene="1"] .inaugural-content h2{font-size:clamp(36px,8vw,64px)}
+#inauguralDialog[data-scene="2"] .inaugural-medal{width:150px;box-shadow:inset 0 0 0 3px #06235b,inset 0 0 0 4px #cda45c,0 12px 40px #98752b55}
+#inauguralDialog[data-scene="2"] .inaugural-medal b{font-size:54px}
+@media(max-width:600px){#inauguralDialog[data-scene="1"],#inauguralDialog[data-scene="2"]{width:100%;max-width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}#inauguralDialog[data-scene="1"] .inaugural-inner,#inauguralDialog[data-scene="2"] .inaugural-inner{min-height:100%;padding:max(26px,env(safe-area-inset-top)) 24px max(26px,env(safe-area-inset-bottom))}#inauguralDialog[data-scene="1"] .inaugural-close,#inauguralDialog[data-scene="2"] .inaugural-close{top:max(15px,env(safe-area-inset-top))}}
+@media(prefers-reduced-motion:reduce){#inauguralDialog[data-scene="1"] .inaugural-sparks,#inauguralDialog[data-scene="2"] .inaugural-sparks{animation:none}}
