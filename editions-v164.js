@@ -6,7 +6,7 @@ window.TIVI5_EDITIONS = {
       "label": "édition du mercredi 23 décembre · actualités du matin",
       "stories": [
         {
-          "cat": "info",
+          "cat": "alerte",
           "title": "Clint Eastwood, du western aux Oscars",
           "fact": "La famille de Clint Eastwood a annoncé mardi la mort de l’acteur et réalisateur américain, à 96 ans. Les westerns de Sergio Leone avaient fait de lui l’homme sans nom, ce tireur au poncho qui parlait peu.",
           "why": "Derrière la caméra, il a revisité cette figure du pistolero vieillissant dans « Impitoyable ». Ce western puis « Million Dollar Baby », consacré à une boxeuse, lui ont chacun valu les Oscars du meilleur film et de la réalisation.",
@@ -21,9 +21,19 @@ window.TIVI5_EDITIONS = {
             ]
           ],
           "key": {
-            "type": "text",
-            "value": "1992",
-            "context": "Année de sortie d’« Impitoyable »."
+            "type": "person",
+            "value": "Clint Eastwood",
+            "role": "Acteur et réalisateur américain, quatre Oscars, mort à 96 ans",
+            "context": "Quatre Oscars pour « Impitoyable » et « Million Dollar Baby ».",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/ClintEastwoodCannesMay08.jpg/1280px-ClintEastwoodCannesMay08.jpg",
+            "portraitCredit": {
+              "author": "Fanny Bouton",
+              "caption": "Clint Eastwood au Festival de Cannes le 20 mai 2008. Archive détourée.",
+              "url": "https://commons.wikimedia.org/wiki/File:ClintEastwoodCannesMay08.jpg",
+              "license": "CC BY-SA 1.0",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0/"
+            },
+            "portraitRevision": "cannes08"
           },
           "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Clint_Eastwood_Cannes_1993.jpg/1280px-Clint_Eastwood_Cannes_1993.jpg",
           "imageCredit": {
@@ -149,9 +159,18 @@ window.TIVI5_EDITIONS = {
             ]
           ],
           "key": {
-            "type": "text",
-            "value": "10 ans",
-            "context": "Durée de l’interdiction d’exercer prononcée contre Leopoldo Luque."
+            "type": "person",
+            "value": "Diego Maradona",
+            "role": "Footballeur argentin, champion du monde en 1986, mort à 60 ans",
+            "context": "Capitaine de l’Argentine championne du monde en 1986.",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Diego_Maradona_2012_2.jpg/1280px-Diego_Maradona_2012_2.jpg",
+            "portraitCredit": {
+              "author": "Vinod Divakaran / Doha Stadium Plus Qatar",
+              "caption": "Diego Maradona, alors entraîneur d’Al Wasl, le 30 mai 2012. Archive. Portrait détouré.",
+              "license": "CC BY 2.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Diego_Maradona_2012_2.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+            }
           },
           "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Diego_Maradona_2012_2.jpg/1280px-Diego_Maradona_2012_2.jpg",
           "imageCredit": {
