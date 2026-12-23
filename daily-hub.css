@@ -695,3 +695,40 @@ html[data-reader-input="pointer"] body #dailyHub .hub-detail-close:focus,html[da
 html[data-reader-input="pointer"] body #pollResults.hub-poll-modal #pollClose:focus,html[data-reader-input="keyboard"] body #pollResults.hub-poll-modal #pollClose:focus-visible{
  box-shadow:inset 0 1px 1px #ffffff7a,inset 0 -1px 1px #ffffff1f,0 4px 13px #00142e44!important
 }
+
+/* V136 — private catalogue: existing tile geometry and native detail shell. */
+#dailyHub .hub-lab-toggle{display:block;margin:0 auto 12px;font-size:12px}
+#dailyHub .hub-lab-toggle[hidden],.hub-lab-profile[hidden]{display:none!important}
+.hub-lab-profile{width:100%;margin:0 0 12px}
+#dailyHub.hub-lab-preview .hub-gallery{max-height:min(48dvh,410px);overflow:auto;overscroll-behavior:contain}
+#dailyHub .hub-tile:is([data-type="agenda"],[data-type="weekly"],[data-type="local"]){background:radial-gradient(ellipse at 95% 0%,#4197fb37,transparent 73%),var(--surface2)}
+#dailyHub .hub-tile:is([data-type="collection"],[data-type="nextbadge"],[data-type="figure"],[data-type="favorites"]){background:radial-gradient(ellipse at 90% 0%,#ffb0624a,transparent 72%),radial-gradient(ellipse at 0% 100%,#ff005c15,transparent 70%),var(--surface2)}
+#dailyHub .hub-tile:is([data-type="polls"],[data-type="campaign"],[data-type="election"]){background:radial-gradient(ellipse at 90% 0%,#8753df4a,transparent 72%),var(--surface2)}
+#dailyHub .hub-tile[data-type="live"]{background:radial-gradient(ellipse at 90% 0%,#ff005c38,transparent 72%),var(--surface2)}
+#dailyHub .hub-lab-icon{font-size:clamp(16px,7cqw,38px);line-height:1;flex:none;margin-left:auto;color:#ff005c}
+#dailyHub .hub-tile:is([data-type="agenda"],[data-type="figure"],[data-type="weekly"],[data-type="collection"],[data-type="nextbadge"],[data-type="favorites"],[data-type="live"]) .hub-line{flex-wrap:wrap;gap:4px;align-items:center}
+#dailyHub .hub-tile:is([data-type="agenda"],[data-type="figure"],[data-type="weekly"],[data-type="collection"],[data-type="nextbadge"],[data-type="favorites"],[data-type="live"]) .hub-value{flex:0 1 auto;min-width:0;font-size:clamp(15px,9cqw,38px)!important;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.04em}
+#dailyHub .hub-floor .hub-tile[data-size="1"] .hub-lab-icon{font-size:clamp(13px,5cqw,24px)}
+#dailyHub .hub-floor .hub-tile[data-size="1"] .hub-value.hub-lab-headline,#dailyHub .hub-lab-headline{font-size:clamp(12px,4cqw,22px)!important;line-height:1.16;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#dailyHub .hub-lab-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));height:42px;gap:4px;width:100%;min-height:0}
+#dailyHub .hub-lab-week span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;min-width:0}
+#dailyHub .hub-lab-week i{display:block;width:min(100%,16px);min-height:3px;background:linear-gradient(0deg,#ff005c,#ff8a36);border-radius:8px}
+#dailyHub .hub-lab-week small{font-size:9px;color:var(--fg-dim)}
+#dailyHub .hub-lab-track{height:6px;min-height:6px;border-radius:20px;background:var(--border);overflow:hidden;width:100%}
+#dailyHub .hub-lab-track i{height:100%;display:block;background:linear-gradient(90deg,#ff9a27,#ff005c);border-radius:inherit}
+#dailyHub .hub-detail-card .hub-lab-list{display:grid;gap:7px;position:relative;z-index:2;max-height:34dvh;overflow:auto;overscroll-behavior:contain}
+#dailyHub .hub-lab-row{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;border:1px solid var(--border);border-radius:13px;padding:10px 12px;color:var(--fg);background:var(--surface2);font:inherit;font-size:13px;min-height:44px;width:100%}
+#dailyHub .hub-lab-row span,#dailyHub .hub-lab-list>small{font-size:11px;color:var(--fg-dim)}
+#dailyHub .hub-detail-card:is([data-type="agenda"],[data-type="campaign"],[data-type="favorites"],[data-type="collection"],[data-type="local"]){height:auto;min-height:0;gap:12px}
+#dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="1"] .hub-lab-icon{display:none}
+#dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="1"] .hub-value{font-size:clamp(11px,17cqw,22px)!important}
+#dailyHub .hub-floor .hub-tile[data-type="campaign"] .hub-poll-body{min-height:65px}
+#dailyHub .hub-floor .hub-tile[data-type="campaign"] .hub-poll-news{font-size:clamp(11px,4cqw,22px);-webkit-line-clamp:3}
+#dailyHub .hub-floor .hub-tile[data-type="election"] .hub-value{font-size:clamp(17px,12cqw,42px)}
+@media(max-width:600px){#dailyHub .hub-floor .hub-tile[data-size="1"] .hub-label{white-space:normal;overflow-wrap:anywhere}#dailyHub .hub-lab-week{height:32px;gap:2px}}
+#dailyHub .hub-lab-calendar{display:grid;gap:8px;min-width:0}
+#dailyHub .hub-floor .hub-tile:is([data-type="polls"],[data-type="campaign"],[data-type="election"])>.hub-poll-body{flex:1;min-height:0;min-width:0}
+#dailyHub .hub-floor .hub-tile[data-type="polls"] .hub-poll-deck{min-height:44px}
+#dailyHub .hub-floor .hub-tile[data-type="polls"] .hub-poll-deck>span{min-width:0;max-width:none}
+#dailyHub .hub-floor .hub-tile[data-type="campaign"] .hub-poll-body.hub-news-view{isolation:isolate;overflow:hidden;border-radius:12px}
+#dailyHub .hub-lab-list>div.hub-lab-row{cursor:default}
