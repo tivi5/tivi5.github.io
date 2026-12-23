@@ -59,7 +59,8 @@ const used=r=>layout[r].reduce((n,w)=>n+w.size,0);
 function editorStatus(msg=''){const chosen=selected&&layout[selected.r]?.[selected.i];selectedTools.hidden=!editing||!chosen||galleryOpen;gallery.hidden=!editing||!galleryOpen;status.hidden=!msg;status.textContent=msg;for(const btn of editor.querySelectorAll('[data-hub-size]'))btn.setAttribute('aria-pressed',String(!!chosen&&chosen.size===Number(btn.dataset.hubSize)));}
 function draw(){if(!hub)return;for(let r=0;r<2;r++){const floor=floors[r],row=layout[r],allSquare=row.every(w=>w.size===1);
  floor.classList.toggle('hub-three',row.length===3&&allSquare);
- floor.classList.toggle('hub-two-squares',row.length===2&&allSquare||row.length===4&&allSquare);
+ floor.classList.toggle('hub-four-units',row.length>=3&&row.reduce((n,w)=>n+w.size,0)===4);
+ floor.classList.toggle('hub-two-squares',row.length===2&&allSquare);
  floor.classList.toggle('hub-one-square',row.length===1&&allSquare);
  floor.classList.toggle('hub-single-rectangle',row.length===1&&row[0].size===2);floor.classList.toggle('hub-mixed-pair',row.length===2&&row.some(w=>w.size===1)&&row.some(w=>w.size===2));
  const previous=[...floor.querySelectorAll('.hub-tile')],frag=document.createDocumentFragment();

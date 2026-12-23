@@ -18,3 +18,47 @@
 .first-day-finale .first-day-medal{width:102px}.first-day-finale .first-day-medal b{font-size:23px}
 @media(max-width:350px){.first-day-medal{width:90px}.first-day-badge{padding:10px;gap:9px}.first-day-medal small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.first-day-medal:after,.inaugural-medal:after{animation:none!important;display:none}}
+/* V134 — the anniversary package and founder card share the same silver foil. */
+.first-day-collector .pack,.first-day-collector .pack-back{background:radial-gradient(ellipse at 100% 10%,#d9bce2a0,transparent 58%),radial-gradient(ellipse at 0% 100%,#b2d8e6bb,transparent 56%),linear-gradient(125deg,#aebacb,#edf1f0 22%,#c9d2e1 43%,#e0d7e9 59%,#bdcfdb 76%,#f0ece4)!important}
+.first-day-collector .pack-top,.first-day-collector .pack-bottom{background:repeating-linear-gradient(90deg,#ffffff33 0 2px,#66788e33 2px 3px),linear-gradient(180deg,#99a8bd,#f8faff 20%,#bdc9dc 35%,#fff 50%,#aebad0 65%,#eee8f5 85%,#899aad)!important}
+.pack-shell.first-day-collector .pack-rainbow{--rings:radial-gradient(circle closest-side,#7399cc 0 61.5%,#e1e9f4 61.6% 75%,#c9b9dd 75.1% 87%,#b2cedc 87.1% 100%)!important;background:var(--rings)!important}
+.first-day-collector .back-smallrings{background:radial-gradient(circle,#7399cc 0 47%,#e1e9f4 48% 64%,#c9b9dd 65% 80%,#b2cedc 81%)!important}
+.first-day-collector .foil-preview{color:#405a80!important}
+#founderCollection[hidden],#firstDayFinale[hidden]{display:none!important}
+#founderCollection{margin:22px 0 12px;color:var(--fg,#06235b)}
+#founderCollection h3{margin:0 0 8px;font-size:clamp(20px,4vw,27px);font-weight:900;letter-spacing:-.05em}
+#founderCollection h3 span,#founderTitle span{color:#ff005c}
+#firstDayBadge{width:100%;font:inherit;text-align:left;cursor:pointer;min-height:84px}
+#firstDayBadge .founder-description{display:block;font-size:12px;line-height:1.35;color:var(--fg-dim);margin-top:3px}
+.founder-chevron{margin-left:auto;font-size:24px;color:var(--fg-dim)}
+#founderViewer{width:min(92vw,620px);max-width:92vw;max-height:92dvh;overflow:auto;padding:20px;border:1px solid #bdc9da;border-radius:28px;color:#06235b;background:radial-gradient(ellipse at 85% 12%,#d9cce9aa,transparent 58%),radial-gradient(ellipse at 12% 90%,#bfd9e7aa,transparent 58%),#f5f5ef;box-shadow:0 25px 100px #06183855;font-family:inherit}
+#founderViewer::backdrop{background:#071d4c88;backdrop-filter:blur(12px)}
+.founder-view-head{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;font-size:13px;font-weight:700}
+.founder-close{border:0;border-radius:50%;width:40px;height:40px;background:#06235b0d;color:#06235b;font:600 26px/1 Poppins,sans-serif;cursor:pointer}
+.founder-content{text-align:center;padding:8px 0 12px}
+#founderTitle{font-size:clamp(25px,6vw,42px);line-height:1.08;letter-spacing:-.05em;font-weight:900;margin:13px 0;color:#06235b}
+.founder-mode,.founder-hint{font-size:12px;color:#455c7b;margin:8px 0}
+.founder-orbit{perspective:850px;display:grid;place-items:center;min-height:clamp(190px,57vw,340px);touch-action:none;cursor:grab}
+.founder-orbit.dragging{cursor:grabbing}
+.founder-reveal{width:min(88%,370px);aspect-ratio:1.55;transform-style:preserve-3d}
+.founder-object{width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,-7deg)) rotateY(var(--ry,-13deg));transition:transform .35s cubic-bezier(.2,.8,.2,1);--depth:3px}
+.dragging .founder-object{transition:none}
+.founder-face{box-sizing:border-box;position:absolute;inset:0;border:1px solid #fff9;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;color:#06235b;background:radial-gradient(ellipse at var(--light,45%) 20%,#ffffffb0,transparent 48%),linear-gradient(125deg,#aebacb,#edf1f0 22%,#c9d2e1 43%,#e0d7e9 59%,#bdcfdb 76%,#f0ece4);box-shadow:inset 0 0 0 2px #ffffff77,inset 0 -3px 5px #778ca45c;text-shadow:0 1px 0 #ffffff8a}
+.founder-face:before{content:'';position:absolute;inset:7px;border:1px solid #ffffff79;border-radius:inherit;pointer-events:none}
+.founder-face:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 12%,#fff6 var(--light,45%),#c9eff433 55%,transparent 77%);pointer-events:none;mix-blend-mode:screen;opacity:.65}
+.founder-front{transform:translateZ(var(--depth))}
+.founder-back{transform:rotateY(180deg) translateZ(var(--depth));gap:7px;padding:12px}
+.founder-front b{font-size:clamp(38px,12vw,76px);font-weight:900;letter-spacing:-.085em;line-height:.96}
+.founder-front b span{color:#ff005c}
+.founder-face small{font-size:clamp(8px,2.4vw,13px);letter-spacing:.11em;font-weight:700;color:#25446b}
+.founder-back strong{font-size:clamp(17px,5vw,25px);font-weight:900}
+.founder-back p{font-size:clamp(10px,2.7vw,14px);margin:0;color:#455c7b}
+.founder-edge{position:absolute;background:linear-gradient(90deg,#7c8ba4,#e8eaf2,#aebad0);display:block;backface-visibility:visible}
+.founder-edge.left,.founder-edge.right{width:6px;top:15px;bottom:15px;left:-3px;transform:rotateY(90deg)}
+.founder-edge.right{left:auto;right:-3px}
+.founder-edge.top,.founder-edge.bottom{height:6px;left:15px;right:15px;top:-3px;transform:rotateX(90deg)}
+.founder-edge.bottom{top:auto;bottom:-3px}
+.founder-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.founder-actions button{border:1px solid #9aacc5;border-radius:99px;background:#ffffff55;color:#06235b;font:700 12px/1.3 Poppins,sans-serif;padding:12px 16px;min-height:44px;cursor:pointer}
+.founder-actions .founder-replay{background:#06235b;color:#fff;border-color:#06235b}
+@media(prefers-reduced-motion:reduce){.founder-object{transition:none}}

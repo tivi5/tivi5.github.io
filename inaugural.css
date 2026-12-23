@@ -57,3 +57,13 @@
 #inauguralDialog[data-scene="2"] .inaugural-medal small{font-size:11px;letter-spacing:.12em}
 #inauguralDialog[data-scene="2"] .inaugural-medal b{font-size:55px;letter-spacing:-.08em}
 #inauguralDialog[data-scene="2"] .inaugural-medal:after{background:linear-gradient(115deg,transparent 31%,#fdfcff18 39%,#fff9 47%,#c9eff433 51%,transparent 59%);animation:first-day-metal-sheen 1.8s .45s ease-out both}
+
+/* V134 — pearl/silver launch palette, matched to the founder card. */
+#inauguralDialog,#inauguralDialog[data-scene="1"]{border-color:#b4c3d666;background:radial-gradient(ellipse at 87% 20%,#b4cbe088,transparent 58%),radial-gradient(ellipse at 9% 85%,#ded0e777,transparent 53%),#f4f4eb}
+.inaugural-date{color:#506580}
+.inaugural-sparks{background:radial-gradient(ellipse at 50% 48%,#ccd9ee66,transparent 58%)}
+#inauguralDialog[data-scene="1"] .inaugural-sparks{background:repeating-radial-gradient(ellipse at 50% 49%,transparent 0 62px,#aebdd62a 63px 64px,transparent 65px 106px)}
+.inaugural-particle{background:var(--spark-color,#eef6ff);box-shadow:0 0 7px var(--spark-color,#eef6ff),0 0 2px #fff}
+.inaugural-particle.star{filter:drop-shadow(0 0 3px #f0e5ff)}
+.inaugural-notif{background:#f8f9fc;border-color:#c8d4e4}
+.inaugural-medal[role="button"]{cursor:pointer}
