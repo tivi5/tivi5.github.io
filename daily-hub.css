@@ -732,3 +732,19 @@ html[data-reader-input="pointer"] body #pollResults.hub-poll-modal #pollClose:fo
 #dailyHub .hub-floor .hub-tile[data-type="polls"] .hub-poll-deck>span{min-width:0;max-width:none}
 #dailyHub .hub-floor .hub-tile[data-type="campaign"] .hub-poll-body.hub-news-view{isolation:isolate;overflow:hidden;border-radius:12px}
 #dailyHub .hub-lab-list>div.hub-lab-row{cursor:default}
+
+/* V138 — collection preview and figure */
+#dailyHub .hub-tile[data-type="figure"] .hub-figure-number{font-size:clamp(24px,14cqw,65px);font-weight:900;letter-spacing:-.065em;line-height:1.02;overflow-wrap:anywhere;white-space:normal;color:var(--fg)}
+#dailyHub .hub-tile[data-type="figure"] .hub-line{justify-content:center;min-width:0}
+#dailyHub .hub-tile[data-type="figure"] .hub-sub{text-align:center;line-height:1.19}
+#dailyHub .hub-tile[data-type="figure"] .hub-figure-title{font-size:12px;opacity:.8}
+#dailyHub .hub-tile[data-type="nextbadge"] .hub-next-medal{width:min(70%,100px);flex:none;align-self:center;max-height:55%;aspect-ratio:1.55}
+#dailyHub .hub-tile[data-type="nextbadge"] .hub-sub{text-align:center;line-height:1.15}
+#dailyHub .hub-detail-card[data-type="nextbadge"] .hub-next-medal{width:min(65%,220px);max-height:none}
+#dailyHub .hub-detail-card .hub-lab-list{display:flex;flex-direction:column;gap:8px;min-height:0;flex:0 1 auto;padding:2px;box-sizing:border-box}
+#dailyHub .hub-detail-card .hub-lab-list>*{flex:0 0 auto;min-width:0}
+#dailyHub .hub-favorite-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;padding:10px;border:1px solid var(--border);border-radius:15px;background:var(--surface2);min-width:0}
+#dailyHub .hub-favorite-link{display:flex;flex-direction:column;gap:4px;min-width:0;white-space:normal;overflow-wrap:anywhere;text-decoration:none;color:var(--fg);text-align:left}
+#dailyHub .hub-favorite-link strong{font-size:14px;line-height:1.35}#dailyHub .hub-favorite-link small,#dailyHub .hub-favorite-link span{font-size:11px;color:var(--fg-dim)}
+#dailyHub .hub-tile[data-type="figure"] .hub-figure-number{font-size:clamp(23px,14cqw,65px)!important;letter-spacing:-.065em}
+#dailyHub .hub-floor .hub-tile[data-type="figure"][data-size="1"] .hub-figure-number{font-size:clamp(19px,12cqw,35px)!important}

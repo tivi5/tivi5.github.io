@@ -18,7 +18,7 @@ function create(reader,{path,returnLabel,id,kind}){
  function mount({navigate,onActive}={}){
  const controls=el('div','check-reader-controls'),next=el('button','check-reader-next');next.type='button';const hint=el('span','check-reader-hint');next.append(el('span','check-reader-chevron'),hint);controls.append(next);
  const offline=el('div','editorial-offline','Connexion interrompue · lecture disponible');offline.setAttribute('role','status');offline.hidden=navigator.onLine!==false;
- reader.append(top,rail,controls,offline);
+ reader.append(top,rail,controls,offline);window.TIVI5_COLLECTION?.attach(top,kind+':'+id);
  const segments=pages.map((_,i)=>{const seg=el('span','check-progress-segment'),fill=el('i');seg.style.setProperty('--segment-count',String(pages.length));seg.style.setProperty('--segment-index',String(i));fill.style.backgroundSize=pages.length*100+'% 100%';fill.style.backgroundPosition=pages.length===1?'0% 50%':i/(pages.length-1)*100+'% 50%';seg.append(fill);return seg});progress.append(...segments);progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','Progression de lecture');progress.setAttribute('aria-valuemin','1');progress.setAttribute('aria-valuemax',String(pages.length));
  const key='tivi5-editorial-position:'+kind+':'+id;let current=-1,frame=0,dead=false,restoring=true,played=new Set(),endGesture=null,observer=null,animations=[],saveTimer=0,lastPosition=null;
  function offsets(){return pages.map(p=>p.offsetTop)}

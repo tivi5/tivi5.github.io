@@ -21,7 +21,7 @@ function ensureViewer(){
  function replay(){pose.x=-7;pose.y=-13;paint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&reveal.animate){reveal.getAnimations().forEach(a=>a.cancel());reveal.animate([{opacity:0,transform:'translateY(25px) rotateY(-100deg) scale(.8)'},{opacity:1,transform:'translateY(0) rotateY(12deg) scale(1.035)',offset:.75},{opacity:1,transform:'none'}],{duration:1150,easing:'cubic-bezier(.15,.8,.25,1)'})}}
  orbit.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};orbit.classList.add('dragging');orbit.setPointerCapture(e.pointerId)});
  orbit.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;move((e.clientX-drag.x)*.8,(drag.y-e.clientY)*.45);drag.x=e.clientX;drag.y=e.clientY});
- const end=()=>{drag=null;orbit.classList.remove('dragging')};['pointerup','pointercancel','lostpointercapture'].forEach(t=>orbit.addEventListener(t,end));
+ const end=()=>{const wasDragging=!!drag;drag=null;orbit.classList.remove('dragging');if(wasDragging){pose.y=Math.round(pose.y/90)*90;pose.x=0;paint()}};['pointerup','pointercancel','lostpointercapture'].forEach(t=>orbit.addEventListener(t,end));
  orbit.addEventListener('keydown',e=>{const deltas={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(deltas[e.key]){e.preventDefault();move(...deltas[e.key])}});
  viewer.querySelector('.founder-close').onclick=()=>viewer.close();
  viewer.querySelector('.founder-flip').onclick=()=>move(180,0);
