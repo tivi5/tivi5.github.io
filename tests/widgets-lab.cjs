@@ -20,3 +20,19 @@ vm.runInContext("layout=[[{type:'weekly',size:2}],[]];save()",ctx);assert.equal(
 assert.equal(vm.runInContext("publicValid([[{type:'weekly',size:2}],[]])",ctx),false);
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(migrate([[{type:'calendar',size:2},{type:'weather',size:2}],[{type:'history',size:4}]]))",ctx)),[[{type:'weekly',size:2},{type:'weather',size:2}],[]]);
 console.log('18 contrôles catalogue, publication, badges, statistiques, isolation et migration OK');
+
+// Regression: the catalogue adds buttons after the handler is installed.
+{
+ const start=src.indexOf("gallery.addEventListener('click',e=>{");
+ const end=src.indexOf("\neditor.querySelectorAll",start);
+ assert.ok(start>=0&&end>start);
+ let listener, saved=0, drawn=0;
+ const gallery={addEventListener:(type,fn)=>{assert.equal(type,'click');listener=fn},contains:()=>true};
+ const context={gallery,preview:()=>true,lab,addRow:0,floors:[{hidden:false},{hidden:false}],used:()=>0,layout:[[],[]],selected:null,galleryOpen:true,save:()=>saved++,draw:()=>drawn++,editorStatus:()=>{}};
+ vm.runInNewContext(src.slice(start,end),context);
+ const button={hidden:false,dataset:{addWidget:'agenda'}};
+ listener({target:{closest:()=>button}});
+ assert.equal(context.layout[0][0].type,'agenda');assert.equal(saved,1);assert.equal(drawn,1);
+ button.hidden=true;listener({target:{closest:()=>button}});assert.equal(saved,1);
+ console.log('Catalogue dynamique : clic et ajout vérifiés');
+}
