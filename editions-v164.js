@@ -2,6 +2,169 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-23",
+      "label": "édition du mercredi 23 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Clint Eastwood, du western aux Oscars",
+          "fact": "La famille de Clint Eastwood a annoncé mardi la mort de l’acteur et réalisateur américain, à 96 ans. Les westerns de Sergio Leone avaient fait de lui l’homme sans nom, ce tireur au poncho qui parlait peu.",
+          "why": "Derrière la caméra, il a revisité cette figure du pistolero vieillissant dans « Impitoyable ». Ce western puis « Million Dollar Baby », consacré à une boxeuse, lui ont chacun valu les Oscars du meilleur film et de la réalisation.",
+          "sources": [
+            [
+              "The Guardian · 23 décembre 2026",
+              "https://www.theguardian.com/film/2026/dec/23/clint-eastwood-dies-actor-director-dead-aged-96"
+            ],
+            [
+              "20 Minutes · 23 décembre 2026",
+              "https://www.20minutes.fr/arts-stars/culture/4237063-20261223-clint-eastwood-pilier-cinema-americain-mort-age-96-ans?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "1992",
+            "context": "Année de sortie d’« Impitoyable »."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Clint_Eastwood_Cannes_1993.jpg/1280px-Clint_Eastwood_Cannes_1993.jpg",
+          "imageCredit": {
+            "author": "Georges Biard",
+            "caption": "Clint Eastwood au Festival de Cannes en 1993. Archive.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Clint_Eastwood_Cannes_1993.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Premier tête-à-tête entre Eisenkot et Trump",
+          "fact": "Donald Trump a reçu mardi à Mar-a-Lago, en Floride, le nouveau Premier ministre israélien, Gadi Eisenkot. Avant leur première rencontre, le chef du gouvernement israélien avait placé la question du nucléaire iranien en tête de ses priorités.",
+          "why": "Les deux pays ont déjà frappé ensemble des cibles en Iran cette année. À l’issue de la rencontre, le président américain a déclaré qu’il n’avait aucun projet immédiat de nouvelle intervention.",
+          "sources": [
+            [
+              "The Guardian · 22 décembre 2026",
+              "https://www.theguardian.com/world/2026/dec/22/donald-trump-israel-gadi-eisenkot-mar-a-lago"
+            ],
+            [
+              "franceinfo · 22 décembre 2026",
+              "https://www.franceinfo.fr/monde/israel/le-nouveau-premier-ministre-israelien-gadi-eisenkot-rencontre-donald-trump-pour-un-premier-echange_8340749.html"
+            ],
+            [
+              "Le Figaro · 23 décembre 2026",
+              "https://www.lefigaro.fr/international/en-floride-trump-mise-sur-eisenkot-pour-relancer-sa-diplomatie-au-moyen-orient-20261223"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "22 décembre",
+            "context": "Date de la rencontre en Floride."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Gadi_Eisenkot_2_%28cropped2%29.jpg/1280px-Gadi_Eisenkot_2_%28cropped2%29.jpg",
+          "imageCredit": {
+            "author": "יהב טרודלר (Yahav Studio)",
+            "caption": "Gadi Eisenkot, le 7 juin 2026. Portrait d’archive recadré.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_2_%28cropped2%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Starship revient en deux temps sur sa base",
+          "fact": "SpaceX a récupéré mardi le vaisseau Starship entre les bras métalliques de sa tour au Texas. La veille, quelques minutes après le décollage, le propulseur qui l’avait emporté avait déjà été rattrapé sur la base de Starbase.",
+          "why": "Pour la première fois, les deux étages d’un même vol ont ainsi été récupérés. L’objectif de SpaceX est de réutiliser la fusée entière. Il reste à faire voler de nouveau les deux éléments récupérés.",
+          "sources": [
+            [
+              "The Guardian · 22 décembre 2026",
+              "https://www.theguardian.com/science/2026/dec/22/spacex-starship-full-capture"
+            ],
+            [
+              "franceinfo · 22 décembre 2026",
+              "https://www.franceinfo.fr/internet/spacex/spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship-reussissant-un-double-historique_8340656.html"
+            ],
+            [
+              "Le Figaro · 22 décembre 2026",
+              "https://www.lefigaro.fr/secteur/high-tech/spacex-realise-une-prouesse-scientifique-en-parvenant-a-rattraper-le-deuxieme-etage-de-sa-megafusee-starship-20261222"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "2",
+            "context": "Étages récupérés sur un même vol."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/SpaceX_Starship_ignition_during_IFT-5.jpg/1280px-SpaceX_Starship_ignition_during_IFT-5.jpg",
+          "imageCredit": {
+            "author": "Steve Jurvetson",
+            "caption": "Allumage des moteurs de Starship lors du cinquième vol d’essai, le 13 octobre 2024. Archive.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:SpaceX_Starship_ignition_during_IFT-5.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La ligne 18 attendra 2027 pour ses premiers voyageurs",
+          "fact": "Île-de-France Mobilités a annoncé mardi que le premier tronçon de la ligne 18 du Grand Paris Express n’ouvrira pas en 2026. Les essais se poursuivent et la mise en service est désormais visée au premier trimestre 2027.",
+          "why": "Les premiers voyageurs pourront aller de Massy-Palaiseau à Christ de Saclay. Pour rejoindre directement l’aéroport d’Orly ou Versailles par cette ligne, il faudra attendre les prolongements suivants.",
+          "sources": [
+            [
+              "franceinfo · 22 décembre 2026",
+              "https://www.franceinfo.fr/economie/transports/grand-paris-express-la-ligne-18-devrait-entrer-en-service-au-1er-trimestre-2027_8340683.html"
+            ],
+            [
+              "Le Figaro · 22 décembre 2026",
+              "https://www.lefigaro.fr/societes/grand-paris-express-la-mise-en-service-de-la-ligne-18-desormais-esperee-au-premier-trimestre-2027-20261222"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "4",
+            "context": "Gares sur le premier tronçon."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Rame-test-ligne18.jpg/1280px-Rame-test-ligne18.jpg",
+          "imageCredit": {
+            "author": "Jmex",
+            "caption": "Une rame d’essai entre en gare d’Université Paris-Saclay le 30 juillet 2026. Archive.",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Rame-test-ligne18.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Mort de Maradona, six soignants condamnés",
+          "fact": "La justice argentine a condamné mardi six membres de l’équipe médicale de Diego Maradona. Le neurochirurgien Leopoldo Luque a écopé de dix ans de prison, la psychiatre Agustina Cosachov de neuf ans et la coordinatrice médicale Nancy Forlini de huit ans.",
+          "why": "Le procès portait sur les conditions de prise en charge à domicile du champion du monde argentin après une opération à la tête. Il est mort en novembre 2020, à 60 ans.",
+          "sources": [
+            [
+              "The Guardian · 22 décembre 2026",
+              "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death"
+            ],
+            [
+              "franceinfo · 22 décembre 2026",
+              "https://www.franceinfo.fr/sports/foot/mort-de-diego-maradona/des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois-principaux-accuses-dans-le-proces-de-la-mort-de-diego-maradona_8340347.html"
+            ],
+            [
+              "Le Figaro · 22 décembre 2026",
+              "https://www.lefigaro.fr/sports/football/proces-de-la-mort-de-maradona-le-tribunal-prononce-de-10-a-8-ans-de-prison-pour-les-trois-principaux-accuses-20261222"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "10 ans",
+            "context": "Durée de l’interdiction d’exercer prononcée contre Leopoldo Luque."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Diego_Maradona_2012_2.jpg/1280px-Diego_Maradona_2012_2.jpg",
+          "imageCredit": {
+            "author": "Vinod Divakaran / Doha Stadium Plus Qatar",
+            "caption": "Diego Maradona, alors entraîneur d’Al Wasl, le 30 mai 2012. Archive.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Diego_Maradona_2012_2.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "label": "édition du mardi 22 décembre · actualités du matin",
       "stories": [
