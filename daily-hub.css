@@ -645,3 +645,53 @@ main:has(#accueil.active #dailyHub:not([hidden])){padding-top:clamp(22px,4vw,36p
  #dailyHub .hub-floor.hub-four-units>.hub-tile[data-type="poll"][data-size="1"] .hub-poll-news-copy .hub-poll-news{font-size:10px}
  #dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="2"]{--tile-label:12px;--tile-sub:10px;--tile-value:25px}
 }
+
+/* V135 — contained geometry, without cutting card borders or their content.
+   The widget itself still clips decorative images to its rounded silhouette. */
+#dailyHub{box-sizing:border-box;min-width:0;overflow:visible}
+#dailyHub .hub-floor{box-sizing:border-box;max-width:100%;min-width:0;overflow:visible;padding:2px; margin-inline:0}
+#dailyHub .hub-floor>.hub-tile{box-sizing:border-box;max-width:100%;min-width:0;justify-self:stretch;background-clip:padding-box;overflow:hidden}
+#dailyHub .hub-floor>.hub-tile>*{min-width:0;max-width:100%}
+#dailyHub .hub-floor>.hub-tile .hub-line{min-width:0;max-width:100%}
+#dailyHub .hub-floor>.hub-tile:not([data-type="poll"]) .hub-sub{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#dailyHub .hub-floor>.hub-tile .hub-label{min-width:0;max-width:100%;line-height:1.2}
+#dailyHub.hub-appear,#dailyHub.hub-appear #hubFloor2,#dailyHub .hub-restored{animation-fill-mode:backwards}
+@media(max-width:760px){
+ #dailyHub .hub-floor{grid-auto-rows:minmax(var(--hub-phone-row,128px),auto)}
+ #dailyHub .hub-floor.hub-mixed-pair,#dailyHub .hub-floor.hub-three{grid-auto-rows:minmax(var(--hub-phone-row,128px),auto)}
+ #dailyHub .hub-floor>.hub-tile,#dailyHub .hub-floor.hub-mixed-pair>.hub-tile,#dailyHub .hub-floor.hub-three>.hub-tile{height:auto!important;min-height:0!important;align-self:stretch}
+ #dailyHub .hub-floor.hub-four-units{grid-template-rows:minmax(124px,auto);grid-auto-rows:0}
+ #dailyHub .hub-floor.hub-four-units>.hub-tile{min-height:124px!important}
+ #dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="1"]{padding:7px;gap:4px}
+ #dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="1"] .hub-wicon{max-width:100%;width:26px;height:26px}
+ #dailyHub .hub-floor.hub-four-units>.hub-tile[data-size="1"] .hub-calendar-month{font-size:10px;overflow-wrap:anywhere;white-space:normal}
+}
+/* Do not inherit the 2/4/6-column spans of the dashboard in the modal.
+   One column, three rows, centered title and action independent of card size. */
+#dailyHub .hub-detail-shell{grid-template-columns:minmax(0,1fr);justify-items:stretch;box-sizing:border-box;min-width:0}
+#dailyHub .hub-detail-shell>.hub-detail-head,#dailyHub .hub-detail-shell>.hub-detail-card,#dailyHub .hub-detail-shell>.hub-detail-action{grid-column:1;min-width:0;max-width:100%}
+#dailyHub .hub-detail-shell>.hub-detail-head{grid-row:1;grid-template-columns:44px minmax(0,1fr) 44px}
+#dailyHub .hub-detail-shell>.hub-detail-card{grid-row:2;width:100%;box-sizing:border-box;justify-self:stretch}
+#dailyHub .hub-detail-shell>.hub-detail-action{grid-row:3;justify-self:center;align-self:center;display:block;width:fit-content;max-width:100%;margin-inline:auto;text-align:center;min-height:44px;white-space:normal}
+#dailyHub .hub-detail-shell>.hub-detail-action[hidden]{display:none!important}
+/* Match the weather control's glass material without the WebKit rectangle flash. */
+html body #dailyHub .hub-detail-close{
+ background:var(--tg-glint,radial-gradient(ellipse at 30% 0%,#ffffff66,transparent 58%)),var(--tg-fill,linear-gradient(155deg,#ffffff26,transparent 49%,#4197fb1a)),var(--tg-surface,var(--surface2));
+ border:1px solid var(--tg-rim,var(--border));color:var(--fg);
+ box-shadow:inset 0 1px 1px var(--tg-light,#ffffff99),inset 0 -1px 1px #ffffff1f,0 4px 13px var(--tg-shadow,#00142e26);
+ border-radius:50%!important;display:grid;place-items:center;overflow:hidden;background-clip:padding-box;
+}
+html body #dailyHub .hub-detail-close::before{content:none!important;display:none!important}
+html body #dailyHub .hub-detail-close .tivi5-x{display:block;width:20px;height:20px;margin:auto}
+html body #pollResults.hub-poll-modal #pollClose{
+ background:var(--tg-glint,radial-gradient(ellipse at 30% 0%,#ffffff66,transparent 58%)),var(--tg-fill,linear-gradient(155deg,#ffffff26,transparent 49%,#4197fb1a)),rgba(7,22,51,.55);
+ border:1px solid #ffffff52;color:#fff;box-shadow:inset 0 1px 1px #ffffff7a,inset 0 -1px 1px #ffffff1f,0 4px 13px #00142e44;display:grid;place-items:center
+}
+#pollResults.hub-poll-modal .poll-nav{left:0;right:0;margin-inline:auto}
+/* Keep the glass rim when clicked; keyboard outline remains accessible. */
+html[data-reader-input="pointer"] body #dailyHub .hub-detail-close:focus,html[data-reader-input="keyboard"] body #dailyHub .hub-detail-close:focus-visible{
+ box-shadow:inset 0 1px 1px var(--tg-light,#ffffff99),inset 0 -1px 1px #ffffff1f,0 4px 13px var(--tg-shadow,#00142e26)!important
+}
+html[data-reader-input="pointer"] body #pollResults.hub-poll-modal #pollClose:focus,html[data-reader-input="keyboard"] body #pollResults.hub-poll-modal #pollClose:focus-visible{
+ box-shadow:inset 0 1px 1px #ffffff7a,inset 0 -1px 1px #ffffff1f,0 4px 13px #00142e44!important
+}
