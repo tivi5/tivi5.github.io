@@ -1,5 +1,50 @@
 window.TIVI5_CHECKS = [
   {
+    "id": "rouleau-exploitations-agricoles-2010-2020",
+    "date": "2026-12-23",
+    "title": "La métropole a-t-elle perdu une ferme sur cinq en dix ans ?",
+    "claim": "« −20 % de fermes en France métropolitaine entre 2010 et 2020, soit 100 198 exploitations de moins. »",
+    "speaker": "Cédric Rouleau",
+    "claimDate": "2026-11-30",
+    "claimSource": {
+      "label": "Programme agricole de Cédric Rouleau · version mise à jour le 30 novembre 2026",
+      "url": "https://cedricrouleau.com/agriculture/"
+    },
+    "verdict": "vrai",
+    "context": "Dans son programme agricole, le candidat sans étiquette cite la baisse du nombre de fermes pour défendre une meilleure rémunération des producteurs.",
+    "key": {
+      "value": "−20,4 %",
+      "context": "Évolution du nombre d’exploitations en France métropolitaine entre les deux recensements."
+    },
+    "analysis": "Agreste dénombre 489 977 exploitations en 2010 et 389 779 en 2020. La différence est de 100 198, soit 20,45 % du total initial (20 % à l’unité près). L’Insee reprend ces recensements en arrondissant les effectifs à 490 000 et 390 000. Sur la même période, la surface agricole utilisée en métropole a diminué d’environ 1 %.",
+    "limits": "Il s’agit du solde entre deux recensements. Il ne mesure ni le nombre de faillites ni celui des agriculteurs ayant quitté le métier. Ces chiffres ne permettent pas à eux seuls de déterminer la cause de la baisse ou de juger les mesures proposées.",
+    "sources": [
+      {
+        "label": "Agreste · recensement agricole, tableau des résultats définitifs, octobre 2022 (PDF consulté le 23 décembre 2026)",
+        "date": "2026-12-23",
+        "url": "https://www.agreste.agriculture.gouv.fr/agreste-web/download/publication/publie/Pri2213/Primeur%202022-13_RA2020_%20VersionD%C3%A9finitive.pdf"
+      },
+      {
+        "label": "Insee Références · Un panorama de l’agriculture en France, édition 2024 (PDF consulté le 23 décembre 2026)",
+        "date": "2026-12-23",
+        "url": "https://agreste.agriculture.gouv.fr/agreste-web/download/publication/publie/Aut-010/Iref-Vue-ensemble-Panorama-Agriculture.pdf"
+      },
+      {
+        "label": "DRAAF · France métropolitaine, décembre 2022 (consulté le 23 décembre 2026)",
+        "date": "2026-12-23",
+        "url": "https://draaf.paca.agriculture.gouv.fr/IMG/html/fts_ra2020_france_metropolitaine.html"
+      }
+    ],
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Montirat11DSC00624.JPG/1280px-Montirat11DSC00624.JPG",
+    "imageCredit": {
+      "author": "J. P. Le Ridant",
+      "caption": "Exploitation agricole à La Coutounié, à Montirat, le 30 juin 2008. Illustration d’archive.",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Montirat11DSC00624.JPG",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
+  },
+  {
     "id": "macron-deux-mandats-consecutifs",
     "date": "2026-12-17",
     "title": "Emmanuel Macron peut-il se représenter en 2027 ?",

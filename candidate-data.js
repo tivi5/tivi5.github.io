@@ -18,7 +18,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#08058b",
     "source": "https://www.tf1info.fr/justice-faits-divers/proces-des-assistants-parlementaires-du-rn-la-cour-de-cassation-rejette-la-qpc-deposee-par-marine-le-pen-son-pourvoi-examine-le-4-mars-2027-2483085.html",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/marine-le-pen"
+    "proposalSource": "https://swipeyourpresident.com/candidats/marine-le-pen",
+    "birthDate": "1968-08-05",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb15069641h"
   },
   {
     "id": "jean-luc-melenchon",
@@ -39,7 +41,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#ad2600",
     "source": "https://swipeyourpresident.com/candidats/jean-luc-melenchon",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/jean-luc-melenchon"
+    "proposalSource": "https://swipeyourpresident.com/candidats/jean-luc-melenchon",
+    "birthDate": "1951-08-19",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb122168626"
   },
   {
     "id": "david-lisnard",
@@ -60,7 +64,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#004579",
     "source": "https://swipeyourpresident.com/candidats/david-lisnard",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard"
+    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard",
+    "birthDate": "1969-02-02",
+    "birthSource": "https://fr.wikipedia.org/wiki/David_Lisnard"
   },
   {
     "id": "raphael-glucksmann",
@@ -81,7 +87,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#81005e",
     "source": "https://swipeyourpresident.com/candidats/raphael-glucksmann",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/raphael-glucksmann"
+    "proposalSource": "https://swipeyourpresident.com/candidats/raphael-glucksmann",
+    "birthDate": "1979-10-15",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb150203870"
   },
   {
     "id": "edouard-philippe",
@@ -102,7 +110,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#786400",
     "source": "https://swipeyourpresident.com/candidats/edouard-philippe",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/edouard-philippe"
+    "proposalSource": "https://swipeyourpresident.com/candidats/edouard-philippe",
+    "birthDate": "1970-11-28",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb155238300"
   },
   {
     "id": "gabriel-attal",
@@ -123,7 +133,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#783b00",
     "source": "https://swipeyourpresident.com/candidats/gabriel-attal",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/gabriel-attal"
+    "proposalSource": "https://swipeyourpresident.com/candidats/gabriel-attal",
+    "birthDate": "1989-03-16",
+    "birthSource": "https://fr.wikipedia.org/wiki/Gabriel_Attal"
   },
   {
     "id": "eric-zemmour",
@@ -144,7 +156,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#005478",
     "source": "https://swipeyourpresident.com/candidats/eric-zemmour",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/eric-zemmour"
+    "proposalSource": "https://swipeyourpresident.com/candidats/eric-zemmour",
+    "birthDate": "1958-08-31",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb124681117"
   },
   {
     "id": "bruno-retailleau",
@@ -165,7 +179,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#005075",
     "source": "https://swipeyourpresident.com/candidats/bruno-retailleau",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/bruno-retailleau"
+    "proposalSource": "https://swipeyourpresident.com/candidats/bruno-retailleau",
+    "birthDate": "1960-11-20",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb135045374"
   },
   {
     "id": "dominique-de-villepin",
@@ -186,7 +202,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#0047a8",
     "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
     "official": "https://www.lafrancehumaniste.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/dominique-de-villepin"
+    "proposalSource": "https://swipeyourpresident.com/candidats/dominique-de-villepin",
+    "birthDate": "1953-11-14",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb136094555"
   },
   {
     "id": "fabien-roussel",
@@ -207,7 +225,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#760019",
     "source": "https://swipeyourpresident.com/candidats/fabien-roussel",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/fabien-roussel"
+    "proposalSource": "https://swipeyourpresident.com/candidats/fabien-roussel",
+    "birthDate": "1969-04-16",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16252484t"
   },
   {
     "id": "nathalie-arthaud",
@@ -228,7 +248,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#a40025",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.lutte-ouvriere.org/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/nathalie-arthaud"
+    "proposalSource": "https://swipeyourpresident.com/candidats/nathalie-arthaud",
+    "birthDate": "1970-02-23",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16589619r"
   },
   {
     "id": "francois-asselineau",
@@ -247,7 +269,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#142c9e",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://upr.fr/",
-    "proposalSource": "https://2027enclair.fr/candidats"
+    "proposalSource": "https://2027enclair.fr/candidats",
+    "birthDate": "1957-09-14",
+    "birthSource": "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Asselineau"
   },
   {
     "id": "delphine-batho",
@@ -269,7 +293,9 @@ window.TIVI5_CANDIDATES = [
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.delphinebatho.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/delphine-batho",
-    "photoReference": "https://www.delphinebatho.fr/presse/"
+    "photoReference": "https://www.delphinebatho.fr/presse/",
+    "birthDate": "1973-03-23",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16094032f"
   },
   {
     "id": "olivier-becht",
@@ -289,7 +315,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#a66b00",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://becht2027.fr/",
-    "proposalSource": "https://becht2027.fr/projet-france/"
+    "proposalSource": "https://becht2027.fr/projet-france/",
+    "birthDate": "1976-04-28",
+    "birthSource": "https://fr.wikipedia.org/wiki/Olivier_Becht"
   },
   {
     "id": "xavier-bertrand",
@@ -310,7 +338,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#163ba3",
     "source": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932",
     "official": "https://www.nousfrance.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/xavier-bertrand"
+    "proposalSource": "https://swipeyourpresident.com/candidats/xavier-bertrand",
+    "birthDate": "1965-03-21",
+    "birthSource": "https://fr.wikipedia.org/wiki/Xavier_Bertrand"
   },
   {
     "id": "augustin-billetdoux",
@@ -344,7 +374,9 @@ window.TIVI5_CANDIDATES = [
     "color": "#ff4290",
     "end": "#b1005e",
     "source": "https://liste-candidats-2027.fr/candidats",
-    "official": null
+    "official": null,
+    "birthDate": "1973-02-21",
+    "birthSource": "https://fr.wikipedia.org/wiki/Karim_Bouamrane"
   },
   {
     "id": "juan-branco",
@@ -365,7 +397,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#a65a00",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://ruches.org/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/juan-branco"
+    "proposalSource": "https://swipeyourpresident.com/candidats/juan-branco",
+    "birthDate": "1989-08-26",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16517435h"
   },
   {
     "id": "bernard-cazeneuve",
@@ -386,7 +420,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#b1005e",
     "source": "https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ma-candidature-nest-pas-dactualite-bernard-cazeneuve-officialisera-son-soutien-a-raphael-glucksmann-vendredi-9d193990-f96f-11f1-bc35-f5b0b2963f67",
     "official": "https://www.la-convention.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve"
+    "proposalSource": "https://swipeyourpresident.com/candidats/bernard-cazeneuve",
+    "birthDate": "1963-06-02",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb12392840r"
   },
   {
     "id": "joel-cheve",
@@ -445,7 +481,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#182aaf",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.debout-la-france.fr/",
-    "proposalSource": "https://swipeyourpresident.com/candidats/nicolas-dupont-aignan"
+    "proposalSource": "https://swipeyourpresident.com/candidats/nicolas-dupont-aignan",
+    "birthDate": "1961-03-07",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb14473557x"
   },
   {
     "id": "sylvain-durif",
@@ -462,7 +500,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#354052",
     "source": "https://2027enclair.fr/candidats",
     "official": null,
-    "ageSource": "https://touslescandidats2027.fr/"
+    "ageSource": "https://touslescandidats2027.fr/",
+    "birthDate": "1969-08-23",
+    "birthSource": "https://fr.wikipedia.org/wiki/Sylvain_Durif"
   },
   {
     "id": "clara-egger",
@@ -484,7 +524,9 @@ window.TIVI5_CANDIDATES = [
     "source": "https://2027enclair.fr/candidats",
     "official": "https://solutiondemocratique.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/clara-egger",
-    "ageSource": "https://www.ledauphine.com/politique/2026/05/21/l-ardechoise-clara-egger-est-candidate-a-l-election-presidentielle-pour-retablir-un-equilibre-democratique"
+    "ageSource": "https://www.ledauphine.com/politique/2026/05/21/l-ardechoise-clara-egger-est-candidate-a-l-election-presidentielle-pour-retablir-un-equilibre-democratique",
+    "birthDate": "1988-01-02",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16228391n"
   },
   {
     "id": "anasse-kazib",
@@ -506,7 +548,9 @@ window.TIVI5_CANDIDATES = [
     "source": "https://2027enclair.fr/candidats",
     "official": "https://anasse2027.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/anasse-kazib",
-    "ageSource": "https://parolys.fr/personnalites/anasse-kazib-2027"
+    "ageSource": "https://parolys.fr/personnalites/anasse-kazib-2027",
+    "birthDate": "1987-01-02",
+    "birthSource": "https://fr.wikipedia.org/wiki/Anasse_Kazib"
   },
   {
     "id": "selma-labib",
@@ -549,7 +593,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#182aaf",
     "source": "https://2027enclair.fr/candidats",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/francis-lalanne"
+    "proposalSource": "https://swipeyourpresident.com/candidats/francis-lalanne",
+    "birthDate": "1958-08-08",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb12702542f"
   },
   {
     "id": "jean-lassalle",
@@ -565,7 +611,9 @@ window.TIVI5_CANDIDATES = [
     "color": "#23d879",
     "end": "#087d42",
     "source": "https://2027enclair.fr/candidats",
-    "official": null
+    "official": null,
+    "birthDate": "1955-05-03",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb16577434d"
   },
   {
     "id": "jean-francois-legendre",
@@ -690,7 +738,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#1739a9",
     "source": "https://2027enclair.fr/candidats",
     "official": "https://les-patriotes.fr/",
-    "proposalSource": "https://2027enclair.fr/candidats"
+    "proposalSource": "https://2027enclair.fr/candidats",
+    "birthDate": "1981-10-24",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb17126902b"
   },
   {
     "id": "gilles-platret",
@@ -709,7 +759,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#163ba3",
     "source": "https://2027enclair.fr/candidats",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/gilles-platret"
+    "proposalSource": "https://swipeyourpresident.com/candidats/gilles-platret",
+    "birthDate": "1973-04-19",
+    "birthSource": "https://fr.wikipedia.org/wiki/Gilles_Platret"
   },
   {
     "id": "natacha-polony",
@@ -731,7 +783,9 @@ window.TIVI5_CANDIDATES = [
     "source": "https://2027enclair.fr/candidats",
     "official": "https://www.natachapolony2027.fr/",
     "proposalSource": "https://swipeyourpresident.com/candidats/natacha-polony",
-    "photoReference": "https://www.npolony.fr/portrait-np.jpg"
+    "photoReference": "https://www.npolony.fr/portrait-np.jpg",
+    "birthDate": "1975-04-15",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb146336373"
   },
   {
     "id": "teddy-riner",
@@ -752,7 +806,9 @@ window.TIVI5_CANDIDATES = [
     "end": "#354052",
     "source": "https://hemicycle-france.fr/presidentielle-2027/candidats-declares",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/teddy-riner"
+    "proposalSource": "https://swipeyourpresident.com/candidats/teddy-riner",
+    "birthDate": "1989-04-07",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb166109806"
   },
   {
     "id": "erwan-rohou",
@@ -772,6 +828,26 @@ window.TIVI5_CANDIDATES = [
     "ageSource": "https://touslescandidats2027.fr/"
   },
   {
+    "id": "cedric-rouleau",
+    "first": "Cédric",
+    "last": "Rouleau",
+    "party": "Sans étiquette",
+    "age": null,
+    "status": "declaree",
+    "context": "Candidature sans parti annoncée en novembre 2026. Né dans les Vosges, il présente sur son site son parcours dans l’agriculture et les télécommunications. Fiche de candidature consultée le 23 décembre 2026.",
+    "proposals": [
+      "Renforcer le contrôle des contrats et des factures pour vérifier les prix payés aux producteurs agricoles.",
+      "Faciliter l’accès des fermes aux marchés publics des cantines et des hôpitaux."
+    ],
+    "rank": 0,
+    "portrait": null,
+    "color": "#788cae",
+    "end": "#354052",
+    "source": "https://touslescandidats2027.fr/candidat/cedric-rouleau/",
+    "official": "https://www.cedricrouleau.com",
+    "proposalSource": "https://cedricrouleau.com/agriculture/"
+  },
+  {
     "id": "francois-ruffin",
     "first": "François",
     "last": "Ruffin",
@@ -785,7 +861,9 @@ window.TIVI5_CANDIDATES = [
     "color": "#ff1749",
     "end": "#a30031",
     "source": "https://liste-candidats-2027.fr/candidats",
-    "official": null
+    "official": null,
+    "birthDate": "1975-10-18",
+    "birthSource": "https://catalogue.bnf.fr/ark:/12148/cb12121364b"
   },
   {
     "id": "marine-tondelier",
@@ -801,6 +879,8 @@ window.TIVI5_CANDIDATES = [
     "color": "#00ec00",
     "end": "#007a00",
     "source": "https://www.lemonde.fr/politique/video/2026/12/13/presidentielle-2027-marine-tondelier-annonce-le-retrait-de-sa-candidature_6821372_823448.html",
-    "official": null
+    "official": null,
+    "birthDate": "1986-08-23",
+    "birthSource": "https://fr.wikipedia.org/wiki/Marine_Tondelier"
   }
 ];
