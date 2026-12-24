@@ -10,7 +10,7 @@ let dialog,preview=false,step=0,ownerButton=null,previewFoil=null,previewRun=0,c
 const soundKey='tivi5-inaugural-muted';
 let muted=false;try{muted=localStorage.getItem(soundKey)==='yes'}catch{}
 function setMute(value){muted=value;try{localStorage.setItem(soundKey,value?'yes':'no')}catch{}}
-function eligible(){return live()&&window.TIVI5_READER_EDITION?.date===DAY&&!new URLSearchParams(location.search).has('edition')&&window.TIVI5_READER_SPECIAL_MODE!==true}
+function eligible(){return live()&&window.TIVI5_READER_EDITION?.date===DAY&&window.TIVI5_READER_EDITION?.eligible===true&&!new URLSearchParams(location.search).has('edition')&&window.TIVI5_READER_SPECIAL_MODE!==true}
 function unlock(){if(muted)return;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;try{if(!ctx||ctx.state==='closed')ctx=new Audio();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch{}}
 function chime(kind='burst'){
  if(muted||!ctx||ctx.state!=='running')return;
@@ -93,3 +93,4 @@ window.addEventListener('tivi5-series-state',()=>requestAnimationFrame(finale));
 document.addEventListener('DOMContentLoaded',()=>{const d=$('seriesFinale');if(d)new MutationObserver(finale).observe(d,{attributes:true,attributeFilter:['open']});refreshReal()},{once:true});
 window.addEventListener('tivi5-launch-account',updateOwner);window.addEventListener('pageshow',updateOwner);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateOwner()});setInterval(()=>{updateOwner();refreshReal()},60000);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updateOwner,{once:true});else updateOwner();
 })();
+

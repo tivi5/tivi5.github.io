@@ -18,3 +18,20 @@ html.collector-preview #founderCollection{display:none!important}.collector-cell
 
 /* V140 — personal favorites, separate from experimental badges. */
 .reader-favorites[hidden]{display:none!important}.reader-favorites{scroll-margin-top:120px}.reader-favorites .hub-favorite-list{display:grid;gap:8px}.reader-favorites .hub-favorite-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}.reader-favorites .hub-favorite-link{min-width:0;flex:1;display:grid;gap:4px;text-decoration:none;color:var(--fg)}.reader-favorites .hub-favorite-link strong{overflow-wrap:anywhere}.reader-favorites .hub-favorite-link small,.reader-favorites .hub-favorite-link span{font-size:12px;color:var(--muted)}.reader-favorites .tivi5-favorite-heart{flex:none}.article-nav:has(.tivi5-favorite-heart:not([hidden])) .article-brand{display:none}
+
+/* V141 — save in the original brand position, one editorial return and one heart. */
+.article-view .article-nav .tivi5-favorite-heart:not([hidden]){margin:0;justify-self:end;flex:none;width:38px;height:38px}
+.article-view .article-nav:has(.tivi5-favorite-heart:not([hidden])){display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center}
+.article-view .article-nav:has(.tivi5-favorite-heart:not([hidden]))>strong{text-align:center}
+.article-view .article-nav:has(.tivi5-favorite-heart:not([hidden])) #articleClose{justify-self:start}
+.article-view .article-nav .tivi5-favorite-heart,.editorial-actions-active .check-reader-top :is(.check-reader-close,.tivi5-favorite-heart){background:var(--tg-glint),var(--tg-fill),var(--tg-surface,var(--surface2));border:1px solid var(--tg-rim,var(--border));box-shadow:inset 0 1px 1px var(--tg-light,#ffffff70),inset 0 -1px 1px #ffffff20,0 4px 13px var(--tg-shadow,#00142e24);border-radius:50%;box-sizing:border-box}
+@media(min-width:701px){
+ .campaign-header.editorial-actions-active>.campaign-back{display:none!important}
+ .campaign-header.editorial-actions-active>.check-reader-top{position:static!important;display:flex!important;align-items:center;justify-content:flex-end;gap:8px;padding:0!important;background:none!important;flex:none;color:var(--fg);pointer-events:auto}
+ .editorial-actions-active .check-reader-top .check-progress{display:none!important}
+ .editorial-actions-active .check-reader-top :is(.check-reader-close,.tivi5-favorite-heart){display:grid;place-items:center;flex:none;width:44px;height:44px;text-decoration:none}
+ .editorial-actions-active .check-reader-top .tivi5-favorite-heart[hidden]{display:none!important}
+ .editorial-actions-active .check-reader-close::before{content:'';display:block;width:11px;height:11px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);border-radius:1px;margin-left:4px}
+}
+@media(max-width:700px){.check-reader-top .tivi5-favorite-heart{pointer-events:auto}}
+#profil #readerFavorites{margin:24px 0}

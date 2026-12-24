@@ -23,7 +23,7 @@ function roll(el,value){
 }
 const parisHour=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',hourCycle:'h23'});
 function tick(){
- if(Date.now()>=s.launch){if(root.dataset.prelaunch&&!opened){opened=true;location.reload();}return;}
+ if(Date.now()>=s.launch){if(root.dataset.prelaunch&&!opened){opened=true;if(window.TIVI5_OFFICIAL?.cross)window.TIVI5_OFFICIAL.cross();else location.reload();}return;}
  if(!root.dataset.prelaunch)return;root.toggleAttribute('data-launch-dawn',Number(parisHour.format(new Date()))===5);const sec=Math.max(0,Math.ceil((s.launch-Date.now())/1000));const nums=[Math.floor(sec/86400),Math.floor(sec%86400/3600),Math.floor(sec%3600/60),sec%60];['launchDays','launchHours','launchMinutes','launchSeconds'].forEach((id,i)=>{const e=$(id);if(e){const value=String(nums[i]).padStart(2,'0');roll(e,value);if(i>0)e.setAttribute('aria-label',value+' '+['','heures','minutes','secondes'][i])}});const label=$('launchDayLabel');if(label)label.textContent=nums[0]===1?'jour':'jours';
 }
 function setupCopy(active){

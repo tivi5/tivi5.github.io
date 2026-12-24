@@ -9,7 +9,7 @@ function decorate(shell){
  const date=shell.querySelector('.foil-edition b'),preview=shell.querySelector('.foil-preview'),stamp=shell.querySelector('.back-stamp'),back=shell.querySelector('.back-right b:nth-of-type(2)+p');
  if(date)date.textContent='25 décembre 2026';if(preview)preview.textContent='ÉDITION INAUGURALE · N° 001';if(stamp)stamp.textContent='N° 001 · TIVI5';if(back)back.textContent='25 décembre 2026';
 }
-function artwork(date){if(date!==DAY||Date.now()<START)return;decorate(document.getElementById('packShell'));window.TIVI5_FOIL?.artwork()}
+function artwork(date){if(date!==DAY||Date.now()<START||Date.now()>=END||window.TIVI5_READER_EDITION?.eligible!==true||new URLSearchParams(location.search).has('edition')||window.TIVI5_READER_SPECIAL_MODE===true)return;decorate(document.getElementById('packShell'));window.TIVI5_FOIL?.artwork()}
 const ownerPreview=()=>Date.now()<END&&window.TIVI5_LAUNCH?.account?.owner===true&&window.TIVI5_LAUNCH?.account?.verified===true;
 function ensureViewer(){
  if(viewer)return viewer;
@@ -34,7 +34,7 @@ function badge(value){
  earned=!!value&&Date.now()>=START;
  const p=document.getElementById('profileDashboard');if(!p)return;
  let collection=document.getElementById('founderCollection');
- if(!collection){collection=document.createElement('div');collection.id='founderCollection';collection.setAttribute('role','region');collection.setAttribute('aria-labelledby','founderCollectionTitle');collection.className='founder-collection';collection.hidden=true;collection.innerHTML='<h3 id="founderCollectionTitle">Ma collection<span>.</span></h3><button type="button" id="firstDayBadge" class="first-day-badge">'+medal+'<span><strong>Membre fondateur</strong><span class="founder-description">Vous étiez là quand tout a commencé.</span></span><span class="founder-chevron" aria-hidden="true">›</span></button>';collection.querySelector('button').onclick=()=>showBadge();const anchor=document.getElementById('seriesFreeze');anchor?anchor.after(collection):p.append(collection)}
+ if(!collection){collection=document.createElement('div');collection.id='founderCollection';collection.setAttribute('role','region');collection.setAttribute('aria-labelledby','founderCollectionTitle');collection.className='founder-collection';collection.hidden=true;collection.innerHTML='<h3 id="founderCollectionTitle">Mes badges<span>.</span></h3><button type="button" id="firstDayBadge" class="first-day-badge">'+medal+'<span><strong>Membre fondateur</strong><span class="founder-description">Vous étiez là quand tout a commencé.</span></span><span class="founder-chevron" aria-hidden="true">›</span></button>';collection.querySelector('button').onclick=()=>showBadge();const anchor=document.getElementById('seriesFreeze');anchor?anchor.after(collection):p.append(collection)}
  collection.hidden=!earned;
  if(viewer?.open&&viewer.dataset.preview!=='true'&&!earned)viewer.close();
  const finale=document.getElementById('seriesFinale'),panel=finale?.querySelector('.finale-inner');if(panel){let f=document.getElementById('firstDayFinale');if(!f){f=document.createElement('div');f.id='firstDayFinale';f.className='first-day-badge first-day-finale';f.innerHTML=medal+'<div><strong>Membre fondateur</strong><p>Vous étiez là quand tout a commencé.</p></div>';panel.querySelector('#finaleReturn')?.before(f)}f.hidden=!earned||Date.now()>=END||window.TIVI5_READER_EDITION?.date!==DAY;}
