@@ -38,7 +38,7 @@ def accounts():
         morning+=preferences.get('morning',{}).get('booleanValue') is True
         progress=f.get('readingProgress',{}).get('mapValue',{}).get('fields',{})
         for date in dates:
-            readings=progress.get(date,{}).get('arrayValue',{}).get('values',[])
+            readings=progress.get(date,{}).get('arrayValue',{}).get('values',[]) if day<'2026-12-25' or date>='2026-12-25' else []
             count=len({int(v['integerValue']) for v in readings if 'integerValue' in v and v['integerValue'] in ('0','1','2','3','4')})
             daily[date]['readers']+=count>0
             daily[date]['completed']+=count==5

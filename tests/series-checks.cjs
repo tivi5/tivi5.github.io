@@ -1,7 +1,7 @@
 const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
 const src=fs.readFileSync('reader-auth.js','utf8');
 const readLine=name=>{const line=src.split('\n').find(x=>x.startsWith('const '+name+'='));assert(line,'Missing '+name);return line;};
-const a=src.indexOf('function seriesStats('),b=src.indexOf('\nlet freezePolicy=',a);
+const a=src.indexOf('function officialHistory('),b=src.indexOf('\nlet freezePolicy=',a);
 assert(a>=0&&b>a,'Missing seriesStats');
 const context={};
 vm.runInNewContext(readLine('shiftDay')+'\n'+readLine('cleanReads')+'\n'+src.slice(a,b)+'\nglobalThis.streak=seriesStats;',context);
@@ -35,3 +35,16 @@ assert.equal(context.streak({},'2026-12-10',{...liveGift,accountStart:'2026-12-1
 assert.equal(context.streak({},'2026-12-11',{...liveGift,accountStart:'2026-12-11'}).balance,0,'New accounts do not receive earlier gifts');
 assert.equal(context.streak({},'2026-12-10',{...liveGift,gifts:[...liveGift.gifts,{date:'2026-12-10',count:2}],accountStart:'2026-12-10'}).balance,3,'Combined personal and collective gifts respect maximum');
 console.log('PASS: 3 tests de distribution.');
+
+const beta={'2026-12-23':complete,'2026-12-24':complete};
+const official={...opt,startDate:'2026-12-19',gifts:[{date:'2026-12-24',count:3}],milestones:[2],autoMissing:false};
+assert.equal(context.streak(beta,'2026-12-24',official).streak,2);
+assert.equal(context.streak(beta,'2026-12-25',official).streak,0);
+assert.equal(context.streak(beta,'2026-12-25',official).bestStreak,0);
+assert.equal(context.streak(beta,'2026-12-25',official).balance,0);
+assert.equal(context.streak({...beta,'2026-12-25':complete},'2026-12-25',official).streak,1);
+assert.equal(context.streak({...beta,'2026-12-25':complete},'2026-12-25',official).lastCompletedDate,'2026-12-25');
+assert.equal(context.streak({...beta,'2026-12-25':complete,'2026-12-26':complete},'2026-12-26',official).bestStreak,2);
+assert.equal(context.streak(beta,'2026-12-25',official).lastCompletedDate,'');
+assert.equal(Object.keys(beta).length,2,'Beta history kept intact');
+console.log('PASS: 9 tests bascule officielle.');
