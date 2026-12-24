@@ -15,3 +15,6 @@
 @media(min-width:700px){.collector-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.collector-object,.collector-color{transition:none!important}}
 html.collector-preview #founderCollection{display:none!important}.collector-cell .first-day-medal{width:min(100%,150px);height:auto;aspect-ratio:1.55;flex:none;box-sizing:border-box}.collector-cell:disabled{cursor:default}
+
+/* V140 — personal favorites, separate from experimental badges. */
+.reader-favorites[hidden]{display:none!important}.reader-favorites{scroll-margin-top:120px}.reader-favorites .hub-favorite-list{display:grid;gap:8px}.reader-favorites .hub-favorite-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}.reader-favorites .hub-favorite-link{min-width:0;flex:1;display:grid;gap:4px;text-decoration:none;color:var(--fg)}.reader-favorites .hub-favorite-link strong{overflow-wrap:anywhere}.reader-favorites .hub-favorite-link small,.reader-favorites .hub-favorite-link span{font-size:12px;color:var(--muted)}.reader-favorites .tivi5-favorite-heart{flex:none}.article-nav:has(.tivi5-favorite-heart:not([hidden])) .article-brand{display:none}

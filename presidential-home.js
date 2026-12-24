@@ -3,9 +3,17 @@ const section=document.getElementById('presidential'),tab=document.querySelector
 if(!section||!tab)return;
 const features=['campaign','checks','polls','candidates'];
 const cards=Object.fromEntries(features.map(k=>[k,section.querySelector('[data-election-feature="'+k+'"]')]));
-const key='tivi5-presidential-seen-v1',seen={};try{Object.assign(seen,JSON.parse(localStorage.getItem(key)||'{}')||{})}catch{}
+const key='tivi5-presidential-seen-v1';let seen={},pending={},owner='guest',ready=false,busy=false,lastSent='',retryAt=0,unreadState='';
+function read(k){try{return clean(JSON.parse(localStorage.getItem(k)||'{}'))}catch{return {}}}
+function clean(v){return Object.fromEntries(Object.entries(v||{}).filter(([k,s])=>features.includes(k)&&typeof s==='string'&&s.length<=256))}
+const stateKey=()=>owner==='guest'?key:key+':'+owner;
+const pendingKey=()=>stateKey()+':pending';
+seen=read(stateKey());
 const previewState={};let previousRoute='';
-function save(){try{localStorage.setItem(key,JSON.stringify(seen))}catch{}}
+function save(){try{localStorage.setItem(stateKey(),JSON.stringify(seen));if(owner!=='guest')localStorage.setItem(pendingKey(),JSON.stringify(pending))}catch{}}
+async function flush(){if(busy||!ready||owner==='guest'||!Object.keys(pending).length||!window.TIVI5_PRESIDENTIAL_SYNC)return;const id=owner,batch={...pending},raw=JSON.stringify(batch);if(raw===lastSent&&Date.now()<retryAt)return;lastSent=raw;retryAt=Date.now()+15000;busy=true;try{if(await window.TIVI5_PRESIDENTIAL_SYNC.save(batch)&&owner===id){for(const [k,v] of Object.entries(batch))if(pending[k]===v)delete pending[k];save()}}finally{busy=false;if(owner!==id||JSON.stringify(pending)!==raw)void flush()}}
+function mark(k){const sig=snapshot(k);if(!sig||seen[k]===sig)return false;seen[k]=sig;if(owner!=='guest')pending[k]=sig;save();void flush();schedule();return true}
+window.TIVI5_PRESIDENTIAL_SEEN={account(id,remote,loaded){id=id||'guest';if(owner!==id){owner=id;seen=read(stateKey());pending=id==='guest'?{}:read(pendingKey());previousRoute='';lastSent='';retryAt=0}if(!ready&&loaded)previousRoute='';ready=!!loaded;if(ready&&owner!=='guest'){const cloud=clean(remote);if(remote&&typeof remote==='object')seen={...cloud,...pending};else{pending={...seen,...pending};seen={...pending}}save();void flush()}schedule()},mark,isUnread(k){const sig=snapshot(k);return !!sig&&seen[k]!==sig}};
 function hash(v){const s=JSON.stringify(v);let n=2166136261;for(let i=0;i<s.length;i++){n^=s.charCodeAt(i);n=Math.imul(n,16777619)}return (n>>>0).toString(36)}
 function safeUrl(v){try{if(typeof v!=='string'||!v.trim())return '';const u=new URL(v,location.origin);return u.protocol==='https:'?u.href:''}catch{return ''}}
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n}
@@ -40,18 +48,18 @@ function route(){if(!section.classList.contains('active')||section.hidden||tab.h
 function refresh(){
  preview('campaign');preview('checks');
  const r=route(),entering=r!==previousRoute,nowVisible=!document.hidden;
- let any=false,changed=false;
+ let any=false;
  for(const k of features){
   const sig=snapshot(k);let unread=false;
   if(sig){
    if(nowVisible&&((entering&&(r==='home'||r===k))||((r==='home'||r===k)&&!seen[k])||(k==='polls'&&document.getElementById('pollResults')?.open))){
-    if(seen[k]!==sig){seen[k]=sig;changed=true}
+    if(owner==='guest'||ready)mark(k)
    }
    unread=seen[k]!==sig;any||=unread;
   }
   cards[k]?.classList.toggle('presi-unread',unread);
  }
- if(changed)save();
+ const nextState=features.map(k=>String(window.TIVI5_PRESIDENTIAL_SEEN.isUnread(k))).join('|');if(nextState!==unreadState){unreadState=nextState;window.dispatchEvent(new Event('tivi5-presidential-seen-changed'))}
  tab.classList.toggle('presi-unread',any);
  if(any)tab.setAttribute('aria-label','Présidentielle, nouveautés');else tab.removeAttribute('aria-label');
  previousRoute=r;
@@ -61,11 +69,11 @@ window.addEventListener('tivi5-route-changed',schedule);
 window.addEventListener('tivi5-editorial-updated',schedule);
 window.addEventListener('tivi5-candidate-access',schedule);
 window.addEventListener('popstate',schedule);
-window.addEventListener('storage',e=>{if(e.key!==key)return;try{Object.assign(seen,JSON.parse(e.newValue||'{}')||{})}catch{}schedule()});
+window.addEventListener('storage',e=>{if(e.key!==stateKey())return;seen={...read(stateKey()),...pending};schedule()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
 const observer=new MutationObserver(schedule);
 observer.observe(section,{attributes:true,attributeFilter:['hidden','class']});observer.observe(tab,{attributes:true,attributeFilter:['hidden']});
 for(const k of features)if(cards[k])observer.observe(cards[k],{attributes:true,attributeFilter:['hidden']});
 const poll=document.getElementById('pollResults');if(poll)observer.observe(poll,{attributes:true,attributeFilter:['open']});
-setInterval(()=>{if(!document.hidden)schedule()},15000);schedule();
+window.addEventListener('online',()=>{retryAt=0;void flush()});setInterval(()=>{if(!document.hidden){schedule();void flush()}},15000);window.dispatchEvent(new Event('tivi5-presidential-seen-ready'));schedule();
 })();

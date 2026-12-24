@@ -748,3 +748,7 @@ html[data-reader-input="pointer"] body #pollResults.hub-poll-modal #pollClose:fo
 #dailyHub .hub-favorite-link strong{font-size:14px;line-height:1.35}#dailyHub .hub-favorite-link small,#dailyHub .hub-favorite-link span{font-size:11px;color:var(--fg-dim)}
 #dailyHub .hub-tile[data-type="figure"] .hub-figure-number{font-size:clamp(23px,14cqw,65px)!important;letter-spacing:-.065em}
 #dailyHub .hub-floor .hub-tile[data-type="figure"][data-size="1"] .hub-figure-number{font-size:clamp(19px,12cqw,35px)!important}
+
+/* V140 — subtle catalogue entrance and shared presidential novelty marker. */
+@media(prefers-reduced-motion:no-preference){.hub-gallery:not([hidden]){animation:hubGalleryEnter .27s cubic-bezier(.2,.8,.2,1) both}@keyframes hubGalleryEnter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}}
+.hub-tile.hub-presi-unread::after{content:"";position:absolute;top:10px;right:10px;width:9px;height:9px;background:#ff005c;border-radius:50%;box-shadow:0 0 0 3px #ff005c25;pointer-events:none}
