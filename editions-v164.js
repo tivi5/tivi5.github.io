@@ -2,6 +2,173 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-24",
+      "label": "édition du jeudi 24 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "alerte",
+          "title": "Zita aux Tuamotu, quatre atolls en vigilance rouge",
+          "fact": "En Polynésie française, les habitants de Mataiva, Tikehau, Rangiroa et Makatea doivent rester à l’abri jusqu’à nouvel ordre. À l’approche de la dépression tropicale Zita, le haut-commissariat a interdit les déplacements sur terre et en mer dans les atolls concernés.",
+          "why": "Le système a ralenti. Les vents violents, les fortes pluies et la houle pourraient donc durer plus longtemps que prévu. Les autorités demandent d’attendre leur feu vert avant de sortir.",
+          "sources": [
+            [
+              "Haut-commissariat de Polynésie française · 23 décembre 2026",
+              "https://www.polynesie-francaise.pref.gouv.fr/Actualites/Communiques-de-presse/2026/Depression-ZITA-impact-sur-Mataiva-estime-en-fin-d-apres-midi"
+            ],
+            [
+              "Le Figaro · 23 décembre 2026",
+              "https://www.lefigaro.fr/actualite-france/depression-tropicale-zita-en-polynesie-quatre-atolls-en-vigilance-rouge-evacuations-et-sites-touristiques-fermes-20261223"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "150 km/h",
+            "context": "Vitesse que pourraient atteindre les rafales."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Mataiva.jpg/1280px-Mataiva.jpg",
+          "imageCredit": {
+            "author": "Makemake",
+            "caption": "Littoral de Mataiva en mars 2000. Archive antérieure à Zita.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Mataiva.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La trêve de Noël entre en vigueur en Ukraine",
+          "fact": "La Russie et l’Ukraine se sont engagées à suspendre les combats de mercredi soir à vendredi soir. Négociée sous l’égide des États-Unis, cette pause a commencé après une journée de frappes russes qui ont notamment touché les locaux du Comité international de la Croix-Rouge à Kiev.",
+          "why": "Les deux camps ont prévenu qu’ils riposteraient en cas de violation. Deux autres pauses sont prévues pour le Nouvel An et le Noël orthodoxe.",
+          "sources": [
+            [
+              "franceinfo · 23 décembre 2026",
+              "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/la-treve-de-noel-entre-la-russie-et-l-ukraine-a-debute-apres-une-ultime-journee-de-bombardement_8342099.html"
+            ],
+            [
+              "Associated Press · 23 décembre 2026",
+              "https://apnews.com/article/16ed459d78e231239a6012df8f8ef2d6"
+            ],
+            [
+              "RBC-Ukraine · 23 décembre 2026",
+              "https://newsukraine.rbc.ua/news/ukraine-russia-ceasefire-to-begin-tonight-1798037713.html"
+            ],
+            [
+              "BFMTV · 23 décembre 2026",
+              "https://www.bfmtv.com/international/europe/ukraine/une-rare-pause-la-treve-de-48-heures-debute-entre-l-ukraine-et-la-russie-pour-noel_AD-202612230659.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "48 h",
+            "context": "Durée prévue de chacune des trois trêves."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Kyiv_Oblast_after_Russian_shelling%2C_2022-11-15_%28004%29.jpg/1280px-Kyiv_Oblast_after_Russian_shelling%2C_2022-11-15_%28004%29.jpg",
+          "imageCredit": {
+            "author": "Service ukrainien des situations d’urgence / Dsns.gov.ua",
+            "caption": "Intervention après des frappes dans la région de Kiev le 15 novembre 2022. Archive.",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Kyiv_Oblast_after_Russian_shelling%2C_2022-11-15_%28004%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Washington et Pékin prolongent leur trêve commerciale",
+          "fact": "Les États-Unis et la Chine ont convenu de maintenir jusqu’au 10 juillet 2027 la suspension de certaines surtaxes douanières, a annoncé mercredi le secrétaire américain au Trésor, Scott Bessent. La décision intervient une semaine après la rencontre de Donald Trump et Xi Jinping en Floride.",
+          "why": "Scott Bessent explique vouloir éviter des perturbations pour les entreprises. Les deux pays gardent donc des droits de douane sur leurs échanges, mais certaines hausses restent suspendues.",
+          "sources": [
+            [
+              "Associated Press via ABC News · 23 décembre 2026",
+              "https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848"
+            ],
+            [
+              "Le Figaro · 23 décembre 2026",
+              "https://www.lefigaro.fr/flash-eco/la-treve-sur-les-droits-de-douane-entre-pekin-et-washington-prolongee-jusqu-au-10-juillet-20261223"
+            ],
+            [
+              "Axios · 23 décembre 2026",
+              "https://www.axios.com/2026/12/23/china-trade-truce-chips"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "6 mois",
+            "context": "Durée supplémentaire de la trêve commerciale."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Port_of_Los_Angeles_%282501768235%29.jpg/1280px-Port_of_Los_Angeles_%282501768235%29.jpg",
+          "imageCredit": {
+            "author": "Rennett Stowe",
+            "caption": "Navire et grues au port de Los Angeles, le 18 mai 2008. Illustration d’archive.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Port_of_Los_Angeles_%282501768235%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "RER B coupé au sud de Paris pour Noël",
+          "fact": "Les trains ne circulent toujours pas entre Antony et Le Guichet ce jeudi. La RATP prévoit une interruption au moins jusqu’à la fin de la semaine. L’incendie de samedi dans un local technique à Massy-Palaiseau a causé des dégâts plus importants que prévu.",
+          "why": "Pour contourner la coupure, des bus relient La Croix de Berny au Guichet avec un changement à Massy-Palaiseau. Prévoyez aussi moins de trains sur le reste de la ligne.",
+          "sources": [
+            [
+              "Bonjour RATP · 23 décembre 2026",
+              "https://www.bonjour-ratp.fr/actualites/articles/incident-rerb-dec2026/"
+            ],
+            [
+              "Le Figaro · 23 décembre 2026",
+              "https://www.lefigaro.fr/conjoncture/rer-b-le-trafic-entre-antony-et-le-guichet-interrompu-jusqu-a-la-fin-de-la-semaine-20261223"
+            ],
+            [
+              "RATP · trafic en direct · 24 décembre 2026",
+              "https://www.ratp.fr/infos-trafic/rer/b"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "2 sur 3",
+            "context": "Trains prévus sur le tronçon central du RER B."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Entr%C3%A9e_de_la_gare_de_Massy-Palaiseau_c%C3%B4t%C3%A9_Vilmorin.jpg/1280px-Entr%C3%A9e_de_la_gare_de_Massy-Palaiseau_c%C3%B4t%C3%A9_Vilmorin.jpg",
+          "imageCredit": {
+            "author": "Remontees",
+            "caption": "Entrée de la gare de Massy-Palaiseau côté Vilmorin, le 16 avril 2025. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_de_la_gare_de_Massy-Palaiseau_c%C3%B4t%C3%A9_Vilmorin.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Paco Rassat s’impose à Madonna di Campiglio",
+          "fact": "Le skieur français a remporté mercredi en Italie son premier slalom de la saison en Coupe du monde. En tête après la première manche, le Savoyard de 28 ans a résisté au Brésilien Lucas Pinheiro Braathen, leader de la discipline.",
+          "why": "Troisième sur cette piste l’hiver dernier, Rassat y décroche la victoire pour son cinquantième départ en Coupe du monde. Son compatriote Clément Noël termine quatrième, à quatre centièmes du Suisse Tanguy Nef.",
+          "sources": [
+            [
+              "franceinfo sport · 23 décembre 2026",
+              "https://www.franceinfo.fr/sports/sports-d-hiver/ski-alpin/le-francais-paco-rassat-remporte-le-slalom-de-madonna-di-campiglio-clement-noel-au-pied-du-podium_8341931.html"
+            ],
+            [
+              "Le Figaro Sport · 23 décembre 2026",
+              "https://www.lefigaro.fr/sports/sports-d-hiver/ski-alpin-fantastique-paco-rassat-vainqueur-du-slalom-de-madonna-di-campiglio-20261223"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "0,43 s",
+            "context": "Avance de Rassat sur Braathen au cumul des deux manches."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Paco_Rassat_%28FRA%29_-_Bormio_-_Alpine_skiing_at_the_2026_Winter_Olympics_%E2%80%93_Men%27s_team_combined_-_10.jpg/1280px-Paco_Rassat_%28FRA%29_-_Bormio_-_Alpine_skiing_at_the_2026_Winter_Olympics_%E2%80%93_Men%27s_team_combined_-_10.jpg",
+          "imageCredit": {
+            "author": "Dispe",
+            "caption": "Paco Rassat en slalom à Bormio le 9 février 2026, lors du combiné olympique par équipes. Archive.",
+            "license": "CC0 1.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Paco_Rassat_%28FRA%29_-_Bormio_-_Alpine_skiing_at_the_2026_Winter_Olympics_%E2%80%93_Men%27s_team_combined_-_10.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "label": "édition du mercredi 23 décembre · actualités du matin",
       "stories": [
