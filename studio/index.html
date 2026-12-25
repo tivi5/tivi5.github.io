@@ -122,7 +122,7 @@ main{max-width:1080px}.cockpit{grid-template-columns:1.15fr 1fr;gap:12px;margin:
 .studio-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.studio-pagination button{margin:0;min-width:0}.studio-history-card{padding:12px!important;border:1px solid var(--border)!important;border-radius:16px;background:var(--surface)}.studio-history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.studio-status-pill{font-weight:700;border-radius:20px;padding:4px 9px;background:var(--surface2);white-space:nowrap}.studio-status-pill[data-state=completed]{color:#168b65}.studio-status-pill[data-state=queued]{color:var(--info)}.studio-status-pill[data-state=expired_or_invalid]{color:var(--special)}.production-card h2{margin:8px 0}.studio-fallback{margin-top:16px}.studio-fallback summary{cursor:pointer}#workspace>.panel+.panel,#workspace>.panel+.metric-panel{margin-top:16px}.studio-section-enter> :not(.studio-tabs){animation:studioSectionIn .28s cubic-bezier(.22,.75,.3,1) backwards}@keyframes studioSectionIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.studio-section-enter> *{animation:none!important}}@media(max-width:480px){.studio-pagination button{font-size:11px;padding:8px 10px}}
 </style>
 <style>
-.com-grid{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:20px;align-items:start}.com-screen{position:relative;max-width:300px;width:100%;margin:auto;border-radius:20px;overflow:hidden;background:#f5f5ef;box-shadow:0 12px 35px var(--shadow)}.com-screen canvas{display:block;width:100%;height:auto}.com-sticker{position:absolute;left:14%;right:14%;top:74%;height:12%;border:1px dashed #8290a9;border-radius:9px;color:#62718a;font-size:10px;display:grid;place-items:center;pointer-events:none}.com-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.com-controls p{margin:0}.com-check{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45}.com-check input{flex:none;width:auto;margin-top:3px}.com-controls progress{width:100%;accent-color:var(--special)}@media(max-width:600px){.com-grid{grid-template-columns:1fr}.com-screen{max-width:240px}}#modules .tile:last-child{grid-column:1/-1;min-height:78px}
+.com-formats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.com-formats button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}.com-music{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:16px}.com-music input[type=file]{max-width:100%;font-size:12px}.com-music label:not(.com-check){display:grid;gap:4px;font-size:12px}.com-music small{overflow-wrap:anywhere}.com-music[hidden],.com-sticker[hidden]{display:none!important}.com-grid{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:20px;align-items:start}.com-screen{position:relative;max-width:300px;width:100%;margin:auto;border-radius:20px;overflow:hidden;background:#f5f5ef;box-shadow:0 12px 35px var(--shadow)}.com-screen canvas{display:block;width:100%;height:auto}.com-sticker{position:absolute;left:14%;right:14%;top:74%;height:12%;border:1px dashed #8290a9;border-radius:9px;color:#62718a;font-size:10px;display:grid;place-items:center;pointer-events:none}.com-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.com-controls p{margin:0}.com-check{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45}.com-check input{flex:none;width:auto;margin-top:3px}.com-controls progress{width:100%;accent-color:var(--special)}@media(max-width:600px){.com-grid{grid-template-columns:1fr}.com-screen{max-width:240px}}#modules .tile:last-child{grid-column:1/-1;min-height:78px}
 </style>
 </head><body><div class="bg" aria-hidden="true"></div><header><div class="nav-top"><a class="logo" href="./" aria-label="TIVI5 Studio">tivi5<span class="logo-dot"></span><span class="logo-studio">studio</span></a><a class="return" href="../">les 5 essentiels ↗</a></div></header><main><section id="gate" class="panel"><h1>studio.</h1><p id="status" role="status">Vérification de votre compte…</p><a class="button" href="../">Se connecter aux 5 essentiels</a></section><section id="dashboard" hidden><span class="tag eyebrow">espace rédaction · V13</span><h1 id="greeting">Bienvenue.</h1><div class="cockpit" id="cockpit" aria-label="Tableau de bord"><section class="cockpit-card cockpit-focus"><div class="cockpit-clock" id="cockpitClock">—</div><p id="cockpitDay" class="muted"></p><h2 id="cockpitFocus">Votre journée</h2><p id="cockpitFocusText" class="muted"></p><div class="cockpit-actions"><button id="cockpitAction">Suivre la production</button></div></section><section class="cockpit-card cockpit-edition"><h2>Prochaine édition</h2><strong id="cockpitNext" class="cockpit-next">—</strong><p id="cockpitEdition" class="muted"></p><div class="cockpit-edition-bottom"><small>Dernière édition disponible</small><strong id="date"></strong><p id="editionStatus" class="muted"></p><button id="edition">Modifier les cartes</button></div></section><div class="cockpit-metrics" id="cockpitMetrics"></div><div class="cockpit-toolbar"><p class="cockpit-caption" id="cockpitStatus" role="status">Connexion aux statistiques…</p><button id="cockpitRefresh" class="quiet-btn">Actualiser ↻</button></div></div><div class="grid" id="modules"></div><section class="panel" id="detail" hidden style="margin-top:16px"><div class="line"><h2 id="detailTitle"></h2><button id="close">Fermer</button></div><p id="detailText"></p><div id="workspace"></div><p id="workStatus" role="status" class="muted"></p><a id="source" hidden>Ouvrir la source ↗</a></section><p class="foot"><small>V13 · TIVI5 Studio</small></p></section></main><script src="../editions-v164.js"></script><script>
 (function(){
@@ -190,14 +190,65 @@ function circles(c,t){
  const b=soft((t-OUT-.85)/.62);ink(c,'bonne lecture',540,1142+(1-b)*75,navy,103,b,.95+.05*b,16*(1-b));
  if(b>0){font(c,103);const w=c.measureText('bonne lecture').width;c.fillStyle=pink;c.globalAlpha=b;c.beginPath();c.arc(540+w/2+17,1133+(1-b)*75,12*b,0,Math.PI*2);c.fill();c.globalAlpha=1}
 }
+function waves(c,x,y,rad,col,opacity,t=0){
+ c.save();c.translate(x,y);for(let n=0;n<4;n++){const r=rad+n*115+Math.max(0,t)*32;
+ c.strokeStyle=hexAlpha(col,opacity*(1-n*.16));c.lineWidth=44-n*6;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke()}c.restore();
+}
+function renderFixed(c,cards,mode,date){
+ const story=mode==='story',h=story?1920:1350;c.fillStyle=cream;c.fillRect(0,0,W,h);c.save();c.beginPath();c.rect(0,0,W,story?1400:h);c.clip();
+ const pts=story?[[193,565,-.105],[540,615,.06],[881,545,.11],[345,1085,-.09],[745,1110,.10]]:[[195,486,-.10],[540,515,.055],[885,480,.11],[342,930,-.08],[744,955,.09]];
+ const sc=story ? .455 : .41;for(let i=0;i<5;i++){const [x,y]=pts[i],col=cards[i].accent||colors.info;glow(c,x,y,440,col,.26);waves(c,x,y,125,col,.14)}
+ if(story){const fade=c.createLinearGradient(0,1260,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1260,W,140)}
+ text(c,'à la une de vos',540,story?218:124,navy,79,900,'center');text(c,'5 essentiels.',540,story?320:220,'#3d90e8',112,900,'center');
+ const day=new Date(date+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'});text(c,day,540,story?375:282,navy,34,700,'center');
+ for(let i=0;i<5;i++){const [x,y,angle]=pts[i];tile(c,cards[i],{x,y,angle,scale:sc,skew:0,squeeze:1,alpha:1});}
+ if(!story){text(c,'bonne lecture.',540,1253,navy,56,900,'center');text(c,'tivi5.github.io',540,1312,navy,30,700,'center')}
+ c.restore();
+ if(story){text(c,'bonne lecture.',540,1400,navy,56,900,'center')}
+}
+const SIGNATURE_START=53.25;
+function signatureDB(){return new Promise((ok,no)=>{const r=indexedDB.open('tivi5-communication-local',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function signatureStore(value){const db=await signatureDB();try{return await new Promise((ok,no)=>{const tx=db.transaction('audio',value===undefined?'readonly':'readwrite'),s=tx.objectStore('audio'),r=value===undefined?s.get('signature'):value===null?s.delete('signature'):s.put(value,'signature');tx.oncomplete=()=>ok(r.result);tx.onerror=()=>no(tx.error);tx.onabort=()=>no(tx.error)})}finally{db.close()}}
+async function musicBuffer(file,offset){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Décodage audio indisponible.');
+ const ac=new AC();let decoded;try{decoded=await ac.decodeAudioData(await file.arrayBuffer())}finally{await ac.close().catch(()=>{})}
+ const rate=48000,total=Math.round(D*rate);if(decoded.duration+0.005<offset+D)throw Error('Il faut un extrait de 13 secondes après le point de départ.');
+ const offline=new OfflineAudioContext(2,total,rate);const src=offline.createBufferSource();src.buffer=decoded;src.connect(offline.destination);src.start(0,offset,D);const out=await offline.startRendering();
+ let peak=0,sum=0;for(let n=0;n<2;n++){const a=out.getChannelData(n);for(let i=0;i<a.length;i++){peak=Math.max(peak,Math.abs(a[i]));sum+=a[i]*a[i]}}
+ const gain=Math.min(1.6,.89/Math.max(peak,.001),.23/Math.max(Math.sqrt(sum/(2*total)),.001));
+ for(let n=0;n<2;n++){const a=out.getChannelData(n);for(let i=0;i<a.length;i++){const t=i/rate;a[i]*=gain*Math.min(1,t/.09,(D-t)/.55)}}
+ return out;
+}
+async function encodeMusic(buffer,cancelled){
+ if(!window.AudioEncoder||!window.AudioData)throw Error('AAC WebCodecs non disponible sur ce navigateur. Désactive la musique pour exporter sans son.');
+ const cfg={codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate:160000};if(!(await AudioEncoder.isConfigSupported(cfg)).supported)throw Error('AAC indisponible : essaie un autre navigateur ou exporte sans son.');
+ let fail=null,desc=bytes(0x11,0x90),enc;const samples=[],block=1024,rate=48000;
+ try{enc=new AudioEncoder({output(chunk,meta){const d=meta?.decoderConfig?.description;if(d)desc=new Uint8Array(d.buffer||d,d.byteOffset||0,d.byteLength).slice();const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);samples.push({data})},error(e){fail=e}});enc.configure(cfg);
+ for(let i=0;i<buffer.length;i+=block){if(cancelled())throw Error('Export annulé.');if(fail)throw fail;const data=new Float32Array(block*2);for(let ch=0;ch<2;ch++)data.set(buffer.getChannelData(ch).subarray(i,i+block),ch*block);const a=new AudioData({format:'f32-planar',sampleRate:rate,numberOfFrames:block,numberOfChannels:2,timestamp:Math.round(i*1e6/rate),data});try{enc.encode(a)}finally{a.close()}if(enc.encodeQueueSize>25)await new Promise(r=>setTimeout(r,5))}
+ await enc.flush();if(fail)throw fail;if(!samples.length)throw Error('Aucun échantillon AAC produit.');return {samples,desc,rate,block}
+ }finally{if(enc&&enc.state!=='closed')enc.close()}
+}
+function descriptor(tag,...parts){const body=join(...parts);let n=body.length,arr=[n&127];while((n>>>=7)>0)arr.unshift((n&127)|128);return join(bytes(tag,...arr),body)}
+function audioTrack(audio,offset,movieDuration,timescale){
+ const {samples,desc,rate,block}=audio;const duration=samples.length*block,display=Math.min(movieDuration,Math.round(duration/rate*timescale));
+ const tkhd=full('tkhd',7,U32(0),U32(0),U32(2),U32(0),U32(display),new Uint8Array(8),U16(0),U16(0),U16(0x100),U16(0),matrix,U32(0),U32(0));
+ const mdhd=full('mdhd',0,U32(0),U32(0),U32(rate),U32(duration),U16(0x55c4),U16(0));
+ const hdlr=full('hdlr',0,U32(0),ascii('soun'),new Uint8Array(12),ascii('TIVI5 Audio\0'));
+ const esds=full('esds',0,descriptor(3,U16(2),bytes(0),descriptor(4,bytes(0x40,0x15,0,0,0),U32(160000),U32(160000),descriptor(5,desc)),descriptor(6,bytes(2))));
+ const mp4a=box('mp4a',new Uint8Array(6),U16(1),new Uint8Array(8),U16(2),U16(16),U16(0),U16(0),U32(rate*65536),esds);
+ const stbl=box('stbl',full('stsd',0,U32(1),mp4a),full('stts',0,U32(1),U32(samples.length),U32(block)),full('stsc',0,U32(1),U32(1),U32(samples.length),U32(1)),full('stsz',0,U32(0),U32(samples.length),samples.map(s=>U32(s.data.length))),full('stco',0,U32(1),U32(offset)));
+ const edts=box('edts',full('elst',0,U32(1),U32(display),U32(0),U16(1),U16(0)));
+ return box('trak',tkhd,edts,box('mdia',mdhd,hdlr,box('minf',full('smhd',0,U16(0),U16(0)),box('dinf',full('dref',0,U32(1),full('url ',1))),stbl)))
+}
+
 function render(c,t,cards){
  c.fillStyle=cream;c.fillRect(0,0,W,H);c.save();c.beginPath();c.rect(0,0,W,1400);c.clip();
- const first=1-flow((t-1.4)/1.1);glow(c,230,485,670,'#4197fb',.30*first);glow(c,870,960,590,pink,.22*first);
+ const first=1-flow((t-1.4)/1.1);waves(c,540,770,185,'#4197fb',.13*first,t);glow(c,230,485,670,'#4197fb',.30*first);glow(c,870,960,590,pink,.22*first);
  const poses=cards.map((_,i)=>pose(i,t));
  // Every card retains its own continuous trajectory. No index-based teleporting.
  for(let i=0;i<cards.length;i++){const p=poses[i];if(!p)continue;const col=cards[i].accent||colors.info;
   glow(c,mix(540,p.x,.55),p.y,700,col,(.10+.20*soft((t-(FIRST+i*STEP))/.55))*p.alpha);
-  glow(c,p.x+80,p.y+300,420,col,.19*p.alpha);}
+  glow(c,p.x+80,p.y+300,420,col,.19*p.alpha);waves(c,mix(540,p.x,.25),p.y,175,col,.19*p.alpha*(.32+.68*(1-flow((t-(FIRST+i*STEP)-.6)/1.15))),t-(FIRST+i*STEP));}
  const end=soft((t-OUT+.45)/1.05);if(end>0){glow(c,270,515,570,'#4197fb',.24*end);glow(c,840,850,590,pink,.20*end);glow(c,560,850,450,'#ffc700',.13*end);}
  const fade=c.createLinearGradient(0,1100,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1100,W,300);
  if(t<2.32)typographic(c,t);
@@ -217,13 +268,14 @@ function join(...a){const arr=a.flat(),out=new Uint8Array(arr.reduce((n,x)=>n+x.
 function box(name,...a){const b=join(...a);return join(U32(b.length+8),ascii(name),b)}
 function full(name,flags,...a){return box(name,U32(flags),...a)}
 const matrix=join(U32(0x10000),U32(0),U32(0),U32(0),U32(0x10000),U32(0),U32(0),U32(0),U32(0x40000000));
-function muxMP4(samples,desc,w=W,h=H,fps=30){
+function muxMP4(samples,desc,w=W,h=H,fps=30,audio=null){
  if(!samples.length||!desc?.length)throw Error('Configuration AVC absente.');
  const timescale=90000,delta=timescale/fps,duration=samples.length*delta;
  const ftyp=box('ftyp',ascii('isom'),U32(512),ascii('isomiso2avc1mp41'));
  const dataLen=samples.reduce((n,s)=>n+s.data.length,0);
- if(dataLen>0xffffffff-8)throw Error('Vidéo trop volumineuse.');
- const mvhd=full('mvhd',0,U32(0),U32(0),U32(timescale),U32(duration),U32(0x10000),U16(0x100),new Uint8Array(10),matrix,new Uint8Array(24),U32(2));
+ const audioLen=audio?audio.samples.reduce((n,s)=>n+s.data.length,0):0;
+ if(dataLen+audioLen>0xffffffff-8)throw Error('Vidéo trop volumineuse.');
+ const mvhd=full('mvhd',0,U32(0),U32(0),U32(timescale),U32(duration),U32(0x10000),U16(0x100),new Uint8Array(10),matrix,new Uint8Array(24),U32(audio?3:2));
  const tkhd=full('tkhd',7,U32(0),U32(0),U32(1),U32(0),U32(duration),new Uint8Array(8),U16(0),U16(0),U16(0),U16(0),matrix,U32(w*65536),U32(h*65536));
  const mdhd=full('mdhd',0,U32(0),U32(0),U32(timescale),U32(duration),U16(0x55c4),U16(0));
  const hdlr=full('hdlr',0,U32(0),ascii('vide'),new Uint8Array(12),ascii('TIVI5 Video\0'));
@@ -233,9 +285,9 @@ function muxMP4(samples,desc,w=W,h=H,fps=30){
  const keys=samples.flatMap((s,i)=>s.key?[U32(i+1)]:[]);
  const stss=full('stss',0,U32(keys.length),keys);
  const vmhd=full('vmhd',1,new Uint8Array(8)),dinf=box('dinf',full('dref',0,U32(1),full('url ',1)));
- function moov(offset){const stbl=box('stbl',stsd,stts,stsc,stsz,full('stco',0,U32(1),U32(offset)),stss);return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,box('minf',vmhd,dinf,stbl))))}
+ function moov(offset){const stbl=box('stbl',stsd,stts,stsc,stsz,full('stco',0,U32(1),U32(offset)),stss);return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,box('minf',vmhd,dinf,stbl))),...(audio?[audioTrack(audio,offset+dataLen,duration,timescale)]:[]))}
  const m=moov(0),head=moov(ftyp.length+m.length+8);
- return new Blob([ftyp,head,U32(dataLen+8),ascii('mdat'),...samples.map(s=>s.data)],{type:'video/mp4'});
+ return new Blob([ftyp,head,U32(dataLen+audioLen+8),ascii('mdat'),...samples.map(s=>s.data),...(audio?audio.samples.map(s=>s.data):[])],{type:'video/mp4'});
 }
 async function config(){
  if(!window.VideoEncoder||!window.VideoFrame)return null;
@@ -244,7 +296,7 @@ async function config(){
   try{const x=await VideoEncoder.isConfigSupported(cfg);if(x.supported)return cfg}catch{}
  }return null;
 }
-async function encodeStory(cards,cfg,notify,cancelled){
+async function encodeStory(cards,cfg,notify,cancelled,audio=null){
  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext('2d',{alpha:false}),fps=30,count=Math.round(D*fps),samples=[];let desc=null,fail=null,encoder;
  try{
@@ -261,28 +313,55 @@ async function encodeStory(cards,cfg,notify,cancelled){
   }
   await encoder.flush();if(fail)throw fail;if(cancelled())throw Error('Export annulé.');
   if(samples.length!==count||samples.some((s,i)=>s.ts!==Math.round(i*1e6/fps)))throw Error('L’encodeur ne respecte pas la cadence AVC demandée.');
-  notify(1);return muxMP4(samples,desc);
+  notify(1);return muxMP4(samples,desc,W,H,30,audio);
  }finally{if(encoder&&encoder.state!=='closed')encoder.close()}
 }
 function mount(parent,loadEdition){
 const root=document.createElement('section');root.className='panel com-panel';parent.append(root);
 function add(tag,txt,cls,par=root){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;par.append(n);return n}
-add('h2','Story du matin');const status=add('p','Chargement de l’édition publiée…','muted');const grid=add('div',null,'com-grid');const screen=add('div',null,'com-screen',grid);const canvas=add('canvas',null,'',screen);canvas.width=W;canvas.height=H;canvas.setAttribute('aria-label','Aperçu de la story verticale');const guide=add('div','Sticker lien Instagram','com-sticker',screen);const settings=add('div',null,'com-controls',grid);add('p','9:16 · 1080 × 1920 · 13 s · 30 i/s','muted',settings);
-const play=add('button','Rejouer l’animation','quiet-btn',settings),exportBtn=add('button','Générer le MP4','',settings);play.disabled=exportBtn.disabled=true;play.type=exportBtn.type='button';
+function button(txt,par){const b=add('button',txt,'quiet-btn',par);b.type='button';return b}
+add('h2','Communication');const status=add('p','Chargement de l’édition publiée…','muted');
+const tabs=add('div',null,'com-formats');const modes=[['motion','Story animée'],['story','Story fixe'],['post','Post fixe']];const switches=modes.map(([m,label])=>{const b=button(label,tabs);b.dataset.mode=m;return b});
+const grid=add('div',null,'com-grid'),screen=add('div',null,'com-screen',grid),canvas=add('canvas',null,'',screen);canvas.width=W;canvas.height=H;canvas.setAttribute('aria-label','Aperçu de la communication');const guide=add('div','Sticker lien Instagram','com-sticker',screen),settings=add('div',null,'com-controls',grid);const dimensions=add('p','9:16 · 1080 × 1920 · 13 s · 30 i/s','muted',settings);
+const play=button('Rejouer l’animation',settings),exportBtn=add('button','Générer le MP4','',settings);exportBtn.type='button';play.disabled=exportBtn.disabled=true;
+const musicPanel=add('div',null,'com-music',settings);add('strong','Musique signature',null,musicPanel);
+const audioLabel=add('label',null,'com-check',musicPanel),audioToggle=add('input',null,'',audioLabel);audioToggle.type='checkbox';audioToggle.disabled=true;audioLabel.append(document.createTextNode(' Inclure dans le MP4'));
+const importer=add('input',null,'',musicPanel);importer.type='file';importer.accept='audio/*,.mp3,.m4a,.wav';importer.setAttribute('aria-label','Importer la musique signature');
+const musicStatus=add('small','Importe ton MP3 une seule fois : il reste sur cet appareil.', 'muted',musicPanel);
+const offsetLabel=add('label','Début de l’extrait (secondes)',null,musicPanel),offset=add('input',null,'',offsetLabel);offset.type='number';offset.min='0';offset.step='.05';offset.value=String(SIGNATURE_START);offset.setAttribute('aria-label','Début de l’extrait en secondes');
+const remove=button('Oublier la musique',musicPanel);remove.hidden=true;
 const label=add('label',null,'com-check',settings),check=add('input',null,'',label);check.type='checkbox';check.checked=true;label.append(document.createTextNode(' Inclure les photos créditées (vérifier les droits de diffusion)'));
-const photoStatus=add('p','Préparation des visuels de l’édition…','muted',settings);
-const credits=add('button','Copier les crédits des photos','quiet-btn',settings);credits.type='button';credits.disabled=true;const details=add('p','La zone en pointillés est un repère : elle ne sera pas exportée. MP4 H.264 généré image par image, sans musique.','muted',settings);
+const photoStatus=add('p','Préparation des visuels…','muted',settings),credits=button('Copier les crédits des photos',settings);credits.disabled=true;
+const details=add('p','Le repère du sticker n’est jamais exporté. Rendu MP4 image par image.','muted',settings);
 const progress=add('progress',null,'',settings);progress.max=D;progress.value=0;progress.hidden=true;
-const c=canvas.getContext('2d',{alpha:false});let edition=null,cards=[],images=[],raf=0,recording=false,loadId=0,disposed=false,cancelExport=null,encoderConfig=null;function live(){return root.isConnected&&!disposed}
-function stop(){cancelAnimationFrame(raf)}
-function playNow(){if(!cards.length||recording||!live())return;stop();const start=performance.now();function tick(now){if(!live()||recording)return;const t=Math.min(D,(now-start)/1000);render(c,t,cards);if(t<D)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
-async function rebuild(){const id=++loadId;stop();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;exportBtn.disabled=!encoderConfig;check.disabled=false;if(exportBtn.disabled)details.textContent='Ce navigateur ne prend pas en charge l’encodage H.264 WebCodecs. Ouvre Studio dans un navigateur compatible (sans mode capture d’écran).';playNow()}catch(e){if(live())status.textContent='Impossible de préparer la story : '+e.message;check.disabled=false}}
-play.onclick=playNow;check.onchange=rebuild;
-credits.onclick=async()=>{const value=edition.stories.map((s,i)=>images[i]?s.title+' — '+s.imageCredit.author+' · '+s.imageCredit.license+' · '+s.imageCredit.url+' · '+(s.imageCredit.licenseUrl||'')+' (recadrage et habillage)':null).filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);status.textContent='Crédits copiés.'}catch{const blob=new Blob([value],{type:'text/plain;charset=utf-8'});saveBlob(blob,'credits-story-'+edition.date+'.txt')}};
-exportBtn.onclick=async()=>{if(recording||!cards.length||!encoderConfig)return;stop();recording=true;play.disabled=exportBtn.disabled=check.disabled=true;progress.hidden=false;progress.value=0;status.textContent='Calcul des 390 images et encodage MP4…';let aborted=false;cancelExport=()=>{aborted=true};
-try{const blob=await encodeStory(cards,encoderConfig,value=>{if(live()){progress.value=D*value;status.textContent='Rendu MP4 · '+Math.round(value*100)+' %'}},()=>aborted||!live());if(live()&&!aborted){saveBlob(blob,'TIVI5-story-'+edition.date+'.mp4');status.textContent='MP4 généré · 1080 × 1920 · 30 i/s.';render(c,D,cards)}}
-catch(e){if(live())status.textContent='Export impossible : '+e.message}finally{recording=false;cancelExport=null;progress.hidden=true;if(live()){play.disabled=check.disabled=false;exportBtn.disabled=!encoderConfig}}};
+const c=canvas.getContext('2d',{alpha:false});let edition=null,cards=[],images=[],raf=0,recording=false,loadId=0,disposed=false,cancelExport=null,encoderConfig=null,mode='motion',file=null,cachedAudio=null,cachedKey='',previewContext=null,previewSource=null,previewEpoch=0;
+function live(){return root.isConnected&&!disposed}
+function stop(){cancelAnimationFrame(raf);previewEpoch++;try{previewSource?.stop()}catch{}previewSource=null;previewContext?.close().catch(()=>{});previewContext=null}
+function musicUI(){audioToggle.disabled=!file||recording;remove.hidden=!file;if(file)musicStatus.textContent=file.name+' · extrait de 13 s, enregistré sur cet appareil.'}
+async function getMusic(){const start=Number(offset.value);if(!file||!Number.isFinite(start)||start<0)throw Error('Choisis un fichier et un début d’extrait valide.');const key=file.name+':'+file.size+':'+start;if(cachedAudio&&cachedKey===key)return cachedAudio;const b=await musicBuffer(file,start);cachedAudio=b;cachedKey=key;return b}
+async function playNow(withSound=false){
+ if(!cards.length||recording||!live())return;stop();
+ if(mode!=='motion'){renderFixed(c,cards,mode,edition.date);return}
+ const epoch=previewEpoch;
+ if(withSound&&audioToggle.checked&&file){try{const AC=window.AudioContext||window.webkitAudioContext;previewContext=new AC();await previewContext.resume();const b=await getMusic();if(epoch!==previewEpoch||!live())return;previewSource=previewContext.createBufferSource();previewSource.buffer=b;previewSource.connect(previewContext.destination);previewSource.start()}catch(e){if(live())musicStatus.textContent='Écoute impossible : '+e.message}}
+ if(epoch!==previewEpoch||!live())return;
+ const start=performance.now();function tick(now){if(!live()||recording||epoch!==previewEpoch)return;const t=Math.min(D,(now-start)/1000);render(c,t,cards);if(t<D)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)
+}
+function updateMode(){stop();canvas.width=W;canvas.height=mode==='post'?1350:H;switches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));guide.hidden=mode==='post';musicPanel.hidden=mode!=='motion';play.hidden=mode!=='motion';dimensions.textContent=mode==='motion'?'9:16 · 1080 × 1920 · 13 s · 30 i/s':mode==='story'?'9:16 · 1080 × 1920 · PNG':'4:5 · 1080 × 1350 · PNG';exportBtn.textContent=mode==='motion'?'Générer le MP4':'Télécharger le PNG';exportBtn.disabled=recording||!cards.length||(mode==='motion'&&!encoderConfig);details.textContent=mode==='motion'?(!encoderConfig?'Encodage H.264 indisponible sur ce navigateur. Les deux PNG restent disponibles.':'Le repère du sticker n’est jamais exporté. MP4 calculé image par image.'):'PNG HD · véritable composition de l’édition, sans capture d’écran.';if(cards.length)playNow()}
+switches.forEach(b=>b.onclick=()=>{if(recording)return;mode=b.dataset.mode;updateMode()});
+async function rebuild(){const id=++loadId;stop();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;check.disabled=false;updateMode()}catch(e){if(live())status.textContent='Impossible de préparer les visuels : '+e.message;check.disabled=false}}
+play.onclick=()=>playNow(true);check.onchange=rebuild;
+importer.onchange=async()=>{if(recording||!importer.files[0])return;stop();file=importer.files[0];cachedAudio=null;audioToggle.checked=true;offset.value=String(SIGNATURE_START);musicUI();try{await signatureStore({file,offset:Number(offset.value)});if(live())musicUI()}catch{musicStatus.textContent='Musique prête pour cette session seulement (stockage local indisponible).'}};
+offset.onchange=async()=>{cachedAudio=null;stop();if(file)try{await signatureStore({file,offset:Number(offset.value)})}catch{}};
+audioToggle.onchange=()=>{stop();if(cards.length)playNow(false)};
+remove.onclick=async()=>{stop();file=null;cachedAudio=null;audioToggle.checked=false;importer.value='';musicUI();try{await signatureStore(null);musicStatus.textContent='Musique supprimée de cet appareil.'}catch{musicStatus.textContent='Impossible de supprimer la copie locale.'}};
+credits.onclick=async()=>{const value=edition.stories.map((s,i)=>images[i]?s.title+' — '+s.imageCredit.author+' · '+s.imageCredit.license+' · '+s.imageCredit.url+' · '+(s.imageCredit.licenseUrl||'')+' (recadrage et habillage)':null).filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);status.textContent='Crédits copiés.'}catch{saveBlob(new Blob([value],{type:'text/plain;charset=utf-8'}),'credits-story-'+edition.date+'.txt')}};
+exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!=='motion'){try{renderFixed(c,cards,mode,edition.date);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG vide');saveBlob(blob,'TIVI5-'+(mode==='story'?'story-fixe':'post')+'-'+edition.date+'.png');status.textContent='PNG HD téléchargé.'}catch(e){status.textContent='Export impossible : '+e.message}return}
+ if(!encoderConfig)return;recording=true;play.disabled=exportBtn.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=audioToggle.disabled=true;switches.forEach(b=>b.disabled=true);progress.hidden=false;progress.value=0;status.textContent='Préparation du MP4…';let aborted=false;cancelExport=()=>{aborted=true};
+ try{let audio=null;if(audioToggle.checked){status.textContent='Montage et encodage de la signature…';audio=await encodeMusic(await getMusic(),()=>aborted||!live())}const blob=await encodeStory(cards,encoderConfig,v=>{if(live()){progress.value=D*v;status.textContent='Rendu MP4 · '+Math.round(v*100)+' %'}},()=>aborted||!live(),audio);if(live()&&!aborted){saveBlob(blob,'TIVI5-story-'+edition.date+'.mp4');status.textContent='MP4 généré · 1080 × 1920 · 30 i/s'+(audio?' · AAC stéréo.':'.');render(c,D,cards)}}
+ catch(e){if(live())status.textContent='Export impossible : '+e.message}finally{recording=false;cancelExport=null;progress.hidden=true;if(live()){play.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=false;switches.forEach(b=>b.disabled=false);musicUI();exportBtn.disabled=!encoderConfig}}};
 const ob=new MutationObserver(()=>{if(!root.isConnected){disposed=true;stop();cancelExport?.();ob.disconnect()}});ob.observe(parent,{childList:true});
+(async()=>{try{const saved=await signatureStore();if(saved?.file&&live()&&!file){file=saved.file;offset.value=String(saved.offset??SIGNATURE_START);audioToggle.checked=true;musicUI()}}catch{}})();
 (async()=>{try{edition=await loadEdition();if(!live())return;if(!edition||edition.stories?.length!==5)throw Error('Aucune édition officielle de cinq cartes disponible.');await Promise.race([Promise.all([document.fonts.load('900 100px Poppins'),document.fonts.load('800 32px Poppins'),document.fonts.load('500 18px Poppins')]),new Promise(r=>setTimeout(r,3500))]);if(!live())return;status.textContent='Édition du '+new Date(edition.date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'});await rebuild()}catch(e){if(live())status.textContent=e.message}})();
 }
 window.TIVI5_COMMUNICATION={mount};
