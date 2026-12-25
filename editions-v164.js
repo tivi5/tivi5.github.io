@@ -2,6 +2,170 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-25",
+      "label": "édition du vendredi 25 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Zita s’éloigne, les alertes cycloniques sont levées",
+          "fact": "Le haut-commissariat a levé jeudi matin les alertes cycloniques aux Tuamotu et aux îles du Vent. Dans quatre atolls, les habitants venaient de passer deux nuits à l’abri. À Mataiva, Rangiroa et Makatea, les habitants ont pu sortir. À Tikehau, la décision revenait au maire délégué selon les conditions locales.",
+          "why": "La levée de l’alerte ne rétablit pas toutes les traversées. Les liaisons maritimes de passagers entre Tahiti et Moorea sont interdites jusqu’à vendredi midi, heure locale.",
+          "sources": [
+            [
+              "Tahiti Infos · 24 décembre 2026",
+              "https://www.tahiti-infos.com/Zita-s-eloigne-des-Tuamotu-et-des-iles-du-Vent-ou-les-alertes-sont-levees_a240558.amp.html"
+            ],
+            [
+              "BFMTV · 24 décembre 2026",
+              "https://www.bfmtv.com/outre-mer/une-evolution-favorable-alerte-cyclonique-levee-face-a-l-approche-de-la-depression-zita-en-polynesie-francaise_AN-202612240540.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "4 atolls",
+            "context": "Mataiva, Rangiroa, Makatea et Tikehau étaient en vigilance rouge."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Mataiva2.JPG/1280px-Mataiva2.JPG",
+          "imageCredit": {
+            "author": "NASA / équipage de la Station spatiale internationale, ISS002-E-7427",
+            "caption": "L’atoll de Mataiva vu depuis l’espace le 19 juin 2001. Archive antérieure à Zita.",
+            "license": "Domaine public · NASA (États-Unis)",
+            "url": "https://commons.wikimedia.org/wiki/File:Mataiva2.JPG",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Mataiva2.JPG#Licensing"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Le paiement des amendes en ligne suspendu par précaution",
+          "fact": "Le ministère de l’Intérieur a annoncé jeudi soir la suspension du télépaiement des contraventions après le signalement d’une possible fuite de données. Le site amendes.gouv.fr était alors inaccessible. Des vérifications techniques ont été lancées.",
+          "why": "Le ministère précise qu’un prestataire de l’Agence nationale de traitement automatisé des infractions héberge les données du télépaiement. À ce stade, les éléments disponibles ne permettent pas de conclure à une intrusion dans le système du ministère.",
+          "sources": [
+            [
+              "franceinfo · Radio France · 24 décembre 2026",
+              "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suspicion-de-cyberattaque-du-systeme-de-traitement-des-contraventions-le-paiement-en-ligne-des-contraventions-suspendu-a-titre-conservatoire_8343449.html"
+            ],
+            [
+              "Le Figaro · 24 décembre 2026",
+              "https://www.lefigaro.fr/secteur/high-tech/le-systeme-de-telepaiement-des-contraventions-probablement-victime-de-cyberattaque-l-acces-au-site-suspendu-20261224"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "ANTAI",
+            "context": "L’agence nationale qui assure le traitement automatisé des infractions."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Radar_fixe_-_B%C3%A9on%2C_2018.jpg/1280px-Radar_fixe_-_B%C3%A9on%2C_2018.jpg",
+          "imageCredit": {
+            "author": "Anthony Levrot",
+            "caption": "Radar fixe à Béon, le 9 septembre 2018. Illustration d’archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Radar_fixe_-_B%C3%A9on%2C_2018.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "À Bethléem, des milliers de personnes réunies pour Noël",
+          "fact": "Des milliers de personnes se sont rassemblées jeudi autour de la place de la Mangeoire, à Bethléem, en Cisjordanie occupée. Les fanfares de scouts palestiniens ont défilé au son des tambours et des cornemuses devant la basilique de la Nativité.",
+          "why": "Dans cette ville où la tradition chrétienne situe la naissance de Jésus, de nombreuses familles vivent du tourisme. Après plusieurs années marquées par la guerre, les visiteurs étrangers reviennent peu à peu.",
+          "sources": [
+            [
+              "Associated Press · 24 décembre 2026",
+              "https://apnews.com/article/33ce245cdd17082c8544603ff3b6232a"
+            ],
+            [
+              "franceinfo · 24 décembre 2026",
+              "https://www.franceinfo.fr/decouverte/noel/bethleem-a-donne-le-coup-d-envoi-des-celebrations-de-noel-dans-l-espoir-de-jours-meilleurs_8343407.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "24 décembre",
+            "context": "Les célébrations ont commencé sur la place de la Mangeoire."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Manger_Square.jpg/1280px-Manger_Square.jpg",
+          "imageCredit": {
+            "author": "Alexey Goral",
+            "caption": "Place de la Mangeoire à Bethléem le 20 août 2022. Archive hors période de Noël.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Manger_Square.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Dans l’espace, une pompe résiste aux astronautes",
+          "fact": "Anil Menon et Joshua Kutryk ont passé jeudi plus de six heures à l’extérieur de la Station spatiale internationale. Les deux astronautes ont débranché deux des quatre conduites de la pompe défaillante, mais un raccord est resté bloqué.",
+          "why": "La pompe sert à évacuer la chaleur produite par les équipements. Le second circuit fonctionne normalement et l’équipage est en sécurité. La NASA prévoit une nouvelle sortie au plus tôt dimanche.",
+          "sources": [
+            [
+              "NASA · bilan de la sortie · 24 décembre 2026",
+              "https://www.nasa.gov/blogs/spacestation/2026/12/24/astronauts-complete-first-spacewalk-for-thermal-repairs/"
+            ],
+            [
+              "NASA · calendrier · 24 décembre 2026",
+              "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
+            ],
+            [
+              "20 Minutes · 24 décembre 2026",
+              "https://www.20minutes.fr/high-tech/sciences/4272048-20261224-iss-deux-astronautes-jouent-plombiers-espace-noel?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "6 h 20",
+            "context": "Durée de la première intervention à l’extérieur de la station."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/STS-114_Steve_Robinson_on_Canadarm2.jpg/1280px-STS-114_Steve_Robinson_on_Canadarm2.jpg",
+          "imageCredit": {
+            "author": "NASA",
+            "caption": "Steve Robinson sur le bras robotisé Canadarm2 le 3 août 2005. Archive illustrant une sortie spatiale.",
+            "license": "Domaine public · NASA (États-Unis)",
+            "url": "https://commons.wikimedia.org/wiki/File:STS-114_Steve_Robinson_on_Canadarm2.jpg",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:STS-114_Steve_Robinson_on_Canadarm2.jpg#Licensing"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Wembanyama retrouve les Knicks à New York",
+          "fact": "Victor Wembanyama et les Spurs de San Antonio affrontent les Knicks ce vendredi au Madison Square Garden, à New York. Le basketteur français retrouve l’équipe qui a privé les Texans du titre de champion NBA en juin dernier.",
+          "why": "Les deux équipes ouvrent la journée de Noël de la ligue américaine. Pour les supporters en France métropolitaine, le coup d’envoi à midi à New York permet de suivre le match dès 18 heures.",
+          "sources": [
+            [
+              "NBA · 21 décembre 2026",
+              "https://www.nba.com/news/nba-christmas-day-spotlight-spurs-knicks"
+            ],
+            [
+              "Le Figaro Sport · 24 décembre 2026",
+              "https://www.lefigaro.fr/sports/basket/nba/nba-sur-la-voie-pour-etre-le-meilleur-joueur-de-l-histoire-victor-wembanyama-au-sommet-de-son-art-avant-le-match-de-noel-20261224"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Victor Wembanyama",
+            "role": "Basketteur français, pivot des Spurs de San Antonio",
+            "context": "Finaliste de la NBA en 2026 face à New York.",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Victor_Wembanyama_NBA_Paris_Game.jpg/1280px-Victor_Wembanyama_NBA_Paris_Game.jpg",
+            "portraitCredit": {
+              "author": "Thomas S",
+              "caption": "Victor Wembanyama au NBA Paris Game le 19 janvier 2023. Portrait d’archive détouré.",
+              "license": "CC BY-SA 2.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_NBA_Paris_Game.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+            }
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Victor_Wembanyama_San_Antonio_Spurs_2025_NBA_Cup_%28cropped%29.jpg/1280px-Victor_Wembanyama_San_Antonio_Spurs_2025_NBA_Cup_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "Daiei Onoguchi",
+            "caption": "Victor Wembanyama sous le maillot des Spurs le 14 décembre 2025. Archive.",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2025_NBA_Cup_%28cropped%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "label": "édition du jeudi 24 décembre · actualités du matin",
       "stories": [
