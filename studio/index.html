@@ -197,24 +197,45 @@ function cardWave(col){return [navy,blendColor(col,navy,.48),blendColor(col,navy
 function brandDiscs(c,x,y,r,palette,opacity=1){
  c.save();c.globalAlpha=opacity;[1,.87,.75,.615].forEach((ratio,i)=>{c.fillStyle=palette[i];c.beginPath();c.arc(x,y,r*ratio,0,Math.PI*2);c.fill()});c.restore();
 }
+// Broad, feathered chromatic layers: a continuous camera-like zoom, not bouncing rings.
 function movingWave(c,t,cards){
- let palette=brandWave.slice(),travel=0,pulse=0;
+ const intro=1-flow((t-1.40)/1.10);
+ const outro=soft((t-OUT+.45)/1.05);
+ glow(c,230,485,670,'#4197fb',.30*intro);
+ glow(c,870,960,590,pink,.22*intro);
+ let palette=cardWave(cards[0]?.accent||colors.info),travel=0,shift=0;
  for(let i=0;i<cards.length;i++){
-  const start=FIRST+i*STEP-.22,u=clamp((t-start)/.78),p=soft(u);
+  const u=clamp((t-(FIRST+i*STEP-.28))/.86),p=flow(u);
   const target=cardWave(cards[i].accent||colors.info);
   palette=palette.map((v,j)=>blendColor(v,target[j],p));
-  travel+=p*52;pulse+=Math.sin(Math.PI*u)**2;
+  travel+=p*78;shift+=p*(i%2===0?36:-36);
  }
- const end=soft((t-STACK)/1.05);palette=palette.map((v,j)=>blendColor(v,brandWave[j],end));
- // Continuous expansion: faster during each palette transition, calm between cards.
- const r=665+travel+145*pulse+12*Math.sin(t*1.6);
- brandDiscs(c,540+38*Math.sin(t*.8),745,r,palette,.86*(1-end));
+ const amount=soft((t-FIRST+.30)/.60)*(1-outro);
+ const x=540+shift,y=790,r=600+travel+12*Math.max(0,t-FIRST);
+ // The proportions echo the booster but the edges are blended into one diffuse field.
+ if(amount>0){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  const stops=[[0,palette[3],.48],[.36,palette[3],.38],[.53,palette[2],.30],[.68,palette[1],.21],[.84,palette[0],.10],[1,palette[0],0]];
+  for(const [at,col,alpha] of stops)g.addColorStop(at,hexAlpha(col,alpha*amount));
+  c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
+ }
+ if(outro>0){
+  glow(c,270,515,570,'#4197fb',.24*outro);
+  glow(c,840,850,590,pink,.20*outro);
+  glow(c,560,850,450,'#ffc700',.13*outro);
+ }
 }
 function renderFixed(c,cards,mode,date){
  const story=mode==='story',h=story?1920:1350;c.fillStyle=cream;c.fillRect(0,0,W,h);c.save();c.beginPath();c.rect(0,0,W,story?1400:h);c.clip();
- const pts=story?[[193,565,-.105],[540,615,.06],[881,545,.11],[345,1085,-.09],[745,1110,.10]]:[[195,486,-.10],[540,515,.055],[885,480,.11],[342,930,-.08],[744,955,.09]];
+ const pts=story?[[193,605,-.105],[540,645,.06],[881,590,.11],[345,1085,-.09],[745,1110,.10]]:[[195,486,-.10],[540,515,.055],[885,480,.11],[342,930,-.08],[744,955,.09]];
  const sc=story ? .455 : .41;brandDiscs(c,540,story?835:735,story?670:590,brandWave,.92);
- if(story){const fade=c.createLinearGradient(0,1260,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1260,W,140)}
+ // Keep both text areas on solid cream; fade only the background, never the cards.
+ const topClear=story?390:300,topEnd=story?565:450;
+ const topFade=c.createLinearGradient(0,topClear,0,topEnd);topFade.addColorStop(0,cream);topFade.addColorStop(.50,'#f5f5efb0');topFade.addColorStop(1,'#f5f5ef00');
+ c.fillStyle=cream;c.fillRect(0,0,W,topClear);c.fillStyle=topFade;c.fillRect(0,topClear,W,topEnd-topClear);
+ const bottomStart=story?1260:1080,bottomEnd=story?1390:1210;
+ const bottomFade=c.createLinearGradient(0,bottomStart,0,bottomEnd);bottomFade.addColorStop(0,'#f5f5ef00');bottomFade.addColorStop(1,cream);
+ c.fillStyle=bottomFade;c.fillRect(0,bottomStart,W,bottomEnd-bottomStart);c.fillStyle=cream;c.fillRect(0,bottomEnd,W,h-bottomEnd);
  text(c,'à la une de vos',540,story?218:124,navy,79,900,'center');text(c,'5 essentiels.',540,story?320:220,'#3d90e8',112,900,'center');
  const day=new Date(date+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'});text(c,day,540,story?375:282,navy,34,700,'center');
  for(let i=0;i<5;i++){const [x,y,angle]=pts[i];tile(c,cards[i],{x,y,angle,scale:sc,skew:0,squeeze:1,alpha:1});}
@@ -262,6 +283,14 @@ function render(c,t,cards){
  movingWave(c,t,cards);
  const poses=cards.map((_,i)=>pose(i,t));
  const end=soft((t-OUT+.45)/1.05);
+ // Restore the small colour glows around each card, following the original poses.
+ for(let i=0;i<cards.length;i++){
+  const p=poses[i];if(!p)continue;
+  const col=cards[i].accent||colors.info;
+  const local=(.08+.14*soft((t-(FIRST+i*STEP))/.55))*p.alpha;
+  glow(c,mix(540,p.x,.55),p.y,690,col,local);
+  glow(c,p.x+80,p.y+300,420,col,.14*p.alpha);
+ }
  const fade=c.createLinearGradient(0,1100,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1100,W,300);
  if(t<2.32)typographic(c,t);
  for(let i=0;i<cards.length;i++){const p=poses[i];if(!p)continue;
@@ -588,7 +617,7 @@ studioGroups.forEach((g,i)=>{const b=add('button',null,'tile',el('modules'));b.s
 el('edition').onclick=()=>show(-1);el('close').onclick=()=>{if(dirty&&!confirm('Quitter les corrections non enregistrées ?'))return;dirty=false;el('detail').hidden=true;area.replaceChildren()};const e=current();el('date').textContent=e?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(new Date(e.date+'T12:00:00Z')):'Édition indisponible';el('editionStatus').textContent=e?'5 cartes éditables.':'Aucune édition chargée.';el('edition').disabled=!e;
 let generation=0;onAuthStateChanged(auth,async u=>{studioUser=null;dirty=false;clearCockpit();area.replaceChildren();el("workStatus").textContent="";const g=++generation;el('dashboard').hidden=true;el('gate').hidden=false;el('detail').hidden=true;if(!u){el('status').textContent='Connectez-vous avec votre compte lecteur existant.';return}try{const token=await u.getIdTokenResult(true);if(g!==generation)return;if(token.claims.studioAdmin!==true||token.claims.email_verified!==true){el('status').textContent='Ce compte ne dispose pas encore du rôle administrateur Studio. Faites activer votre accès.';return}el('greeting').textContent=window.TIVI5_GREETING.text(u.displayName?u.displayName.trim().split(/\s+/)[0]:'');studioUser=u.uid;el('gate').hidden=true;el('dashboard').hidden=false;updateCockpit();refreshCockpit()}catch(e){if(g===generation)el('status').textContent='Impossible de vérifier les droits. Rechargez la page.'}});
 </script><script>
-(()=>{const VERSION='2026.12.25.125';let busy=false,pending='';
+(()=>{const VERSION='2026.12.25.126';let busy=false,pending='';
 const reload=()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());if(pending)u.searchParams.set('appVersion',pending);location.replace(u.href)};
 const button=document.createElement('button');button.type='button';button.textContent='Actualiser Studio';button.className='quiet-btn';button.style.cssText='display:block;margin:16px auto;font:inherit;cursor:pointer';button.onclick=()=>{if(confirm('Actualiser Studio ? Les modifications non enregistrées seront perdues.'))reload()};document.body.append(button);
 async function check(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('/studio/version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version.split('.').map(Number).reduce((a,n)=>a*10000+n,0)>VERSION.split('.').map(Number).reduce((a,n)=>a*10000+n,0)){pending=v.version;button.textContent='Nouvelle version · Actualiser Studio';if(document.getElementById('detail')?.hidden){const u=new URL(location.href);if(u.searchParams.get('appVersion')!==pending||Date.now()-Number(u.searchParams.get('refresh')||0)>120000)reload()}}}catch{}finally{busy=false}}
