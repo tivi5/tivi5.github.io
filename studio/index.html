@@ -127,7 +127,7 @@ main{max-width:1080px}.cockpit{grid-template-columns:1.15fr 1fr;gap:12px;margin:
 </head><body><div class="bg" aria-hidden="true"></div><header><div class="nav-top"><a class="logo" href="./" aria-label="TIVI5 Studio">tivi5<span class="logo-dot"></span><span class="logo-studio">studio</span></a><a class="return" href="../">les 5 essentiels ↗</a></div></header><main><section id="gate" class="panel"><h1>studio.</h1><p id="status" role="status">Vérification de votre compte…</p><a class="button" href="../">Se connecter aux 5 essentiels</a></section><section id="dashboard" hidden><span class="tag eyebrow">espace rédaction · V13</span><h1 id="greeting">Bienvenue.</h1><div class="cockpit" id="cockpit" aria-label="Tableau de bord"><section class="cockpit-card cockpit-focus"><div class="cockpit-clock" id="cockpitClock">—</div><p id="cockpitDay" class="muted"></p><h2 id="cockpitFocus">Votre journée</h2><p id="cockpitFocusText" class="muted"></p><div class="cockpit-actions"><button id="cockpitAction">Suivre la production</button></div></section><section class="cockpit-card cockpit-edition"><h2>Prochaine édition</h2><strong id="cockpitNext" class="cockpit-next">—</strong><p id="cockpitEdition" class="muted"></p><div class="cockpit-edition-bottom"><small>Dernière édition disponible</small><strong id="date"></strong><p id="editionStatus" class="muted"></p><button id="edition">Modifier les cartes</button></div></section><div class="cockpit-metrics" id="cockpitMetrics"></div><div class="cockpit-toolbar"><p class="cockpit-caption" id="cockpitStatus" role="status">Connexion aux statistiques…</p><button id="cockpitRefresh" class="quiet-btn">Actualiser ↻</button></div></div><div class="grid" id="modules"></div><section class="panel" id="detail" hidden style="margin-top:16px"><div class="line"><h2 id="detailTitle"></h2><button id="close">Fermer</button></div><p id="detailText"></p><div id="workspace"></div><p id="workStatus" role="status" class="muted"></p><a id="source" hidden>Ouvrir la source ↗</a></section><p class="foot"><small>V13 · TIVI5 Studio</small></p></section></main><script src="../editions-v164.js"></script><script>
 (function(){
 'use strict';
-const W=1080,H=1920,D=10.4,cream='#f5f5ef',navy='#06235b',pink='#ff005c';
+const W=1080,H=1920,D=13,cream='#f5f5ef',navy='#06235b',pink='#ff005c';
 const colors={info:'#4197fb',sport:'#ffc700',politique:'#ff6b00',special:pink,podcast:'#002db5'};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=v=>1-Math.pow(1-clamp(v),3), smooth=v=>{v=clamp(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
 function font(ctx,size,weight=900){ctx.font=weight+' '+size+'px Poppins, Arial, sans-serif'}
@@ -144,36 +144,144 @@ if(image){cover(c,image,0,0,720,920);const g=c.createLinearGradient(0,0,0,920);g
 font(c,32,800);const tag=story.cat||'info';const tw=c.measureText(tag).width+44;rect(c,35,35,tw,57,29);c.fillStyle=col;c.fill();text(c,tag,57,75,story.cat==='special'||story.cat==='podcast'?cream:navy,32,800);rect(c,592,36,95,52,26);c.fillStyle='rgba(6,35,91,.7)';c.fill();text(c,(index+1)+' / 5',640,72,cream,27,800,'center');
 let size=57,lines;do{font(c,size);lines=words(c,story.title,630);if(lines.length<=5||size<=38)break;size-=2}while(true);const step=size*1.12, y=810-(lines.length-1)*step;lines.forEach((l,i)=>text(c,l,42,y+i*step,cream,size,900));
 if(image){const q=story.imageCredit;let credit=q.author+' · '+q.license+( /archive/i.test(q.caption||'')?' · archive':'');font(c,18,500);let parts=words(c,credit,630);if(parts.length>2){font(c,15,500);parts=words(c,credit,630)}parts.slice(0,2).forEach((l,i)=>text(c,l,42,862+i*21,cream,parts.length>2?15:18,500));}
-c.strokeStyle='rgba(245,245,239,.65)';c.lineWidth=4;rect(c,2,2,716,916,50);c.stroke();return cv}
-function drawCard(c,cv,x,y,scale,rotation,alpha=1){c.save();c.translate(x,y);c.rotate(rotation);c.scale(scale,scale);c.globalAlpha=clamp(alpha);c.shadowColor='rgba(6,35,91,.22)';c.shadowBlur=34;c.shadowOffsetY=18;c.drawImage(cv,-360,-460);c.restore()}
-function render(c,t,cards){c.fillStyle=cream;c.fillRect(0,0,W,H);const bg=c.createRadialGradient(540,600,0,540,650,770);bg.addColorStop(0,'#e1ebf5');bg.addColorStop(.8,cream);bg.addColorStop(1,cream);c.fillStyle=bg;c.fillRect(0,0,W,1360);
-if(t<1.85){const out=1-smooth((t-1.42)/.43);c.save();c.globalAlpha=out;const ls=[['à la une',145],['de vos 5 essentiels',91],['ce matin.',140]];ls.forEach(([s,size],i)=>{const a=ease((t-i*.13)/.52);c.save();c.globalAlpha=out*a;c.translate(540,512+i*153+(1-a)*95);c.scale(.87+.13*a,.87+.13*a);text(c,s,0,0,navy,size,900,'center');c.restore()});c.restore()}
-if(t>=1.42&&t<8.48){let phase=(t-1.65)/1.10;let k=Math.min(4,Math.max(0,Math.floor(phase))),p=clamp(phase-k);const exit=smooth((t-7.55)/.93),enter=ease((t-1.42)/.38);const x0=540,y0=824-40*exit;const scale=1-.28*exit;
-for(let j=0;j<k;j++){const pos=k-j;const s=.92-.045*pos;drawCard(c,cards[j],x0+(pos%2?1:-1)*Math.min(110,pos*30)*scale,y0+pos*14*scale,s*scale,(pos%2?1:-1)*(.055+pos*.025),enter*(1-exit))}
-if(cards[k]){const a=ease(p/.32),first=k===0?enter:1;drawCard(c,cards[k],x0+(1-a)*520*first,y0+(1-a)*105,scale*(.95+.05*a),(.16*(1-a))*(k%2?1:-1),first*(1-exit));}}
-if(t>=7.72){const a=ease((t-7.72)/.65),b=ease((t-8.06)/.5);c.save();c.globalAlpha=a;c.translate(540,812+(1-a)*95);c.scale(.72+.28*a,.72+.28*a);font(c,218,900);const width=c.measureText('tivi5').width;const start=-(width+49)/2;text(c,'tivi5',start,0,navy,218,900);c.fillStyle=pink;c.beginPath();c.arc(start+width+28,-20,(18+3*Math.sin((t-8.5)*7)*Math.exp(-Math.max(0,t-8.5)*1.5))*b,0,Math.PI*2);c.fill();c.restore()}
-// The Instagram sticker band stays untouched: x 150–930, y 1420–1650.
+c.strokeStyle='rgba(245,245,239,.65)';c.lineWidth=4;rect(c,2,2,716,916,50);c.stroke();cv.accent=col;return cv}
+function cubic(x,a,b,c,d){x=clamp(x);let lo=0,hi=1,t=x;const v=(p,q,z)=>3*p*z*(1-z)**2+3*q*z*z*(1-z)+z**3;for(let i=0;i<14;i++){t=(lo+hi)/2;if(v(a,c,t)<x)lo=t;else hi=t}return v(b,d,t)}
+const soft=x=>cubic(x,.22,1,.36,1),flow=x=>cubic(x,.65,0,.2,1);
+const FIRST=2.35,STEP=1.30,FLIGHT=.70,STACK=FIRST+4*STEP+1.25,OUT=STACK+1.05,END=13;
+function hexAlpha(col,a){return col+Math.round(clamp(a)*255).toString(16).padStart(2,'0')}
+function glow(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexAlpha(col,a));g.addColorStop(.52,hexAlpha(col,a*.48));g.addColorStop(1,hexAlpha(col,0));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function ink(c,s,x,y,color,size,opacity,scale=1,blur=0){if(opacity<=0)return;c.save();c.globalAlpha=clamp(opacity);c.translate(x,y);c.scale(scale,scale);if(blur>.5)c.filter='blur('+blur.toFixed(1)+'px)';text(c,s,0,0,color,size,900,'center');c.restore()}
+function typographic(c,t){
+ const entrance=soft(t/.55),out=flow((t-1.65)/.63),a=entrance*(1-out);
+ // Original booster opening: blur + upward travel, followed by optical zoom.
+ ink(c,'à la une',540,606+(1-entrance)*115-out*90,navy,178,a,.90+.10*entrance+.12*out,22*(1-entrance)+20*out);
+ const p=soft((t-.34)/.55);
+ ink(c,'de vos',540,747+(1-p)*75-out*105,navy,98,p*(1-out),1+.12*out,15*(1-p)+15*out);
+ const n=soft((t-.54)/.54);
+ ink(c,'5 essentiels',540,887+(1-n)*82-out*125,'#3d90e8',142,n*(1-out),.94+.06*n+.10*out,18*(1-n)+18*out);
+ const z=soft((t-.73)/.55);
+ ink(c,'ce matin.',540,1020+(1-z)*68-out*125,navy,112,z*(1-out),1+.13*out,16*(1-z)+14*out)
+}
+function pose(i,t){
+ const entry=FIRST+i*STEP, raw=clamp((t-entry)/FLIGHT),u=soft(raw);
+ if(t<entry)return null;
+ const later=Array.from({length:4-i},(_,j)=>flow((t-(entry+(j+1)*STEP))/.82)).reduce((a,b)=>a+b,0);
+ const side=i%2===0?-1:1, off=side*(43*later), ang=side*(.064*later), depth=1-.065*later;
+ const fan=flow((t-STACK)/.48), close=flow((t-STACK-.40)/.65);
+ const spread=(i-2)*88*fan*(1-close),fanAngle=(i-2)*.13*fan*(1-close);
+ const spin=side*(1-u)*.27, settle=Math.sin(raw*Math.PI*2)*(1-raw)*12;
+ return {x:540+(1-u)*side*830+off*(1-fan)+spread,y:800+(1-u)*260+later*15*(1-fan)-close*100+settle,
+ scale:(.75+.25*u)*mix(depth,.86,fan)*(1-.42*close),angle:spin+ang*(1-fan)+fanAngle,
+ skew:side*(1-u)*.18, squeeze:.76+.24*u, alpha:soft(raw/.30)*(1-close),motion:Math.sin(Math.PI*raw)};
+}
+function tile(c,cv,p,alpha=1,trail=false){
+ if(!p||p.alpha<=0)return;c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.transform(p.scale*p.squeeze,0,p.skew,p.scale,0,0);c.globalAlpha=clamp(p.alpha*alpha);
+ if(trail){c.filter='blur(18px)';}else{c.shadowColor='rgba(6,35,91,.28)';c.shadowBlur=28;c.shadowOffsetY=16;}
+ c.drawImage(cv,-360,-460);c.restore();
+}
+function circles(c,t){
+ const p=soft((t-(OUT-.31))/.75),q=soft((t-OUT-.12)/.65),r=soft((t-OUT-.24)/.65),z=soft((t-OUT-.38)/.70);
+ const cx=540,cy=686,rad=305;
+ for(const [color,factor,progress] of [[pink,1,p],['#ff6b00',.87,q],['#ffc700',.75,r],['#3d90e8',.615,z]]){
+  if(progress<=0)continue;c.save();c.globalAlpha=progress;c.beginPath();c.arc(cx,cy,rad*factor*(.39+.61*progress),0,Math.PI*2);c.fillStyle=color;c.fill();c.restore();
+ }
+ const v=soft((t-OUT-.48)/.66);ink(c,'5',540,731+(1-v)*72,'#f5f5ef',256,v,.65+.35*v,18*(1-v));
+ const a=soft((t-OUT-.69)/.55);ink(c,'essentiels',540,810+(1-a)*39,navy,70,a,.85+.15*a,11*(1-a));
+ const b=soft((t-OUT-.85)/.62);ink(c,'bonne lecture',540,1142+(1-b)*75,navy,103,b,.95+.05*b,16*(1-b));
+ if(b>0){font(c,103);const w=c.measureText('bonne lecture').width;c.fillStyle=pink;c.globalAlpha=b;c.beginPath();c.arc(540+w/2+17,1133+(1-b)*75,12*b,0,Math.PI*2);c.fill();c.globalAlpha=1}
+}
+function render(c,t,cards){
+ c.fillStyle=cream;c.fillRect(0,0,W,H);c.save();c.beginPath();c.rect(0,0,W,1400);c.clip();
+ const first=1-flow((t-1.4)/1.1);glow(c,230,485,670,'#4197fb',.30*first);glow(c,870,960,590,pink,.22*first);
+ const poses=cards.map((_,i)=>pose(i,t));
+ // Every card retains its own continuous trajectory. No index-based teleporting.
+ for(let i=0;i<cards.length;i++){const p=poses[i];if(!p)continue;const col=cards[i].accent||colors.info;
+  glow(c,mix(540,p.x,.55),p.y,700,col,(.10+.20*soft((t-(FIRST+i*STEP))/.55))*p.alpha);
+  glow(c,p.x+80,p.y+300,420,col,.19*p.alpha);}
+ const end=soft((t-OUT+.45)/1.05);if(end>0){glow(c,270,515,570,'#4197fb',.24*end);glow(c,840,850,590,pink,.20*end);glow(c,560,850,450,'#ffc700',.13*end);}
+ const fade=c.createLinearGradient(0,1100,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1100,W,300);
+ if(t<2.32)typographic(c,t);
+ for(let i=0;i<cards.length;i++){const p=poses[i];if(!p)continue;
+  if(p.motion>.13){tile(c,cards[i],pose(i,t-.07),.13,true);tile(c,cards[i],pose(i,t-.035),.19,true);}
+  tile(c,cards[i],p);}
+ if(end>0)circles(c,t);
+ c.restore();
+ // Sticker safe area is plain cream: x 150–930, y 1420–1650.
 }
 function saveBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-function format(){if(!window.MediaRecorder)return null;return ['video/mp4;codecs=avc1.42001f','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))}
+// ISO BMFF muxer: one AVC sample per frame, baseline AVC (no B-frame reordering).
+const bytes=(...a)=>Uint8Array.from(a);
+const U16=v=>bytes(v>>>8,v),U32=v=>bytes(v>>>24,v>>>16,v>>>8,v);
+const ascii=s=>bytes(...Array.from(s,c=>c.charCodeAt(0)));
+function join(...a){const arr=a.flat(),out=new Uint8Array(arr.reduce((n,x)=>n+x.length,0));let o=0;for(const x of arr){out.set(x,o);o+=x.length}return out}
+function box(name,...a){const b=join(...a);return join(U32(b.length+8),ascii(name),b)}
+function full(name,flags,...a){return box(name,U32(flags),...a)}
+const matrix=join(U32(0x10000),U32(0),U32(0),U32(0),U32(0x10000),U32(0),U32(0),U32(0),U32(0x40000000));
+function muxMP4(samples,desc,w=W,h=H,fps=30){
+ if(!samples.length||!desc?.length)throw Error('Configuration AVC absente.');
+ const timescale=90000,delta=timescale/fps,duration=samples.length*delta;
+ const ftyp=box('ftyp',ascii('isom'),U32(512),ascii('isomiso2avc1mp41'));
+ const dataLen=samples.reduce((n,s)=>n+s.data.length,0);
+ if(dataLen>0xffffffff-8)throw Error('Vidéo trop volumineuse.');
+ const mvhd=full('mvhd',0,U32(0),U32(0),U32(timescale),U32(duration),U32(0x10000),U16(0x100),new Uint8Array(10),matrix,new Uint8Array(24),U32(2));
+ const tkhd=full('tkhd',7,U32(0),U32(0),U32(1),U32(0),U32(duration),new Uint8Array(8),U16(0),U16(0),U16(0),U16(0),matrix,U32(w*65536),U32(h*65536));
+ const mdhd=full('mdhd',0,U32(0),U32(0),U32(timescale),U32(duration),U16(0x55c4),U16(0));
+ const hdlr=full('hdlr',0,U32(0),ascii('vide'),new Uint8Array(12),ascii('TIVI5 Video\0'));
+ const avc1=box('avc1',new Uint8Array(6),U16(1),new Uint8Array(16),U16(w),U16(h),U32(0x480000),U32(0x480000),U32(0),U16(1),new Uint8Array(32),U16(24),U16(65535),box('avcC',desc));
+ const stsd=full('stsd',0,U32(1),avc1),stts=full('stts',0,U32(1),U32(samples.length),U32(delta)),stsc=full('stsc',0,U32(1),U32(1),U32(samples.length),U32(1));
+ const stsz=full('stsz',0,U32(0),U32(samples.length),samples.map(s=>U32(s.data.length)));
+ const keys=samples.flatMap((s,i)=>s.key?[U32(i+1)]:[]);
+ const stss=full('stss',0,U32(keys.length),keys);
+ const vmhd=full('vmhd',1,new Uint8Array(8)),dinf=box('dinf',full('dref',0,U32(1),full('url ',1)));
+ function moov(offset){const stbl=box('stbl',stsd,stts,stsc,stsz,full('stco',0,U32(1),U32(offset)),stss);return box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,box('minf',vmhd,dinf,stbl))))}
+ const m=moov(0),head=moov(ftyp.length+m.length+8);
+ return new Blob([ftyp,head,U32(dataLen+8),ascii('mdat'),...samples.map(s=>s.data)],{type:'video/mp4'});
+}
+async function config(){
+ if(!window.VideoEncoder||!window.VideoFrame)return null;
+ for(const acceleration of ['prefer-hardware','no-preference','prefer-software'])for(const codec of ['avc1.42002a','avc1.42e02a']){
+  const cfg={codec,width:W,height:H,bitrate:10000000,framerate:30,latencyMode:'realtime',hardwareAcceleration:acceleration,avc:{format:'avc'}};
+  try{const x=await VideoEncoder.isConfigSupported(cfg);if(x.supported)return cfg}catch{}
+ }return null;
+}
+async function encodeStory(cards,cfg,notify,cancelled){
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d',{alpha:false}),fps=30,count=Math.round(D*fps),samples=[];let desc=null,fail=null,encoder;
+ try{
+  encoder=new VideoEncoder({output(chunk,metadata){const d=metadata?.decoderConfig?.description;if(d)desc=new Uint8Array(d.buffer||d,d.byteOffset||0,d.byteLength).slice();const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);samples.push({data,key:chunk.type==='key',ts:chunk.timestamp});},error(e){fail=e}});
+  encoder.configure(cfg);
+  for(let i=0;i<count;i++){
+   if(cancelled())throw Error('Export annulé.');if(fail)throw fail;
+   render(ctx,i/fps,cards);
+   const timestamp=Math.round(i*1e6/fps),duration=Math.round((i+1)*1e6/fps)-timestamp;
+   const frame=new VideoFrame(canvas,{timestamp,duration});
+   try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
+   if(encoder.encodeQueueSize>=6)await encoder.flush();
+   if(i%4===0){notify(i/count);await new Promise(r=>setTimeout(r,0))}
+  }
+  await encoder.flush();if(fail)throw fail;if(cancelled())throw Error('Export annulé.');
+  if(samples.length!==count||samples.some((s,i)=>s.ts!==Math.round(i*1e6/fps)))throw Error('L’encodeur ne respecte pas la cadence AVC demandée.');
+  notify(1);return muxMP4(samples,desc);
+ }finally{if(encoder&&encoder.state!=='closed')encoder.close()}
+}
 function mount(parent,loadEdition){
 const root=document.createElement('section');root.className='panel com-panel';parent.append(root);
 function add(tag,txt,cls,par=root){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;par.append(n);return n}
-add('h2','Story du matin');const status=add('p','Chargement de l’édition publiée…','muted');const grid=add('div',null,'com-grid');const screen=add('div',null,'com-screen',grid);const canvas=add('canvas',null,'',screen);canvas.width=W;canvas.height=H;canvas.setAttribute('aria-label','Aperçu de la story verticale');const guide=add('div','Sticker lien Instagram','com-sticker',screen);const settings=add('div',null,'com-controls',grid);add('p','9:16 · 1080 × 1920 · 10,4 s','muted',settings);
-const play=add('button','Rejouer l’animation','quiet-btn',settings),exportBtn=add('button','Télécharger la vidéo','',settings);play.disabled=exportBtn.disabled=true;play.type=exportBtn.type='button';
-const label=add('label',null,'com-check',settings),check=add('input',null,'',label);check.type='checkbox';check.checked=false;label.append(document.createTextNode(' Inclure les photos dont je confirme les droits de réutilisation'));
-const photoStatus=add('p','Sans photos : les titres et les couleurs des cinq cartes restent fidèles à l’édition.','muted',settings);
-const credits=add('button','Copier les crédits des photos','quiet-btn',settings);credits.type='button';credits.disabled=true;const details=add('p','La zone en pointillés est un repère : elle ne sera pas exportée. La vidéo reste sans musique.','muted',settings);
+add('h2','Story du matin');const status=add('p','Chargement de l’édition publiée…','muted');const grid=add('div',null,'com-grid');const screen=add('div',null,'com-screen',grid);const canvas=add('canvas',null,'',screen);canvas.width=W;canvas.height=H;canvas.setAttribute('aria-label','Aperçu de la story verticale');const guide=add('div','Sticker lien Instagram','com-sticker',screen);const settings=add('div',null,'com-controls',grid);add('p','9:16 · 1080 × 1920 · 13 s · 30 i/s','muted',settings);
+const play=add('button','Rejouer l’animation','quiet-btn',settings),exportBtn=add('button','Générer le MP4','',settings);play.disabled=exportBtn.disabled=true;play.type=exportBtn.type='button';
+const label=add('label',null,'com-check',settings),check=add('input',null,'',label);check.type='checkbox';check.checked=true;label.append(document.createTextNode(' Inclure les photos créditées (vérifier les droits de diffusion)'));
+const photoStatus=add('p','Préparation des visuels de l’édition…','muted',settings);
+const credits=add('button','Copier les crédits des photos','quiet-btn',settings);credits.type='button';credits.disabled=true;const details=add('p','La zone en pointillés est un repère : elle ne sera pas exportée. MP4 H.264 généré image par image, sans musique.','muted',settings);
 const progress=add('progress',null,'',settings);progress.max=D;progress.value=0;progress.hidden=true;
-const c=canvas.getContext('2d',{alpha:false});let edition=null,cards=[],images=[],raf=0,recording=false,loadId=0,disposed=false,cancelExport=null;function live(){return root.isConnected&&!disposed}
+const c=canvas.getContext('2d',{alpha:false});let edition=null,cards=[],images=[],raf=0,recording=false,loadId=0,disposed=false,cancelExport=null,encoderConfig=null;function live(){return root.isConnected&&!disposed}
 function stop(){cancelAnimationFrame(raf)}
 function playNow(){if(!cards.length||recording||!live())return;stop();const start=performance.now();function tick(now){if(!live()||recording)return;const t=Math.min(D,(now-start)/1000);render(c,t,cards);if(t<D)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)}
-async function rebuild(){const id=++loadId;stop();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;exportBtn.disabled=!format()||!canvas.captureStream;check.disabled=false;if(exportBtn.disabled)details.textContent='Ce navigateur ne permet pas l’export vidéo. Ouvre Studio dans un navigateur compatible.';playNow()}catch(e){if(live())status.textContent='Impossible de préparer la story : '+e.message;check.disabled=false}}
+async function rebuild(){const id=++loadId;stop();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;exportBtn.disabled=!encoderConfig;check.disabled=false;if(exportBtn.disabled)details.textContent='Ce navigateur ne prend pas en charge l’encodage H.264 WebCodecs. Ouvre Studio dans un navigateur compatible (sans mode capture d’écran).';playNow()}catch(e){if(live())status.textContent='Impossible de préparer la story : '+e.message;check.disabled=false}}
 play.onclick=playNow;check.onchange=rebuild;
 credits.onclick=async()=>{const value=edition.stories.map((s,i)=>images[i]?s.title+' — '+s.imageCredit.author+' · '+s.imageCredit.license+' · '+s.imageCredit.url+' · '+(s.imageCredit.licenseUrl||'')+' (recadrage et habillage)':null).filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);status.textContent='Crédits copiés.'}catch{const blob=new Blob([value],{type:'text/plain;charset=utf-8'});saveBlob(blob,'credits-story-'+edition.date+'.txt')}};
-exportBtn.onclick=async()=>{if(recording||!cards.length)return;const mime=format();if(!mime)return;stop();recording=true;play.disabled=exportBtn.disabled=check.disabled=true;progress.hidden=false;progress.value=0;status.textContent='Export en cours… reste sur cet écran.';let stream,rec,aborted=false;const parts=[];let watcher;
-try{render(c,0,cards);stream=canvas.captureStream(30);rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000});const finished=new Promise((resolve,reject)=>{rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};rec.onstop=resolve;rec.onerror=e=>reject(e.error||Error('Enregistrement impossible'))});const cancel=()=>{aborted=true;if(rec.state!=='inactive')rec.stop()};cancelExport=cancel;watcher=()=>{if(document.hidden||!live())cancel()};document.addEventListener('visibilitychange',watcher);rec.start(250);const start=performance.now();function tick(now){if(aborted||rec.state==='inactive')return;if(!live()||document.hidden){cancel();return}const t=Math.min(D,(now-start)/1000);render(c,t,cards);progress.value=t;if(t<D)raf=requestAnimationFrame(tick);else rec.stop()}raf=requestAnimationFrame(tick);await finished;if(!aborted&&live()&&parts.length){const ext=rec.mimeType.includes('mp4')?'mp4':'webm';const blob=new Blob(parts,{type:rec.mimeType});saveBlob(blob,'TIVI5-story-'+edition.date+'.'+ext);status.textContent=ext==='mp4'?'Vidéo MP4 téléchargée.':'Vidéo WebM téléchargée. Pour Instagram, convertis-la en MP4.'}else if(live())status.textContent='Export interrompu. Relance le téléchargement.'}
-catch(e){if(live())status.textContent='Export impossible : '+e.message}finally{stop();if(watcher)document.removeEventListener('visibilitychange',watcher);if(rec&&rec.state!=='inactive')rec.stop();stream?.getTracks().forEach(t=>t.stop());recording=false;cancelExport=null;progress.hidden=true;if(live()){play.disabled=exportBtn.disabled=check.disabled=false;render(c,D,cards)}}};
+exportBtn.onclick=async()=>{if(recording||!cards.length||!encoderConfig)return;stop();recording=true;play.disabled=exportBtn.disabled=check.disabled=true;progress.hidden=false;progress.value=0;status.textContent='Calcul des 390 images et encodage MP4…';let aborted=false;cancelExport=()=>{aborted=true};
+try{const blob=await encodeStory(cards,encoderConfig,value=>{if(live()){progress.value=D*value;status.textContent='Rendu MP4 · '+Math.round(value*100)+' %'}},()=>aborted||!live());if(live()&&!aborted){saveBlob(blob,'TIVI5-story-'+edition.date+'.mp4');status.textContent='MP4 généré · 1080 × 1920 · 30 i/s.';render(c,D,cards)}}
+catch(e){if(live())status.textContent='Export impossible : '+e.message}finally{recording=false;cancelExport=null;progress.hidden=true;if(live()){play.disabled=check.disabled=false;exportBtn.disabled=!encoderConfig}}};
 const ob=new MutationObserver(()=>{if(!root.isConnected){disposed=true;stop();cancelExport?.();ob.disconnect()}});ob.observe(parent,{childList:true});
 (async()=>{try{edition=await loadEdition();if(!live())return;if(!edition||edition.stories?.length!==5)throw Error('Aucune édition officielle de cinq cartes disponible.');await Promise.race([Promise.all([document.fonts.load('900 100px Poppins'),document.fonts.load('800 32px Poppins'),document.fonts.load('500 18px Poppins')]),new Promise(r=>setTimeout(r,3500))]);if(!live())return;status.textContent='Édition du '+new Date(edition.date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'});await rebuild()}catch(e){if(live())status.textContent=e.message}})();
 }
