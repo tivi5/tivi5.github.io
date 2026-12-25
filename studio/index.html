@@ -122,7 +122,7 @@ main{max-width:1080px}.cockpit{grid-template-columns:1.15fr 1fr;gap:12px;margin:
 .studio-pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.studio-pagination button{margin:0;min-width:0}.studio-history-card{padding:12px!important;border:1px solid var(--border)!important;border-radius:16px;background:var(--surface)}.studio-history-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.studio-status-pill{font-weight:700;border-radius:20px;padding:4px 9px;background:var(--surface2);white-space:nowrap}.studio-status-pill[data-state=completed]{color:#168b65}.studio-status-pill[data-state=queued]{color:var(--info)}.studio-status-pill[data-state=expired_or_invalid]{color:var(--special)}.production-card h2{margin:8px 0}.studio-fallback{margin-top:16px}.studio-fallback summary{cursor:pointer}#workspace>.panel+.panel,#workspace>.panel+.metric-panel{margin-top:16px}.studio-section-enter> :not(.studio-tabs){animation:studioSectionIn .28s cubic-bezier(.22,.75,.3,1) backwards}@keyframes studioSectionIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.studio-section-enter> *{animation:none!important}}@media(max-width:480px){.studio-pagination button{font-size:11px;padding:8px 10px}}
 </style>
 <style>
-.com-formats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.com-formats button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}.com-music{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:16px}.com-music input[type=file]{max-width:100%;font-size:12px}.com-music label:not(.com-check){display:grid;gap:4px;font-size:12px}.com-music small{overflow-wrap:anywhere}.com-music[hidden],.com-sticker[hidden]{display:none!important}.com-grid{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:20px;align-items:start}.com-screen{position:relative;max-width:300px;width:100%;margin:auto;border-radius:20px;overflow:hidden;background:#f5f5ef;box-shadow:0 12px 35px var(--shadow)}.com-screen canvas{display:block;width:100%;height:auto}.com-sticker{position:absolute;left:14%;right:14%;top:74%;height:12%;border:1px dashed #8290a9;border-radius:9px;color:#62718a;font-size:10px;display:grid;place-items:center;pointer-events:none}.com-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.com-controls p{margin:0}.com-check{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45}.com-check input{flex:none;width:auto;margin-top:3px}.com-controls progress{width:100%;accent-color:var(--special)}@media(max-width:600px){.com-grid{grid-template-columns:1fr}.com-screen{max-width:240px}}#modules .tile:last-child{grid-column:1/-1;min-height:78px}
+.com-formats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.com-formats button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}.com-music{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:16px}.com-music input[type=file]{max-width:100%;font-size:12px}.com-music label:not(.com-check){display:grid;gap:4px;font-size:12px}.com-music small{overflow-wrap:anywhere}.com-music[hidden],.com-sticker[hidden],.com-controls [hidden]{display:none!important}.com-grid{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:20px;align-items:start}.com-screen{position:relative;max-width:300px;width:100%;margin:auto;border-radius:20px;overflow:hidden;background:#f5f5ef;box-shadow:0 12px 35px var(--shadow)}.com-screen canvas{display:block;width:100%;height:auto}.com-sticker{position:absolute;left:14%;right:14%;top:74%;height:12%;border:1px dashed #8290a9;border-radius:9px;color:#62718a;font-size:10px;display:grid;place-items:center;pointer-events:none}.com-controls{display:flex;flex-direction:column;gap:12px;min-width:0}.com-controls p{margin:0}.com-check{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.45}.com-check input{flex:none;width:auto;margin-top:3px}.com-controls progress{width:100%;accent-color:var(--special)}@media(max-width:600px){.com-grid{grid-template-columns:1fr}.com-screen{max-width:240px}}#modules .tile:last-child{grid-column:1/-1;min-height:78px}
 </style>
 </head><body><div class="bg" aria-hidden="true"></div><header><div class="nav-top"><a class="logo" href="./" aria-label="TIVI5 Studio">tivi5<span class="logo-dot"></span><span class="logo-studio">studio</span></a><a class="return" href="../">les 5 essentiels ↗</a></div></header><main><section id="gate" class="panel"><h1>studio.</h1><p id="status" role="status">Vérification de votre compte…</p><a class="button" href="../">Se connecter aux 5 essentiels</a></section><section id="dashboard" hidden><span class="tag eyebrow">espace rédaction · V13</span><h1 id="greeting">Bienvenue.</h1><div class="cockpit" id="cockpit" aria-label="Tableau de bord"><section class="cockpit-card cockpit-focus"><div class="cockpit-clock" id="cockpitClock">—</div><p id="cockpitDay" class="muted"></p><h2 id="cockpitFocus">Votre journée</h2><p id="cockpitFocusText" class="muted"></p><div class="cockpit-actions"><button id="cockpitAction">Suivre la production</button></div></section><section class="cockpit-card cockpit-edition"><h2>Prochaine édition</h2><strong id="cockpitNext" class="cockpit-next">—</strong><p id="cockpitEdition" class="muted"></p><div class="cockpit-edition-bottom"><small>Dernière édition disponible</small><strong id="date"></strong><p id="editionStatus" class="muted"></p><button id="edition">Modifier les cartes</button></div></section><div class="cockpit-metrics" id="cockpitMetrics"></div><div class="cockpit-toolbar"><p class="cockpit-caption" id="cockpitStatus" role="status">Connexion aux statistiques…</p><button id="cockpitRefresh" class="quiet-btn">Actualiser ↻</button></div></div><div class="grid" id="modules"></div><section class="panel" id="detail" hidden style="margin-top:16px"><div class="line"><h2 id="detailTitle"></h2><button id="close">Fermer</button></div><p id="detailText"></p><div id="workspace"></div><p id="workStatus" role="status" class="muted"></p><a id="source" hidden>Ouvrir la source ↗</a></section><p class="foot"><small>V13 · TIVI5 Studio</small></p></section></main><script src="../editions-v164.js"></script><script>
 (function(){
@@ -261,8 +261,8 @@ async function encodeMusic(buffer,cancelled){
  const cfg={codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:2,bitrate:160000};if(!(await AudioEncoder.isConfigSupported(cfg)).supported)throw Error('AAC indisponible : essaie un autre navigateur ou exporte sans son.');
  let fail=null,desc=bytes(0x11,0x90),enc;const samples=[],block=1024,rate=48000;
  try{enc=new AudioEncoder({output(chunk,meta){const d=meta?.decoderConfig?.description;if(d)desc=new Uint8Array(d.buffer||d,d.byteOffset||0,d.byteLength).slice();const data=new Uint8Array(chunk.byteLength);chunk.copyTo(data);samples.push({data})},error(e){fail=e}});enc.configure(cfg);
- for(let i=0;i<buffer.length;i+=block){if(cancelled())throw Error('Export annulé.');if(fail)throw fail;const data=new Float32Array(block*2);for(let ch=0;ch<2;ch++)data.set(buffer.getChannelData(ch).subarray(i,i+block),ch*block);const a=new AudioData({format:'f32-planar',sampleRate:rate,numberOfFrames:block,numberOfChannels:2,timestamp:Math.round(i*1e6/rate),data});try{enc.encode(a)}finally{a.close()}if(enc.encodeQueueSize>25)await new Promise(r=>setTimeout(r,5))}
- await enc.flush();if(fail)throw fail;if(!samples.length)throw Error('Aucun échantillon AAC produit.');return {samples,desc,rate,block}
+ for(let i=0;i<buffer.length;i+=block){if(cancelled())throw Error('Export annulé.');if(fail)throw fail;const data=new Float32Array(block*2);for(let ch=0;ch<2;ch++)data.set(buffer.getChannelData(ch).subarray(i,i+block),ch*block);const a=new AudioData({format:'f32-planar',sampleRate:rate,numberOfFrames:block,numberOfChannels:2,timestamp:Math.round(i*1e6/rate),data});try{enc.encode(a)}finally{a.close()}if(enc.encodeQueueSize>=(appleMobile?8:25))await deadline(enc.flush(),12000,'Encodage AAC')}
+ await deadline(enc.flush(),12000,'Finalisation AAC');if(fail)throw fail;if(!samples.length)throw Error('Aucun échantillon AAC produit.');return {samples,desc,rate,block}
  }finally{if(enc&&enc.state!=='closed')enc.close()}
 }
 function descriptor(tag,...parts){const body=join(...parts);let n=body.length,arr=[n&127];while((n>>>=7)>0)arr.unshift((n&127)|128);return join(bytes(tag,...arr),body)}
@@ -330,11 +330,18 @@ function muxMP4(samples,desc,w=W,h=H,fps=30,audio=null){
  const m=moov(0),head=moov(ftyp.length+m.length+8);
  return new Blob([ftyp,head,U32(dataLen+audioLen+8),ascii('mdat'),...samples.map(s=>s.data),...(audio?audio.samples.map(s=>s.data):[])],{type:'video/mp4'});
 }
+const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function deadline(p,ms,label){let timer;return Promise.race([p,new Promise((_,no)=>{timer=setTimeout(()=>no(Error(label+' : délai dépassé.')),ms)})]).finally(()=>clearTimeout(timer))}
+function nativeMP4(){
+ if(!window.MediaRecorder||!window.HTMLCanvasElement?.prototype.captureStream)return null;
+ const choices=['video/mp4','video/mp4;codecs=avc1.42002a,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2'];
+ return choices.find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch{return false}})||null;
+}
 async function config(){
  if(!window.VideoEncoder||!window.VideoFrame)return null;
- for(const acceleration of ['prefer-hardware','no-preference','prefer-software'])for(const codec of ['avc1.42002a','avc1.42e02a']){
+ for(const acceleration of (appleMobile?['no-preference','prefer-hardware']:['prefer-hardware','no-preference','prefer-software']))for(const codec of ['avc1.42002a','avc1.42e02a']){
   const cfg={codec,width:W,height:H,bitrate:10000000,framerate:30,latencyMode:'realtime',hardwareAcceleration:acceleration,avc:{format:'avc'}};
-  try{const x=await VideoEncoder.isConfigSupported(cfg);if(x.supported)return cfg}catch{}
+  try{const x=await deadline(VideoEncoder.isConfigSupported(cfg),1800,'Détection H.264');if(x.supported)return cfg}catch{}
  }return null;
 }
 async function encodeStory(cards,cfg,notify,cancelled,audio=null){
@@ -349,13 +356,61 @@ async function encodeStory(cards,cfg,notify,cancelled,audio=null){
    const timestamp=Math.round(i*1e6/fps),duration=Math.round((i+1)*1e6/fps)-timestamp;
    const frame=new VideoFrame(canvas,{timestamp,duration});
    try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
-   if(encoder.encodeQueueSize>=6)await encoder.flush();
+   if(encoder.encodeQueueSize>=(appleMobile?2:6))await deadline(encoder.flush(),12000,'Encodage H.264');
    if(i%4===0){notify(i/count);await new Promise(r=>setTimeout(r,0))}
   }
-  await encoder.flush();if(fail)throw fail;if(cancelled())throw Error('Export annulé.');
+  await deadline(encoder.flush(),12000,'Finalisation H.264');if(fail)throw fail;if(cancelled())throw Error('Export annulé.');
   if(samples.length!==count||samples.some((s,i)=>s.ts!==Math.round(i*1e6/fps)))throw Error('L’encodeur ne respecte pas la cadence AVC demandée.');
   notify(1);return muxMP4(samples,desc,W,H,30,audio);
- }finally{if(encoder&&encoder.state!=='closed')encoder.close()}
+ }finally{if(encoder&&encoder.state!=='closed')encoder.close();canvas.width=1;canvas.height=1}
+}
+// Native MP4 records the rendered canvas, not the screen or the interface.
+async function nativeStory(canvas,cards,mime,buffer,ac,notify,cancelled){
+ const ctx=canvas.getContext('2d',{alpha:false}),parts=[];let stream,rec,source,dest,clock=0,raf=0,timer=0,watch=0,fail=null;
+ try{
+  render(ctx,0,cards);stream=canvas.captureStream(30);
+  if(!stream.getVideoTracks().length)throw Error('Piste vidéo indisponible.');
+  if(buffer){
+   if(!ac)throw Error('Audio natif indisponible.');
+   await deadline(ac.resume(),5000,'Activation audio');
+   dest=ac.createMediaStreamDestination();source=ac.createBufferSource();source.buffer=buffer;source.connect(dest);
+   const tracks=dest.stream.getAudioTracks();if(!tracks.length)throw Error('Piste musicale indisponible.');for(const track of tracks)stream.addTrack(track);
+  }
+  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000,...(buffer?{audioBitsPerSecond:160000}:{})});
+  const done=new Promise((ok,no)=>{
+   rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+   rec.onerror=e=>{fail=e.error||Error('Encodage MP4 natif impossible.');no(fail)};
+   rec.onstop=()=>ok();
+  });
+  // Attach a handler immediately, including while video frames are being produced.
+  done.catch(()=>{});
+  rec.start(500);clock=performance.now();if(source)source.start();
+  await new Promise((ok,no)=>{
+   const stopTimers=()=>{clearTimeout(timer);clearInterval(watch);cancelAnimationFrame(raf)};
+   const abort=e=>{stopTimers();no(e)};
+   timer=setTimeout(()=>abort(Error('Rendu natif interrompu : garde Studio au premier plan.')),26000);
+   watch=setInterval(()=>{if(cancelled()||document.hidden||fail||rec.state==='inactive')abort(fail||Error('Rendu interrompu : garde Studio ouvert et l’écran allumé.'))},200);
+   let last=-1;
+   function tick(now){
+    if(cancelled()||document.hidden||fail){abort(fail||Error('Export interrompu.'));return}
+    const elapsed=Math.max(0,(now-clock)/1000),frame=Math.min(Math.floor(elapsed*30),D*30-1);
+    try{if(frame!==last){render(ctx,frame/30,cards);last=frame;notify(Math.min(.99,elapsed/D));}}
+    catch(e){abort(e);return}
+    if(elapsed>=D){stopTimers();ok();return}
+    raf=requestAnimationFrame(tick);
+   }
+   raf=requestAnimationFrame(tick);
+  });
+  if(rec.state!=='inactive')rec.stop();
+  await deadline(done,12000,'Finalisation MP4 natif');
+  if(fail)throw fail;if(cancelled())throw Error('Export annulé.');
+  const actual=rec.mimeType||parts[0]?.type||'';
+  if(!/^video\/mp4(?:;|$)/i.test(actual)||!parts.length)throw Error('Le navigateur n’a pas produit de MP4.');
+  const blob=new Blob(parts,{type:'video/mp4'});if(blob.size<4096)throw Error('Vidéo vide.');
+  const header=new Uint8Array(await blob.slice(0,12).arrayBuffer());
+  if(String.fromCharCode(...header.slice(4,8))!=='ftyp')throw Error('Conteneur MP4 invalide.');
+  notify(1);return blob;
+ }finally{clearTimeout(timer);clearInterval(watch);cancelAnimationFrame(raf);if(rec&&rec.state!=='inactive')try{rec.stop()}catch{}try{source?.stop()}catch{}source?.disconnect();stream?.getTracks().forEach(t=>t.stop());dest?.stream.getTracks().forEach(t=>t.stop())}
 }
 function mount(parent,loadEdition){
 const root=document.createElement('section');root.className='panel com-panel';parent.append(root);
@@ -374,7 +429,19 @@ const remove=button('Oublier la musique',musicPanel);remove.hidden=true;
 const label=add('label',null,'com-check',settings),check=add('input',null,'',label);check.type='checkbox';check.checked=true;label.append(document.createTextNode(' Inclure les photos créditées (vérifier les droits de diffusion)'));
 const photoStatus=add('p','Préparation des visuels…','muted',settings),credits=button('Copier les crédits des photos',settings);credits.disabled=true;
 const details=add('p','Le repère du sticker n’est jamais exporté. Rendu MP4 image par image.','muted',settings);
-const progress=add('progress',null,'',settings);progress.max=D;progress.value=0;progress.hidden=true;
+const progress=add('progress',null,'',settings);progress.max=100;progress.value=0;progress.hidden=true;
+const exportStatus=add('p','','muted',settings);exportStatus.setAttribute('role','status');exportStatus.setAttribute('aria-live','polite');
+const readyPanel=add('div',null,'com-controls',settings);readyPanel.hidden=true;
+const shareBtn=button('Partager / Enregistrer la vidéo',readyPanel),downloadBtn=button('Télécharger le MP4',readyPanel);
+const cancelBtn=button('Annuler la génération',settings);cancelBtn.hidden=true;
+let resultBlob=null,resultName='',nativeMime=nativeMP4();
+function feedback(message,value){exportStatus.textContent=message;if(Number.isFinite(value))progress.value=value}
+function clearResult(){resultBlob=null;resultName='';readyPanel.hidden=true;shareBtn.hidden=true;downloadBtn.hidden=true}
+function canShareVideo(){try{return !!(resultBlob&&navigator.share&&navigator.canShare?.({files:[new File([resultBlob],resultName,{type:'video/mp4'})]}))}catch{return false}}
+shareBtn.onclick=async()=>{if(!resultBlob)return;try{const f=new File([resultBlob],resultName,{type:'video/mp4'});await navigator.share({files:[f]});feedback('Partage terminé.')}catch(e){if(e.name!=='AbortError')feedback('Partage impossible : utilise Télécharger le MP4.')}};
+downloadBtn.onclick=()=>{if(resultBlob){saveBlob(resultBlob,resultName);feedback('Téléchargement demandé.')}};
+cancelBtn.onclick=()=>{cancelExport?.();feedback('Annulation en cours…')};
+clearResult();
 const c=canvas.getContext('2d',{alpha:false});let edition=null,cards=[],images=[],raf=0,recording=false,loadId=0,disposed=false,cancelExport=null,encoderConfig=null,mode='motion',file=null,cachedAudio=null,cachedKey='',previewContext=null,previewSource=null,previewEpoch=0;
 function live(){return root.isConnected&&!disposed}
 function stop(){cancelAnimationFrame(raf);previewEpoch++;try{previewSource?.stop()}catch{}previewSource=null;previewContext?.close().catch(()=>{});previewContext=null}
@@ -388,19 +455,51 @@ async function playNow(withSound=false){
  if(epoch!==previewEpoch||!live())return;
  const start=performance.now();function tick(now){if(!live()||recording||epoch!==previewEpoch)return;const t=Math.min(D,(now-start)/1000);render(c,t,cards);if(t<D)raf=requestAnimationFrame(tick)}raf=requestAnimationFrame(tick)
 }
-function updateMode(){stop();canvas.width=W;canvas.height=mode==='post'?1350:H;switches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));guide.hidden=mode==='post';musicPanel.hidden=mode!=='motion';play.hidden=mode!=='motion';dimensions.textContent=mode==='motion'?'9:16 · 1080 × 1920 · 13 s · 30 i/s':mode==='story'?'9:16 · 1080 × 1920 · PNG':'4:5 · 1080 × 1350 · PNG';exportBtn.textContent=mode==='motion'?'Générer le MP4':'Télécharger le PNG';exportBtn.disabled=recording||!cards.length||(mode==='motion'&&!encoderConfig);details.textContent=mode==='motion'?(!encoderConfig?'Encodage H.264 indisponible sur ce navigateur. Les deux PNG restent disponibles.':'Le repère du sticker n’est jamais exporté. MP4 calculé image par image.'):'PNG HD · véritable composition de l’édition, sans capture d’écran.';if(cards.length)playNow()}
+function updateMode(){stop();clearResult();exportStatus.textContent='';canvas.width=W;canvas.height=mode==='post'?1350:H;switches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));guide.hidden=mode==='post';musicPanel.hidden=mode!=='motion';play.hidden=mode!=='motion';dimensions.textContent=mode==='motion'?'9:16 · 1080 × 1920 · 13 s · 30 i/s':mode==='story'?'9:16 · 1080 × 1920 · PNG':'4:5 · 1080 × 1350 · PNG';exportBtn.textContent=mode==='motion'?'Générer le MP4':'Télécharger le PNG';exportBtn.disabled=recording||!cards.length||(mode==='motion'&&!encoderConfig&&!nativeMime);details.textContent=mode==='motion'?(!encoderConfig&&!nativeMime?'Encodage MP4 indisponible sur ce navigateur. Les deux PNG restent disponibles.':appleMobile?'Export adapté à iPhone · garde Studio ouvert et l’écran allumé.':'Le repère du sticker n’est jamais exporté. MP4 calculé image par image.'):'PNG HD · véritable composition de l’édition, sans capture d’écran.';if(cards.length)playNow()}
 switches.forEach(b=>b.onclick=()=>{if(recording)return;mode=b.dataset.mode;updateMode()});
-async function rebuild(){const id=++loadId;stop();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;check.disabled=false;updateMode()}catch(e){if(live())status.textContent='Impossible de préparer les visuels : '+e.message;check.disabled=false}}
+async function rebuild(){const id=++loadId;stop();clearResult();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;check.disabled=false;updateMode()}catch(e){if(live())status.textContent='Impossible de préparer les visuels : '+e.message;check.disabled=false}}
 play.onclick=()=>playNow(true);check.onchange=rebuild;
-importer.onchange=async()=>{if(recording||!importer.files[0])return;stop();file=importer.files[0];cachedAudio=null;audioToggle.checked=true;offset.value=String(SIGNATURE_START);musicUI();try{await signatureStore({file,offset:Number(offset.value)});if(live())musicUI()}catch{musicStatus.textContent='Musique prête pour cette session seulement (stockage local indisponible).'}};
-offset.onchange=async()=>{cachedAudio=null;stop();if(file)try{await signatureStore({file,offset:Number(offset.value)})}catch{}};
-audioToggle.onchange=()=>{stop();if(cards.length)playNow(false)};
-remove.onclick=async()=>{stop();file=null;cachedAudio=null;audioToggle.checked=false;importer.value='';musicUI();try{await signatureStore(null);musicStatus.textContent='Musique supprimée de cet appareil.'}catch{musicStatus.textContent='Impossible de supprimer la copie locale.'}};
+importer.onchange=async()=>{if(recording||!importer.files[0])return;stop();clearResult();file=importer.files[0];cachedAudio=null;audioToggle.checked=true;offset.value=String(SIGNATURE_START);musicUI();try{await signatureStore({file,offset:Number(offset.value)});if(live())musicUI()}catch{musicStatus.textContent='Musique prête pour cette session seulement (stockage local indisponible).'}};
+offset.onchange=async()=>{cachedAudio=null;stop();clearResult();if(file)try{await signatureStore({file,offset:Number(offset.value)})}catch{}};
+audioToggle.onchange=()=>{stop();clearResult();if(cards.length)playNow(false)};
+remove.onclick=async()=>{stop();clearResult();file=null;cachedAudio=null;audioToggle.checked=false;importer.value='';musicUI();try{await signatureStore(null);musicStatus.textContent='Musique supprimée de cet appareil.'}catch{musicStatus.textContent='Impossible de supprimer la copie locale.'}};
 credits.onclick=async()=>{const value=edition.stories.map((s,i)=>images[i]?s.title+' — '+s.imageCredit.author+' · '+s.imageCredit.license+' · '+s.imageCredit.url+' · '+(s.imageCredit.licenseUrl||'')+' (recadrage et habillage)':null).filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);status.textContent='Crédits copiés.'}catch{saveBlob(new Blob([value],{type:'text/plain;charset=utf-8'}),'credits-story-'+edition.date+'.txt')}};
 exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!=='motion'){try{renderFixed(c,cards,mode,edition.date);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG vide');saveBlob(blob,'TIVI5-'+(mode==='story'?'story-fixe':'post')+'-'+edition.date+'.png');status.textContent='PNG HD téléchargé.'}catch(e){status.textContent='Export impossible : '+e.message}return}
- if(!encoderConfig)return;recording=true;play.disabled=exportBtn.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=audioToggle.disabled=true;switches.forEach(b=>b.disabled=true);progress.hidden=false;progress.value=0;status.textContent='Préparation du MP4…';let aborted=false;cancelExport=()=>{aborted=true};
- try{let audio=null;if(audioToggle.checked){status.textContent='Montage et encodage de la signature…';audio=await encodeMusic(await getMusic(),()=>aborted||!live())}const blob=await encodeStory(cards,encoderConfig,v=>{if(live()){progress.value=D*v;status.textContent='Rendu MP4 · '+Math.round(v*100)+' %'}},()=>aborted||!live(),audio);if(live()&&!aborted){saveBlob(blob,'TIVI5-story-'+edition.date+'.mp4');status.textContent='MP4 généré · 1080 × 1920 · 30 i/s'+(audio?' · AAC stéréo.':'.');render(c,D,cards)}}
- catch(e){if(live())status.textContent='Export impossible : '+e.message}finally{recording=false;cancelExport=null;progress.hidden=true;if(live()){play.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=false;switches.forEach(b=>b.disabled=false);musicUI();exportBtn.disabled=!encoderConfig}}};
+ if(!encoderConfig&&!nativeMime)return;recording=true;clearResult();play.disabled=exportBtn.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=audioToggle.disabled=true;switches.forEach(b=>b.disabled=true);progress.hidden=false;progress.value=0;cancelBtn.hidden=false;feedback('Préparation du MP4…',0);let aborted=false;cancelExport=()=>{aborted=true};
+ const cancelled=()=>aborted||!live();
+ // Unlock the audio context directly in the click gesture before asynchronous preparation.
+ let ac=null,unlock=null;const wantsAudio=audioToggle.checked;
+ if(wantsAudio&&nativeMime){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ac=new AC();unlock=ac.resume();unlock.catch(()=>{})}}catch{}}
+ try{
+  await new Promise(r=>setTimeout(r,0));
+  let buffer=null,blob=null,lastError=null,method='';
+  if(wantsAudio){feedback('Préparation de la musique signature…',3);buffer=await deadline(getMusic(),25000,'Décodage de la musique')}
+  const order=appleMobile?['native','frames']:['frames','native'];
+  for(const path of order){
+   if(cancelled())throw Error('Export annulé.');
+   if(path==='native'&&!nativeMime||path==='frames'&&!encoderConfig)continue;
+   try{
+    if(path==='native'){
+     feedback('MP4 natif · 13 secondes, ne quitte pas Studio…',5);
+     if(buffer&&unlock)await deadline(unlock,5000,'Activation audio');
+     blob=await nativeStory(canvas,cards,nativeMime,buffer,ac,v=>{if(live())feedback('Rendu vidéo · '+Math.round(v*100)+' % · garde Studio ouvert',5+95*v)},cancelled);
+    }else{
+     let audio=null;if(buffer){feedback('Encodage AAC de la signature…',5);audio=await deadline(encodeMusic(buffer,cancelled),35000,'Encodage AAC')}
+     feedback('Encodage image par image…',10);
+     blob=await encodeStory(cards,encoderConfig,v=>{if(live())feedback('Rendu MP4 · '+Math.round(v*100)+' %',10+90*v)},cancelled,audio);
+    }
+    method=path;break;
+   }catch(e){lastError=e;if(cancelled()||document.hidden)throw e;feedback('Encodeur indisponible : tentative avec l’autre méthode…',0)}
+  }
+  if(!blob)throw lastError||Error('Aucun encodeur MP4 compatible.');
+  if(live()&&!aborted){
+   resultBlob=blob;resultName='TIVI5-story-'+edition.date+'.mp4';readyPanel.hidden=false;shareBtn.hidden=!canShareVideo();downloadBtn.hidden=false;
+   feedback('MP4 prêt · 1080 × 1920 · '+(method==='native'?'jusqu’à 30 i/s':'30 i/s')+(buffer?' · avec musique':'')+' · '+(blob.size/1048576).toFixed(1)+' Mo. '+(appleMobile?'Touche Partager ou Télécharger.':''),100);
+   status.textContent='Story MP4 générée.';render(c,D,cards);if(!appleMobile)saveBlob(blob,resultName);
+  }
+ }catch(e){if(live()){feedback(aborted?'Export annulé.':'Export impossible : '+(e.message||String(e)));status.textContent=exportStatus.textContent}}
+ finally{if(ac)ac.close().catch(()=>{});recording=false;cancelExport=null;progress.hidden=true;cancelBtn.hidden=true;if(live()){play.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=false;switches.forEach(b=>b.disabled=false);musicUI();exportBtn.disabled=!encoderConfig&&!nativeMime}}};
+
 const ob=new MutationObserver(()=>{if(!root.isConnected){disposed=true;stop();cancelExport?.();ob.disconnect()}});ob.observe(parent,{childList:true});
 (async()=>{try{const saved=await signatureStore();if(saved?.file&&live()&&!file){file=saved.file;offset.value=String(saved.offset??SIGNATURE_START);audioToggle.checked=true;musicUI()}}catch{}})();
 (async()=>{try{edition=await loadEdition();if(!live())return;if(!edition||edition.stories?.length!==5)throw Error('Aucune édition officielle de cinq cartes disponible.');await Promise.race([Promise.all([document.fonts.load('900 100px Poppins'),document.fonts.load('800 32px Poppins'),document.fonts.load('500 18px Poppins')]),new Promise(r=>setTimeout(r,3500))]);if(!live())return;status.textContent='Édition du '+new Date(edition.date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'});await rebuild()}catch(e){if(live())status.textContent=e.message}})();
@@ -617,7 +716,7 @@ studioGroups.forEach((g,i)=>{const b=add('button',null,'tile',el('modules'));b.s
 el('edition').onclick=()=>show(-1);el('close').onclick=()=>{if(dirty&&!confirm('Quitter les corrections non enregistrées ?'))return;dirty=false;el('detail').hidden=true;area.replaceChildren()};const e=current();el('date').textContent=e?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(new Date(e.date+'T12:00:00Z')):'Édition indisponible';el('editionStatus').textContent=e?'5 cartes éditables.':'Aucune édition chargée.';el('edition').disabled=!e;
 let generation=0;onAuthStateChanged(auth,async u=>{studioUser=null;dirty=false;clearCockpit();area.replaceChildren();el("workStatus").textContent="";const g=++generation;el('dashboard').hidden=true;el('gate').hidden=false;el('detail').hidden=true;if(!u){el('status').textContent='Connectez-vous avec votre compte lecteur existant.';return}try{const token=await u.getIdTokenResult(true);if(g!==generation)return;if(token.claims.studioAdmin!==true||token.claims.email_verified!==true){el('status').textContent='Ce compte ne dispose pas encore du rôle administrateur Studio. Faites activer votre accès.';return}el('greeting').textContent=window.TIVI5_GREETING.text(u.displayName?u.displayName.trim().split(/\s+/)[0]:'');studioUser=u.uid;el('gate').hidden=true;el('dashboard').hidden=false;updateCockpit();refreshCockpit()}catch(e){if(g===generation)el('status').textContent='Impossible de vérifier les droits. Rechargez la page.'}});
 </script><script>
-(()=>{const VERSION='2026.12.25.126';let busy=false,pending='';
+(()=>{const VERSION='2026.12.25.127';let busy=false,pending='';
 const reload=()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());if(pending)u.searchParams.set('appVersion',pending);location.replace(u.href)};
 const button=document.createElement('button');button.type='button';button.textContent='Actualiser Studio';button.className='quiet-btn';button.style.cssText='display:block;margin:16px auto;font:inherit;cursor:pointer';button.onclick=()=>{if(confirm('Actualiser Studio ? Les modifications non enregistrées seront perdues.'))reload()};document.body.append(button);
 async function check(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('/studio/version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version.split('.').map(Number).reduce((a,n)=>a*10000+n,0)>VERSION.split('.').map(Number).reduce((a,n)=>a*10000+n,0)){pending=v.version;button.textContent='Nouvelle version · Actualiser Studio';if(document.getElementById('detail')?.hidden){const u=new URL(location.href);if(u.searchParams.get('appVersion')!==pending||Date.now()-Number(u.searchParams.get('refresh')||0)>120000)reload()}}}catch{}finally{busy=false}}
