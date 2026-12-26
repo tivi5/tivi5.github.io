@@ -2,6 +2,166 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-26",
+      "label": "édition du samedi 26 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "La Finlande juge probable qu’un missile russe ait survolé son territoire",
+          "fact": "L’engin abattu mercredi dans le centre de la Finlande était très probablement un missile de croisière russe chargé d’explosifs, a déclaré vendredi le président finlandais Alexander Stubb. Deux chasseurs F-18 avaient décollé pour suivre sa trajectoire après son entrée dans l’espace aérien du pays.",
+          "why": "L’interception n’a fait aucune victime. Selon le président, rien n’indique à ce stade que la Finlande ait été délibérément prise pour cible.",
+          "sources": [
+            [
+              "Yle · 25 décembre 2026",
+              "https://yle.fi/a/74-20264001"
+            ],
+            [
+              "franceinfo · 25 décembre 2026",
+              "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/ce-que-l-on-sait-de-l-engin-volant-abattu-en-finlande-decrit-comme-etant-tres-probablement-un-missile-de-croisiere-russe-transportant-des-explosifs_8344322.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Kh-101",
+            "context": "Modèle de missile que les autorités finlandaises pensent avoir identifié."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/F18_Hornet_-_RIAT_2018_%2830226236978%29.jpg/1280px-F18_Hornet_-_RIAT_2018_%2830226236978%29.jpg",
+          "imageCredit": {
+            "author": "Airwolfhound",
+            "caption": "Un F-18 Hornet au salon aérien RIAT en 2018. Illustration d’archive, sans lien avec l’interception.",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:F18_Hornet_-_RIAT_2018_%2830226236978%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Bercy prépare des pistes de réduction du déficit pour 2027",
+          "fact": "Les ministres des Comptes publics et de l’Économie, David Amiel et Roland Lescure, ont chargé quatre économistes de proposer au prochain gouvernement des mesures pour réduire le déficit public. Xavier Jaravel, Xavier Ragot, Jean-Luc Tavernier et Natacha Valla doivent préparer un rapport en amont de la présidentielle.",
+          "why": "Bercy souhaite placer les finances publiques au cœur de la campagne. Les experts examineront notamment les solutions adoptées par des pays voisins. Le rapport n’engage pas les candidats.",
+          "sources": [
+            [
+              "Le Figaro · 25 décembre 2026",
+              "https://www.lefigaro.fr/economie/dette-deficit-bercy-missionne-quatre-economistes-pour-sortir-la-france-du-piege-budgetaire-20261225"
+            ],
+            [
+              "Le Monde · 25 décembre 2026",
+              "https://www.lemonde.fr/politique/article/2026/12/25/jean-luc-tavernier-xavier-jaravel-natacha-valla-xavier-ragot-bercy-missionne-quatre-economistes-pour-faire-des-propositions-concretes-afin-de-reduire-le-deficit_6825301_823448.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Déficit",
+            "context": "Sur une année, les dépenses publiques dépassent les recettes."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg/1280px-Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg",
+          "imageCredit": {
+            "author": "Arthur Weidmann",
+            "caption": "Le ministère de l’Économie et des Finances à Bercy, le 7 mars 2022. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          },
+          "campaign": true
+        },
+        {
+          "cat": "info",
+          "title": "Dernier week-end pour le BHV Marais et Parly 2",
+          "fact": "Le Bazar de l’Hôtel de Ville à Paris et son magasin de Parly 2, dans les Yvelines, fermeront définitivement dimanche soir. La direction a annoncé jeudi cette fermeture, avancée de plus de deux semaines.",
+          "why": "Aucune offre de reprise n’a rempli les conditions nécessaires à la poursuite de l’activité. À Paris, les clients ont encore ce week-end pour franchir les portes du grand magasin face à l’Hôtel de Ville.",
+          "sources": [
+            [
+              "France 3 Paris Île-de-France · 25 décembre 2026",
+              "https://france3-regions.franceinfo.fr/paris-ile-de-france/paris/fermeture-definitive-et-plus-rapide-que-prevue-des-bhv-a-paris-et-des-yvelines-on-vous-explique-pourquoi-3471500.html"
+            ],
+            [
+              "Le Figaro · 25 décembre 2026",
+              "https://www.lefigaro.fr/societes/c-etait-l-ame-du-quartier-a-paris-les-derniers-jours-du-bhv-naufrage-de-la-rue-de-rivoli-20261225"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "170 ans",
+            "context": "Durée d’activité du grand magasin parisien."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Bazar_H%C3%B4tel_Ville_-_Paris_IV_%28FR75%29_-_2020-09-30_-_3.jpg/1280px-Bazar_H%C3%B4tel_Ville_-_Paris_IV_%28FR75%29_-_2020-09-30_-_3.jpg",
+          "imageCredit": {
+            "author": "Chabe01",
+            "caption": "Le BHV Marais à Paris le 30 septembre 2020. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Bazar_H%C3%B4tel_Ville_-_Paris_IV_%28FR75%29_-_2020-09-30_-_3.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La météo perturbe les voyages de Noël aux États-Unis",
+          "fact": "Neige, fortes pluies et vents violents ont désorganisé les voyages de Noël aux États-Unis. Des milliers de vols ont été retardés jeudi, notamment dans les aéroports de New York. Les perturbations se sont poursuivies vendredi, avec de nouvelles annulations.",
+          "why": "À Minneapolis-Saint Paul, un avion de la compagnie Delta a glissé hors de la piste enneigée jeudi. Les passagers ont rejoint le terminal en bus. Aucun blessé n’a été signalé.",
+          "sources": [
+            [
+              "Euronews · 25 décembre 2026",
+              "https://www.euronews.com/2026/12/25/major-winter-storm-disrupts-us-christmas-travel-as-hundereds-of-flights-cancelled"
+            ],
+            [
+              "AFP · 25 décembre 2026",
+              "https://www.afp.com/en/us-weather-grinch-disrupts-christmas-travel-many"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Plus de 700",
+            "context": "Vols annulés aux États-Unis le 24 décembre, selon les bilans successifs."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Delta_-_Concourse_C_%40_MSP_Airport_%288486514293%29.jpg/1280px-Delta_-_Concourse_C_%40_MSP_Airport_%288486514293%29.jpg",
+          "imageCredit": {
+            "author": "m01229",
+            "caption": "Avions de Delta à l’aéroport de Minneapolis-Saint Paul le 15 février 2013. Archive.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Delta_-_Concourse_C_%40_MSP_Airport_%288486514293%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Wembanyama marque 41 points et les Spurs battent les Knicks",
+          "fact": "San Antonio s’est imposé vendredi au Madison Square Garden de New York. Victor Wembanyama a terminé meilleur marqueur de la rencontre et capté 13 rebonds. Les Spurs ont pris une large avance, puis résisté au retour des Knicks pour l’emporter de deux points.",
+          "why": "Les deux équipes se retrouvaient pour la première fois depuis les finales NBA de juin, remportées par New York. Ce match de Noël comptait pour la saison régulière.",
+          "sources": [
+            [
+              "franceinfo sport · 25 décembre 2026",
+              "https://www.franceinfo.fr/sports/basket/nba/les-spurs-de-victor-wembanyama-s-imposent-face-aux-new-york-knicks-dans-le-remake-des-finales-nba_8344646.html"
+            ],
+            [
+              "Associated Press via NBA.com · 25 décembre 2026",
+              "https://www.nba.com/news/victor-wembanyama-uses-another-huge-game-on-christmas-day-to-make-sure-the-spurs-finish-the-knicks-this-time"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "93–91",
+            "context": "NBA · saison régulière",
+            "teams": [
+              "Spurs",
+              "Knicks"
+            ],
+            "scores": [
+              93,
+              91
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg/1280px-San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "H4stings",
+            "caption": "Victor Wembanyama avec les Spurs à Toronto le 12 février 2024. Archive recadrée.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "label": "édition du vendredi 25 décembre · actualités du matin",
       "stories": [
