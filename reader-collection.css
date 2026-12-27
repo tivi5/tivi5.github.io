@@ -101,3 +101,27 @@ html:not([data-site-mode=test]) .founder-test-handle{display:none!important}html
 .collector-tiers[hidden]{display:none!important}.collector-locked-title{font-size:15px;font-weight:800;margin:20px 0 10px;color:var(--fg)}.collector-locked-grid .collector-cell{background:var(--surface);border-style:dashed}.collector-locked-grid .collector-mini{opacity:.68}
 .collector-evolving-grid .collector-cell{min-width:0;justify-content:flex-start}.collector-evolving-grid .collector-cell strong{text-align:center}.collector-evolving-grid .collector-cell small{text-align:center}
 @media(min-width:700px){.collector-evolving-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* V147 — quiet, collectible typography: three lines on the metal, no overlapping engraving. */
+.collector-art{gap:4%;justify-content:center;align-items:center}
+.collector-art .collector-engraved-brand{font-size:10cqw;line-height:1;margin:0;font-weight:900;letter-spacing:-.08em}
+.collector-art .collector-engraved-brand i{color:inherit;opacity:.76}
+.collector-art .collector-engraved-value{font-size:34cqw;line-height:.94;margin:0;letter-spacing:-.07em;font-weight:900;max-width:90%;font-variant-numeric:tabular-nums}
+.collector-art .collector-engraved-value.engraved-long{font-size:24cqw;letter-spacing:-.06em}
+.collector-art .collector-engraved-stamp{font-size:5.7cqw;letter-spacing:.075em;max-width:90%;line-height:1.15;white-space:normal;font-weight:800}
+.collector-art .collector-etch{opacity:.17;background:repeating-linear-gradient(105deg,transparent 0 2px,#ffffff40 2px 3px,#182d4e14 3px 4px);mask-image:none}
+.collector-art:before{inset:5%;border-radius:8px;box-shadow:inset 0 0 0 1px #26395a2e}
+.collector-art.collector-color:after{background:linear-gradient(var(--shine-angle,115deg),transparent 30%,#fff2 42%,#fff7 49%,#fff2 57%,transparent 69%);opacity:calc(var(--shine-strength,.47)*.76)}
+.collector-evolving-grid .collector-cell{background:var(--surface2);padding:16px 10px 12px;gap:8px}
+.collector-evolving-grid .collector-cell>.first-day-medal{container-type:inline-size}
+.collector-evolving-grid .collector-cell>.first-day-medal b{font-size:27cqw}
+.collector-evolving-grid .collector-cell>.first-day-medal small{font-size:5.4cqw}
+.collector-locked-list{display:grid;gap:0;border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden}
+.collector-locked-row{display:flex;align-items:center;gap:12px;padding:13px 12px;border-bottom:1px solid var(--border)}
+.collector-locked-row:last-child{border-bottom:0}
+.collector-lock{width:37px;height:37px;flex:none;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--fg-dim)}
+.collector-locked-copy{display:grid;gap:3px;flex:1;min-width:0}
+.collector-locked-copy strong{font-size:14px;line-height:1.25;color:var(--fg)}
+.collector-locked-copy small{font-size:12px;line-height:1.4;color:var(--fg-dim)}
+.collector-locked-count{white-space:nowrap;font-size:12px;font-weight:700;color:var(--fg-dim);font-variant-numeric:tabular-nums}
+@media(max-width:350px){.collector-locked-row{gap:8px;padding:12px 9px}.collector-lock{width:32px;height:32px}}
