@@ -194,32 +194,41 @@ onAuthStateChanged(auth,async user=>{
 
 // Feature availability: public metadata only; private preview requires verified Studio claim.
 import {FEATURES,normalize,visible} from './backend/feature-flags.mjs?v=1';
-const releaseFlags=new Map();
+const releaseBoot=window.TIVI5_RELEASE_BOOT;
+const releaseFlags=new Map(Object.entries(releaseBoot?.flags||{}).map(([id,f])=>[id,normalize(id,f)]));
+const releaseCache={...(releaseBoot?.flags||{})};
+const confirmed=new Set();
 let releaseAdmin=false,releaseEpoch=0,releaseAuthReady=false;
+function rememberRelease(id,flag){releaseCache[id]={...flag,at:Date.now()};try{localStorage.setItem(releaseBoot?.key||'tivi5-public-release-v1',JSON.stringify(releaseCache))}catch{}}
 function renderReleaseFlags(){
  const tab=document.querySelector('[data-tab="presidential"]'),page=el('presidential');
  if(!tab||!page)return;
- const root=releaseFlags.get('presidential')||{mode:'private',launchAt:0};
- const show=visible(root,releaseAdmin);
- if(!show&&releaseAuthReady&&releaseFlags.has('presidential')&&page.classList.contains('active'))document.querySelector('[data-tab="accueil"]')?.click();
- tab.hidden=!show;page.hidden=!show;
- if(show)window.TIVI5_ROUTE?.resume();else if(releaseAuthReady&&releaseFlags.has('presidential'))window.TIVI5_ROUTE?.denied();
- el('electionPreview').hidden=!show||visible(root,false);
+ const root=releaseFlags.get('presidential');
+ const publicRoot=!!root&&visible(root,false);
+ const show=!!root&&visible(root,releaseAdmin);
+ const pending=!root||(!show&&root.mode==='private'&&!releaseAuthReady);
+ if(!show&&!pending&&page.classList.contains('active'))document.querySelector('[data-tab="accueil"]')?.click();
+ tab.dataset.releasePending=String(pending);
+ tab.hidden=!show&&!pending;page.hidden=!show;
+ el('electionPreview').hidden=!show||publicRoot;
  for(const card of page.querySelectorAll('[data-election-feature]')){
-  const id=card.dataset.electionFeature;
-  card.hidden=!show||!visible(releaseFlags.get(id)||normalize(id),releaseAdmin);
-  if(id==='candidates'||id==='campaign'||id==='checks')card.dataset.routeReady=String(releaseAuthReady&&releaseFlags.has(id)&&releaseFlags.has('presidential'));
+  const id=card.dataset.electionFeature,flag=releaseFlags.get(id);
+  card.hidden=!show||!flag||!visible(flag,releaseAdmin);
+  if(id==='candidates'||id==='campaign'||id==='checks')card.dataset.routeReady=String(!!root&&!!flag&&(publicRoot&&visible(flag,false)||releaseAuthReady&&confirmed.has(id)&&confirmed.has('presidential')||publicRoot&&confirmed.has(id)));
  }
+ if(show)window.TIVI5_ROUTE?.resume();else if(!pending)window.TIVI5_ROUTE?.denied();
  window.dispatchEvent(new Event('tivi5-candidate-access'));
 }
+renderReleaseFlags();
 for(const id of Object.keys(FEATURES)){
  onSnapshot(doc(db,'featureFlags',id),{includeMetadataChanges:true},snap=>{
   if(snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
-  releaseFlags.set(id,normalize(id,snap.exists()?snap.data():null));renderReleaseFlags();
- },()=>{releaseFlags.set(id,id==='presidential'?{mode:'private',launchAt:0}:normalize(id));renderReleaseFlags();});
+  const flag=normalize(id,snap.exists()?snap.data():null);
+  confirmed.add(id);releaseFlags.set(id,flag);rememberRelease(id,flag);renderReleaseFlags();
+ },error=>{if(!releaseFlags.has(id)||error?.code==='permission-denied'){const flag={mode:'off',launchAt:0};releaseFlags.set(id,flag);delete releaseCache[id];try{localStorage.setItem(releaseBoot?.key||'tivi5-public-release-v1',JSON.stringify(releaseCache))}catch{}}renderReleaseFlags();});
 }
 onAuthStateChanged(auth,async user=>{
- const epoch=++releaseEpoch;releaseAuthReady=false;
+ const epoch=++releaseEpoch;releaseAuthReady=false;releaseAdmin=false;
  if(!user?.emailVerified){releaseAdmin=false;releaseAuthReady=true;renderReleaseFlags();return}
  try{const t=await user.getIdTokenResult(true);if(epoch===releaseEpoch&&auth.currentUser?.uid===user.uid)releaseAdmin=t.claims.studioAdmin===true&&t.claims.email_verified===true;}catch{if(epoch===releaseEpoch)releaseAdmin=false}finally{if(epoch===releaseEpoch){releaseAuthReady=true;renderReleaseFlags()}}
 });
