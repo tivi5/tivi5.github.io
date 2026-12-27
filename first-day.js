@@ -27,7 +27,7 @@ function ensureViewer(){
  viewer.querySelector('.founder-flip').onclick=()=>{pose.x=0;pose.y=Math.round(pose.y/180)*180+180;paint()};
  viewer.querySelector('.founder-replay').onclick=replay;
  viewer.addEventListener('close',end);
- viewer.revealCard=replay;document.body.append(viewer);return viewer;
+ viewer.revealCard=replay;const handle=document.createElement('div');handle.className='collector-dismiss-handle founder-test-handle';handle.setAttribute('aria-hidden','true');handle.innerHTML='<i></i>';viewer.querySelector('.founder-view-head').after(handle);window.TIVI5_COLLECTION?.enableDismiss(viewer,handle);window.TIVI5_COLLECTION?.enableDismiss(viewer,viewer.querySelector('.founder-view-head'));document.body.append(viewer);return viewer;
 }
 function showBadge(demo=false){if(demo?!ownerPreview():!earned)return;const d=ensureViewer();d.dataset.preview=String(demo);d.querySelector('.founder-mode').textContent=demo?'Aperçu privé · aucun badge attribué':'Édition inaugurale · 25 décembre 2026';if(!d.open)d.showModal();d.revealCard()}
 function badge(value){
