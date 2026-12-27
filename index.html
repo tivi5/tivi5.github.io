@@ -1870,7 +1870,7 @@ button.addEventListener('click',async()=>{
  }
 })();
 </script><script>
-(()=>{const VERSION='2026.12.27.149';let checking=false,pending='',last=0;
+(()=>{const VERSION='2026.12.27.150';let checking=false,pending='',last=0;
 function safe(){if(document.documentElement.dataset.prelaunch||document.documentElement.dataset.routeBoot||location.pathname!=='/')return false;const home=document.getElementById('accueil'),reading=document.getElementById('reading'),pack=document.getElementById('packStage');return !document.hidden&&home?.classList.contains('active')&&reading?.hidden&&!document.getElementById('dailyHub')?.classList.contains('hub-editing')&&!pack?.classList.contains('opening')&&!document.querySelector('dialog[open]')&&document.getElementById('intro')?.hidden;}
 function rememberView(){try{const section=document.querySelector('main > section.active');sessionStorage.setItem('tivi5-refresh-view',JSON.stringify({tab:section?.id||'accueil',time:Date.now()}))}catch{}}
 function apply(){if(!pending||!safe())return;const u=new URL(location.href);if(u.searchParams.get('appVersion')===pending&&Date.now()-Number(u.searchParams.get('refresh')||0)<120000)return;u.searchParams.set('appVersion',pending);u.searchParams.set('refresh',Date.now());rememberView();location.replace(u.href)}
@@ -2267,4 +2267,4 @@ html #profil :is(.profile-setting summary,.profile-setting-row button,.profile-a
 html #profil :is(.profile-setting small,.pref small,.profile-stat span,.collector-cell>small,.collector-locked-copy small,.collector-progress-label,.collector-locked-count,.site-mode-copy small,.hub-favorite-link small,.hub-favorite-link span,.profile-milestone>div:first-child,.profile-milestone strong,.profile-week-label,.week-day,#seriesMessage){font-size:var(--profile-caption);line-height:1.35}
 html #profil .collector-locked-title{font-size:16px;line-height:1.3;font-weight:800;margin:20px 0 10px}
 html #profil :is(#readerCollection,#readerFavorites,.profile-stat-section){margin:25px 0}
-</style></body></html>
+</style><script id="globe-test-loader">(()=>{let started=false;const load=()=>{if(started||window.TIVI5_HUB_PREFS?.isPreview()!==true)return;started=true;const css=document.createElement('link'),js=document.createElement('script');css.rel='stylesheet';css.href='/globe-lab.css?v=1';js.src='/globe-lab.js?v=1';const fail=()=>{started=false;css.remove();js.remove()};js.onerror=fail;css.onerror=fail;css.onload=()=>document.head.append(js);document.head.append(css)};for(const e of ['tivi5-hub-ready','tivi5-site-mode-changed','tivi5-launch-account'])window.addEventListener(e,()=>queueMicrotask(load));new MutationObserver(load).observe(document.documentElement,{attributes:true,attributeFilter:['data-site-mode']});load()})();</script></body></html>
