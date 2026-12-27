@@ -159,7 +159,7 @@ function renderLabDetail(w,anchor){const t=w.type;if(t==='polls'&&pollAllowed()&
  if(t==='local'){const stories=labData(t);if(!stories.length)row('Pas encore d’article local','Ce widget ne présente que les articles identifiés comme locaux par la rédaction.',null);for(const s of stories.slice(0,6))row(s.title,dateShort(s.date),()=>openEdition(s.date))}
  if(t==='figure'){const e=editionList()[0];if(e)detailAction.onclick=()=>openEdition(e.date)}
  if(t==='campaign')for(const x of labData(t))row(x.data.title,x.kind==='check'?'Vérification':'Campagne',()=>{detail.close();location.href=x.kind==='check'?'/presidentielle/verifications/?check='+encodeURIComponent(x.data.id):'/presidentielle/campagne/?article='+encodeURIComponent(x.data.id)});
- if(t==='collection')for(const b of labData(t))row(b.symbol+' · '+b.name,b.id==='founder'?'Édition inaugurale':'Palier de série',()=>{detail.close();window.TIVI5_COLLECTION?.showBadge(b)});
+ if(t==='collection')for(const b of labData(t))row(b.symbol+' · '+b.name,b.id==='founder'?'Édition inaugurale':b.rarity||'Palier de série',()=>{detail.close();window.TIVI5_COLLECTION?.showBadge(b)});
  if(list.children.length)detailCard.append(list);if(!detail.open)detail.showModal();
 }
 window.addEventListener('tivi5-presidential-seen-changed',refresh);

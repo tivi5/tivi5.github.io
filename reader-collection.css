@@ -66,3 +66,38 @@ html.collector-preview #founderCollection{display:none!important}.collector-cell
 @media(prefers-reduced-motion:reduce){.site-mode-knob,.site-mode-switch,.collector-progress-track i{transition:none}}
 
 html:not([data-site-mode=test]) .founder-test-handle{display:none!important}html[data-site-mode=test] .founder-view-head{touch-action:none}
+
+/* V146 — embossed collector artwork; bevels and optical foil move with the object. */
+.collector-mini,.collector-view{--foil-dark:#52687f;--foil-mid:#a4b4c6;--foil-pale:#f4f6fb;--engraving:#18375c;--foil-edge:#8195a9;--foil-glow:#d7e9f9}
+:is(.collector-mini,.collector-view)[data-level="7"]{--foil-dark:#74452d;--foil-mid:#b98662;--foil-pale:#ffe3c2;--engraving:#5d3525;--foil-edge:#9d6340;--foil-glow:#ffd7b1}
+:is(.collector-mini,.collector-view)[data-level="30"]{--foil-dark:#596c91;--foil-mid:#b0bfd8;--foil-pale:#f7fbff;--engraving:#274267;--foil-edge:#8fa4bf;--foil-glow:#d8f6ff}
+:is(.collector-mini,.collector-view)[data-level="100"]{--foil-dark:#967129;--foil-mid:#d7b575;--foil-pale:#fff2c5;--engraving:#65491c;--foil-edge:#b78f41;--foil-glow:#fff1b7}
+:is(.collector-mini,.collector-view)[data-level="365"]{--foil-dark:#686f9d;--foil-mid:#b5c3e3;--foil-pale:#f3f5ff;--engraving:#243b68;--foil-edge:#9caac9;--foil-glow:#d1f6ff}
+:is(.collector-mini,.collector-view)[data-badge="explorer"]{--foil-dark:#346682;--foil-mid:#8db6ce;--foil-pale:#e7f6fc;--engraving:#173e5a;--foil-glow:#e3fbff;--foil-edge:#6594b4}
+:is(.collector-mini,.collector-view)[data-badge="regular"]{--foil-dark:#93626a;--foil-mid:#c5a0a0;--foil-pale:#f7dfd9;--engraving:#5b3443;--foil-glow:#ffe1dc;--foil-edge:#ae7c82}
+:is(.collector-mini,.collector-view)[data-badge="newyear"]{--foil-dark:#59629f;--foil-mid:#a1b7e7;--foil-pale:#e3e7fb;--engraving:#242d67;--foil-glow:#c8e5ff}
+:is(.collector-mini,.collector-view)[data-badge="anniversary"]{--foil-dark:#72558d;--foil-mid:#c8acd7;--foil-pale:#fff0ff;--engraving:#453261;--foil-glow:#fde3ff}
+.collector-mini{isolation:isolate;border-radius:12px;border:1px solid var(--foil-dark);background:var(--foil-mid);box-shadow:inset 0 0 0 1px #fff9,inset 0 -2px 3px #21324c44,0 6px 12px #09285d2b}
+.collector-art{overflow:hidden;gap:0;justify-content:center;line-height:1;text-align:center;background:linear-gradient(125deg,var(--foil-dark),var(--foil-pale) 22%,var(--foil-mid) 42%,var(--foil-pale) 65%,var(--foil-dark) 86%,var(--foil-mid));color:var(--engraving)}
+.collector-art.collector-color{background:radial-gradient(ellipse at var(--light,25%) var(--shine-y,18%),#fff9,transparent 58%),linear-gradient(125deg,var(--foil-dark) 0%,var(--foil-pale) 23%,var(--foil-mid) 44%,var(--foil-pale) 61%,var(--foil-mid) 78%,var(--foil-dark));}
+.collector-art:before{inset:5%;border:1px solid #ffffffb0;border-radius:8px;box-shadow:inset 0 0 0 1px #26395a44,0 0 0 1px #26395a22;z-index:2}
+.collector-art .collector-etch{position:absolute;inset:0;z-index:0;opacity:.38;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 2px,#ffffff40 2px 3px,#182d4e14 3px 4px),repeating-radial-gradient(ellipse at 50% 48%,transparent 0 9%,#fff5 9.2% 9.8%,#26395a25 10% 10.4%,transparent 10.6% 14%);mask-image:radial-gradient(ellipse at center,transparent 26%,#000 85%)}
+.collector-art>*:not(.collector-etch){position:relative;z-index:1}
+.collector-art .collector-engraved-brand{font-size:7.8cqw;line-height:1;font-weight:900;letter-spacing:-.08em;margin:0 0 3%;color:var(--engraving);text-shadow:0 1px 0 #fff8,0 -1px 0 #23334a44}
+.collector-engraved-brand i{font-style:normal;color:var(--engraving)}
+.collector-art .collector-engraved-title{font-size:5.2cqw;letter-spacing:.065em;text-transform:uppercase;max-width:90%;font-weight:800;line-height:1.1;white-space:nowrap;text-shadow:0 1px 0 #fff8,0 -1px 0 #26395a30}
+.collector-art .collector-engraved-value{font-size:29cqw;letter-spacing:-.075em;font-weight:900;line-height:1.02;color:var(--engraving);text-shadow:0 1px 0 #fff9,0 -1px 0 #18283a88,1px 0 0 #ffffff35}
+.collector-art .collector-engraved-value.engraved-long{font-size:23cqw;letter-spacing:-.06em}
+.collector-art .collector-engraved-stamp{font-size:5.1cqw;font-weight:700;letter-spacing:.1em;line-height:1.1;white-space:nowrap;color:var(--engraving);text-shadow:0 1px 0 #fff9}
+.collector-art.collector-color:after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at var(--light,20%) var(--shine-y,20%),#ffffffb0,transparent 49%),linear-gradient(var(--shine-angle,115deg),transparent 25%,#fff2 39%,#fff9 49%,#fff2 54%,transparent 65%);opacity:var(--shine-strength,.47);mix-blend-mode:screen;transform:none}
+.collector-mini[data-level="365"] .collector-art.collector-color{background:radial-gradient(ellipse at var(--light,28%) var(--shine-y,20%),#fff9,transparent 52%),linear-gradient(125deg,var(--foil-dark),#c9eeff 19%,#e0c3f6 36%,#fff2d6 51%,#abccea 69%,#f4c9e8 85%,var(--foil-mid))}
+.collector-object .collector-front .collector-mini{width:100%;height:100%;border-radius:14px}
+.collector-view{background:radial-gradient(ellipse at 79% 12%,color-mix(in srgb,var(--foil-glow) 70%,transparent),transparent 58%),radial-gradient(ellipse at 10% 90%,#bac9e66b,transparent 55%),#f5f5ef;box-shadow:0 24px 80px #06183855}
+.collector-view .collector-back{background:radial-gradient(ellipse at var(--light,25%) var(--shine-y,18%),#fff9,transparent 55%),linear-gradient(125deg,var(--foil-dark),var(--foil-pale) 22%,var(--foil-mid) 45%,var(--foil-pale) 68%,var(--foil-dark));color:var(--engraving);border:1px solid var(--foil-dark);box-shadow:inset 0 0 0 1px #fffa;overflow:hidden;padding:7%;text-shadow:0 1px #fff8;box-sizing:border-box}
+.collector-view .collector-back:before{content:'';position:absolute;inset:5%;border:1px solid #fff9;border-radius:8px;box-shadow:0 0 0 1px #26395a33;pointer-events:none}
+.collector-view .collector-back strong{line-height:1.06;font-size:clamp(16px,5vw,25px)}.collector-view .collector-back span{font-size:clamp(10px,2.6vw,14px);line-height:1.35;max-width:90%}
+.collector-view .collector-edge:is(.left,.right,.top,.bottom){background:linear-gradient(90deg,var(--foil-dark),var(--foil-pale) 40%,var(--foil-mid) 70%,var(--foil-dark))}
+.collector-view .collector-edge:is(.top,.bottom){background:linear-gradient(0deg,var(--foil-dark),var(--foil-pale) 40%,var(--foil-mid) 70%,var(--foil-dark))}
+.collector-tiers[hidden]{display:none!important}.collector-locked-title{font-size:15px;font-weight:800;margin:20px 0 10px;color:var(--fg)}.collector-locked-grid .collector-cell{background:var(--surface);border-style:dashed}.collector-locked-grid .collector-mini{opacity:.68}
+.collector-evolving-grid .collector-cell{min-width:0;justify-content:flex-start}.collector-evolving-grid .collector-cell strong{text-align:center}.collector-evolving-grid .collector-cell small{text-align:center}
+@media(min-width:700px){.collector-evolving-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
