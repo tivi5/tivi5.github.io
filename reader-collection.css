@@ -35,3 +35,9 @@ html.collector-preview #founderCollection{display:none!important}.collector-cell
 }
 @media(max-width:700px){.check-reader-top .tivi5-favorite-heart{pointer-events:auto}}
 #profil #readerFavorites{margin:24px 0}
+
+/* V144 — collections are content within the active profile, not navigation sections. */
+#profil #readerFavorites:not([hidden]),#profil #readerCollection:not([hidden]){display:block}
+#profil #readerFavorites{margin:28px 0}
+#profil #readerFavorites h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.04em;margin:0 0 7px}
+#profil #readerFavorites .hub-favorite-list:empty{display:none}
