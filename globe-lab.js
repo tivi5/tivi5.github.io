@@ -94,7 +94,7 @@ let section,mini,dialog,earth,range='today',list,stats,selected,detail,filters,p
 function allowed(){return W.TIVI5_HUB_PREFS?.isPreview()===true}
 function homeVisible(){return allowed()&&!hub.hidden&&!floor.hidden&&($('hubEditor')?.hidden!==false)&&$('accueil')?.classList.contains('active')&&!D.hidden}
 function mount(){
- if(section)return;section=el('section','news-globe-home');section.id='newsGlobeHome';section.hidden=true;
+ if(section)return;section=el('div','news-globe-home');section.id='newsGlobeHome';section.setAttribute('role','region');section.setAttribute('aria-label','Le globe de l’actu');section.hidden=true;
  const open=el('button','globe-launch');open.type='button';open.setAttribute('aria-label','Explorer le globe de l’actualité');const copy=el('div','globe-launch-copy');copy.append(el('span','globe-kicker','Explorer le monde'),el('h2','','le globe de l’actu.'),previewCount=el('span','globe-home-count','Les actualités géolocalisées'),el('span','globe-launch-link','Explorer'));const icon=el('span','globe-expand');icon.innerHTML=expandIcon;const scene=el('div','globe-mini-stage');open.append(copy,scene,icon);section.append(open);floor.before(section);open.onclick=openDialog;
  mini=new Earth(scene,true);
  if('IntersectionObserver'in W){const observer=new IntersectionObserver(entry=>{miniVisible=entry.some(e=>e.isIntersecting);activity()},{threshold:.03});observer.observe(section)}else miniVisible=true;
