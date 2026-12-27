@@ -1,9 +1,8 @@
-/* V140 — account favorites; experimental badge collection stays private. */
+/* V149 — account favorites and public collection; experimental widgets retain their own gate. */
 (()=>{
 'use strict';
 const W=window,D=document,$=id=>D.getElementById(id);
 const make=(tag,cls,txt)=>{const e=D.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-const previewEnabled=()=>W.TIVI5_HUB_PREFS?.isPreview()===true;
 const enabled=()=>!!uid()&&uid()!=='guest';
 const uid=()=>W.TIVI5_HUB_OWNER;
 const key=()=>uid()&&uid()!=='guest'?'tivi5-hub-layout-v1:'+uid()+':preview-favorites':null;
@@ -19,7 +18,12 @@ function heart(id){const b=make('button','tivi5-favorite-heart');b.type='button'
 function attach(target,id){if(target&&valid(id)&&!target.querySelector('.tivi5-favorite-heart'))target.append(heart(id))}
 const lab=()=>W.TIVI5_WIDGET_LAB;
 const tierFor=n=>lab()?.tiers.find(t=>t.n===Number(n));
-function badgeArt(b){const card=make('div','first-day-medal shared-foil-medal');card.dataset.foil=b.id==='founder'?'founder':String(b.level||1);card.dataset.badge=b.id;const top=make('small','',b.id==='founder'?'ÉDITION INAUGURALE':b.name.toUpperCase());const main=make('b','',b.id==='founder'?'tivi5':String(b.symbol));if(b.id==='founder')main.append(make('span','','.'));if(String(b.symbol).length>3)main.classList.add('foil-long');card.append(top,main,make('small','',b.id==='founder'?'25.12.2026':b.stamp||'JOURS DE SÉRIE'));card.setAttribute('aria-hidden','true');return card}
+function badgeArt(b){
+ const card=make('div','shared-foil-medal');card.dataset.foil=b.id==='founder'?'founder':String(b.level||1);card.dataset.badge=b.id;
+ const top=make('span','foil-mini-label',b.id==='founder'?'ÉDITION INAUGURALE':b.name.toUpperCase());
+ const main=make('span','foil-mini-value',b.id==='founder'?'tivi5':String(b.symbol));if(b.id==='founder')main.append(make('i','foil-mini-dot','.'));else if(String(b.symbol).length>3)main.classList.add('foil-long');
+ const stamp=make('span','foil-mini-stamp',b.id==='founder'?'25.12.2026':b.stamp||(String(b.symbol)==='1'?'JOUR DE SÉRIE':'JOURS DE SÉRIE'));card.append(top,main,stamp);card.setAttribute('aria-hidden','true');return card;
+}
 function face(n,ratio=1,score=n,design=null){return badgeArt(design||{id:'record',level:n,name:'Record de série',symbol:String(score),stamp:Number(score)===1?'JOUR DE SÉRIE':'JOURS DE SÉRIE'})}
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function enableDismiss(dialog,handle){
@@ -30,20 +34,28 @@ function enableDismiss(dialog,handle){
 }
 
 function showBadge(b){
- if(!previewEnabled()||!lab()||!W.TIVI5_SERIES_STATE?.ready)return;
+ if(!lab()||!W.TIVI5_SERIES_STATE?.verified||!W.TIVI5_SERIES_STATE?.ready)return;
  const unlocked=lab().badges(W.TIVI5_SERIES_STATE,W.TIVI5_WIDGET_STATS).find(x=>x.id===b.id);if(!unlocked)return;
  W.TIVI5_FIRST_DAY?.openCollectionBadge(unlocked.id);
 }
+function finaleReward(earned=[],state=null,stats=null){
+ const panel=$('seriesFinale')?.querySelector('.finale-inner');if(!panel)return;
+ let row=$('collectionFinaleReward');const candidates=state?.verified&&state.ready&&state.eligible&&state.editionDate===state.day&&state.confirmedCount===5?earned.filter(b=>b.id!=='founder'&&stats?.awardDates?.[b.id]===state.day):[];
+ if(candidates.length===0||state.day==='2026-12-25'&&earned.some(b=>b.id==='founder')){if(row)row.hidden=true;return}
+ const b=candidates.at(-1),key=b.id+':'+(b.level||'')+':'+state.day+':'+String(b.symbol);
+ if(!row){row=make('button','first-day-badge collection-finale-reward');row.id='collectionFinaleReward';row.type='button';panel.querySelector('#finaleReturn')?.before(row)}
+ row.hidden=false;if(row.dataset.reward===key)return;row.dataset.reward=key;
+ const copy=make('span','collection-reward-copy');copy.append(make('strong','','Nouveau badge !'),make('small','',b.name));row.replaceChildren(badgeArt(b),copy,make('span','founder-chevron','›'));row.onclick=()=>showBadge(b);
+}
 let signature='',expanded=false,profileOwner='';
 function profile(){
- const p=$('profileDashboard');if(!p)return;let section=$('readerCollection');D.documentElement.classList.toggle('collector-preview',previewEnabled());
+ const p=$('profileDashboard');if(!p)return;let section=$('readerCollection');const stats=W.TIVI5_WIDGET_STATS,state=W.TIVI5_SERIES_STATE,api=lab();const available=!!(state?.verified&&state.ready&&stats&&api);D.documentElement.classList.toggle('collector-preview',available);
  const history=p.querySelector('.profile-stat-section'),freeze=$('seriesFreeze'),founderBlock=$('founderCollection');
  if(history&&freeze&&freeze.nextElementSibling!==history)freeze.after(history);
  if(founderBlock&&history&&history.nextElementSibling!==founderBlock)history.after(founderBlock);
- if(!previewEnabled()){if(section)section.hidden=true;signature='';expanded=false;W.TIVI5_FIRST_DAY?.closeCollectionBadge();return}
- const stats=W.TIVI5_WIDGET_STATS,state=W.TIVI5_SERIES_STATE,api=lab();if(!api)return;
- if(profileOwner!==uid()){expanded=false;profileOwner=uid();signature=''}
- const earned=api.badges(state,stats),best=api.record(state,stats),next=api.nextBadge(state,stats),occasions=api.occasions(state,stats);
+ if(!available){finaleReward();if(section)section.hidden=true;signature='';expanded=false;profileOwner='';W.TIVI5_FIRST_DAY?.closeCollectionBadge();return}
+ if(profileOwner!==uid()){expanded=false;profileOwner=uid();signature='';W.TIVI5_FIRST_DAY?.closeCollectionBadge()}
+ const earned=api.badges(state,stats);finaleReward(earned,state,stats);W.TIVI5_FIRST_DAY?.validateCollectionBadge();const best=api.record(state,stats),next=api.nextBadge(state,stats),occasions=api.occasions(state,stats);
  if(!section){section=make('div','reader-collection');section.id='readerCollection';(founderBlock||history||freeze)?.after(section);if(!section.isConnected)p.append(section)}
  section.hidden=false;const sig=JSON.stringify([uid(),earned,next,state?.ready,best,occasions,stats?.awardDates]);if(signature===sig)return;signature=sig;
  const title=make('h3','','Mes badges.');section.replaceChildren(title);

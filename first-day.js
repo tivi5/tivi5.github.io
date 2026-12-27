@@ -38,13 +38,14 @@ function displayCard(b,demo=false){
  parts[1].replaceChildren(document.createTextNode(b.id==='founder'?'tivi5':String(b.symbol)));
  if(b.id==='founder')parts[1].append(Object.assign(document.createElement('span'),{textContent:'.'}));
  parts[1].classList.toggle('foil-long',b.id!=='founder'&&String(b.symbol).length>3);
- parts[2].textContent=b.id==='founder'?'25.12.2026':b.stamp||'JOURS DE SÉRIE';
+ parts[2].textContent=b.id==='founder'?'25.12.2026':b.stamp||(String(b.symbol)==='1'?'JOUR DE SÉRIE':'JOURS DE SÉRIE');
  back.children[1].textContent=b.name+'.';back.children[2].textContent=b.id==='founder'?'Vous étiez là quand tout a commencé.':b.description||('Votre record : '+b.symbol+' jours de suite.');back.children[3].textContent=b.id==='founder'?'25 DÉCEMBRE 2026':b.material.toUpperCase();
  if(!d.open)d.showModal();d.revealCard();
 }
 function showBadge(demo=false){if(demo?!ownerPreview():!earned)return;displayCard({id:'founder',name:'Membre fondateur'},demo)}
-function openCollectionBadge(id){if(!window.TIVI5_HUB_PREFS?.isPreview()||!window.TIVI5_SERIES_STATE?.ready)return;const b=window.TIVI5_WIDGET_LAB?.badges(window.TIVI5_SERIES_STATE,window.TIVI5_WIDGET_STATS).find(x=>x.id===id);if(!b)return;displayCard(b)}
+function openCollectionBadge(id){if(!window.TIVI5_SERIES_STATE?.verified||!window.TIVI5_SERIES_STATE?.ready)return;const b=window.TIVI5_WIDGET_LAB?.badges(window.TIVI5_SERIES_STATE,window.TIVI5_WIDGET_STATS).find(x=>x.id===id);if(!b)return;displayCard(b)}
 function closeCollectionBadge(){if(viewer?.open&&viewer.dataset.badge!=='founder')viewer.close()}
+function validateCollectionBadge(){if(!viewer?.open||viewer.dataset.badge==='founder')return;const state=window.TIVI5_SERIES_STATE;if(!state?.verified||!state.ready||!window.TIVI5_WIDGET_LAB?.badges(state,window.TIVI5_WIDGET_STATS).some(b=>b.id===viewer.dataset.badge))viewer.close()}
 function badge(value){
  earned=!!value&&Date.now()>=START;
  const p=document.getElementById('profileDashboard');if(!p)return;
@@ -54,5 +55,5 @@ function badge(value){
  if(viewer?.open&&viewer.dataset.badge==='founder'&&viewer.dataset.preview!=='true'&&!earned)viewer.close();
  const finale=document.getElementById('seriesFinale'),panel=finale?.querySelector('.finale-inner');if(panel){let f=document.getElementById('firstDayFinale');if(!f){f=document.createElement('div');f.id='firstDayFinale';f.className='first-day-badge first-day-finale';f.innerHTML=medal+'<div><strong>Membre fondateur</strong><p>Vous étiez là quand tout a commencé.</p></div>';panel.querySelector('#finaleReturn')?.before(f)}f.hidden=!earned||Date.now()>=END||window.TIVI5_READER_EDITION?.date!==DAY;}
 }
-window.TIVI5_FIRST_DAY=Object.freeze({decorate,artwork,badge,previewBadge:()=>showBadge(true),openCollectionBadge,closeCollectionBadge});
+window.TIVI5_FIRST_DAY=Object.freeze({decorate,artwork,badge,previewBadge:()=>showBadge(true),openCollectionBadge,closeCollectionBadge,validateCollectionBadge});
 })();
