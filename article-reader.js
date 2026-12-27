@@ -37,7 +37,7 @@ function create(reader,{path,returnLabel,id,kind}){
   const amount=Math.min(pages.length,cursor+1+fraction);
   segments.forEach((s,i)=>s.style.setProperty('--segment-fill',String(Math.max(0,Math.min(1,amount-i)))));
   progress.setAttribute('aria-valuenow',String(active+1));reader.classList.toggle('check-on-cover',active===0);reader.classList.toggle('check-on-last',active===pages.length-1);
-  hint.textContent=active===pages.length-1?'Terminer':active===0?'Glisser vers le haut':'';next.setAttribute('aria-label',active===pages.length-1?returnLabel:'Page suivante');
+  hint.textContent=active===pages.length-1?'Glissez vers le haut pour fermer':active===0?'Glisser vers le haut':'';next.setAttribute('aria-label',active===pages.length-1?returnLabel:'Page suivante');
   if(active===current)return;const previous=current;current=active;
   animations.forEach(a=>a.cancel());animations=[];
   if(previous>=0&&!restoring&&!reduced.matches&&!played.has(active)&&!document.hidden){const inner=pages[active].querySelector('.check-panel-inner');animations=[...inner.children].map((child,i)=>child.animate?.([{opacity:.7,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:280,delay:Math.min(i*25,100),easing,fill:'backwards'})).filter(Boolean)}

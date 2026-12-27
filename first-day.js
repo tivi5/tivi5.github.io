@@ -19,12 +19,12 @@ function ensureViewer(){
  pose={x:-7,y:-13};const paint=()=>{object.style.setProperty('--rx',pose.x+'deg');object.style.setProperty('--ry',pose.y+'deg');object.style.setProperty('--light',String(50+35*Math.sin(pose.y*Math.PI/180))+'%')};
  const move=(dx,dy)=>{pose.y+=dx;pose.x=Math.max(-48,Math.min(48,pose.x+dy));paint()};
  function replay(){pose.x=-7;pose.y=-13;paint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&reveal.animate){reveal.getAnimations().forEach(a=>a.cancel());reveal.animate([{opacity:0,transform:'translateY(25px) rotateY(-100deg) scale(.8)'},{opacity:1,transform:'translateY(0) rotateY(12deg) scale(1.035)',offset:.75},{opacity:1,transform:'none'}],{duration:1150,easing:'cubic-bezier(.15,.8,.25,1)'})}}
- orbit.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};orbit.classList.add('dragging');orbit.setPointerCapture(e.pointerId)});
- orbit.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;move((e.clientX-drag.x)*.8,(drag.y-e.clientY)*.45);drag.x=e.clientX;drag.y=e.clientY});
- const end=()=>{const wasDragging=!!drag;drag=null;orbit.classList.remove('dragging');if(wasDragging){pose.y=Math.round(pose.y/90)*90;pose.x=0;paint()}};['pointerup','pointercancel','lostpointercapture'].forEach(t=>orbit.addEventListener(t,end));
+ orbit.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,startY:pose.y,velocity:0,last:performance.now()};orbit.classList.add('dragging');orbit.setPointerCapture(e.pointerId)});
+ orbit.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;const now=performance.now(),dx=e.clientX-drag.x;drag.velocity=dx/Math.max(12,now-drag.last);drag.last=now;move(dx*.8,(drag.y-e.clientY)*.45);drag.x=e.clientX;drag.y=e.clientY});
+ const end=()=>{const d=drag;drag=null;orbit.classList.remove('dragging');if(d){const delta=pose.y-d.startY,projected=pose.y+(performance.now()-d.last<100?Math.max(-55,Math.min(55,d.velocity*55)):0);pose.y=Math.abs(delta)>45&&Math.abs(projected-d.startY)<90?Math.round(d.startY/180)*180+Math.sign(delta)*180:Math.round(projected/180)*180;pose.x=0;paint()}};['pointerup','pointercancel','lostpointercapture'].forEach(t=>orbit.addEventListener(t,end));
  orbit.addEventListener('keydown',e=>{const deltas={ArrowLeft:[-18,0],ArrowRight:[18,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(deltas[e.key]){e.preventDefault();move(...deltas[e.key])}});
  viewer.querySelector('.founder-close').onclick=()=>viewer.close();
- viewer.querySelector('.founder-flip').onclick=()=>move(180,0);
+ viewer.querySelector('.founder-flip').onclick=()=>{pose.x=0;pose.y=Math.round(pose.y/180)*180+180;paint()};
  viewer.querySelector('.founder-replay').onclick=replay;
  viewer.addEventListener('close',end);
  viewer.revealCard=replay;document.body.append(viewer);return viewer;
