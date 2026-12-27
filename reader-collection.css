@@ -125,3 +125,29 @@ html:not([data-site-mode=test]) .founder-test-handle{display:none!important}html
 .collector-locked-copy small{font-size:12px;line-height:1.4;color:var(--fg-dim)}
 .collector-locked-count{white-space:nowrap;font-size:12px;font-weight:700;color:var(--fg-dim);font-variant-numeric:tabular-nums}
 @media(max-width:350px){.collector-locked-row{gap:8px;padding:12px 9px}.collector-lock{width:32px;height:32px}}
+
+/* V148 — compact, identical to the existing profile disclosures. */
+#profil #readerCollection{margin:22px 0 12px}
+#profil #readerCollection h3{font-size:clamp(20px,4vw,27px);line-height:1.16;font-weight:900;letter-spacing:-.05em;margin:0 0 8px}
+#profil .collector-disclosure{margin:0;overflow:hidden}
+#profil .collector-disclosure summary.collector-summary{margin:0;border:0;border-radius:inherit;background:transparent;min-height:84px;gap:13px;padding:12px 15px;display:flex;align-items:center}
+#profil .collector-disclosure summary .shared-foil-medal,#profil .collector-list-row .shared-foil-medal{width:106px;flex:none}
+#profil .collector-disclosure .collector-summary-copy{display:grid;gap:4px;flex:1;min-width:0;text-align:left}
+#profil .collector-summary-copy strong{font:700 14px/1.3 Poppins,sans-serif;color:var(--fg)}
+#profil .collector-summary-copy small{font:400 12px/1.35 Poppins,sans-serif;color:var(--fg-dim)}
+#profil .collector-list{display:grid;gap:0}
+#profil .collector-list-row{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--border);width:100%;padding:10px 0;background:none;color:var(--fg);text-align:left;cursor:pointer}
+#profil .collector-list-row:last-child{border-bottom:0}
+#profil .collector-list-row .founder-chevron{margin-left:auto}
+#profil .collector-disclosure-content{padding:0 15px 15px!important}
+#profil .collector-disclosure[open] .collector-disclosure-content{animation:profileSettingsIn .3s cubic-bezier(.22,.8,.22,1) both!important}
+#profil .collector-disclosure[open] summary>i{transform:rotate(135deg)}
+#profil .collector-empty-icon{width:106px;aspect-ratio:1.55;display:grid;place-items:center;border:1px solid var(--border);border-radius:11px;font-size:25px;color:var(--fg-dim);flex:none}
+#profil .collector-progress{margin:15px 0 0}
+#profil .collector-locked-title{font-size:14px;margin:17px 0 8px}
+#profil .collector-locked-list{background:none;border:0;border-radius:0}
+#profil .collector-locked-row{padding:9px 0}
+#profil .collector-locked-copy strong{font-size:13px}
+#profil .collector-locked-copy small{font-size:12px}
+@media(max-width:350px){#profil .collector-disclosure summary .shared-foil-medal,#profil .collector-list-row .shared-foil-medal,#profil .collector-empty-icon{width:88px}}
+@media(prefers-reduced-motion:reduce){#profil .collector-disclosure[open] .collector-disclosure-content{animation:none!important}}
