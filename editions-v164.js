@@ -2,6 +2,173 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-27",
+      "label": "édition du dimanche 27 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Un drone s’écrase en Pologne près de la frontière ukrainienne",
+          "fact": "Un drone a pénétré samedi soir dans l’espace aérien polonais. Les militaires ont retrouvé l’appareil loin des habitations, à 13 kilomètres au sud de Hrubieszów. L’armée polonaise l’attribue à la Russie. Le Premier ministre Donald Tusk juge cette origine probable.",
+          "why": "Comment a-t-il franchi la frontière ? Selon les premières constatations polonaises, un brouillage ukrainien aurait pu perturber son système de navigation et le faire dévier de sa trajectoire.",
+          "sources": [
+            [
+              "Le Figaro · 26 décembre 2026",
+              "https://www.lefigaro.fr/international/un-drone-tres-probablement-russe-a-viole-l-espace-aerien-polonais-avant-de-s-ecraser-pres-de-la-frontiere-ukrainienne-20261226"
+            ],
+            [
+              "Reuters via Internazionale · 26 décembre 2026",
+              "https://www.internazionale.it/ultime-notizie-reuters/2026/12/26/poland-says-russian-drone-crashed-on-its-territory"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "19 h 24",
+            "context": "Heure à laquelle l’armée polonaise situe l’entrée du drone dans le pays."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Donald_Tusk_2025.jpg/1280px-Donald_Tusk_2025.jpg",
+          "imageCredit": {
+            "author": "Gov.pl",
+            "caption": "Donald Tusk, Premier ministre polonais, le 25 février 2025. Archive.",
+            "license": "CC BY 3.0 PL",
+            "url": "https://commons.wikimedia.org/wiki/File:Donald_Tusk_2025.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/pl/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Au Paraguay, la crue menace de couper Alberdi du reste du pays",
+          "fact": "Les autorités paraguayennes ont lancé samedi un plan d’évacuation préventive à Alberdi. Elles proposent à quelque 2 000 familles de rejoindre Villeta, avant que la montée du fleuve Paraguay ne rende impraticable la seule route qui dessert la ville.",
+          "why": "La digue protégeait encore les habitations samedi matin. Mais entre le fleuve et les marais, la chaussée subit déjà la pression de l’eau. Les habitants peuvent donc partir avant que la ville ne soit isolée.",
+          "sources": [
+            [
+              "ABC Color · 26 décembre 2026",
+              "https://www.abc.com.py/nacionales/2026/12/26/gobierno-activa-evacuacion-en-alberdi-hacia-villeta-ante-inundaciones/?outputType=amp"
+            ],
+            [
+              "franceinfo avec AFP · 26 décembre 2026",
+              "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/en-images-perou-equateur-paraguay-bolivie-l-amerique-latine-frappee-par-des-intemperies-meurtrieres-aggravees-par-le-phenomene-el-nino_8345024.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "7 500",
+            "context": "C’est la population d’Alberdi, et non le nombre de personnes déjà évacuées."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Puerto_de_Alberdi.jpg/1280px-Puerto_de_Alberdi.jpg",
+          "imageCredit": {
+            "author": "Ulises Icardi",
+            "caption": "Le port d’Alberdi, au Paraguay, le 26 octobre 2007. Archive antérieure à la crue.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Puerto_de_Alberdi.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "À Tel-Aviv, des manifestants bloquent l’autoroute Ayalon",
+          "fact": "Plusieurs milliers de personnes ont manifesté samedi soir à Tel-Aviv à l’appel de l’ancien Premier ministre israélien Benyamin Nétanyahou. Des manifestants ont franchi les barrières de police et bloqué la circulation sur l’autoroute Ayalon, près du carrefour Begin-Kaplan.",
+          "why": "Pourquoi ce rassemblement ? Les opposants au gouvernement de Gadi Eisenkot contestent sa majorité au Parlement. Pour réunir assez de voix, la coalition s’appuie sur le soutien de députés arabes israéliens.",
+          "sources": [
+            [
+              "franceinfo · 26 décembre 2026",
+              "https://www.franceinfo.fr/monde/israel/plusieurs-milliers-de-manifestants-a-tel-aviv-pour-une-nouvelle-mobilisation-antigouvernementale-a-l-appel-de-benyamin-netanyahou_8345474.html"
+            ],
+            [
+              "The Times of Israel · 26 décembre 2026",
+              "https://www.timesofisrael.com/liveblog_entry/hundreds-of-protesters-gather-ahead-of-anti-government-rally-in-tel-aviv/"
+            ],
+            [
+              "The Jerusalem Post · 26–27 décembre 2026",
+              "https://www.jpost.com/israel-news/politics-and-diplomacy/article-919389"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Begin-Kaplan",
+            "context": "Le carrefour où les manifestants se sont réunis, à quelques minutes à pied de l’autoroute."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Kaplan_street.JPG/1280px-Kaplan_street.JPG",
+          "imageCredit": {
+            "author": "Sambach",
+            "caption": "La rue Kaplan à Tel-Aviv, le 20 juillet 2008. Archive du secteur du rassemblement.",
+            "license": "CC BY-SA 2.5",
+            "url": "https://commons.wikimedia.org/wiki/File:Kaplan_street.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "RER B interrompu au sud de Paris : quels bus emprunter ?",
+          "fact": "La RATP écarte désormais une reprise en début de semaine entre Antony et Le Guichet. Les trains ne circulent plus sur ce tronçon depuis l’incendie du 19 décembre dans un local technique de la gare de Massy-Palaiseau.",
+          "why": "Si vous venez de Paris, descendez à La Croix de Berny, une station avant Antony. Les bus de remplacement y partent pour Le Guichet. Il faut changer de bus à Massy-Palaiseau.",
+          "sources": [
+            [
+              "Le Figaro avec AFP · 26 décembre 2026",
+              "https://www.lefigaro.fr/conjoncture/rer-b-date-incertaine-pour-la-reprise-du-trafic-au-sud-de-paris-20261226"
+            ],
+            [
+              "RATP · trafic consulté le 27 décembre 2026",
+              "https://www.ratp.fr/infos-trafic/rer/b"
+            ],
+            [
+              "Ma ligne B · 21 décembre 2026",
+              "https://maligneb.fr/rer-b-perturbations-incendie-massy-palaiseau/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "28 décembre",
+            "context": "La reprise était envisagée au plus tôt lundi. La RATP doit donner de nouvelles précisions en début de semaine."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/RER-B_Antony1.jpg/1280px-RER-B_Antony1.jpg",
+          "imageCredit": {
+            "author": "ArséniureDeGallium",
+            "caption": "La gare d’Antony sur le RER B, en mai 2006. Archive.",
+            "license": "CC BY-SA 2.5",
+            "url": "https://commons.wikimedia.org/wiki/File:RER-B_Antony1.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Manchester City se rapproche d’Arsenal à Newcastle",
+          "fact": "Manchester City a gagné samedi à Newcastle grâce à une frappe enroulée de Jérémy Doku juste avant la pause. Le Belge a redonné l’avantage à City trois minutes après l’égalisation de Jacob Murphy, qui avait répondu à l’ouverture du score d’Erling Haaland.",
+          "why": "Les visiteurs ont ensuite dû défendre leur avance. Ils reviennent à trois points du leader de Premier League, Arsenal, qui se déplace ce dimanche à Crystal Palace.",
+          "sources": [
+            [
+              "L’Équipe · 26 décembre 2026",
+              "https://www.lequipe.fr/Football/Actualites/Manchester-city-s-impose-a-newcastle-et-revient-a-trois-points-d-arsenal/1753334"
+            ],
+            [
+              "Manchester City · 26 décembre 2026",
+              "https://live.mancity.com/news/mens/newcastle-v-city-boxing-day-2026-match-report-63933909"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "1–2",
+            "context": "Premier League · Les trois buts ont été inscrits en première période.",
+            "teams": [
+              "Newcastle",
+              "Man. City"
+            ],
+            "scores": [
+              1,
+              2
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Newcastle_st-james-park_stadium.jpg/1280px-Newcastle_st-james-park_stadium.jpg",
+          "imageCredit": {
+            "author": "Arne Müseler / www.arne-mueseler.com",
+            "caption": "St James’ Park, le stade de Newcastle, le 1er août 2023. Archive.",
+            "license": "CC BY-SA 3.0 DE",
+            "url": "https://commons.wikimedia.org/wiki/File:Newcastle_st-james-park_stadium.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "label": "édition du samedi 26 décembre · actualités du matin",
       "stories": [
