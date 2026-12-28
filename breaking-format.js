@@ -22,3 +22,8 @@ export function renderAlertBody(root,body){
  list=null;paragraph.push(raw);
  }flush();
 }
+
+// A presentation belongs to one alert only. Missing/stale settings always fall back to the full alert.
+export function alertDisplayMode(id,setting){
+ return Boolean(id)&&setting?.alertId===id&&setting.mode==='compact'?'compact':'full';
+}

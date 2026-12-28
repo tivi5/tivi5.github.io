@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {alertDisplayMode,alertDates} from '../breaking-format.js';
+const id='a-current',next='another';
+assert.equal(alertDisplayMode(id,null),'full');
+assert.equal(alertDisplayMode(id,{alertId:id,mode:'compact'}),'compact');
+assert.equal(alertDisplayMode(id,{alertId:id,mode:'full'}),'full');
+assert.equal(alertDisplayMode(id,{alertId:next,mode:'compact'}),'full');
+assert.equal(alertDisplayMode(next,{alertId:id,mode:'compact'}),'full');
+assert.equal(alertDisplayMode(id,{alertId:id,mode:'wrong'}),'full');
+assert.equal(alertDisplayMode(null,{alertId:id,mode:'compact'}),'full');
+const alert={id,publishedAt:100000,updatedAt:120000};
+assert.deepEqual(alertDates(alert),{published:100000,updated:120000});
+// Exercise the actual hub routine against a minimal DOM model.
+const src=readFileSync(new URL('../daily-hub.js',import.meta.url),'utf8');
+const body=src.slice(src.indexOf('function syncAlert(){'),src.indexOf("window.addEventListener('tivi5-breaking-state',syncAlert)"));
+let card,slot,home;
+const events=[];
+const floor2={hidden:false,before(n){n.nextElementSibling=this;events.push('moved')},classList:{remove(){},add(k){events.push(k)}},offsetWidth:100};
+slot={hidden:true,nextElementSibling:null,append(n){n.parentElement=this}};
+home={prepend(n){n.parentElement=this}};
+card={hidden:false,dataset:{display:'full'},parentElement:home};
+const ctx=vm.createContext({document:{querySelector:()=>card},hub:{hidden:false},floors:[{},floor2],alertSlot:slot,$:()=>home,lastAlert:null,editing:false});
+vm.runInContext(body,ctx);
+const sync=()=>vm.runInContext('syncAlert()',ctx);
+sync();assert.equal(floor2.hidden,true);assert.equal(slot.hidden,false);assert.equal(card.parentElement,slot);
+card.dataset.display='compact';sync();assert.equal(floor2.hidden,false);assert.equal(slot.hidden,false);assert.equal(slot.nextElementSibling,floor2);assert.ok(events.includes('hub-restored'));
+card.dataset.display='full';sync();assert.equal(floor2.hidden,true);
+card.hidden=true;sync();assert.equal(floor2.hidden,false);assert.equal(slot.hidden,true);assert.equal(card.parentElement,home);
+card.hidden=false;card.dataset.display='compact';ctx.hub.hidden=true;sync();assert.equal(slot.hidden,true);assert.equal(card.parentElement,home);
+ctx.hub.hidden=false;sync();assert.equal(slot.hidden,false);assert.equal(floor2.hidden,false);
+// Layout only changes the separate document: never editorial timestamps or push.
+const studio=readFileSync(new URL('../studio/index.html',import.meta.url),'utf8');
+const write=studio.slice(studio.indexOf('async function setPresentation(mode)'),studio.indexOf('const controls={};for(const [k,label,max,multi]'));
+assert.match(write,/tx\.set\(presentationRef,\{alertId:id,mode,updatedAt:serverTimestamp\(\)\}\)/);
+assert.doesNotMatch(write,/tx\.(update|set)\(ref,|dispatch\(|campaign_id/);
+console.log('PASS V161: full/compact, stale settings, two widget floors, closing, unmodified article timestamp and push path.');

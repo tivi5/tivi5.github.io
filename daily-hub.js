@@ -104,7 +104,21 @@ document.addEventListener('pointermove',e=>{const g=drag;if(!g||g.id!==e.pointer
 function endDrag(e){const g=drag;if(!g||g.id!==e.pointerId)return;if(g.ghost&&e.type==='pointerup')dragMove(g,e.clientX,e.clientY);const dest=e.type==='pointerup'&&g.ghost?g.dest:null,wasDrag=!!g.ghost;cancelDrag();if(dest){window.TIVI5_HAPTIC?.('card');layout=dest.next;selected={r:dest.r,i:dest.i};galleryOpen=false;save();draw()}else if(wasDrag&&e.type==='pointerup')editorStatus('Cet emplacement n’est pas disponible.');if(wasDrag||ignoreClick)setTimeout(()=>ignoreClick=false,250)}
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);window.addEventListener('scroll',()=>{if(drag&&!drag.armed)cancelDrag()},{passive:true});
 hub.addEventListener('keydown',e=>{const t=e.target.closest('.hub-floor .hub-tile');if(!t)return;const r=+t.dataset.r,i=+t.dataset.i;if(!editing&&(e.key==='ContextMenu'||e.shiftKey&&e.key==='F10')){e.preventDefault();setEdit(true,{r,i});currentTile(r,i)?.focus();return}if(editing&&e.key==='Escape'){e.preventDefault();setEdit(false);currentTile(r,i)?.focus();return}if(editing&&e.altKey&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const n=e.key==='ArrowUp'?r-1:e.key==='ArrowDown'?r+1:r,j=e.key==='ArrowLeft'?i-1:e.key==='ArrowRight'?i+1:i;if(n<0||n>1||j<0||j>layout[n].length||floors[n].hidden)return;const plan=movePlan({r,i},n,j);if(plan){layout=plan.next;selected={r:plan.r,i:plan.i};save();draw();currentTile(plan.r,plan.i)?.focus()}}});
-function syncAlert(){const card=document.querySelector('.breaking-card');const active=!!card&&!card.hidden&&!hub.hidden;const was=lastAlert;lastAlert=active;if(active){if(card.parentElement!==alertSlot)alertSlot.append(card);floors[1].hidden=true;alertSlot.hidden=false;}else{if(card?.parentElement===alertSlot)$('accueil').prepend(card);floors[1].hidden=false;alertSlot.hidden=true;if(was){floors[1].classList.remove('hub-restored');void floors[1].offsetWidth;floors[1].classList.add('hub-restored')}}}
+function syncAlert(){
+ const card=document.querySelector('.breaking-card'),active=!!card&&!card.hidden&&!hub.hidden,mode=active?(card.dataset.display==='compact'?'compact':'full'):'off',was=lastAlert;
+ lastAlert=mode;
+ if(active){
+  if(card.parentElement!==alertSlot)alertSlot.append(card);
+  // Same slot, but the compact follow-up is between the two widget floors.
+  if(alertSlot.nextElementSibling!==floors[1])floors[1].before(alertSlot);
+  floors[1].hidden=mode==='full';alertSlot.hidden=false;
+  if(mode==='full'&&was!=='full'&&editing){if(drag?.r===1)cancelDrag();if(selected?.r===1||addRow===1){selected=null;addRow=null;galleryOpen=false;editorStatus()}}
+ }else{
+  if(card?.parentElement===alertSlot)$('accueil').prepend(card);
+  floors[1].hidden=false;alertSlot.hidden=true;
+ }
+ if(was==='full'&&mode!=='full'&&!hub.hidden){floors[1].classList.remove('hub-restored');void floors[1].offsetWidth;floors[1].classList.add('hub-restored')}
+}
 window.addEventListener('tivi5-breaking-state',syncAlert);
 
 $('hubBack').onclick=()=>window.TIVI5_HUB_READER?.returnHome();
