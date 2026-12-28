@@ -3,7 +3,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,fetchSignInMethodsForEmail,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,sendEmailVerification,sendPasswordResetEmail,updateProfile,signOut,reload,deleteUser,reauthenticateWithCredential,EmailAuthProvider,reauthenticateWithPopup} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,getDocFromServer,setDoc,deleteDoc,serverTimestamp,runTransaction,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);auth.languageCode='fr';
-import('./backend/guest-audience.mjs?v=155').then(m=>m.installGuestAudience(auth,db,()=>cleanReads(profile?.readingProgress?.[parisKey()]))).catch(()=>{});
+import('./backend/guest-audience.mjs?v=156').then(m=>m.installGuestAudience(auth,db,()=>cleanReads(profile?.readingProgress?.[parisKey()]))).catch(()=>{});
 const el=id=>document.getElementById(id),defaults=()=>({morning:false,reminder:false,special:false,hour:'18:30'});
 let step='email',signup=false,ready=false,profile=null,epoch=0,busy=false,prefsBusy=false,prefsDraft=null;
 const msg=s=>el('authStatus').textContent=s;
