@@ -37,7 +37,7 @@ def run(m):
         try:
             profile=m.fields(m.request(userpath))
             current=m.fields(m.request(userpath+'/pushDevices/'+urllib.parse.quote(device,safe='')))
-            if not eligible_profile(m,profile,datetime.now(m.daily.PARIS)) or json.loads(m.string(current,'subscription'))!=sub:continue
+            if not eligible_profile(m,profile,datetime.now(m.daily.PARIS)) or m.string(current,'invalidated') or json.loads(m.string(current,'subscription'))!=sub:continue
         except (ValueError,KeyError):continue
         except urllib.error.HTTPError as e:
             if e.code==404:continue
@@ -55,5 +55,7 @@ def run(m):
         result=m.deliver(sub,item['iosTitle'],item['body'],m.string(key,'private'))
         for path,record in records:m.patch(path,record,status=result)
         if result=='accepted':accepted+=1
-        else:failed+=1
+        else:
+            failed+=1
+            m.invalidate_registration(uid,device,sub,result)
     print(json.dumps({'reminders':day,'accepted':accepted,'failed':failed}))

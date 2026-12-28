@@ -39,6 +39,9 @@ def main():
         for device in pages('users/'+urllib.parse.quote(uid,safe='')+'/pushDevices'):
             try:
                 fields = device['fields']
+                if fields.get('invalidated',{}).get('stringValue') in ('HTTP_404','HTTP_410'):
+                    invalid += 1
+                    continue
                 updated = datetime.fromisoformat(fields['updatedAt']['timestampValue'].replace('Z','+00:00'))
                 age = (datetime.now(timezone.utc)-updated).total_seconds()
                 sub = json.loads(fields['subscription']['stringValue'])

@@ -1,0 +1,33 @@
+// Add inside match /databases/{database}/documents; preserve existing rules.
+// Admin creates audienceConfig/public: enabled=true (boolean), startDate="YYYY-MM-DD" (string).
+match /audienceConfig/{id} {
+  allow get: if id == 'public';
+  allow list, create, update, delete: if false;
+}
+match /guestReadings/{id} {
+  function guestOwner() {
+    return request.auth != null
+      && request.auth.token.firebase.sign_in_provider == 'anonymous'
+      && id.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_' + request.auth.uid + '$');
+  }
+  function validGuest() {
+    let d = request.resource.data;
+    let date = timestamp.date(int(d.day[0:4]), int(d.day[5:7]), int(d.day[8:10]));
+    return guestOwner()
+      && get(/databases/$(database)/documents/audienceConfig/public).data.enabled == true
+      && d.keys().hasOnly(['day','count','updatedAt'])
+      && d.keys().hasAll(['day','count','updatedAt'])
+      && d.day is string
+      && d.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+      && id == d.day + '_' + request.auth.uid
+      && request.time >= date + duration.value(4, 'h')
+      && request.time < date + duration.value(24, 'h')
+      && d.count is int && d.count >= 1 && d.count <= 5
+      && d.updatedAt == request.time;
+  }
+  allow get, delete: if guestOwner();
+  allow list: if false;
+  allow create: if validGuest();
+  allow update: if validGuest() && request.resource.data.day == resource.data.day
+    && request.resource.data.count > resource.data.count;
+}

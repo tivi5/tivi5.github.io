@@ -3,6 +3,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase
 import {getAuth,fetchSignInMethodsForEmail,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,sendEmailVerification,sendPasswordResetEmail,updateProfile,signOut,reload,deleteUser,reauthenticateWithCredential,EmailAuthProvider,reauthenticateWithPopup} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDoc,getDocFromServer,setDoc,deleteDoc,serverTimestamp,runTransaction,onSnapshot} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);auth.languageCode='fr';
+import('./backend/guest-audience.mjs?v=155').then(m=>m.installGuestAudience(auth,db,()=>cleanReads(profile?.readingProgress?.[parisKey()]))).catch(()=>{});
 const el=id=>document.getElementById(id),defaults=()=>({morning:false,reminder:false,special:false,hour:'18:30'});
 let step='email',signup=false,ready=false,profile=null,epoch=0,busy=false,prefsBusy=false,prefsDraft=null;
 const msg=s=>el('authStatus').textContent=s;
@@ -135,7 +136,7 @@ setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('
 
 const pushButton=el('enablePush'),off=el('disablePush'),pushStatus=el('pushStatus');
 let pushBusy=false,pushEpoch=0;
-const pushModule=()=>import('./backend/public-push-registration.mjs?v=1');
+const pushModule=()=>import('./backend/public-push-registration.mjs?v=155');
 async function refreshPush(){
  const n=++pushEpoch,u=auth.currentUser;
  if(!u?.emailVerified||!pushButton||!off)return;
@@ -145,7 +146,7 @@ async function refreshPush(){
   if(id&&'serviceWorker' in navigator&&'Notification' in window&&Notification.permission==='granted'){
    const reg=await navigator.serviceWorker.getRegistration('/');
    const sub=await reg?.pushManager.getSubscription();
-   if(sub){const snap=await getDoc(doc(db,'users',u.uid,'pushDevices',id));if(snap.exists()){const saved=JSON.parse(snap.data().subscription);active=saved.endpoint===sub.endpoint;}}
+   if(sub){const snap=await getDoc(doc(db,'users',u.uid,'pushDevices',id));if(snap.exists()){const saved=JSON.parse(snap.data().subscription);active=!snap.data().invalidated&&saved.endpoint===sub.endpoint;}}
   }
   known=true;
  }catch{}
@@ -166,7 +167,14 @@ async function togglePush(enable){
  }catch(e){pushStatus.textContent=e.code==='permission-denied'?'Activation refusée. Réessayez.':(e.message||'Réessayez.');}
  finally{pushBusy=false;pushButton.disabled=false;off.disabled=false;}
 }
-if(pushButton&&off){pushButton.onclick=()=>togglePush(true);off.onclick=()=>togglePush(false);onAuthStateChanged(auth,refreshPush);document.querySelector('[data-tab="profil"]')?.addEventListener('click',refreshPush);}
+let lastRepair=0,lastRepairUid='';
+async function repairPush(){
+ const u=auth.currentUser;if(!u?.emailVerified||pushBusy||document.hidden||!pushButton||!off)return;
+ if(lastRepairUid===u.uid&&Date.now()-lastRepair<300000)return;
+ lastRepairUid=u.uid;lastRepair=Date.now();pushBusy=true;pushButton.disabled=true;off.disabled=true;
+ try{await (await pushModule()).repairPublicPush(db,auth);}catch{}finally{pushBusy=false;pushButton.disabled=false;off.disabled=false;refreshPush();}
+}
+if(pushButton&&off){onAuthStateChanged(auth,repairPush);window.addEventListener('focus',repairPush);window.addEventListener('online',repairPush);pushButton.onclick=()=>togglePush(true);off.onclick=()=>togglePush(false);onAuthStateChanged(auth,refreshPush);document.querySelector('[data-tab="profil"]')?.addEventListener('click',refreshPush);}
 
 /* Studio V1: discover access from trusted Firebase token, never from reader profile. */
 const studioLink=document.createElement('a');

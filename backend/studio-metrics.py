@@ -1,5 +1,6 @@
 """Server-side aggregate metrics only. Never publish reader identifiers or push secrets."""
-import os,json,urllib.request,urllib.error,urllib.parse
+import os,json,urllib.request,urllib.error,urllib.parse,re
+from collections import Counter
 from datetime import datetime,timezone,timedelta
 from zoneinfo import ZoneInfo
 from importlib.machinery import SourceFileLoader
@@ -13,6 +14,23 @@ def fv(v):
     return {'stringValue':str(v)}
 def save(name,data):
     m.request('studioMetrics/'+name,'PATCH',{'fields':{k:fv(v) for k,v in data.items()}})
+def query(collection,field,op,value,limit=None):
+    q={'from':[{'collectionId':collection}],'where':{'fieldFilter':{'field':{'fieldPath':field},'op':op,'value':fv(value)}}}
+    if limit is not None:q['limit']=limit
+    rows=m.request(':runQuery','POST',{'structuredQuery':q})
+    return [row['document'] for row in rows if 'document' in row]
+
+def failure_reasons(f,cid):
+    try:
+        stored=json.loads(m.string(f,'failureReasons'))
+        if isinstance(stored,dict):return {k:v for k,v in stored.items() if isinstance(k,str) and re.fullmatch(r'HTTP_[0-9]{3}|uncertain',k) and type(v) is int and v>0}
+    except (ValueError,TypeError):pass
+    if not m.number(f,'failed'):return {}
+    try:
+        statuses=[m.string(m.fields(d),'status') for d in query('pushDeliveries','campaign','EQUAL',cid)]
+        return dict(Counter(x for x in statuses if re.fullmatch(r'HTTP_[0-9]{3}|uncertain',x)))
+    except Exception:return {}
+
 def notifications():
     key=m.fields(m.request('studioPrivate/webPushKey'))
     public=m.string(key,'public')
@@ -23,10 +41,40 @@ def notifications():
         f=m.fields(d)
         campaigns.append({'id':d['name'].rsplit('/',1)[1],'title':m.string(f,'title'),'audience':m.string(f,'audience'),'status':m.string(f,'status'),'dueEpoch':m.number(f,'dueEpoch'),'accepted':m.number(f,'accepted'),'failed':m.number(f,'failed'),'skipped':m.number(f,'skipped')})
     campaigns.sort(key=lambda c:c['dueEpoch'],reverse=True)
+    for c in campaigns[:30]:
+        if c['failed']:
+            try:c['failureReasons']=failure_reasons(m.fields(m.request('pushCampaigns/'+urllib.parse.quote(c['id'],safe=''))),c['id'])
+            except Exception:c['failureReasons']={}
     reminder={'accepted':0,'failed':0,'uncertain':0}
     # Each reminder has two reservation records; count endpoint records only once
     # once explicit record kind is present. Older records cannot be distinguished.
     return {'status':'ok','subscribers':counts,'editionDate':day,'editionValid':m.daily.verify(day),'campaigns':campaigns[:30]}
+def guest_audience(day,dates):
+    result={d:{'readers':0,'completed':0,'cards':0} for d in dates}
+    try:
+        config=m.fields(m.request('audienceConfig/public'))
+        start=m.string(config,'startDate')
+        if config.get('enabled',{}).get('booleanValue') is not True or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',start) or start>day:return 'disabled','',result
+    except urllib.error.HTTPError as e:
+        return ('disabled' if e.code==404 else 'unavailable'),'',result
+    except Exception:return 'unavailable','',result
+    try:
+        cutoff=dates[0]
+        for doc in query('guestReadings','day','GREATER_THAN_OR_EQUAL',cutoff):
+            f=m.fields(doc);d=m.string(f,'day');n=m.number(f,'count')
+            if d in result and d>=start and 1<=n<=5:
+                result[d]['readers']+=1;result[d]['completed']+=n==5;result[d]['cards']+=n
+        # Bounded retention. Delete only records older than the seven-day window.
+        try:
+            for doc in query('guestReadings','day','LESS_THAN',cutoff,100):
+                name=doc['name'].split('/documents/',1)[1]
+                if name.startswith('guestReadings/'):
+                    try:m.request(name,'DELETE',query={'currentDocument.updateTime':doc['updateTime']})
+                    except urllib.error.HTTPError:pass
+        except Exception:pass
+        return 'ok',start,result
+    except Exception:return 'unavailable',start,result
+
 def accounts():
     day=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
     profiles=set(); completed=0; started=0; cards_read=0; morning=0; new=0
@@ -51,6 +99,13 @@ def accounts():
         try:new+=datetime.fromisoformat(created.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Paris')).date().isoformat()==day
         except (ValueError,TypeError):pass
     data={'status':'ok','profiles':len(profiles),'editionDate':day,'startedToday':started,'cardsReadToday':cards_read,'readDays':list(daily.values()),'completedToday':completed,'newProfilesToday':new,'morningProfiles':morning,'authStatus':'unavailable'}
+    guest_status,guest_start,guest=guest_audience(day,dates)
+    data.update(guestStatus=guest_status,guestStart=guest_start)
+    if guest_status=='ok':
+        g=guest[day];data.update(guestStartedToday=g['readers'],guestCompletedToday=g['completed'],guestCardsReadToday=g['cards'],totalStartedToday=started+g['readers'],totalCompletedToday=completed+g['completed'],totalCardsReadToday=cards_read+g['cards'])
+        for row in data['readDays']:
+            if row['date']>=guest_start:
+                x=guest[row['date']];row.update(guestReaders=x['readers'],guestCompleted=x['completed'],guestCards=x['cards'],totalReaders=row['readers']+x['readers'])
     try:
         total=verified=without=0; page=''; seen=set()
         while True:
@@ -60,6 +115,7 @@ def accounts():
             req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACCESS']})
             with urllib.request.urlopen(req,timeout=20) as r:payload=json.load(r)
             for user in payload.get('users',[]):
+                if not user.get('providerUserInfo') and not user.get('email') and not user.get('phoneNumber') and user.get('localId') not in profiles:continue
                 total+=1;verified+=user.get('emailVerified') is True;without+=user.get('localId') not in profiles
             page=payload.get('nextPageToken','')
             if not page:break
