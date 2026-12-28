@@ -22,3 +22,21 @@ const page=new N();mount(page);assert.equal(page.dataset.mounted,'true');assert.
 const parent=new N();mountLiveControl(parent,()=>true);const nodes=n=>[n,...n.childNodes.flatMap(nodes)];const find=(label)=>nodes(parent).find(n=>n.textContent===label&&n.tagName==='BUTTON');
 find('Journal').onclick();assert.equal(readState().mode,'auto');find('Confirmer').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Annuler').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Confirmer').onclick();assert.equal(readState().mode,'auto');assert.ok(store.has(STATE_KEY));
 console.log('PASS : montage DOM simulé, simulation, pause/reprise et confirmation Studio.');
+
+const {writeState,parisClock}=await import('../live-engine.mjs');
+const realNow=Date.now;Date.now=()=>Date.parse('2026-12-29T15:00:00+01:00');
+const liveEvent={id:'manual-abcdefghijk',title:'Direct simulé',source:'Source test',url:'https://youtu.be/abcdefghijk',start:Date.now()-60000,end:Date.now()+3600000};
+let callbacks,playerCount=0;window.YT={Player:class{constructor(slot,opts){callbacks=opts.events;playerCount++;}destroy(){} mute(){} playVideo(){}}};
+writeState({kind:'schedule',event:liveEvent});
+const fresh=new N();mount(fresh);
+assert.equal(fresh.querySelector('.live-consent').hidden,false);assert.equal(playerCount,0);
+fresh.querySelector('.live-consent').onclick();await Promise.resolve();await Promise.resolve();
+assert.ok(playerCount>=1,'the scheduled event must initiate the player without editorial confirmation');
+assert.equal(fresh.querySelector('.live-now').textContent,'Le journal · en attente du flux');
+callbacks.onStateChange({data:1});assert.equal(fresh.querySelector('.live-now').textContent,'Direct simulé');
+assert.equal(fresh.querySelector('.live-overlay-host').hidden,false,'original graphics stay visible');
+writeState({kind:'confirmLive',id:liveEvent.id});assert.equal(fresh.querySelector('.live-now').textContent,'Direct simulé');
+callbacks.onStateChange({data:0});assert.notEqual(fresh.querySelector('.live-now').textContent,'Direct simulé');
+assert.ok(!fresh.innerHTML.includes('live-river-track'),'duplicate river removed');
+Date.now=realNow;
+console.log('PASS V159 : lecteur simulé, consentement, bascule effective, fin de flux, habillage original.');

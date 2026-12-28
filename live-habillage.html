@@ -857,6 +857,7 @@
     transition:opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1); }
   .ticker-line1 { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #tickerItemDisplay.show { opacity:1; transform:translateX(0); }
+  #tickerRow.ticker-urgent {background:#ff005c!important;} #tickerRow.ticker-urgent #tickerItemDisplay{color:#fff!important;font-weight:800;}
 
   /* Compte à rebours INFO — mini cercle + finale tension */
   #countOverlay { position:fixed; inset:0; z-index:997; pointer-events:none; opacity:0; transition:opacity .35s ease; }
@@ -1604,7 +1605,8 @@ let tickerSwapTimer = null;
 
 function updateTickerRotation(t) {
   const items = (t.items || []).filter(item => item && (item.line1 || '').trim());
-  const key = JSON.stringify(items.map(item => item.line1));
+  const seconds=Math.min(60,Math.max(3,Number(t.interval)||10));
+  const key = JSON.stringify([seconds,items.map(item => [item.line1,!!item.urgent])]);
   if (key === lastTickerKey) return; // rien de pertinent n'a changé, on ne relance pas la rotation
   lastTickerKey = key;
 
@@ -1620,7 +1622,7 @@ function updateTickerRotation(t) {
     tickerRotationTimer = setInterval(() => {
       tickerIndex = (tickerIndex + 1) % tickerItems.length;
       showTickerItem();
-    }, 10000);
+    }, seconds*1000);
   }
 }
 
@@ -1631,6 +1633,7 @@ function showTickerItem() {
   tickerSwapTimer = setTimeout(() => {
     const item = tickerItems[tickerIndex] || { line1: '', line2: '' };
     display.querySelector('.ticker-line1').textContent = item.line1 || '';
+    document.getElementById('tickerRow').classList.toggle('ticker-urgent',!!item.urgent);
     requestAnimationFrame(() => requestAnimationFrame(() => display.classList.add('show')));
   }, 200);
 }

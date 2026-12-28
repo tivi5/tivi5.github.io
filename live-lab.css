@@ -116,17 +116,14 @@ nav.tabs:has(button[data-tab="live"]:not([hidden])) button[data-tab="live"]{whit
 /* V158 · TIVI5 broadcast / stable video geometry */
 #live .live-player,#live .live-lab-screen{color-scheme:only light;background:#061b48!important}
 #live .live-overlay-host,#live .live-overlay-host iframe{color-scheme:only light;background:transparent!important}
-#live .live-direct-header{position:absolute;inset:0 0 auto;height:9%;display:flex;align-items:center;gap:2%;padding:0 3%;background:#102b60;z-index:5;font-size:clamp(8px,2cqw,20px)}
-#live .live-direct-header b{font-weight:850;font-size:1.25em;letter-spacing:-.06em}#live .live-direct-header b span{color:#ff005c}#live .live-direct-header time{margin-left:auto;font-variant-numeric:tabular-nums}#live .live-direct-header>span{font-size:.72em;background:#ff005c;padding:.35em .65em;border-radius:4px;font-weight:800}
 #live .live-external{inset:9% 29% 14% 0;display:grid;align-content:center;background:#061b48!important}
 #live .live-external iframe{aspect-ratio:16/9;height:auto;max-height:100%;width:100%;object-fit:contain}
 #live .live-direct-side{position:absolute;inset:9% 0 14% 71%;z-index:5;background:linear-gradient(145deg,#173b76,#0b2556);padding:3% 2%;display:flex;flex-direction:column;gap:8%;overflow:hidden}
 #live .live-side-copy{display:grid;gap:6%;min-height:0}#live .live-side-copy small{color:#8ac8ff;font-size:clamp(6px,1.15cqw,13px);font-weight:800}#live .live-side-copy strong{font-size:clamp(9px,2cqw,22px);line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}#live .live-side-copy p,#live .live-side-next{font-size:clamp(7px,1.2cqw,13px);line-height:1.2;color:#d0def5}#live .live-side-next{margin-top:auto;border-top:1px solid #ffffff40;padding-top:8%;font-weight:700}
 #live .live-secondary{width:100%;aspect-ratio:16/9;flex:none;overflow:hidden;border-radius:5px;background:#102b60}#live .live-secondary iframe{width:100%;height:100%;border:0;pointer-events:none}
-#live .live-direct-band{position:absolute;inset:auto 0 5% 0;height:9%;z-index:6;background:linear-gradient(110deg,#06235b,#164b9c);font-weight:800;font-size:clamp(9px,2.4cqw,25px);display:flex;align-items:center;padding:0 3%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#live .live-river{position:absolute;bottom:0;inset-inline:0;height:5%;z-index:7;background:#f5f5ef;color:#06235b;display:flex;align-items:center;overflow:hidden;font-size:clamp(7px,1.35cqw,14px);line-height:1}
-#live .live-river>b{height:100%;display:flex;align-items:center;flex:none;background:#164b9c;color:white;padding:0 1.5%;font-size:.8em;letter-spacing:.03em}#live .live-river-window{flex:1;overflow:hidden;min-width:0}#live .live-river-track,#live .live-river-group{display:flex;width:max-content;align-items:center;white-space:nowrap}#live .live-river-track{animation:live-river-run var(--river-duration,45s) linear infinite}#live .live-river-group span{padding:0 1.7em;font-weight:650}#live .live-river-group span:after{content:' •';color:#4197fb;margin-left:1.7em}#live .live-river-group .urgent{color:#a50048;font-weight:850}#live .live-river-urgent>b{background:#ff005c}
-@keyframes live-river-run{to{transform:translateX(-50%)}}
 #live .live-schedule-row{display:flex;align-items:center;gap:16px;padding:13px 15px;border:1px solid var(--border);border-radius:16px;background:var(--surface2)}#live .live-schedule-row>div{display:grid;gap:3px;min-width:0}#live .live-schedule-row time{min-width:72px}
-@media(max-width:480px){#live .live-direct-side{padding:2% 1.5%;gap:5%}#live .live-direct-band{white-space:normal;line-height:1.05}#live .live-side-copy strong{-webkit-line-clamp:3}#live .live-river{height:7%}#live .live-direct-band{bottom:7%}#live .live-external,#live .live-direct-side{bottom:16%}}
-@media(prefers-reduced-motion:reduce){#live .live-river-track{animation:none}}
+#live .live-overlay-host,#live .live-overlay-host iframe{z-index:6;pointer-events:none}
+#live .live-external,#live .live-direct-side{bottom:17%}
+#live .live-side-copy strong{-webkit-line-clamp:3}
+
+#live .live-paused{z-index:8}

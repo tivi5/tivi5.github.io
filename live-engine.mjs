@@ -8,7 +8,7 @@ export const clean=(v,n=240)=>typeof v==='string'?v.replace(/\s+/g,' ').trim().s
 export const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 export function videoId(v){try{const u=new URL(v);if(u.protocol!=='https:'||u.port||u.username||u.password)return '';const h=u.hostname.toLowerCase(),p=u.pathname.split('/').filter(Boolean);let id=h==='youtu.be'?p[0]:['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(h)?p[0]==='watch'?u.searchParams.get('v'):['live','embed'].includes(p[0])?p[1]:'':'';return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}}
 export const watchUrl=id=>'https://www.youtube.com/watch?v='+id;
-export function defaultState(){return {version:1,rev:0,mode:'auto',special:null,ticker:'',speaker:null,events:[],history:[],suppress:[],alertBridge:false,autoLive:true}}
+export function defaultState(){return {version:1,rev:0,mode:'auto',special:null,ticker:'',riverCustom:[],graphics:{band:true,river:true,clock:true,promo:true,speaker:true,interval:10,headline:'',theme:'auto'},speaker:null,events:[],history:[],suppress:[],alertBridge:false,autoLive:true}}
 export function eventShape(e){
  const vid=videoId(e?.url),title=clean(e?.title,140),source=clean(e?.source,80),start=Number(e?.start),end=Number(e?.end);
  if(!vid||!title||!source||!Number.isFinite(start)||!Number.isFinite(end)||start<=0||end<=start||end-start>24*3600e3)return null;
@@ -19,7 +19,7 @@ export function normalizeState(v){
  d.rev=Number.isSafeInteger(v.rev)&&v.rev>=0?v.rev:0;d.mode=['auto','special','journal','off'].includes(v.mode)?v.mode:'auto';
  if(v.special&&clean(v.special.title,140))d.special={title:clean(v.special.title,140),detail:clean(v.special.detail,650),at:Number(v.special.at)||0};
  if(d.mode==='special'&&!d.special)d.mode='auto';
- d.ticker=clean(v.ticker,180);d.speaker=v.speaker?.name?{name:clean(v.speaker.name,80),role:clean(v.speaker.role,100)}:null;d.events=(Array.isArray(v.events)?v.events:[]).slice(0,40).map(eventShape).filter(Boolean).map(e=>({...e,origin:'manual'}));
+ d.ticker=clean(v.ticker,180);d.riverCustom=(Array.isArray(v.riverCustom)?v.riverCustom:[]).slice(0,20).map(x=>clean(x,180)).filter(Boolean);const g=v.graphics||{};for(const k of ['band','river','clock','promo','speaker'])d.graphics[k]=g[k]!==false;d.graphics.interval=Math.min(60,Math.max(3,Number(g.interval)||10));d.graphics.headline=clean(g.headline,180);d.graphics.theme=['auto','classic','special'].includes(g.theme)?g.theme:'auto';d.speaker=v.speaker?.name?{name:clean(v.speaker.name,80),role:clean(v.speaker.role,100)}:null;d.events=(Array.isArray(v.events)?v.events:[]).slice(0,40).map(eventShape).filter(Boolean).map(e=>({...e,origin:'manual'}));
  d.history=(Array.isArray(v.history)?v.history:[]).slice(0,30).map(x=>({text:clean(x?.text,170),at:Number(x?.at)||0}));d.suppress=(Array.isArray(v.suppress)?v.suppress:[]).filter(x=>typeof x==='string').slice(0,80);
  d.alertBridge=v.alertBridge===true;d.autoLive=v.autoLive!==false;return d;
 }
@@ -31,9 +31,15 @@ export function applyCommand(state,cmd,now=Date.now()){
  case 'off':s.mode='off';label='Antenne fermée';break;
  case 'special':{const title=clean(cmd.title,140);if(!title)throw Error('Titre requis.');s.mode='special';s.special={title,detail:clean(cmd.detail,650),at:now};label='Spéciale : '+title;break}
  case 'speaker':s.speaker=clean(cmd.name,80)?{name:clean(cmd.name,80),role:clean(cmd.role,100)}:null;label=s.speaker?'Intervenant : '+s.speaker.name:'Intervenant retiré';break;
+ case 'graphic':{const k=cmd.target;if(!['band','river','clock','promo','speaker'].includes(k)||typeof cmd.visible!=='boolean')throw Error('Élément d’habillage invalide.');s.graphics[k]=cmd.visible;label=(cmd.visible?'Afficher ':'Masquer ')+k;break}
+ case 'headline':s.graphics.headline=clean(cmd.text,180);label=s.graphics.headline?'Titre du bandeau : '+s.graphics.headline:'Titre automatique';break;
+ case 'theme':if(!['auto','classic','special'].includes(cmd.theme))throw Error('Habillage inconnu.');s.graphics.theme=cmd.theme;label='Habillage '+cmd.theme;break;
+ case 'riverInterval':if(!Number.isFinite(cmd.seconds)||cmd.seconds<3||cmd.seconds>60)throw Error('Choisir entre 3 et 60 secondes.');s.graphics.interval=cmd.seconds;label='Rotation rivière : '+cmd.seconds+' s';break;
+ case 'riverAdd':{const text=clean(cmd.text,180);if(!text)throw Error('Texte requis.');s.riverCustom=[...s.riverCustom.filter(x=>x!==text),text].slice(-20);label='Information ajoutée : '+text;break}
+ case 'riverClear':s.riverCustom=[];s.ticker='';label='Informations manuelles retirées';break;
  case 'ticker':s.ticker=clean(cmd.text,180);label=s.ticker?'Bandeau : '+s.ticker:'Bandeau effacé';break;
  case 'schedule':{const e=eventShape({...cmd.event,origin:'manual',status:'planned'});if(!e)throw Error('Direct invalide : titre, source, lien YouTube et horaires requis.');if(e.end<=now)throw Error('Ce créneau est terminé.');if(s.events.length>=40&&!s.events.some(x=>x.id===e.id))throw Error('40 directs maximum.');s.events=s.events.filter(x=>x.id!==e.id);s.events.push(e);s.suppress=s.suppress.filter(id=>id!==e.id);label='Direct programmé : '+e.title;break}
- case 'confirmLive':{const e=s.events.find(x=>x.id===cmd.id);if(!e||now<e.start-10*60e3||now>=e.end)throw Error('Le créneau n’est pas actif.');e.status='confirmed';e.checked=now;s.mode='auto';s.suppress=s.suppress.filter(id=>id!==e.id);label='Direct confirmé : '+e.title;break}
+ case 'confirmLive':{let e=s.events.find(x=>x.id===cmd.id);if(!e&&cmd.event){e=eventShape({...cmd.event,origin:'manual'});if(e&&e.id===cmd.id&&s.events.length<40)s.events.push(e);else e=null;}if(!e||now<e.start-10*60e3||now>=e.end)throw Error('Le créneau n’est pas actif.');e.status='confirmed';e.checked=now;e.start=Math.min(e.start,now);s.mode='auto';s.suppress=s.suppress.filter(id=>id!==e.id);label='Direct confirmé : '+e.title;break}
  case 'endLive':{const id=clean(cmd.id,80);if(!id)throw Error('Direct inconnu.');const e=s.events.find(x=>x.id===id);if(e)e.status='ended';s.suppress=[id,...s.suppress.filter(x=>x!==id)].slice(0,80);label='Fin du direct';break}
  case 'remove':s.events=s.events.filter(x=>x.id!==cmd.id);label='Direct retiré';break;
  case 'bridge':s.alertBridge=cmd.enabled===true;label=s.alertBridge?'Passerelle alerte activée':'Passerelle alerte désactivée';break;
@@ -57,11 +63,12 @@ export function chooseProgramme(now,state,feed,alert=null,retained=null){
  const events=eventsFor(s,feed,now),due=events.filter(e=>e.start<=now&&e.end>now);
  const confirmed=e=>e.status==='confirmed'&&(e.origin==='manual'||(e.checked<=now+60e3&&now-e.checked<MAX_AGE));
  // Explicit editorial override outranks an existing direct. Automatic headlines and alerts never interrupt it.
- if(s.mode==='off'||(h<6&&s.mode==='auto'))return {id:'night',name:'Hors antenne',next:'Ouverture à 6 h',elapsed:0,duration:1,events};
+ if(s.mode==='off'||(h<6&&s.mode==='auto'&&!due.some(e=>e.origin==='manual'&&e.status==='confirmed')))return {id:'night',name:'Hors antenne',next:'Ouverture à 6 h',elapsed:0,duration:1,events};
  if(s.mode==='special'&&s.special)return {id:'special',name:'Édition spéciale',next:'Retour en automatique sur décision Studio',elapsed:0,duration:1,manual:s.special,events};
  if(s.mode==='auto'){
-  const same=retained&&due.find(e=>e.id===retained);
-  const live=same?.status==='confirmed'?same:due.find(confirmed);
+  const retainedId=typeof retained==='object'?retained?.id:retained;const same=retainedId&&due.find(e=>e.id===retainedId);
+  const held=typeof retained==='object'&&retained?.id&&!s.suppress.includes(retained.id)&&now<retained.end+2*3600e3&&(retained.origin==='scanner'?s.autoLive:s.events.some(e=>e.id===retained.id&&e.status!=='ended'))?retained:null;
+  const live=same??held??due.find(confirmed);
   if(live)return {id:'direct',name:live.title,next:'Retour au journal après le direct',event:live,elapsed:0,duration:1,events};
   if(s.alertBridge&&alert?.title)return {id:'special',name:'Alerte info',next:'Reprise du journal à la clôture',manual:alert,elapsed:0,duration:1,events};
  }
@@ -125,9 +132,38 @@ export function riverItems(now,state,feed,stories=[],alert=null){
  const out=[],seen=new Set();const push=(title,source,urgent=false)=>{title=clean(title,180);source=clean(source,80);if(!title||seen.has(title))return;seen.add(title);out.push({title,source,urgent})};
  if(alert?.title)push(alert.title,alert.source||'TIVI5',true);
  if(state.ticker)push(state.ticker,'TIVI5 · Studio');
+ for(const x of state.riverCustom||[])push(x,'TIVI5 · Studio');
  for(const h of cleanFeed(feed).headlines.filter(x=>x.published<=now+120000&&x.published>now-48*3600e3).sort((a,b)=>b.published-a.published))push(h.title,h.source);
  for(const s of stories)push(s.title,s.sources?.[0]?.[0]||'TIVI5');
  return out.slice(0,12);
+}
+export function canProbe(p){return p.id==='direct'||p.id==='waiting'&&p.event?.origin==='manual'}
+export function availableDirects(state,feed,now=Date.now()){return eventsFor(state,feed,now).filter(e=>e.start<=now+600000&&e.end>now&&e.status!=='ended')}
+export function liveCommand(raw,state,feed,now=Date.now(),context=null){
+ const n=folded(raw);if(/^(?:ne |n |pas |si |et si |comment |pourquoi |est ce |peux tu m expliquer)/.test(n))return null;
+ const ready=/\b(?:source|signal|flux|direct|live)\b.*\b(?:pret|prete|disponible|demarre|demarre[e]?|commence|actif|active|en ligne|est lance)\b/.test(n)||/\b(?:lancer?|diffuser?|basculer?|passer?|mets|mettre|envoie|envoyer)\b.*\b(?:direct|live|antenne)\b/.test(n)&&!/\b(?:journal|speciale|habillage|bandeau)\b/.test(n);
+ if(!ready&&context?.kind!=='live')return null;
+ const candidates=availableDirects(state,feed,now),named=candidates.filter(e=>n.includes(folded(e.title))||folded(e.title).split(/\s+/).filter(w=>w.length>3).some(w=>n.includes(w)));
+ const found=named.length===1?named[0]:candidates.length===1&&context?.kind!=='live'?candidates[0]:null;
+ if(found)return {commands:[{kind:'confirmLive',id:found.id,event:found.origin==='scanner'?found:undefined}],reply:'Je prépare la bascule vers « '+found.title+' ». Le lecteur prendra le relais dès qu’il joue réellement.'};
+ return {reply:candidates.length?'Quel direct veux-tu lancer ? '+candidates.map(e=>e.title).join(' · ')+' . Donne-moi son titre.':'Je ne vois aucun direct dans le créneau actuel (ou les dix prochaines minutes). Vérifie les heures de Paris dans Conducteur.',choices:candidates,clarify:'live'};
+}
+export function graphicCommand(raw){
+ const q=clean(raw,900),n=folded(q);if(!q||/^(?:ne |n |si |et si |comment |pourquoi |est ce )/.test(n))return null;
+ const interval=n.match(/(?:toutes? les? |chaque |rotation[^0-9]*|intervalle[^0-9]*)(\d{1,2})\s*(?:s|sec|secondes?)\b/);if(interval&&/\b(?:riviere|ticker|scroll|infos?|rotation)\b/.test(n))return {commands:[{kind:'riverInterval',seconds:Number(interval[1])}]};
+ const key=/\b(?:riviere|ticker|scroll|defilant)\b/.test(n)?'river':/\b(?:bandeau|titre)\b/.test(n)?'band':/\b(?:heure|horloge|logo)\b/.test(n)?'clock':/\b(?:coming next|a suivre|promo)\b/.test(n)?'promo':/\b(?:intervenant|nom)\b/.test(n)?'speaker':null;
+ const hide=/\b(?:masquer?|cacher?|enlever?|retirer?|supprimer?|desactiver?|couper?|effacer?)\b/.test(n),show=/\b(?:afficher?|remets|remettre|reafficher?|activer?|montrer?|restaurer?)\b/.test(n);
+ const quoted=q.match(/[«“"]([^»”"]+)[»”"]/)?.[1]||q.match(/[:—–]\s*(.+)$/)?.[1]||q.match(/(?:bandeau|titre)\s+(?:en|par|avec)\s+(.+)$/i)?.[1];
+ if(/\bhabillage\b/.test(n)&&/\b(?:rose|framboise|special)\b/.test(n))return {commands:[{kind:'theme',theme:'special'}]};
+ if(/\bhabillage\b/.test(n)&&/\b(?:bleu|normal|classique)\b/.test(n))return {commands:[{kind:'theme',theme:'classic'}]};
+ if(/\bhabillage\b/.test(n)&&/\bautomatique\b/.test(n))return {commands:[{kind:'theme',theme:'auto'}]};
+ if(key==='river'&&quoted&&/\b(?:ajouter?|mets|mettre|inscris|inscrire|afficher?)\b/.test(n))return {commands:[{kind:'riverAdd',text:quoted}]};
+ if(key==='band'&&quoted)return {commands:[{kind:'headline',text:quoted},{kind:'graphic',target:'band',visible:true}]};
+ if(key==='band'&&/\b(?:automatique|programme)\b/.test(n))return {commands:[{kind:'headline',text:''}]};
+ if(key==='river'&&hide&&/\b(?:infos|informations|textes)\b/.test(n))return {commands:[{kind:'riverClear'}]};
+ if(key&&hide&&!show)return {commands:[{kind:'graphic',target:key,visible:false}]};
+ if(key&&show&&!hide)return {commands:[{kind:'graphic',target:key,visible:true}]};
+ return null;
 }
 export function allowProgrammeJingle(previous,block,p,continuous){
  return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
