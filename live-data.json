@@ -1,8 +1,28 @@
 {
   "schema": 1,
-  "status": "première collecte en attente",
-  "sources": [],
-  "headlines": [],
+  "status": "veille institutionnelle · direct automatique non configuré",
+  "sources": [
+    {
+      "name": "Assemblée nationale",
+      "status": "indisponible"
+    },
+    {
+      "name": "Sénat",
+      "status": "ok"
+    },
+    {
+      "name": "Sénat · vidéos",
+      "status": "ok"
+    }
+  ],
+  "headlines": [
+    {
+      "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
+      "source": "Sénat",
+      "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
+      "published": 1798476664000
+    }
+  ],
   "events": [],
   "lastDiscovery": 0
 }
