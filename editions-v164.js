@@ -2,6 +2,165 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-28",
+      "label": "édition du lundi 28 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "alerte",
+          "title": "Les États-Unis frappent le port de La Havane",
+          "fact": "Donald Trump a annoncé ce lundi matin que l’armée américaine avait frappé Cuba. Selon le président américain, une installation militaire et un chantier naval ont été détruits dans le port de la capitale cubaine.",
+          "why": "Washington affirme que des drones d’attaque étaient assemblés et testés sur place. Donald Trump a ensuite indiqué qu’il ne prévoyait pas d’autre frappe. Il avait toutefois menacé Cuba d’une attaque plus puissante en cas de riposte.",
+          "sources": [
+            [
+              "Le Figaro · 28 décembre 2026",
+              "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228"
+            ],
+            [
+              "franceinfo · 28 décembre 2026",
+              "https://www.franceinfo.fr/monde/cuba/les-etats-unis-ont-lance-une-frappe-de-precision-contre-cuba-annonce-donald-trump_8346746.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "La Havane",
+            "context": "Les deux sites visés se trouvent dans le port de la capitale, selon Washington."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Havana_Port_%2840389777970%29.jpg/1280px-Havana_Port_%2840389777970%29.jpg",
+          "imageCredit": {
+            "author": "kuhnmi",
+            "caption": "Le port de La Havane le 23 avril 2018. Cette archive ne montre pas la frappe.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Havana_Port_%2840389777970%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Yaoundé : les organisateurs du concert de Tiakola interpellés",
+          "fact": "Les autorités camerounaises ont annoncé dimanche avoir interpellé les organisateurs pour les besoins de l’enquête. Samedi soir, une bousculade a fait 21 morts et 31 blessés à Yaoundé, alors que des spectateurs tentaient d’entrer dans le stade militaire pour voir le rappeur français Tiakola.",
+          "why": "Selon le gouvernement camerounais, le nombre de spectateurs dépassait la capacité du stade. Les circonstances de la bousculade restent à éclaircir. Tiakola a annulé la suite de sa tournée africaine.",
+          "sources": [
+            [
+              "franceinfo · 28 décembre 2026",
+              "https://www.franceinfo.fr/monde/afrique/cameroun/faux-billets-argent-reclame-par-des-militaires-charges-de-la-securite-les-premiers-elements-de-l-enquete-apres-la-bousculade-mortelle-au-concert-de-tiakola-au-cameroun_8346686.html"
+            ],
+            [
+              "20 Minutes avec AFP · 27 décembre 2026",
+              "https://www.20minutes.fr/arts-stars/culture/musique/4272194-20261227-cameroun-concert-tiakola-vire-drame-moins-neufs-morts-bousculade"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "21 morts",
+            "context": "Le bilan communiqué dimanche par les autorités camerounaises fait aussi état de 31 blessés."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/TiakolaConcert.jpg/1280px-TiakolaConcert.jpg",
+          "imageCredit": {
+            "author": "J24N",
+            "caption": "Tiakola sur scène à Neuchâtel, en Suisse, en novembre 2022. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:TiakolaConcert.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Impôts : un guichet pour déclarer ce qui a été oublié",
+          "fact": "À partir du 1er janvier, les contribuables pourront signaler au fisc des biens ou des revenus non déclarés via un formulaire sur impots.gouv.fr. Un compte bancaire à l’étranger oublié dans une déclaration peut par exemple être régularisé.",
+          "why": "Il faut en prendre soi-même l’initiative, avant tout contrôle portant sur les éléments concernés. L’impôt reste dû en totalité. En revanche, les pénalités pourront être réduites selon la gravité du manquement.",
+          "sources": [
+            [
+              "France Inter · 28 décembre 2026",
+              "https://www.franceinfo.fr/economie/impots/une-cellule-de-regularisation-ouverte-sur-le-site-des-impots-des-le-1er-janvier-pour-les-repentis-fiscaux_8346797.html"
+            ],
+            [
+              "Ministère de l’Économie · 21 décembre 2026",
+              "https://www.economie.gouv.fr/actualites/impots-mise-en-place-dune-cellule-de-regularisation-fiscale-au-1er-janvier-2027"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Un an",
+            "context": "Le formulaire sera disponible du 1er janvier au 31 décembre 2027."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg/1280px-Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg",
+          "imageCredit": {
+            "author": "Arthur Weidmann",
+            "caption": "Le ministère de l’Économie et des Finances à Bercy, le 7 mars 2022. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Minist%C3%A8re_de_l%27%C3%89conomie_et_des_Finances_Mars_2022.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Paracétamol : le principe actif bientôt produit en Isère",
+          "fact": "Les premières boîtes de paracétamol contenant un principe actif fabriqué en France sont attendues en pharmacie en juillet 2027, selon le ministère de l’Industrie. C’est cette substance qui agit contre la douleur et la fièvre.",
+          "why": "Pour assurer des commandes à l’usine de Seqens en Isère, les laboratoires UPSA et Opella se sont engagés à lui acheter ce composant pendant cinq ans. En contrepartie, l’État a accepté de relever le prix versé aux industriels.",
+          "sources": [
+            [
+              "franceinfo · 28 décembre 2026",
+              "https://www.franceinfo.fr/sante/medicament/info-franceinfo-d-ici-a-2028-80-du-paracetamol-vendu-en-france-contiendra-un-principe-actif-francais_8346338.html"
+            ],
+            [
+              "BFM Business avec AFP · 28 décembre 2026",
+              "https://www.bfmtv.com/economie/economie-social/le-prix-du-paracetamol-made-in-france-sera-revalorise-de-6-centimes-le-gouvernement-annonce-que-les-premieres-boites-de-medicaments-arriveront-des-juillet-dans-les-pharmacies_AD-202612280184.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "6 centimes",
+            "context": "La hausse par boîte annoncée pour les industriels ne doit pas augmenter le prix payé par les patients."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Paracetamol_acetaminophen_500_mg_pills.jpg/1280px-Paracetamol_acetaminophen_500_mg_pills.jpg",
+          "imageCredit": {
+            "author": "Michelle Tribe",
+            "caption": "Comprimés de paracétamol de 500 mg, le 11 février 2007. Illustration sans lien avec la future production française.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Paracetamol_acetaminophen_500_mg_pills.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Crystal Palace freine Arsenal grâce à Axel Disasi",
+          "fact": "Arsenal a concédé le nul dimanche sur la pelouse de Crystal Palace. Kai Havertz avait ouvert le score à la 71e minute. Neuf minutes plus tard, le défenseur français Axel Disasi a repris de la tête un coup franc de Daichi Kamada pour égaliser.",
+          "why": "Ce premier but de Disasi avec Palace profite aussi à Manchester City. Vainqueur samedi à Newcastle, le deuxième de Premier League revient à quatre points du leader Arsenal.",
+          "sources": [
+            [
+              "Crystal Palace FC · 27 décembre 2026",
+              "https://www.cpfc.co.uk/news/match-reports/report-highlights-crystal-palace-arsenal-december-2026/"
+            ],
+            [
+              "Sky Sports · 27 décembre 2026",
+              "https://www.skysports.com/football/crystal-palace-vs-arsenal/report/559606"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "1–1",
+            "context": "Premier League · Les deux équipes ont marqué en seconde période.",
+            "teams": [
+              "Crystal Palace",
+              "Arsenal"
+            ],
+            "scores": [
+              1,
+              1
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_%2853283239217%29.jpg/1280px-2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_%2853283239217%29.jpg",
+          "imageCredit": {
+            "author": "Arne Müseler",
+            "caption": "Selhurst Park, le stade de Crystal Palace, le 9 septembre 2023. Archive.",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:2023_09_09_arne_mueseler_17_18_07_00743-Verbessert-RR_%2853283239217%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-27",
       "label": "édition du dimanche 27 décembre · actualités du matin",
       "stories": [
