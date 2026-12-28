@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "veille institutionnelle · direct automatique non configuré",
+  "status": "veille presse et institutions · direct automatique non configuré",
   "sources": [
     {
       "name": "Assemblée nationale",
@@ -13,9 +13,165 @@
     {
       "name": "Sénat · vidéos",
       "status": "ok"
+    },
+    {
+      "name": "France 24 · Monde",
+      "status": "ok"
+    },
+    {
+      "name": "RFI",
+      "status": "ok"
+    },
+    {
+      "name": "Le Monde",
+      "status": "ok"
     }
   ],
   "headlines": [
+    {
+      "title": "USA / Cuba : le retour d'un bras de fer historique",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261228-usa-cuba-le-retour-d-un-bras-de-fer-historique",
+      "published": 1798497567000
+    },
+    {
+      "title": "La présidente du Mexique sort de sa position de \"non ingérence\" et appelle au dialogue",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-la-pr%C3%A9sidente-du-mexique-sort-de-sa-position-de-non-ing%C3%A9rence-et-appelle-au-dialogue",
+      "published": 1798496497000
+    },
+    {
+      "title": "États-Unis: Donald Trump menace d'interdire les transferts d'argent vers la Somalie",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261228-%C3%A9tats-unis-donald-trump-menace-d-interdire-les-transferts-d-argent-vers-la-somalie",
+      "published": 1798495886000
+    },
+    {
+      "title": "\"Ce n'est pas vraiment une surprise\" : témoignage et images de Cuba, après les frappes américaines",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-pas-vraiment-surprise-t%C3%A9moignage-images-cuba-apr%C3%A8s-frappes-am%C3%A9ricaines",
+      "published": 1798494390000
+    },
+    {
+      "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad",
+      "published": 1798493581000
+    },
+    {
+      "title": "Après les frappes états-uniennes à Cuba, la guerre des fausses images en ligne",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-apr%C3%A8s-frappes-%C3%A9tats-uniennes-cuba-guerre-fausses-images-ligne",
+      "published": 1798491902000
+    },
+    {
+      "title": "Cameroun: après le drame du concert de Tiakola, la société civile exige une enquête transparente",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261228-cameroun-apr%C3%A8s-le-drame-du-concert-de-tiakola-la-soci%C3%A9t%C3%A9-civile-exige-une-enqu%C3%AAte-transparente",
+      "published": 1798490396000
+    },
+    {
+      "title": "Israël: le possible recours au Shin Bet pour identifier les émeutiers irrite Benyamin Netanyahu",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261228-isra%C3%ABl-le-possible-recours-au-shin-bet-pour-identifier-les-%C3%A9meutiers-irrite-benyamin-netanyahu",
+      "published": 1798488668000
+    },
+    {
+      "title": "Bercy annonce avoir été victime d’un nouveau « vol de données » après une intrusion sur son service de consultation du plan cadastral",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
+      "published": 1798488279000
+    },
+    {
+      "title": "Renforcement des pouvoirs des préfets : la réforme validée par le Conseil d’Etat",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/politique/article/2026/12/28/renforcement-des-pouvoirs-des-prefets-la-reforme-validee-par-le-conseil-d-etat_6826091_823448.html",
+      "published": 1798488237000
+    },
+    {
+      "title": "Missile abattu en Finlande: Vladimir Poutine reconnaît la responsabilité de la Russie",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/europe/20261228-missile-abattu-en-finlande-vladimir-poutine-reconna%C3%AEt-la-responsabilit%C3%A9-de-la-russie",
+      "published": 1798487483000
+    },
+    {
+      "title": "ONU: les attaques contre les personnes LGBTQ+ menacent aussi la démocratie, alerte Volker Türk",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/monde/20261228-onu-les-attaques-contre-les-personnes-lgbtq-menacent-aussi-la-d%C3%A9mocratie-alerte-volker-t%C3%BCrk",
+      "published": 1798486860000
+    },
+    {
+      "title": "Cuba : Donald Trump peine à clarifier sa stratégie et laisse planer le doute sur la possibilité de nouvelles frappes",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-donald-trump-peine-a-clarifier-sa-strategie-et-laisse-planer-le-doute-sur-la-possibilite-de-nouvelles-frappes_6826089_3210.html",
+      "published": 1798486808000
+    },
+    {
+      "title": "L'investiture de Saddam Haftar au commandement de l'ANL annonce une nouvelle période en Libye",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261228-l-investiture-de-saddam-haftar-au-commandement-de-l-anl-annonce-une-nouvelle-p%C3%A9riode-en-libye",
+      "published": 1798484469000
+    },
+    {
+      "title": "Plusieurs rassemblements en France pour dénoncer l'attaque américaine à Cuba",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/france/20261228-plusieurs-rassemblements-en-france-pour-d%C3%A9noncer-l-attaque-am%C3%A9ricaine-%C3%A0-cuba",
+      "published": 1798482591000
+    },
+    {
+      "title": "Guinée : les familles réticentes à confier leurs manuscrits au musée",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-guin%C3%A9e-les-familles-r%C3%A9ticentes-%C3%A0-confier-leurs-manuscrits-au-mus%C3%A9e",
+      "published": 1798482064000
+    },
+    {
+      "title": "EN DIRECT, guerre en Ukraine : Volodymyr Zelensky dit que la Russie prépare une offensive de grande ampleur, à la veille d’une deuxième trêve",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/28/en-direct-guerre-en-ukraine-nous-couper-du-petrole-et-du-gaz-russes-entrainera-une-grave-crise-energetique-en-2027-affirme-robert-fico-premier-ministre-slovaque-apres-sa-rencontre-avec-vladimir-poutine_6825724_3210.html",
+      "published": 1798481763000
+    },
+    {
+      "title": "Palestine: le bilan des morts à Gaza atteint les 75 000 personnes, selon le ministère de la Santé",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261228-palestine-le-bilan-des-morts-%C3%A0-gaza-atteint-75-000-personnes-selon-le-minist%C3%A8re-de-la-sant%C3%A9",
+      "published": 1798481588000
+    },
+    {
+      "title": "Philippe Druillet, auteur de BD et artiste protéiforme : « J’espère avoir une petite place dans une éternité réduite »",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/12/28/philippe-druillet-auteur-de-bd-et-artiste-proteiforme-j-espere-avoir-une-petite-place-dans-une-eternite-reduite_6826084_3246.html",
+      "published": 1798480805000
+    },
+    {
+      "title": "L’enseignement supérieur a accueilli 32 000 étudiants supplémentaires en 2025-2026",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/campus/article/2026/12/28/l-enseignement-superieur-a-accueilli-32-000-etudiants-supplementaires-en-2025-2026_6826085_4401467.html",
+      "published": 1798480803000
+    },
+    {
+      "title": "Après l’offensive lancée au Soudan par des paramilitaires en Ethiopie, le risque de l’escalade régionale",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/28/apres-l-offensive-lancee-au-soudan-par-des-paramilitaires-depuis-l-ethiopie-le-risque-de-l-escalade-regionale_6826082_3212.html",
+      "published": 1798480178000
+    },
+    {
+      "title": "Frappes sur Cuba : Donald Trump se vante d'un succès total",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total",
+      "published": 1798479479000
+    },
+    {
+      "title": "Ultradroite : deux hommes condamnés à un an de prison avec sursis pour « violences volontaires » dans un bar du Gard proche du PCF",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/28/ultradroite-deux-hommes-condamnes-a-un-an-de-prison-avec-sursis-pour-violences-volontaires-dans-un-bar-du-gard-proche-du-pcf_6826078_3224.html",
+      "published": 1798479018000
+    },
+    {
+      "title": "Guerre en Ukraine : au moins quatre morts dans une frappe russe dans la région de Kharkiv",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/europe/20261228-guerre-ukraine-moins-quatre-morts-frappe-russe-r%C3%A9gion-kharkiv",
+      "published": 1798478787000
+    },
     {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
@@ -24,5 +180,6 @@
     }
   ],
   "events": [],
-  "lastDiscovery": 0
+  "lastDiscovery": 0,
+  "scannedAt": 1798498745229
 }
