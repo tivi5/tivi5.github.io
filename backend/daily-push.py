@@ -5,12 +5,14 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 PARIS=ZoneInfo('Europe/Paris')
 SITE='https://tivi5.github.io/'
+_verified_editions={}
 def fetch(path):
     req=urllib.request.Request(SITE+path+'?pushcheck='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'TIVI5-Publication-Check'})
     with urllib.request.urlopen(req,timeout=15) as r:
         if r.status!=200 or not r.geturl().startswith(SITE):raise ValueError('public resource unavailable')
         return r.read(2000000).decode('utf-8')
 def verify(day):
+    _verified_editions.pop(day,None)
     try:
         html=fetch('')
         match=re.search(r'<script\s+src=["\']\./(editions[^"\'?]+\.js)(?:\?[^"\']*)?["\']',html)
@@ -41,10 +43,24 @@ def verify(day):
             credit=story.get('imageCredit')
             if not isinstance(credit,dict) or not all(isinstance(credit.get(k),str) and credit[k].strip() for k in ('author','caption','license','url','licenseUrl')):return False
             if not all(https(credit[k]) for k in ('url','licenseUrl')):return False
-        return len({s['title'].strip().casefold() for s in stories})==5
+        if len({s['title'].strip().casefold() for s in stories})!=5:return False
+        _verified_editions[day]=today[0]
+        return True
     except Exception as e:
         print('Publication check blocked:',type(e).__name__)
         return False
+def is_special(edition):
+    return edition.get('special') is True or edition.get('kind')=='special' or bool(re.match(r'^édition spéciale\b',str(edition.get('label','')),re.I))
+
+def select_copy(day,edition,catalog):
+    if is_special(edition):
+        items=catalog['specialMorning']
+    elif day=='2026-12-25':
+        return {'iosTitle':'Tout commence aujourd’hui. 🩷','body':'Vos tout premiers 5 essentiels vous attendent. Découvrez une nouvelle façon de vous informer.'}
+    else:
+        items=catalog['morning']
+    return items[datetime.fromisoformat(day).date().toordinal()%len(items)]
+
 def prepare(m):
     now=datetime.now(PARIS)
     if not 6<=now.hour<12:return
@@ -55,9 +71,10 @@ def prepare(m):
         if e.code!=404:raise
     if not verify(day):
         print('Booster withheld: no valid public edition for',day);return
-    catalog=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).catalog.morning))",str(Path(__file__).resolve().parent.parent/'notification-copy.js')],text=True))
-    item=({'iosTitle':'Tout commence aujourd’hui. 🩷','body':'Vos tout premiers 5 essentiels vous attendent. Découvrez une nouvelle façon de vous informer.'}
-          if day=='2026-12-25' else catalog[now.date().toordinal()%len(catalog)])
+    edition=_verified_editions.get(day)
+    if edition is None:return
+    catalog=json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify(require(process.argv[1]).catalog))",str(Path(__file__).resolve().parent.parent/'notification-copy.js')],text=True))
+    item=select_copy(day,edition,catalog)
     try:m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=item['iosTitle'],body=item['body'],audience='morning',status='queued',dueEpoch=int(time.time()),editionDate=day),{'currentDocument.exists':'false'})
     except urllib.error.HTTPError as e:
         if e.code not in (409,412):raise

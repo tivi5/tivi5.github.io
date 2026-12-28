@@ -31,6 +31,8 @@ on:
       - studio/index.html
       - backend/public-push-send.py
       - backend/daily-push.py
+      - notification-copy.js
+      - tests/daily-special-push.py
       - tests/series-checks.cjs
       - .github/workflows/smoke-checks.yml
   workflow_dispatch:
@@ -110,6 +112,8 @@ jobs:
           ]:
               specimen=copy.deepcopy(data);mutation(specimen);check(specimen,False,name)
           PY
+      - name: Test special edition morning push without sending
+        run: python3 tests/daily-special-push.py
       - name: Check motion and finale regressions
         run: |
           node - <<'JS'
