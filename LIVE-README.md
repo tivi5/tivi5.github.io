@@ -1,0 +1,19 @@
+# TIVI5 Live 2.0 — laboratoire privé V157
+
+## Accès
+- Le lecteur conserve le verrou Firebase : compte propriétaire vérifié et claim Studio, **mode test**. Le nouveau module Studio est réservé au même propriétaire.
+- Studio > TIVI5 Live > Control. Ouvrir le lecteur dans un autre onglet du même navigateur et activer le mode test. Le conducteur synchronise localement les deux onglets. Pas de synchronisation distante, pas de nouveau droit Firestore. Le dépôt public contient uniquement code et métadonnées publiques, pas de commandes saisies.
+- L'état affiché dans Studio est une prévision si aucun lecteur réel ne transmet sa télémétrie locale récente.
+
+## Moteur
+Heure de Paris (été/hiver), 6 h–minuit. Titres chaque heure/demi-heure, journal graphique d'après l'édition publiée, veille institutionnelle, dossier, agenda. Priorité : arrêt / spéciale manuelle > direct confirmé > alerte active (si relais autorisé) > journal / conducteur. Un direct actif n'est pas interrompu par les titres ni une nouvelle alerte. Le lecteur ne bascule qu'après lecture effective de l'embed. Si échec, chargement prolongé ou fin, journal de continuité. Consentement préalable à l'ouverture du lecteur YouTube. Son initial coupé ; commandes natives du diffuseur. Pas de retransmission de fichier, ni masque sur les contrôles du lecteur externe.
+
+## Control
+Commandes en français, toujours confirmées : « spéciale : titre | texte », « bandeau : texte », « lance le journal », « retour en automatique », « ferme l'antenne », « état de l'antenne ». Ajout d'un direct par son lien YouTube autorisé, début/fin en heure de Paris et source explicite ; confirmation manuelle du signal, fin ou retrait. Les commandes locales ne déclenchent ni notification ni écriture éditoriale. Pas de prompt distant. Modèle natif Chrome facultatif (si disponible sur cet appareil, téléchargement possible) pour comprendre des formulations supplémentaires. Le modèle ne décide pas seul de la rédaction ou des bascules.
+
+## Veille
+Workflow GitHub Actions `live-watch.yml` aux minutes 12 et 42 (délais GitHub possibles), uniquement de 6 h à minuit à Paris, sauf lancement manuel ou premier déploiement. Trois fils RSS institutionnels documentés : communiqués Assemblée nationale, communiqués Sénat, vidéos Sénat. Seuls titres, liens, dates et noms de source sont conservés ; pas de reprise de texte intégral, pas de fausse confirmation éditoriale. Les titres expirent après 48 h. Sans clé, le journal et les directs manuels fonctionnent. Pour la découverte **et** confirmation vidéo automatiques, activer YouTube Data API dans un projet Google Cloud avec son quota gratuit, puis définir le secret Actions `YOUTUBE_DATA_API_KEY` (ne jamais le mettre dans le code ou dans le navigateur). Le scanner utilise les chaînes officielles Assemblée nationale et Sénat, recherche live/upcoming au plus toutes les ~2 h et revérifie les identifiants connus à chaque collecte. Aucun faux direct sur une simple heure prévue : il faut actualStartTime, état live et intégration autorisée. Une confirmation expire après 45 minutes si aucun lecteur n'est déjà sur le flux. La collecte reste distincte de l'automatisation des 5 essentiels, et ne modifie que live-data.json si nécessaire. Le lecteur consulte ce fichier public directement sur GitHub (avec repli sur la version Pages), même si un commit automatique ne reconstruit pas Pages.
+Le quota YouTube et les limites GitHub sont distincts du quota ChatGPT/Codex. Aucun serveur payant ni appel LLM cloud. La veille généraliste, la synchronisation distante, les directs propres à TIVI5, les tests de flux réels et la réalisation audiovisuelle plus complète restent à développer.
+
+## Tests
+`node tests/live-engine.mjs`, `python3 tests/live-watch.py`, `python scripts/sync_routes.py --check`. Les scénarios sont synthétiques, aucune notification ni diffusion réelle.

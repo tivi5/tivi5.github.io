@@ -3,6 +3,16 @@ on:
   push:
     paths:
       - index.html
+      - live/index.html
+      - live-engine.mjs
+      - live-lab.js
+      - live-lab.css
+      - studio/live-control.js
+      - studio/live-control.css
+      - scripts/live_watch.py
+      - tests/live-engine.mjs
+      - tests/live-ui.mjs
+      - tests/live-watch.py
       - editions/index.html
       - presidentielle/index.html
       - presidentielle/candidats/index.html
@@ -61,6 +71,13 @@ jobs:
           node --input-type=module --check < breaking-news.js
           python -m py_compile backend/public-push-send.py
           node --check editions-v164.js
+      - name: Test private Live conductor and source monitoring
+        run: |
+          node --check live-lab.js
+          node --check studio/live-control.js
+          node tests/live-engine.mjs
+          node tests/live-ui.mjs
+          python3 tests/live-watch.py
       - name: Check embedded JavaScript syntax
         run: |
           python - <<'PY'

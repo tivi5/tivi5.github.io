@@ -1,0 +1,39 @@
+name: TIVI5 Live - veille privée
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/live_watch.py
+      - .github/workflows/live-watch.yml
+permissions:
+  contents: write
+concurrency:
+  group: tivi5-live-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les sources institutionnelles
+        env:
+          YOUTUBE_DATA_API_KEY: ${{ secrets.YOUTUBE_DATA_API_KEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python3 scripts/live_watch.py
+          else
+            python3 scripts/live_watch.py --force
+          fi
+      - name: Publier uniquement la veille modifiée
+        run: |
+          if git diff --quiet -- live-data.json; then exit 0; fi
+          git config user.name "TIVI5 Live"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add live-data.json
+          git commit -m "Live : actualiser la veille institutionnelle"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -1,0 +1,24 @@
+// DOM contract test (not a browser/visual test). No external player or network is launched.
+import assert from 'node:assert/strict';
+import {mount} from '../live-lab.js';
+import {mountLiveControl} from '../studio/live-control.js';
+import {readState,STATE_KEY} from '../live-engine.mjs';
+class N extends EventTarget{
+ constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.dataset={};this.style={setProperty(){}};this.childNodes=[];this.hidden=false;this.textContent='';this.value='';this.attrs={};this.isConnected=true;this.classList={contains:()=>true,toggle(){},add(){},remove(){}}}
+ append(...n){this.childNodes.push(...n);for(const x of n)if(x&&typeof x==='object')x.parent=this}
+ replaceChildren(...n){this.childNodes=[];this.append(...n)}
+ remove(){if(this.parent)this.parent.childNodes=this.parent.childNodes.filter(x=>x!==this);this.isConnected=false}
+ setAttribute(k,v){this.attrs[k]=v}getAttribute(k){return this.attrs[k]}removeAttribute(k){delete this.attrs[k]}
+ querySelector(q){return (this.q??={})[q]??=((q==='img')?new N('img'):new N())}
+ get firstChild(){return this.childNodes[0]}get scrollHeight(){return 1}
+ scrollIntoView(){} animate(){}
+}
+const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+globalThis.window=new EventTarget();globalThis.location={origin:'https://tivi5.github.io'};globalThis.document=new EventTarget();document.hidden=false;document.head=new N();document.createElement=t=>new N(t);document.querySelector=()=>null;
+globalThis.matchMedia=()=>({matches:true});globalThis.MutationObserver=class{observe(){}};
+globalThis.setInterval=()=>1;globalThis.clearInterval=()=>{};globalThis.fetch=async()=>({ok:true,json:async()=>({schema:1,events:[],headlines:[],status:'test'})});
+window.TIVI5_LIVE_EDITION=()=>({date:'2026-12-29',stories:Array.from({length:5},(_,i)=>({title:'Carte '+i,fact:'Fait de test',why:'Contexte de test',cat:'info',sources:[['Source','https://example.test']]}))});
+const page=new N();mount(page);assert.equal(page.dataset.mounted,'true');assert.ok(page.querySelector('.live-now').textContent);page.querySelector('.live-demo').onclick();assert.equal(page.querySelector('.live-control-status').textContent,'Simulation 6 h');page.querySelector('.live-play').onclick();assert.equal(page.querySelector('.live-paused').hidden,false);page.querySelector('.live-return').onclick();assert.equal(page.querySelector('.live-paused').hidden,true);
+const parent=new N();mountLiveControl(parent,()=>true);const nodes=n=>[n,...n.childNodes.flatMap(nodes)];const find=(label)=>nodes(parent).find(n=>n.textContent===label&&n.tagName==='BUTTON');
+find('Journal').onclick();assert.equal(readState().mode,'auto');find('Confirmer').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Annuler').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Confirmer').onclick();assert.equal(readState().mode,'auto');assert.ok(store.has(STATE_KEY));
+console.log('PASS : montage DOM simulé, simulation, pause/reprise et confirmation Studio.');
