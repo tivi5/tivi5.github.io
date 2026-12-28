@@ -17,9 +17,9 @@
    {id:'M6',title:'⏰ 6 h. Le monde se réveille.',iosTitle:'⏰ Le booster de 6 h',body:'Et votre nouveau booster TIVI5 aussi. Bonne lecture !'}
   ]),
   specialMorning:Object.freeze([
-   {id:'ES1',title:'🩷 Édition spéciale',iosTitle:'🩷 Édition spéciale',body:'Ce matin, cinq cartes pour comprendre un événement majeur. Votre booster spécial est disponible.'},
-   {id:'ES2',title:'🩷 Édition spéciale',iosTitle:'🩷 Édition spéciale',body:'L’actualité change le programme. Retrouvez notre édition spéciale pour comprendre les faits et leurs enjeux.'},
-   {id:'ES3',title:'🩷 Édition spéciale',iosTitle:'🩷 Édition spéciale',body:'Un événement majeur, cinq éclairages. Découvrez votre édition spéciale des 5 essentiels.'}
+   {id:'ES1',title:'🚨 Édition spéciale',iosTitle:'🚨 Édition spéciale',body:'Ce matin, cinq cartes pour comprendre un événement majeur. Votre booster spécial est disponible.'},
+   {id:'ES2',title:'🚨 Édition spéciale',iosTitle:'🚨 Édition spéciale',body:'L’actualité change le programme. Retrouvez notre édition spéciale pour comprendre les faits et leurs enjeux.'},
+   {id:'ES3',title:'🚨 Édition spéciale',iosTitle:'🚨 Édition spéciale',body:'Un événement majeur, cinq éclairages. Découvrez votre édition spéciale des 5 essentiels.'}
   ]),
   reminder:Object.freeze([
    {id:'R1',title:'👀 On vous garde une place.',iosTitle:'👀 Votre booster attend',body:'Votre booster du jour attend toujours d’être ouvert. On vous le garde au chaud !'},

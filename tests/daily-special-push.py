@@ -56,7 +56,7 @@ class TestDaily(unittest.TestCase):
         self.assertEqual(list(sender.campaigns),['pushCampaigns/booster-'+DAY])
         c=next(iter(sender.campaigns.values()))
         self.assertEqual(c['audience'],'morning')
-        self.assertEqual(c['title'],'🩷 Édition spéciale')
+        self.assertEqual(c['title'],'🚨 Édition spéciale')
         self.assertIn(c['body'],[x['body'] for x in CATALOG['specialMorning']])
     def test_incomplete_or_duplicate_blocked(self):
         for items in ([edition(stories=[])],[edition(),edition(special=True)],[]):
