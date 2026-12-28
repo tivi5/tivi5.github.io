@@ -104,3 +104,27 @@ assert.equal(v159.riverItems(at159,stRiver159,empty)[0].title,'test');
 assert.throws(()=>validateModelActions([{kind:'confirmLive',id:'invented'}],scheduled159,empty,at159));
 assert.throws(()=>validateModelActions([{kind:'riverInterval',seconds:1}],scheduled159,empty,at159));
 console.log('PASS V159 : direct programmé, signal prêt, maintien en playout, diagnostic, commandes habillage, ticker et validation IA.');
+
+// V160: topical editorial orders are grounded and independent of generated JSON.
+const {searchNews,buildSpecial,formatEvidence,isNewsRequest,queryTerms}=await import('../studio/control-news.mjs');
+const {parseConversation}=await import('../studio/control-assistant.mjs');
+const now160=t('15:00:00'),exampleAlert={title:'Cuba : situation diplomatique',summary:'Exemple synthétique de test.',body:'## Réactions à Cuba\nTexte de test.\n## Une déclaration\nAutre texte synthétique.',source:'Source test',sourceUrl:'https://example.test/alert',updatedAt:now160-60000};
+const q160="je te demande de passer en mode édition spéciale avec une recherche d'actu concernant la situation à Cuba, avec plusieurs infos défilantes. si tu le souhaites intègre un mode image en direct";
+assert.equal(isNewsRequest(q160),true);
+assert.deepEqual(queryTerms(q160),['cuba']);
+const evidence160=searchNews(q160,{alert:exampleAlert,now:now160,feed:empty});
+assert.equal(evidence160.items.length,3);assert.ok(evidence160.items.every(e=>e.url==='https://example.test/alert'));
+const plan160=buildSpecial(evidence160,defaultState(),empty,now160);
+let special160=defaultState();for(const c of plan160.commands)special160=applyCommand(special160,c,now160);
+assert.equal(special160.mode,'special');assert.equal(special160.special.items.length,3);
+assert.equal((await import('../live-engine.mjs')).riverItems(now160,special160,empty).length,3);
+assert.equal(buildSpecial(searchNews('actualités sur Neptune',{alert:exampleAlert,now:now160,feed:empty}),defaultState(),empty,now160),null);
+assert.deepEqual(queryTerms('Et depuis ce matin ?', 'cuba'),['cuba']);
+assert.equal(isNewsRequest('ajoute une info à la rivière : test'),false);
+assert.equal(isNewsRequest('Bascule en spéciale : Le point | Texte'),false);
+assert.ok(formatEvidence(evidence160,now160).includes('Source test'));
+const conversational=parseConversation('Bien sûr Paul !\nACTION: { invalide',defaultState(),empty,null,null,now160,true);
+assert.equal(conversational.reply,'Bien sûr Paul !');assert.equal(conversational.commands.length,0);
+assert.equal(parseConversation('Je te propose ceci.\nACTION: lance le journal',defaultState(),empty,null,null,now160,true).commands[0].kind,'journal');
+assert.equal(parseConversation('Je te propose ceci.\nACTION: lance le journal',defaultState(),empty,null,null,now160,false).commands.length,0);
+console.log('PASS V160 : requête réelle reproduite, recherche sourcée, spéciale, suivi contextuel, conversation sans JSON obligatoire.');

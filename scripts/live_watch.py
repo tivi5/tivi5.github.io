@@ -19,6 +19,9 @@ FEEDS = {
     "Assemblée nationale": "https://www.assemblee-nationale.fr/rss/communiques-de-presse.xml",
     "Sénat": "https://www.senat.fr/rss/presse.rss",
     "Sénat · vidéos": "https://videos.senat.fr/video/videos.rss",
+    "France 24 · Monde": "https://www.france24.com/fr/monde/rss",
+    "RFI": "https://www.rfi.fr/fr/rss",
+    "Le Monde": "https://www.lemonde.fr/rss/une.xml",
 }
 CHANNELS = {
     "UCnflyRN1KOXDp6VM-_EZJgw": "Assemblée nationale",
@@ -111,9 +114,9 @@ def scan(old, now, key):
             print(name+": "+type(e).__name__)
             headlines.extend(x for x in old.get("headlines",[]) if x.get("source")==name and now-48*3600_000<=x.get("published",0)<=now)
             sources.append({"name":name,"status":"indisponible"})
-    headlines=sorted({x["url"]:x for x in headlines}.values(),key=lambda x:-x["published"])[:24]
+    headlines=sorted({x["url"]:x for x in headlines}.values(),key=lambda x:-x["published"])[:64]
     prior=[e for e in old.get("events",[]) if e.get("end",0)>now]
-    events=[]; status="veille institutionnelle · direct automatique non configuré"
+    events=[]; status="veille presse et institutions · direct automatique non configuré"
     if key:
         try:
             ids={m.group(1) for e in prior if (m:=re.search(r"v=([\w-]{11})$",e.get("url","")))}
@@ -130,15 +133,18 @@ def scan(old, now, key):
                 chunk=sorted(ids)[offset:offset+50]
                 videos.extend(api("videos",key,part="snippet,liveStreamingDetails,status",id=",".join(chunk)).get("items",[]))
             events=video_events(videos,now)
-            status="veille institutionnelle · signaux YouTube officiels"
+            status="veille presse et institutions · signaux YouTube officiels"
             sources.append({"name":"YouTube officiel","status":"ok"})
         except Exception as e:
             print("YouTube: "+type(e).__name__)
             # Do not refresh old timestamps on errors. Client expires stale confirmation.
-            events=prior;discovery=int(old.get("lastDiscovery",0));status="veille institutionnelle · contrôle des directs indisponible"
+            events=prior;discovery=int(old.get("lastDiscovery",0));status="veille presse et institutions · contrôle des directs indisponible"
             sources.append({"name":"YouTube officiel","status":"indisponible"})
     else: discovery=0
-    return {"schema":1,"status":status,"sources":sources,"headlines":headlines,"events":events,"lastDiscovery":discovery}
+    result={"schema":1,"status":status,"sources":sources,"headlines":headlines,"events":events,"lastDiscovery":discovery}
+    unchanged=all(old.get(k)==v for k,v in result.items())
+    result["scannedAt"]=old.get("scannedAt",now) if unchanged else now
+    return result
 
 def main():
     now=dt.datetime.now(dt.timezone.utc)
@@ -157,5 +163,5 @@ def main():
     new=scan(old,int(now.timestamp()*1000),os.getenv("YOUTUBE_DATA_API_KEY",""))
     if new!=old:
         OUT.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Veille:",len(new["headlines"]),"titres institutionnels,",len(new["events"]),"signaux.")
+    print("Veille:",len(new["headlines"]),"titres,",len(new["events"]),"signaux.")
 if __name__=="__main__": main()

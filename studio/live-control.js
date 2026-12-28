@@ -1,5 +1,7 @@
-import {localAnswer,validateModelActions,modelPrompt,help} from './control-assistant.mjs?v=159';
-import {readState,writeState,subscribeState,chooseProgramme,eventsFor,parseCommand,loadFeed,parisClock,parisDate,videoId,clean,interpretOrder,writeStateBatch,programmeRows,riverItems} from '../live-engine.mjs?v=159';
+import {isNewsRequest,specialRequest,searchNews,formatEvidence,buildSpecial} from './control-news.mjs?v=160';
+import {workerModel} from './control-model.mjs?v=160';
+import {localAnswer,parseConversation,modelPrompt,help} from './control-assistant.mjs?v=160';
+import {readState,writeState,subscribeState,chooseProgramme,eventsFor,parseCommand,loadFeed,parisClock,parisDate,videoId,clean,interpretOrder,writeStateBatch,programmeRows,riverItems} from '../live-engine.mjs?v=160';
 const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent?.append(n);return n};
 const button=(label,fn,parent,cls='')=>{const b=el('button',cls,label,parent);b.type='button';b.onclick=fn;return b};
 const labelTime=t=>parisDate(t)+' · '+parisClock(t).slice(0,5);
@@ -13,7 +15,7 @@ function localTime(v){
 }
 const localOptions={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
 export function mountLiveControl(parent,authorized,subscribeAlert){
- const root=el('div','lc-root',null,parent);let feed=null,state=readState(),pending=null,session=null,active=true,busy=false,alert=null,context=null,historyMessages=[];
+ const root=el('div','lc-root',null,parent);let feed=null,state=readState(),pending=null,session=null,active=true,busy=false,alert=null,context=null,historyMessages=[],lastTopic='',localModelKind='',lastEvidence=null;
  const valid=()=>active&&root.isConnected&&authorized()===true;
  const hero=el('section','lc-hero',null,root),head=el('div','lc-head',null,hero),hcopy=el('div','',null,head);
  el('small','lc-eyebrow','TIVI5 · RÉALISATION',hcopy);el('h2','lc-title','control.',hcopy);el('p','lc-muted','L’antenne, à portée de commande.',hcopy);el('span','lc-pill','● TEST PRIVÉ',head);
@@ -24,11 +26,12 @@ export function mountLiveControl(parent,authorized,subscribeAlert){
  el('p','lc-help','Donne un ordre à la régie. Chaque changement attend ta confirmation. Aucune commande ne publie de notification ou d’article.',panel);
  const chat=el('div','lc-chat',null,panel);chat.setAttribute('role','log');chat.setAttribute('aria-live','polite');
  function say(value,who='assistant'){historyMessages.push({role:who,text:clean(value,1200)});historyMessages=historyMessages.slice(-12);const b=el('div','lc-message '+(who==='user'?'lc-user':''),value,chat);while(chat.childNodes.length>12)chat.firstChild.remove();chat.scrollTop=chat.scrollHeight;return b}
- say('Prêt. '+help);
- const input=el('textarea','lc-input',null,panel);input.rows=2;input.maxLength=900;input.placeholder='Ex. Bascule en spéciale : Le point sur la situation | Texte du journal';
+ say('Salut Paul ! Je suis à la régie. On prépare le prochain direct, on fait le point sur l’actualité ou on change l’habillage ?');
+ const input=el('textarea','lc-input',null,panel);input.rows=2;input.maxLength=900;input.placeholder='Parle-moi de l’actualité ou donne-moi un ordre de réalisation…';
  const row=el('div','lc-actions',null,panel),send=button('Envoyer ↑',()=>ask(),row,'lc-primary');
- const ai=button('Activer le modèle IA local',()=>activateModel(),row,'lc-secondary');
- const aiInfo=el('p','lc-help','Le moteur de commandes fonctionne sur tous les appareils. Active le modèle IA local pour une conversation plus libre quand le navigateur le permet. Sans modèle, les réponses restent limitées.',panel);
+ const ai=button('Activer l’IA du navigateur',()=>activateModel(),row,'lc-secondary');
+ const portable=button('Installer l’IA locale sur cet appareil (≈ 550 Mo)',()=>activatePortable(),row,'lc-secondary');
+ const aiInfo=el('p','lc-help','Le navigateur peut utiliser son IA intégrée ou installer un modèle portable. Les calculs restent sur cet appareil. Le téléchargement est facultatif ; la recherche dans les sources et les commandes restent disponibles sans modèle.',panel);
  const proposals=el('div','lc-quick',null,panel);
  for(const [txt,cmd] of [['État de l’antenne',{kind:'status'}],['Journal',{kind:'journal'}],['Automatique',{kind:'auto'}],['Fermer',{kind:'off'}]])button(txt,()=>cmd.kind==='status'?status():propose(cmd),proposals,'lc-secondary');
  const confirmBox=el('div','lc-confirm',null,panel);confirmBox.hidden=true;el('small','','COMMANDE À VALIDER',confirmBox);const proposalTitle=el('strong','',null,confirmBox),proposalText=el('p','',null,confirmBox),confirmActions=el('div','lc-actions',null,confirmBox);
@@ -52,26 +55,48 @@ export function mountLiveControl(parent,authorized,subscribeAlert){
  for(const [id,label] of [['assistant','Control'],['programme','Conducteur'],['settings','Réglages']])tabButtons[id]=button(label,()=>showTab(id),tabs,'lc-tab');
  showTab('assistant');
  function status(){const p=chooseProgramme(Date.now(),state,feed,alert);say(p.name+' · À suivre : '+p.next+'. '+(p.events.length?p.events.length+' rendez-vous à venir ou actifs.':'Aucun rendez-vous prévu.'))}
- function propose(cmd){if(!valid())return;pending=Array.isArray(cmd)?cmd:[cmd];context={pending:true};showTab('assistant');proposalTitle.textContent=pending.map(desc).join(' · puis · ');proposalText.textContent=pending.map(c=>c.kind==='special'?c.detail||'Aucun texte complémentaire.':c.kind==='schedule'?labelTime(c.event.start)+' · '+c.event.source:'').filter(Boolean).join(' · ')||'Ce changement concerne seulement l’antenne privée de cet appareil.';confirmBox.hidden=false;confirmBox.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
- function execute(){if(!pending||!valid())return;const c=pending;try{state=writeStateBatch(c);say('✓ '+c.map(desc).join(' · ')+(c.some(x=>x.kind==='confirmLive')?' · bascule demandée, en attente du retour réel du lecteur.':''));pending=null;context=null;confirmBox.hidden=true;render()}catch(e){say('Commande refusée : '+e.message)}}
- async function activateModel(onlyReady=false){if(!valid()||busy||session)return;if(!globalThis.LanguageModel){aiInfo.textContent='Ce navigateur ne propose pas l’IA locale. Le moteur de commandes reste disponible.';return}busy=true;ai.disabled=true;try{const a=await LanguageModel.availability(localOptions);if(a==='unavailable')throw Error('Modèle indisponible sur cet appareil.');if(onlyReady&&a!=='available'){ai.disabled=false;return;}aiInfo.textContent='Préparation du modèle local…';session=await LanguageModel.create({...localOptions,monitor(m){m.addEventListener('downloadprogress',e=>{if(valid())aiInfo.textContent='Téléchargement local : '+Math.round(e.loaded*100)+' %'})}});if(!valid()){session.destroy();session=null;return}badge.textContent='IA locale + règles';aiInfo.textContent='Modèle local prêt. Il interprète les ordres ; seule la confirmation déclenche une action.';ai.textContent='IA locale activée'}catch(e){if(valid()){aiInfo.textContent='IA locale indisponible : '+clean(e.message,140)+'. Le moteur de règles reste actif.';ai.disabled=false}}finally{busy=false}}
+ function propose(cmd){if(!valid())return;pending=Array.isArray(cmd)?cmd:[cmd];context={pending:true};showTab('assistant');proposalTitle.textContent=pending.map(desc).join(' · puis · ');proposalText.textContent=pending.map(c=>c.kind==='special'?(c.items?.length?c.items.length+' informations sourcées · ':'')+(c.detail||'Aucun texte complémentaire.'):c.kind==='schedule'?labelTime(c.event.start)+' · '+c.event.source:'').filter(Boolean).join(' · ')||'Ce changement concerne seulement l’antenne privée de cet appareil.';confirmBox.hidden=false;confirmBox.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ function execute(){if(!pending||!valid())return;const c=pending;try{state=writeStateBatch(c);say('C’est fait, Paul. '+c.map(desc).join(' · ')+(c.some(x=>x.kind==='confirmLive')?' · bascule demandée, en attente du retour réel du lecteur.':''));pending=null;context=null;confirmBox.hidden=true;render()}catch(e){say('Commande refusée : '+e.message)}}
+ async function activateModel(onlyReady=false){if(!valid()||busy||session)return;if(!globalThis.LanguageModel){if(!onlyReady)aiInfo.textContent='Ce navigateur ne possède pas de modèle natif. Tu peux installer le modèle portable ci-dessous.';return}busy=true;ai.disabled=true;try{const a=await LanguageModel.availability(localOptions);if(a==='unavailable')throw Error('Modèle indisponible sur cet appareil.');if(onlyReady&&a!=='available'){ai.disabled=false;return;}aiInfo.textContent='Préparation du modèle local…';session=await LanguageModel.create({...localOptions,monitor(m){m.addEventListener('downloadprogress',e=>{if(valid())aiInfo.textContent='Téléchargement local : '+Math.round(e.loaded*100)+' %'})}});if(!valid()){session.destroy();session=null;return}localModelKind='natif';badge.textContent='IA locale active';aiInfo.textContent='Modèle natif prêt. Tu peux discuter naturellement, et je garde le contrôle des actions.';ai.textContent='IA locale activée'}catch(e){if(valid()){aiInfo.textContent='IA locale indisponible : '+clean(e.message,140)+'. Le moteur de règles reste actif.';ai.disabled=false}}finally{busy=false}}
+ async function activatePortable(){
+  if(!valid()||busy)return;
+  if(session){say('L’IA locale est déjà active sur cet appareil.');return}
+  busy=true;portable.disabled=true;ai.disabled=true;let candidate=null;
+  try{aiInfo.textContent='Préparation du modèle portable · téléchargement initial potentiellement long…';candidate=workerModel(p=>{if(valid())aiInfo.textContent=p.status==='progress'?'Téléchargement : '+Math.round(p.progress)+' % · '+(p.file||'modèle'):'Chargement du modèle local…'});await candidate.init();if(!valid()){candidate.destroy();return}session=candidate;localModelKind='portable';badge.textContent='IA locale portable';aiInfo.textContent='Modèle portable prêt. Calcul sur cet appareil, sans API payante. Les réponses peuvent être plus lentes sur mobile.';portable.textContent='IA portable activée';say('C’est bon Paul, le modèle local est prêt. On peut discuter !')}
+  catch(e){candidate?.destroy();if(valid()){aiInfo.textContent='Installation impossible sur cet appareil : '+clean(e.message,150)+'. La veille et les commandes restent disponibles.';portable.disabled=false;ai.disabled=false}}
+  finally{busy=false}
+ }
+ function sourcesMessage(items){if(!items?.length)return;const wrap=el('div','lc-evidence',null,chat);el('small','','Sources consultées',wrap);for(const x of items.slice(0,6)){if(x.url){const a=el('a','lc-source-link',x.source+' · '+x.title,wrap);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer'}else el('span','lc-source-link',x.source+' · '+x.title,wrap)}chat.scrollTop=chat.scrollHeight}
+ function catalog(){return window.TIVI5_EDITIONS?.editions||[]}
  function telemetryNow(){try{return JSON.parse(localStorage.getItem('tivi5-live-monitor-v1'))}catch{return null}}
  async function ask(){
   const q=input.value.trim();if(!q||!valid()||busy)return;input.value='';say(q,'user');
-  if(/^(?:annule|annuler|non|stop)[.! ]*$/i.test(q)&&pending){pending=null;context=null;confirmBox.hidden=true;say('Commande annulée.');return}
-  const telemetry=telemetryNow(),res=localAnswer(q,state,feed,alert,telemetry,context||state.special&&{kind:'special',...state.special});
+  if(/^(?:annule|annuler|non|stop)[.! ]*$/i.test(q)&&pending){pending=null;context=null;confirmBox.hidden=true;say('D’accord, on annule.');return}
+  if(/^(?:oui|vas[- ]y|go|d.accord|c.est bon|confirme|valide)[.! ]*$/i.test(q)&&pending){execute();return}
+  const telemetry=telemetryNow();
+  // Grounded editorial tasks do not depend on fragile model-generated JSON.
+  const followup=lastTopic&&/^(?:et depuis|et depuis ce matin|et maintenant|du nouveau|et la suite|et sur ce sujet|des nouvelles|actualise|mets a jour)/i.test(q.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+  if(isNewsRequest(q)||followup){
+   busy=true;send.disabled=true;try{try{feed=await loadFeed()}catch{}
+    if(!valid())return;const evidence=searchNews(q,{feed,alert,editions:catalog(),previous:lastTopic});lastEvidence=evidence;if(evidence.topic)lastTopic=evidence.topic;
+    if(specialRequest(q)||followup&&state.mode==='special'&&/actualise|mets a jour/i.test(q.normalize('NFD').replace(/[\u0300-\u036f]/g,''))){const plan=buildSpecial(evidence,state,feed);if(plan){say(plan.reply);sourcesMessage(plan.sources);propose(plan.commands);return}}
+    say(formatEvidence(evidence));sourcesMessage(evidence.items);return
+   }finally{busy=false;send.disabled=false;render()}
+  }
+  const res=localAnswer(q,state,feed,alert,telemetry,context||state.special&&{kind:'special',...state.special});
   if(res?.confirm&&pending){execute();return}
   if(res?.commands){if(res.reply)say(res.reply);propose(res.commands);return}
+  // Known operational replies are grounded. Give genuine model conversation on open requests.
   if(res?.reply){say(res.reply);if(res.context)context=res.context;else if(res.clarify)context={kind:res.clarify};return}
   if(!session&&globalThis.LanguageModel)await activateModel(true);
-  if(session){
-   busy=true;send.disabled=true;
-   try{const response=await session.prompt(modelPrompt(q,state,feed,alert,telemetry,historyMessages));const json=response.match(/\{[\s\S]*\}/)?.[0];if(!json)throw Error('Réponse non structurée');
-    const data=JSON.parse(json),actions=validateModelActions(data.actions,state,feed);if(data.reply)say(clean(data.reply,1000));if(actions.length)propose(actions);else if(!data.reply)say('Peux-tu préciser le résultat attendu ?');return;
-   }catch(e){if(valid())say('Je n’ai pas pu interpréter cet ordre avec le modèle local : '+clean(e.message,140)+'. Précise l’élément ou le direct à modifier.');return}
-   finally{busy=false;send.disabled=false}
+  if(session){busy=true;send.disabled=true;try{
+    const response=await session.prompt(modelPrompt(q,state,feed,alert,telemetry,historyMessages));
+    if(!valid())return;const action=/\b(?:lance|mets|mettre|bascule|passe|affiche|masque|change|modifie|ajoute|supprime|retire|prepare|programme|termine|arrete)\b/i.test(q.normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&!/^(?:comment|pourquoi|quel|qu est)/i.test(q);
+    const parsed=parseConversation(response,state,feed,alert,telemetry,Date.now(),action);say(parsed.reply);if(parsed.commands.length)propose(parsed.commands);return;
+   }catch(e){if(valid())say('Le modèle local a décroché, Paul. On peut tout de même continuer avec le conducteur et les informations disponibles. Tu veux que je reformule ou que je prépare la prochaine action ?');if(localModelKind==='portable'){session?.destroy?.();session=null;localModelKind='';portable.disabled=false;ai.disabled=false;badge.textContent='Commandes contextuelles';portable.textContent='Réinstaller / relancer l’IA locale'}}
+   finally{busy=false;send.disabled=false}return
   }
-  say('Je peux répondre sur la régie et piloter ses éléments, mais le modèle de langage n’est pas actif sur cet appareil. Dis-moi quel élément tu veux modifier, ou active le modèle local si disponible.');
+  say('Je suis là, Paul ! Pour cette demande plus libre, j’ai besoin du modèle de langage. Tu peux l’activer sur cet appareil, sans compte ni API payante. En attendant je peux chercher dans les sources, préparer une spéciale et gérer le conducteur.');
  }
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();ask()}});
  function render(){
@@ -90,6 +115,6 @@ export function mountLiveControl(parent,authorized,subscribeAlert){
   feedInfo.textContent=feed?'Veille : '+feed.status+(feed.sources.length?' · '+feed.sources.map(s=>s.name+' : '+s.status).join(' · '):''):'Veille en attente de données.';
  }
  let fetching=false;async function refresh(){if(fetching||!valid())return;fetching=true;try{feed=await loadFeed()}catch{if(valid())feedInfo.textContent='Veille indisponible ; le conducteur local est conservé.'}finally{fetching=false;render()}}
- const unsub=subscribeState(s=>{state=s;render()});const stopAlert=subscribeAlert?.(d=>{alert=d?.active?{title:clean(d.title,140),detail:clean(d.summary,650)}:null;render()},()=>{});const interval=setInterval(()=>{if(!valid()){active=false;clearInterval(interval);clearInterval(refreshTimer);unsub();stopAlert?.();session?.destroy?.();return}render()},1000);const refreshTimer=setInterval(refresh,60000);
+ const unsub=subscribeState(s=>{state=s;render()});const stopAlert=subscribeAlert?.(d=>{alert=d?.active?{title:clean(d.title,140),detail:clean(d.summary,650),body:String(d.body||'').slice(0,12000),source:clean(d.source,120),sourceUrl:d.sourceUrl,updatedAt:d.updatedAt,publishedAt:d.publishedAt}:null;render()},()=>{});const interval=setInterval(()=>{if(!valid()){active=false;clearInterval(interval);clearInterval(refreshTimer);unsub();stopAlert?.();session?.destroy?.();return}render()},1000);const refreshTimer=setInterval(refresh,60000);
  render();refresh();
 }

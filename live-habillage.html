@@ -857,7 +857,15 @@
     transition:opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1); }
   .ticker-line1 { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #tickerItemDisplay.show { opacity:1; transform:translateX(0); }
-  #tickerRow.ticker-urgent {background:#ff005c!important;} #tickerRow.ticker-urgent #tickerItemDisplay{color:#fff!important;font-weight:800;}
+  #tickerRow.ticker-urgent:not(.ticker-live) {background:#ff005c!important;} #tickerRow.ticker-urgent:not(.ticker-live) #tickerItemDisplay{color:#fff!important;font-weight:800;}
+  .ticker-label[hidden]{display:none!important}
+  #tickerRow.ticker-live {padding:0 2.8vw 0 0;gap:1.55vw;background:#091d43!important}
+  #tickerRow.ticker-live #tickerItemDisplay {flex:1;font-size:clamp(7px,1.35vw,27px);font-weight:600;letter-spacing:0;padding:0;min-width:0}
+  #tickerRow.ticker-live .ticker-label {display:flex;align-items:center;justify-content:center;height:100%;padding:0 1.65vw;background:#16478c;color:#fff;white-space:nowrap;font-size:clamp(7px,1.1vw,22px);font-weight:800;letter-spacing:.025em;transition:background .3s ease}
+  #tickerRow.ticker-live.ticker-urgent .ticker-label{background:#ff005c}
+  #tickerRow.ticker-live .ticker-line1 {text-overflow:clip;overflow:hidden}
+  #tickerRow.ticker-live .ticker-copy {display:inline-block;white-space:nowrap;will-change:transform}
+  @media(prefers-reduced-motion:reduce){#tickerRow.ticker-live .ticker-line1{text-overflow:ellipsis}.ticker-copy{transform:none!important}}
 
   /* Compte à rebours INFO — mini cercle + finale tension */
   #countOverlay { position:fixed; inset:0; z-index:997; pointer-events:none; opacity:0; transition:opacity .35s ease; }
@@ -1111,8 +1119,9 @@ body.safety-mask #liveIntro,body.safety-mask #liveFlash{opacity:0!important;poin
   <div id="urgentBig"><span class="urgent-big-text">urgent</span></div>
   <div id="alertRow"><span id="urgentBadge">urgent</span><span id="alertText"></span></div>
   <div id="tickerRow">
-<div id="tickerItemDisplay">
-      <div class="ticker-line1"></div>
+    <span class="ticker-label" hidden>L’ACTU</span>
+    <div id="tickerItemDisplay">
+      <div class="ticker-line1"><span class="ticker-copy"></span></div>
     </div>
   </div>
 </div>
@@ -1591,51 +1600,49 @@ function applyState(state) {
   const tickerRow = document.getElementById('tickerRow');
   toggleRow(tickerRow, t.visible && (t.items || []).some(item => item && (item.line1 || '').trim()));
   tickerRow.style.background = t.bg;
+  tickerRow.classList.toggle('ticker-live',t.liveStyle===true);
+  tickerRow.querySelector('.ticker-label').hidden=t.liveStyle!==true;
   document.getElementById('tickerItemDisplay').style.color = t.textColor;
   updateTickerRotation(t);
 }
 
 // ================================================
 // RIVIÈRE D'INFO : rotation toutes les 10 secondes, une seule ligne.
-let tickerItems = [];
-let tickerIndex = 0;
-let tickerRotationTimer = null;
-let lastTickerKey = null;
-let tickerSwapTimer = null;
-
+let tickerItems = [], tickerIndex = 0, tickerRotationTimer = null, lastTickerKey = null, tickerSwapTimer = null, tickerMotion=null, tickerSeconds=10, tickerLive=false, tickerEpoch=0;
 function updateTickerRotation(t) {
-  const items = (t.items || []).filter(item => item && (item.line1 || '').trim());
+  const items = (t.visible ? t.items || [] : []).filter(item => item && (item.line1 || '').trim());
   const seconds=Math.min(60,Math.max(3,Number(t.interval)||10));
-  const key = JSON.stringify([seconds,items.map(item => [item.line1,!!item.urgent])]);
-  if (key === lastTickerKey) return; // rien de pertinent n'a changé, on ne relance pas la rotation
-  lastTickerKey = key;
-
-  clearInterval(tickerRotationTimer);
-  clearTimeout(tickerSwapTimer);
-  tickerItems = items;
-  tickerIndex = 0;
-
-  if (tickerItems.length === 0) { document.querySelector('.ticker-line1').textContent = ''; return; }
-
+  const key=JSON.stringify([seconds,t.liveStyle===true,items.map(item=>[item.line1,item.source,!!item.urgent])]);
+  if(key===lastTickerKey)return;
+  lastTickerKey=key; tickerEpoch++;
+  clearTimeout(tickerRotationTimer);clearTimeout(tickerSwapTimer);tickerMotion?.cancel();tickerMotion=null;
+  tickerItems=items;tickerIndex=0;tickerSeconds=seconds;tickerLive=t.liveStyle===true;
+  if(!items.length){document.querySelector('.ticker-copy').textContent='';return}
   showTickerItem();
-  if (tickerItems.length > 1) {
-    tickerRotationTimer = setInterval(() => {
-      tickerIndex = (tickerIndex + 1) % tickerItems.length;
-      showTickerItem();
-    }, seconds*1000);
-  }
 }
-
-function showTickerItem() {
-  const display = document.getElementById('tickerItemDisplay');
-  display.classList.remove('show');
-  clearTimeout(tickerSwapTimer);
-  tickerSwapTimer = setTimeout(() => {
-    const item = tickerItems[tickerIndex] || { line1: '', line2: '' };
-    display.querySelector('.ticker-line1').textContent = item.line1 || '';
-    document.getElementById('tickerRow').classList.toggle('ticker-urgent',!!item.urgent);
-    requestAnimationFrame(() => requestAnimationFrame(() => display.classList.add('show')));
-  }, 200);
+function showTickerItem(){
+  const display=document.getElementById('tickerItemDisplay'),row=document.getElementById('tickerRow'),epoch=++tickerEpoch;
+  display.classList.remove('show');clearTimeout(tickerSwapTimer);clearTimeout(tickerRotationTimer);
+  tickerSwapTimer=setTimeout(()=>{
+    if(epoch!==tickerEpoch)return;
+    const item=tickerItems[tickerIndex]||{line1:''},copy=display.querySelector('.ticker-copy'),line=display.querySelector('.ticker-line1');
+    tickerMotion?.cancel();tickerMotion=null;
+    copy.textContent=(item.line1||'')+(tickerLive&&item.source?' · '+item.source:'');
+    row.classList.toggle('ticker-urgent',!!item.urgent);
+    row.querySelector('.ticker-label').textContent=item.urgent?'ALERTE INFO':'L’ACTU';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(epoch!==tickerEpoch)return;
+      display.classList.add('show');
+      let duration=tickerSeconds*1000;
+      const overflow=Math.max(0,copy.scrollWidth-line.clientWidth);
+      if(tickerLive&&overflow>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&copy.animate){
+        duration=Math.max(duration,overflow/Math.max(32,window.innerWidth*.033)*1000+2600);
+        const hold=Math.min(.25,1100/duration);
+        tickerMotion=copy.animate([{transform:'translateX(0)',offset:0},{transform:'translateX(0)',offset:hold},{transform:'translateX(-'+overflow+'px)',offset:1-hold},{transform:'translateX(-'+overflow+'px)',offset:1}],{duration,fill:'forwards',easing:'linear'});
+      }
+      if(tickerItems.length>1||(tickerLive&&overflow>1))tickerRotationTimer=setTimeout(()=>{if(epoch!==tickerEpoch)return;tickerIndex=(tickerIndex+1)%tickerItems.length;showTickerItem()},duration);
+    }));
+  },200);
 }
 
 // ================================================

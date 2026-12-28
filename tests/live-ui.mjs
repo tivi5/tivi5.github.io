@@ -35,8 +35,11 @@ assert.ok(playerCount>=1,'the scheduled event must initiate the player without e
 assert.equal(fresh.querySelector('.live-now').textContent,'Le journal · en attente du flux');
 callbacks.onStateChange({data:1});assert.equal(fresh.querySelector('.live-now').textContent,'Direct simulé');
 assert.equal(fresh.querySelector('.live-overlay-host').hidden,false,'original graphics stay visible');
+assert.equal(fresh.querySelector('.live-scene').hidden,true,'journal never overlays playing direct');
+const beforeResume=playerCount;document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));
+assert.equal(playerCount,beforeResume,'same player after background/foreground');
 writeState({kind:'confirmLive',id:liveEvent.id});assert.equal(fresh.querySelector('.live-now').textContent,'Direct simulé');
-callbacks.onStateChange({data:0});assert.notEqual(fresh.querySelector('.live-now').textContent,'Direct simulé');
+callbacks.onStateChange({data:0});assert.notEqual(fresh.querySelector('.live-now').textContent,'Direct simulé');assert.equal(fresh.querySelector('.live-scene').hidden,false,'journal restored when direct ends');
 assert.ok(!fresh.innerHTML.includes('live-river-track'),'duplicate river removed');
 Date.now=realNow;
 console.log('PASS V159 : lecteur simulé, consentement, bascule effective, fin de flux, habillage original.');

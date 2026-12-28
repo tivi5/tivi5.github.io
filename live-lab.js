@@ -1,4 +1,4 @@
-import {chooseProgramme,readState,subscribeState,loadFeed,parisClock,parisDate,clean,https,MAX_AGE,parallelEvent,programmeRows,riverItems,allowProgrammeJingle,canProbe} from './live-engine.mjs?v=159';
+import {chooseProgramme,readState,subscribeState,loadFeed,parisClock,parisDate,clean,https,MAX_AGE,parallelEvent,programmeRows,riverItems,allowProgrammeJingle,canProbe} from './live-engine.mjs?v=160';
 const dateLabel=d=>d?d.split('-').reverse().join('/'):'';
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors={info:'#4197fb',sport:'#ffd200',politique:'#ff7900',culture:'#7a58ed',alerte:'#ff005c',special:'#ff005c',economie:'#22af9b'};
@@ -12,13 +12,13 @@ function sceneFor(p,now,feed,state){
  let s={...p,key:p.id,kicker:'TIVI5 LIVE',headline:p.name,detail:'',ticker:state.ticker,band:p.name,accent:'#4197fb',source:'',url:'',story:null,rows:[]};
  if(p.id==='night')return {...s,headline:'bonne nuit.',detail:'Rendez-vous à 6 h pour la prochaine ouverture.',ticker:''};
  if(p.id==='opening')return {...s,headline:'tivi5. live',detail:'L’actualité, au rythme des événements.'};
- if(p.id==='special')return {...s,key:'special:'+p.manual.title+':'+p.manual.detail,kicker:p.name.toUpperCase(),headline:p.manual.title,detail:excerpt(p.manual.detail,300),band:p.name.toUpperCase(),source:p.manual.source||'TIVI5 · Studio',accent:'#ff005c'};
+ if(p.id==='special'){const list=p.manual.items||[],i=list.length?Math.floor(Math.max(0,now-(p.manual.at||now))/22000)%list.length:0,x=list[i];return {...s,key:'special:'+p.manual.title+':'+i+':'+p.manual.detail,kicker:p.name.toUpperCase(),headline:x?.title||p.manual.title,detail:excerpt(x?.detail||p.manual.detail,300),band:p.name.toUpperCase(),source:x?.source||p.manual.source||'TIVI5 · Studio',url:x?.url||'',accent:'#ff005c'}}
  if(p.id==='direct'||p.id==='waiting'){
   const i=Math.floor((p.id==='direct'?Math.floor(now/1000)%1800:p.elapsed||0)/30)%5,story=stories[i];
   return {...s,key:p.id+':'+p.event.id+':'+i,kicker:p.id==='waiting'?'DANS L’ATTENTE DU DIRECT':'DIRECT EN PRÉPARATION',headline:story?.title||p.event.title,detail:story?excerpt(story.fact,220):'Le journal continue jusqu’à la confirmation du flux.',story,band:'LE JOURNAL · EN ATTENTE',source:story?.sources?.[0]?.[0]||p.event.source,accent:colors[story?.cat]||'#4197fb',ticker:state.ticker||'À suivre : '+p.event.title};
  }
  if(p.id==='titles'||p.id==='journal'||p.id==='dossier'||p.id==='headlines'){
-  if((p.id==='headlines'||p.id==='titles'&&p.elapsed>=40)&&headlines.length){const i=p.id==='titles'?Math.floor((p.elapsed-40)/8)%headlines.length:Math.floor(p.elapsed/42)%headlines.length,x=headlines[i];return {...s,key:'veille:'+x.url,kicker:'VEILLE INSTITUTIONNELLE · '+new Date(x.published).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}),headline:x.title,detail:'Publication de la source · à consulter pour aller plus loin.',source:x.source,url:x.url,band:'LA VEILLE',accent:'#7faeff'}}
+  if((p.id==='headlines'||p.id==='titles'&&p.elapsed>=40)&&headlines.length){const i=p.id==='titles'?Math.floor((p.elapsed-40)/8)%headlines.length:Math.floor(p.elapsed/42)%headlines.length,x=headlines[i];return {...s,key:'veille:'+x.url,kicker:'LA VEILLE · '+new Date(x.published).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}),headline:x.title,detail:'Publication de la source · à consulter pour aller plus loin.',source:x.source,url:x.url,band:'LA VEILLE',accent:'#7faeff'}}
   if(!stories.length)return {...s,headline:'En attente de l’édition',detail:'Le programme reprend dès la publication des informations.',band:'TIVI5 LIVE'};
   const d=p.id==='titles'?headlines.length?8:11:p.id==='dossier'?70:60,i=p.id==='dossier'?p.seq%5:Math.floor(p.elapsed/d)%5,x=stories[i],part=p.id==='titles'?0:Math.floor(p.elapsed%d/(d/2));
   const lead=p.id==='dossier'?(part===0?x.fact:x.why||x.fact):part===0?x.fact:x.why||x.fact;
@@ -31,9 +31,9 @@ function sceneFor(p,now,feed,state){
  return {...s,headline:'Retrouvez les titres.',detail:'À chaque heure et demi-heure · les directs dès leur disponibilité.',band:'À SUIVRE'};
 }
 function overlay(s,jingle,state,items,air=false){
- const g=state.graphics||{},visible=!['night','opening'].includes(s.id),special=g.theme==='special'||g.theme!=='classic'&&s.id==='special',river=items.map(x=>({line1:(x.urgent?'ALERTE INFO · ':'')+x.title+' · '+x.source,urgent:x.urgent}));
+ const g=state.graphics||{},visible=!['night','opening'].includes(s.id),special=g.theme==='special'||g.theme!=='classic'&&s.id==='special',river=items.map(x=>({line1:x.title,source:x.source,urgent:x.urgent}));
  return {overlayMode:'info',countdown:{active:false},countdownMasked:false,clock:{visible:visible&&g.clock!==false,logoImage:'/tivi5-logo.svg',liveVisible:air,x:2,y:3.7},
- dataColumn:{visible:false,title:'',x:74,y:17,bg:'#f5f5ef',titleColor:'#ff005c',itemLabelColor:'#06235b',itemValueColor:'#06235b',items:[]},nameBlock:{visible:!!state.speaker&&g.speaker!==false&&s.id==='journal'&&!air,name:state.speaker?.name||'',role:state.speaker?.role||'',bg:'#f5f5ef',roleColor:'#06235b'},alert:{visible:visible&&g.band!==false,text:g.headline||(air?(state.speaker&&g.speaker!==false?state.speaker.name+(state.speaker.role?' · '+state.speaker.role:'')+' — ':'')+s.event.title+' · '+s.event.source:s.band),gradientFrom:special?'#ff005c':'#06235b',gradientTo:special?'#ff005c':'#164b9c',textColor:'#ffffff'},ticker:{visible:visible&&g.river!==false&&river.length>0,items:river,interval:g.interval||10,bg:'#f5f5ef',textColor:'#06235b'},urgent:{active:false},liveImages:{active:false},promo:{active:!air&&g.promo!==false&&s.id==='promo',introText:'à suivre',program:s.next,time:''},jingle};
+ dataColumn:{visible:false,title:'',x:74,y:17,bg:'#f5f5ef',titleColor:'#ff005c',itemLabelColor:'#06235b',itemValueColor:'#06235b',items:[]},nameBlock:{visible:!!state.speaker&&g.speaker!==false&&s.id==='journal'&&!air,name:state.speaker?.name||'',role:state.speaker?.role||'',bg:'#f5f5ef',roleColor:'#06235b'},alert:{visible:visible&&g.band!==false,text:g.headline||(air?(state.speaker&&g.speaker!==false?state.speaker.name+(state.speaker.role?' · '+state.speaker.role:'')+' — ':'')+s.event.title+' · '+s.event.source:s.band),gradientFrom:special?'#ff005c':'#06235b',gradientTo:special?'#ff005c':'#164b9c',textColor:'#ffffff'},ticker:{visible:visible&&g.river!==false&&river.length>0,items:river,interval:g.interval||10,bg:'#071c42',textColor:'#f5f5ef',liveStyle:true},urgent:{active:false},liveImages:{active:false},promo:{active:!air&&g.promo!==false&&s.id==='promo',introText:'à suivre',program:s.next,time:''},jingle};
 }
 let ytPromise;
 function youtubeAPI(){
@@ -52,7 +52,7 @@ export function mount(page){
  page.innerHTML=`<div class="live-lab-heading"><div><h1 class="ptitle">live<span>.</span></h1><p>La chaîne des événements.</p></div><span class="live-lab-private"><i></i> test privé</span></div>
  <div class="live-player" aria-label="Antenne virtuelle TIVI5">
  <div class="live-lab-screen"><div class="live-orbit" aria-hidden="true"><i></i><i></i><i></i></div><div class="live-scene"><div class="live-scene-copy"><p class="live-kicker"></p><h2 class="live-headline"></h2><p class="live-detail"></p><div class="live-results"></div><p class="live-source"></p></div><div class="live-visual" hidden><img alt=""><span class="live-credit"></span></div></div>
- <span class="live-test-mark">ANTENNE VIRTUELLE</span><div class="live-overlay-host"></div><div class="live-external" hidden></div><aside class="live-direct-side" hidden><div class="live-secondary" hidden></div><div class="live-side-copy"><small></small><strong></strong><p></p></div><div class="live-side-next"></div></aside><div class="live-paused" hidden>Lecture en pause</div></div>
+ <span class="live-test-mark">ANTENNE VIRTUELLE</span><div class="live-overlay-host"></div><div class="live-external" hidden></div><div class="live-reconnect" hidden>Reconnexion au direct…</div><aside class="live-direct-side" hidden><div class="live-secondary" hidden></div><div class="live-side-copy"><small></small><strong></strong><p></p></div><div class="live-side-next"></div></aside><div class="live-paused" hidden>Lecture en pause</div></div>
  <div class="live-controls"><button type="button" class="live-control live-play" aria-label="Mettre en pause">Ⅱ</button><button type="button" class="live-control live-return" hidden>Rejoindre l’antenne</button><span class="live-control-status">En préparation</span><button type="button" class="live-control live-full" aria-label="Plein écran">⛶</button></div><div class="live-progress"><i></i></div></div>
  <div class="live-lab-meta"><div><h2 class="live-now"></h2><p class="live-next"></p></div><time class="live-lab-clock"></time></div>
  <div class="live-wait" hidden><div><small>À L’ANTENNE DÈS DISPONIBILITÉ</small><strong></strong><p></p></div><button class="glass-btn live-consent" type="button">Autoriser le lecteur YouTube</button><a class="live-direct-link" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
@@ -61,9 +61,9 @@ export function mount(page){
  const $=s=>page.querySelector(s),host=$('.live-overlay-host'),screen=$('.live-lab-screen'),player=$('.live-player'),external=$('.live-external');
  let state=readState(),feed=null,active=false,paused=false,demoAt=null,sceneKey='',previousBlock='',frame=null,ready=false,overlayState=null,timer=null,feedTimer=null,loading=false,generation=0;
  let lastTelemetry=0;let consent=false;try{consent=localStorage.getItem('tivi5-live-youtube-consent')==='yes'}catch{};let vid=null,yt=null,playing=false,probeSince=0,retryAt=0,ended=new Set(),videoEpoch=0,videoNote='',retained=null,seenChecks=new Map(),everPlayed=false;
- let second=null,secondPlayer=null,secondEpoch=0,secondReady=false,secondSince=0,secondRetry=0,lastTick=0;
+ let second=null,secondPlayer=null,secondEpoch=0,secondReady=false,secondSince=0,secondRetry=0,lastTick=0,warmTimer=null,routePaused=false,retries=0,bufferSince=0;
  function send(){if(ready&&frame&&overlayState)frame.contentWindow?.postMessage({type:'tivi5-live-state',state:overlayState},location.origin)}
- function attach(){if(frame)return;frame=document.createElement('iframe');frame.title='Habillage original TIVI5 V5.16';frame.src='/live-habillage.html?v=4';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;host.append(frame)}
+ function attach(){if(frame)return;frame=document.createElement('iframe');frame.title='Habillage original TIVI5 V5.16';frame.src='/live-habillage.html?v=160';frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;host.append(frame)}
  function detach(){frame?.remove();frame=null;ready=false;previousBlock='';lastTick=0;overlayState=null}
  window.addEventListener('message',e=>{if(frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data?.type==='tivi5-live-ready'){ready=true;send()}});
  function render(s){
@@ -77,16 +77,16 @@ export function mount(page){
   screen.dataset.scene=s.id;screen.style.setProperty('--live-accent',s.accent);screen.classList.toggle('has-visual',!!image);screen.classList.toggle('has-results',!!s.rows.length);
   if(!reduce())$('.live-scene').animate?.([{opacity:0,transform:'translateY(12px) scale(.99)',filter:'blur(5px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});
  }
- function destroyVideo(){destroySecond();videoEpoch++;try{yt?.destroy()}catch{}yt=null;vid=null;playing=false;everPlayed=false;probeSince=0;external.replaceChildren();external.hidden=true;external.classList.remove('live-video-on');screen.classList.remove('live-direct-on');retained=null}
- function videoFailure(message,finish=false){const id=vid?.id;videoNote=message;if(finish&&id&&everPlayed)ended.add(id);destroyVideo();retryAt=Date.now()+30000}
+ function destroyVideo(){destroySecond();videoEpoch++;try{yt?.destroy()}catch{}yt=null;vid=null;playing=false;everPlayed=false;probeSince=0;bufferSince=0;external.replaceChildren();external.hidden=true;external.classList.remove('live-video-on');screen.classList.remove('live-direct-on');retained=null}
+ function videoFailure(message,finish=false){const id=vid?.id;videoNote=message;if(finish&&id&&everPlayed)ended.add(id);destroyVideo();retryAt=Date.now()+Math.min(30000,5000*2**Math.min(3,retries++))}
  async function prepareVideo(e){
   if(vid||!consent||ended.has(e.id)||Date.now()<retryAt)return;vid=e;probeSince=Date.now();const token=++videoEpoch;videoNote='Connexion au lecteur…';
   // Keep the journal visible until the official embed actually plays. No covered controls once on air.
   external.hidden=false;external.classList.remove('live-video-on');const slot=document.createElement('div');external.append(slot);
-  try{const Y=await youtubeAPI();if(token!==videoEpoch||!active||paused)return;
+  try{const Y=await youtubeAPI();if(token!==videoEpoch||paused)return;
    yt=new Y.Player(slot,{videoId:e.video,playerVars:{autoplay:1,mute:1,playsinline:1,controls:1,origin:location.origin,rel:0},host:'https://www.youtube-nocookie.com',events:{
-    onReady:ev=>{if(token!==videoEpoch)return;try{ev.target.mute();ev.target.playVideo()}catch{}},
-    onStateChange:ev=>{if(token!==videoEpoch)return;if(ev.data===1){playing=true;everPlayed=true;retained=e;probeSince=0;videoNote='';external.classList.add('live-video-on');screen.classList.add('live-direct-on');tick()}else if(ev.data===0){videoFailure(everPlayed?'Le flux s’est terminé.':'Signal pas encore disponible ; nouvelle tentative.',true);tick()}else if(ev.data===3||ev.data===-1||ev.data===5){playing=false;external.classList.remove('live-video-on');screen.classList.remove('live-direct-on');if(!probeSince)probeSince=Date.now();videoNote='Chargement du flux…';tick()}else if(ev.data===2&&retained){probeSince=0;videoNote='Lecteur externe en pause.'}else if(ev.data===2){videoFailure('Lecture bloquée avant démarrage. Réessai dans 30 s.');tick()}},
+    onReady:ev=>{if(token!==videoEpoch)return;try{ev.target.mute();if(active&&!routePaused&&!paused)ev.target.playVideo();else ev.target.pauseVideo?.()}catch{}},
+    onStateChange:ev=>{if(token!==videoEpoch)return;if(ev.data===1){playing=true;everPlayed=true;retained=e;probeSince=0;bufferSince=0;retries=0;videoNote='';tick()}else if(ev.data===0){videoFailure(everPlayed?'Le flux s’est terminé.':'Signal pas encore disponible ; nouvelle tentative.',true);tick()}else if(ev.data===3||ev.data===-1||ev.data===5){playing=false;if(!bufferSince)bufferSince=Date.now();if(!probeSince)probeSince=Date.now();videoNote='Reconnexion au signal…';tick()}else if(ev.data===2&&retained){probeSince=0;videoNote='Lecteur externe en pause.';if(!active||document.hidden||routePaused){playing=false;bufferSince=Date.now()}tick()}else if(ev.data===2){videoFailure('Lecture bloquée avant démarrage. Réessai dans 30 s.');tick()}},
     onAutoplayBlocked:()=>{if(token===videoEpoch){videoFailure('Lecture automatique bloquée. Ouvrez la source ou réessayez.');tick()}},
     onError:ev=>{if(token===videoEpoch){const errors={2:'Lien YouTube invalide',5:'Lecteur HTML5 indisponible',100:'Vidéo supprimée ou privée',101:'Intégration interdite par le diffuseur',150:'Intégration interdite par le diffuseur',153:'YouTube refuse l’identification de ce lecteur'};videoFailure((errors[ev.data]||'Flux indisponible')+' (YouTube '+ev.data+').');tick()}}
    }});
@@ -99,7 +99,7 @@ export function mount(page){
   const fail=()=>{if(token!==secondEpoch)return;destroySecond();secondRetry=Date.now()+60000;tick()};
   try{const Y=await youtubeAPI();if(token!==secondEpoch||!active||paused)return;
    secondPlayer=new Y.Player(slot,{videoId:e.video,playerVars:{autoplay:1,mute:1,playsinline:1,controls:1,origin:location.origin,rel:0},host:'https://www.youtube-nocookie.com',events:{
-    onReady:ev=>{if(token===secondEpoch){ev.target.mute();ev.target.playVideo()}},
+    onReady:ev=>{if(token===secondEpoch){ev.target.mute();if(active&&!routePaused&&!paused)ev.target.playVideo();else ev.target.pauseVideo?.()}},
     onStateChange:ev=>{if(token!==secondEpoch)return;if(ev.data===1){ev.target.mute();secondReady=true;secondSince=0;tick()}else if(ev.data===0){fail()}else if(ev.data===3||ev.data===-1){secondReady=false;secondSince=Date.now();tick()}},onError:fail,onAutoplayBlocked:fail}});
   }catch{fail()}
  }
@@ -124,10 +124,13 @@ export function mount(page){
   const real=Date.now(),now=demoAt===null?real:demoAt.base+(real-demoAt.at);for(const e of state.events){if(e.checked>(seenChecks.get(e.id)||0)){seenChecks.set(e.id,e.checked);ended.delete(e.id);retryAt=0}}const p=chooseProgramme(now,demoAt===null?{...state,suppress:[...state.suppress,...ended]}:{...state,mode:'auto',events:[],autoLive:false,alertBridge:false},feed,demoAt===null?alertSnapshot():null,retained);
   let on=canProbe(p)&&!ended.has(p.event.id)&&demoAt===null;
   if(vid&&(!on||vid.id!==p.event.id))destroyVideo();
-  if(on){prepareVideo(p.event);if(vid&&probeSince&&real-probeSince>18000){videoFailure('Le signal n’est pas encore disponible ; nouvelle tentative dans 30 s.')} }
+  if(on){prepareVideo(p.event);if(vid&&probeSince&&real-probeSince>18000){videoFailure('Le signal n’est pas encore disponible ; nouvelle tentative automatique.')} }
   if(p.id==='direct'&&ended.has(p.event.id)){p.id='waiting';p.name='Le journal';p.elapsed=(real/1000)%1800;p.next='Retour à la programmation'}
   let s=sceneFor(p,now,feed,state);
-  render(s);const air=on&&playing&&vid?.id===p.event.id;const items=riverItems(now,state,feed,edition()?.stories,demoAt===null?alertSnapshot():null);renderDirect(p,now,air,items);$('.live-test-mark').hidden=air;
+  const air=!!(on&&playing&&vid?.id===p.event.id),reconnecting=!!(on&&vid&&retained&&bufferSince&&real-bufferSince<6000&&!playing),videoVisible=air||reconnecting;
+  // Exclusivity: the fallback scene is not in the rendering tree while the video is visible.
+  $('.live-scene').hidden=videoVisible;$('.live-orbit').hidden=videoVisible;external.classList.toggle('live-video-on',videoVisible);screen.classList.toggle('live-direct-on',videoVisible);$('.live-reconnect').hidden=!reconnecting;
+  if(!videoVisible)render(s);const items=riverItems(now,state,feed,edition()?.stories,demoAt===null?alertSnapshot():null);renderDirect(p,now,videoVisible,items);$('.live-test-mark').hidden=air;
   $('.live-lab-clock').textContent=parisClock(now);$('.live-now').textContent=air?p.event.title:p.event?'Le journal · en attente du flux':p.name;
   $('.live-next').textContent='À suivre : '+p.next;
   $('.live-control-status').textContent=demoAt!==null?'Simulation 6 h':air?'Direct · '+p.event.source:p.id==='night'?'Hors antenne':p.id==='special'?'Édition spéciale · test':'Antenne virtuelle';
@@ -138,7 +141,7 @@ export function mount(page){
   const block=p.id+':'+(p.seq||0)+':'+(p.event?.id||'')+':'+(p.manual?.title||'');
   const continuous=lastTick>0&&real-lastTick<3500;lastTick=real;host.hidden=false;
   const switchBlock=block!==previousBlock,jingle=!reduce()&&allowProgrammeJingle(previousBlock,block,p,continuous)?{id:block+':'+real,startAt:real,duration:4600,name:p.name,from:s.accent,to:'#06235b'}:overlayState?.jingle&&real<overlayState.jingle.startAt+4600&&block===previousBlock?overlayState.jingle:null;
-  const next=overlay(s,air?null:jingle,state,items,air);if(JSON.stringify(next)!==JSON.stringify(overlayState)){overlayState=next;send()}previousBlock=block;
+  const next=overlay(s,videoVisible?null:jingle,state,items,videoVisible);if(JSON.stringify(next)!==JSON.stringify(overlayState)){overlayState=next;send()}previousBlock=block;
  }
  function pause(value){paused=value;if(value)try{localStorage.removeItem('tivi5-live-monitor-v1')}catch{};$('.live-paused').hidden=!value;$('.live-play').textContent=value?'▶':'Ⅱ';$('.live-play').setAttribute('aria-label',value?'Reprendre l’antenne':'Mettre en pause');$('.live-return').hidden=!value;if(value){destroyVideo();detach()}else{attach();tick()}}
  $('.live-play').onclick=()=>pause(!paused);$('.live-return').onclick=()=>pause(false);
@@ -148,6 +151,29 @@ export function mount(page){
  $('.live-full').onclick=async()=>{if(document.fullscreenElement){await document.exitFullscreen?.();return}if(player.requestFullscreen){try{await player.requestFullscreen();return}catch{}}player.classList.toggle('live-expanded')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape')player.classList.remove('live-expanded')});
  async function refresh(){if(loading||!active)return;loading=true;const g=generation;try{const data=await loadFeed();if(active&&g===generation){feed=data;tick()}}catch{}finally{loading=false}}
- function sync(){const on=!page.hidden&&page.classList.contains('active')&&!document.hidden;if(on===active)return;active=on;generation++;if(on){state=readState();if(!paused)attach();tick();refresh();timer=setInterval(tick,1000);feedTimer=setInterval(refresh,60000)}else{try{localStorage.removeItem('tivi5-live-monitor-v1')}catch{};clearInterval(timer);clearInterval(feedTimer);destroyVideo();detach();player.classList.remove('live-expanded');if(document.fullscreenElement===player)document.exitFullscreen?.().catch(()=>{})}}
- subscribeState(s=>{state=s;tick()});window.addEventListener('tivi5-breaking-state',tick);window.addEventListener('tivi5-route-changed',sync);document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['hidden','class']});sync();
+ function resumeWarm(){
+  lastTick=0;retryAt=0;retries=0;
+  if(vid&&!yt){destroyVideo()}
+  else if(yt){try{const code=yt.getPlayerState?.();if(code===1){playing=true;bufferSince=0;probeSince=0}else if(code!==0){if(retained)bufferSince=Date.now();probeSince=Date.now();yt.playVideo?.()}}catch{destroyVideo()}}
+  if(routePaused&&secondPlayer){try{secondPlayer.mute?.();secondPlayer.playVideo?.()}catch{}}routePaused=false;tick();
+ }
+ function sync(){
+  const allowed=!page.hidden,on=allowed&&page.classList.contains('active');
+  if(!allowed){clearTimeout(warmTimer);warmTimer=null;active=false;generation++;clearInterval(timer);clearInterval(feedTimer);destroyVideo();detach();return}
+  if(on===active){
+   if(on&&!document.hidden&&!paused){resumeWarm();refresh()}
+   return
+  }
+  active=on;generation++;
+  if(on){clearTimeout(warmTimer);warmTimer=null;state=readState();if(!paused){attach();resumeWarm()}else tick();refresh();timer=setInterval(tick,1000);feedTimer=setInterval(refresh,60000)}
+  else{
+   try{localStorage.removeItem('tivi5-live-monitor-v1')}catch{};clearInterval(timer);clearInterval(feedTimer);
+   // Leaving the Live tab pauses audio but keeps the player and iframe warm for a short return.
+   routePaused=true;try{yt?.pauseVideo?.();secondPlayer?.pauseVideo?.()}catch{};clearTimeout(warmTimer);warmTimer=setTimeout(()=>{if(!active){destroyVideo();detach()}},120000);
+   player.classList.remove('live-expanded');if(document.fullscreenElement===player)document.exitFullscreen?.().catch(()=>{})
+  }
+ }
+ function onVisibility(){if(document.hidden)return;if(active&&!paused){state=readState();resumeWarm();refresh()}else sync()}
+
+ subscribeState(s=>{state=s;tick()});window.addEventListener('tivi5-breaking-state',tick);window.addEventListener('tivi5-route-changed',sync);document.addEventListener('visibilitychange',onVisibility);new MutationObserver(sync).observe(page,{attributes:true,attributeFilter:['hidden','class']});sync();
 }

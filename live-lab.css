@@ -127,3 +127,13 @@ nav.tabs:has(button[data-tab="live"]:not([hidden])) button[data-tab="live"]{whit
 #live .live-side-copy strong{-webkit-line-clamp:3}
 
 #live .live-paused{z-index:8}
+/* V160: mutually exclusive scene + external player; keep reserved space for original lower thirds. */
+#live .live-direct-on:before{display:none!important}
+#live .live-direct-on .live-scene,#live .live-direct-on .live-orbit{display:none!important}
+#live .live-direct-on{background:#071c42!important}
+#live .live-external{inset:9% 29% 16% 0;overflow:hidden;opacity:0;pointer-events:none;display:grid;place-items:center;transition:none}
+#live .live-external.live-video-on{opacity:1;pointer-events:auto;background:#061b48!important}
+#live .live-external iframe{position:relative;display:block!important;aspect-ratio:16/9;width:100%!important;height:100%!important;max-height:100%;border:0;object-fit:contain}
+#live .live-direct-side{inset:9% 0 16% 71%;border-left:1px solid #ffffff20;background:linear-gradient(145deg,#173b76,#0b2556)}
+#live .live-reconnect{position:absolute;z-index:5;left:2%;top:12%;color:#fff;background:#06235bd9;border-radius:999px;padding:.5em 1em;font-size:clamp(8px,1.4cqw,14px);pointer-events:none}
+#live .live-scene{bottom:20%}
