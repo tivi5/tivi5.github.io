@@ -192,7 +192,7 @@ onAuthStateChanged(auth,async user=>{
   const admin=result.claims.studioAdmin===true&&result.claims.email_verified===true;
   studioLink.hidden=!admin;
   if(owner&&admin&&result.claims.email?.toLowerCase()==='paulallouis10@gmail.com'){
-   const lab=await import('./live-lab.js?v=157');
+   const lab=await import('./live-lab.js?v=158');
    if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
    lab.mount(document.getElementById('live'));
    liveAuthorized=true;applyLiveMode();

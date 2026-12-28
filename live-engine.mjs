@@ -8,7 +8,7 @@ export const clean=(v,n=240)=>typeof v==='string'?v.replace(/\s+/g,' ').trim().s
 export const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
 export function videoId(v){try{const u=new URL(v);if(u.protocol!=='https:'||u.port||u.username||u.password)return '';const h=u.hostname.toLowerCase(),p=u.pathname.split('/').filter(Boolean);let id=h==='youtu.be'?p[0]:['youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(h)?p[0]==='watch'?u.searchParams.get('v'):['live','embed'].includes(p[0])?p[1]:'':'';return /^[\w-]{11}$/.test(id||'')?id:''}catch{return ''}}
 export const watchUrl=id=>'https://www.youtube.com/watch?v='+id;
-export function defaultState(){return {version:1,rev:0,mode:'auto',special:null,ticker:'',events:[],history:[],suppress:[],alertBridge:false,autoLive:true}}
+export function defaultState(){return {version:1,rev:0,mode:'auto',special:null,ticker:'',speaker:null,events:[],history:[],suppress:[],alertBridge:false,autoLive:true}}
 export function eventShape(e){
  const vid=videoId(e?.url),title=clean(e?.title,140),source=clean(e?.source,80),start=Number(e?.start),end=Number(e?.end);
  if(!vid||!title||!source||!Number.isFinite(start)||!Number.isFinite(end)||start<=0||end<=start||end-start>24*3600e3)return null;
@@ -19,7 +19,7 @@ export function normalizeState(v){
  d.rev=Number.isSafeInteger(v.rev)&&v.rev>=0?v.rev:0;d.mode=['auto','special','journal','off'].includes(v.mode)?v.mode:'auto';
  if(v.special&&clean(v.special.title,140))d.special={title:clean(v.special.title,140),detail:clean(v.special.detail,650),at:Number(v.special.at)||0};
  if(d.mode==='special'&&!d.special)d.mode='auto';
- d.ticker=clean(v.ticker,180);d.events=(Array.isArray(v.events)?v.events:[]).slice(0,40).map(eventShape).filter(Boolean).map(e=>({...e,origin:'manual'}));
+ d.ticker=clean(v.ticker,180);d.speaker=v.speaker?.name?{name:clean(v.speaker.name,80),role:clean(v.speaker.role,100)}:null;d.events=(Array.isArray(v.events)?v.events:[]).slice(0,40).map(eventShape).filter(Boolean).map(e=>({...e,origin:'manual'}));
  d.history=(Array.isArray(v.history)?v.history:[]).slice(0,30).map(x=>({text:clean(x?.text,170),at:Number(x?.at)||0}));d.suppress=(Array.isArray(v.suppress)?v.suppress:[]).filter(x=>typeof x==='string').slice(0,80);
  d.alertBridge=v.alertBridge===true;d.autoLive=v.autoLive!==false;return d;
 }
@@ -30,6 +30,7 @@ export function applyCommand(state,cmd,now=Date.now()){
  case 'journal':s.mode='journal';label='Journal forcé';break;
  case 'off':s.mode='off';label='Antenne fermée';break;
  case 'special':{const title=clean(cmd.title,140);if(!title)throw Error('Titre requis.');s.mode='special';s.special={title,detail:clean(cmd.detail,650),at:now};label='Spéciale : '+title;break}
+ case 'speaker':s.speaker=clean(cmd.name,80)?{name:clean(cmd.name,80),role:clean(cmd.role,100)}:null;label=s.speaker?'Intervenant : '+s.speaker.name:'Intervenant retiré';break;
  case 'ticker':s.ticker=clean(cmd.text,180);label=s.ticker?'Bandeau : '+s.ticker:'Bandeau effacé';break;
  case 'schedule':{const e=eventShape({...cmd.event,origin:'manual',status:'planned'});if(!e)throw Error('Direct invalide : titre, source, lien YouTube et horaires requis.');if(e.end<=now)throw Error('Ce créneau est terminé.');if(s.events.length>=40&&!s.events.some(x=>x.id===e.id))throw Error('40 directs maximum.');s.events=s.events.filter(x=>x.id!==e.id);s.events.push(e);s.suppress=s.suppress.filter(id=>id!==e.id);label='Direct programmé : '+e.title;break}
  case 'confirmLive':{const e=s.events.find(x=>x.id===cmd.id);if(!e||now<e.start-10*60e3||now>=e.end)throw Error('Le créneau n’est pas actif.');e.status='confirmed';e.checked=now;s.mode='auto';s.suppress=s.suppress.filter(id=>id!==e.id);label='Direct confirmé : '+e.title;break}
@@ -103,3 +104,46 @@ export async function loadFeed(){
   try{const r=await fetch(url,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});if(r.ok){const d=await r.json();if(d.schema===1)return cleanFeed(d)}}catch{}
  }throw Error('Veille indisponible');
 }
+
+// Antenna decisions shared by the reader, Control and the private home widget.
+export function parallelEvent(p,now){
+ if(p.id!=='direct')return null;
+ return p.events.find(e=>e.id!==p.event.id&&e.video!==p.event.video&&e.start<=now&&e.end>now&&e.status==='confirmed'&&(e.origin==='manual'||(e.checked<=now+60000&&now-e.checked<MAX_AGE)))||null;
+}
+export function programmeRows(now,state,feed,alert=null,limit=6){
+ const rows=[];let cursor=now;
+ for(let i=0;i<80&&rows.length<limit;i++){
+  const p=chooseProgramme(cursor,state,feed,alert),last=rows.at(-1),key=p.id+':'+(p.event?.id||'');
+  if(last?.key!==key)rows.push({key,at:cursor,name:p.name,next:p.next,id:p.id,source:p.event?.source||'',status:p.id==='direct'?'Signal confirmé':p.id==='waiting'?'En attente':rows.length===0?'Maintenant':'Prévu'});
+  if(p.id==='night'||p.id==='special'||state.mode==='journal')break;
+  cursor=p.event?Math.max(cursor+1000,p.event.end):cursor+Math.max(1000,(p.duration-p.elapsed)*1000);
+  const event=p.events.find(e=>e.start>rows.at(-1).at&&e.start<cursor&&e.start>now);if(event)cursor=event.start;
+ }
+ return rows;
+}
+export function riverItems(now,state,feed,stories=[],alert=null){
+ const out=[],seen=new Set();const push=(title,source,urgent=false)=>{title=clean(title,180);source=clean(source,80);if(!title||seen.has(title))return;seen.add(title);out.push({title,source,urgent})};
+ if(alert?.title)push(alert.title,alert.source||'TIVI5',true);
+ if(state.ticker)push(state.ticker,'TIVI5 · Studio');
+ for(const h of cleanFeed(feed).headlines.filter(x=>x.published<=now+120000&&x.published>now-48*3600e3).sort((a,b)=>b.published-a.published))push(h.title,h.source);
+ for(const s of stories)push(s.title,s.sources?.[0]?.[0]||'TIVI5');
+ return out.slice(0,12);
+}
+export function allowProgrammeJingle(previous,block,p,continuous){
+ return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
+}
+export function interpretOrder(raw,state,feed,now=Date.now(),context=null){
+ const q=clean(raw,900),n=folded(q);if(!q)return null;
+ if(context?.kind==='special'&&/^(?:texte|detail|precisions?)\s*[:—–]/.test(n))return {commands:[{...context,detail:clean(q.replace(/^[^:—–]+[:—–]\s*/,''),650)}]};
+ if(/^(?:(?:ajoute|affiche|mets?)\s+(?:le\s+)?)?(?:nom|intervenant)\s*[:—–]/.test(n)){const [name,...role]=q.replace(/^[^:—–]+[:—–]\s*/,'').split('|');return {commands:[{kind:'speaker',name:clean(name,80),role:clean(role.join('|'),100)}]}}
+ if(/^(?:retire|efface|supprime)\s+(?:le\s+)?(?:nom|intervenant)/.test(n))return {commands:[{kind:'speaker',name:'',role:''}]};
+ const bits=q.split(/\s*;\s*|\s+et puis\s+|\s+puis\s+/i),commands=[];
+ for(const bit of bits){let c=parseCommand(bit);const f=folded(bit);if(!c&&/^(?:retour|revenir|reprends?|reprendre|remets?)\s+(?:a |en |le |la |l )*(?:normal(?:e)?|automatique|programme normal|programmation normale)/.test(f))c={kind:'auto'};
+ if(!c&&/^(?:fais|fait|mets|lance|passe|bascule).*\bjournal\b/.test(f))c={kind:'journal'};
+ if(!c&&/^(?:active|desactive|coupe|autorise|suspends)\s+(?:les\s+)?directs/.test(f))c={kind:'autoLive',enabled:/^(active|autorise)/.test(f)};
+ if(!c&&/^(?:active|desactive|coupe)\s+(?:la\s+)?(?:passerelle|relais)/.test(f))c={kind:'bridge',enabled:f.startsWith('active')};
+ if(!c)return null;commands.push(c);}
+ if(commands.some(c=>c.kind==='status'))return commands.length===1?{status:true}:null;
+ return {commands};
+}
+export function writeStateBatch(commands){let s=readState();for(const c of commands)s=applyCommand(s,c);localStorage.setItem(STATE_KEY,JSON.stringify(s));window.dispatchEvent(new Event('tivi5-live-control'));return s}

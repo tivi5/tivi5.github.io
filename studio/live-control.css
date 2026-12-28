@@ -3,3 +3,9 @@
 @media(max-width:550px){.lc-form{grid-template-columns:1fr}.lc-field:nth-child(3){grid-column:auto}.lc-monitor{padding:12px;gap:8px}.lc-root button.lc-primary,.lc-root button.lc-secondary{min-height:38px}}
 @media(prefers-reduced-motion:reduce){.lc-message,.lc-confirm{animation:none}}
 #liveControlTile[hidden]{display:none!important}
+.lc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border:1px solid var(--border);border-radius:18px;background:var(--surface2,var(--bg));position:sticky;top:8px;z-index:3;backdrop-filter:blur(16px)}
+.lc-root .lc-tab{border:0;border-radius:13px;background:transparent;color:var(--fg);font-weight:750;font-size:13px;min-height:44px;padding:8px 3px;transition:background .22s,color .22s}
+.lc-root .lc-tab[aria-pressed=true]{background:#06235b;color:#fff;box-shadow:0 4px 12px #06235b30}
+.lc-programme{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.lc-programme-list{display:grid;gap:5px}.lc-plan-row{display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg);border-radius:12px;min-width:0}.lc-plan-row time,.lc-plan-row small{font-size:11px;color:var(--fg-dim);flex:none}.lc-plan-row strong{font-size:13px;flex:1;min-width:0;overflow-wrap:anywhere}.lc-chat{min-height:110px}.lc-input{font-size:16px}
+@media(max-width:600px){.lc-hero{padding:18px}.lc-title{font-size:42px}.lc-monitor{margin:12px 0}.lc-panel{padding:13px}.lc-message{font-size:14px;max-width:96%}.lc-chat{max-height:230px}.lc-root button.lc-primary,.lc-root button.lc-secondary{min-height:44px}.lc-plan-row{flex-wrap:wrap}.lc-plan-row strong{flex-basis:55%}}

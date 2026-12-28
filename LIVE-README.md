@@ -17,3 +17,6 @@ Le quota YouTube et les limites GitHub sont distincts du quota ChatGPT/Codex. Au
 
 ## Tests
 `node tests/live-engine.mjs`, `python3 tests/live-watch.py`, `python scripts/sync_routes.py --check`. Les scénarios sont synthétiques, aucune notification ni diffusion réelle.
+
+### V158 — antenne privée
+Le conducteur, le widget privé et Control utilisent le même moteur de programmation (heure de Paris). Les commandes locales peuvent se combiner avec « puis » ; aucune action éditoriale n'est exécutée sans confirmation. Le modèle de langue du navigateur est optionnel, non partagé entre appareils ; le moteur de règles fonctionne sans lui. Les ordres manuels restent propres au profil navigateur. Pendant un signal principal réellement actif, un second signal confirmé peut apparaître en colonne, sans son. La rivière associe à chaque titre sa source ; une alerte publiée est mise en évidence. Le journal reste visible pendant les tentatives de connexion. Le player ne lance pas de jingle au chargement, en sortie de pause ni à l'ouverture de l'antenne. Les flux externes restent soumis aux droits d'intégration et au consentement du lecteur.

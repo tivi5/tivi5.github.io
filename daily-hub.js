@@ -1,4 +1,5 @@
 (()=>{'use strict';
+let liveWidgetProgramme=null,liveWidgetModule=null,liveWidgetFeed=null,liveWidgetFetched=0,liveWidgetBusy=false;
 const $=id=>document.getElementById(id),hub=$('dailyHub');if(!hub)return;
 const lab=window.TIVI5_WIDGET_LAB;const names={...lab?.names,weather:'Météo',series:'Série',poll:'Présidentielle',clock:'Prochaine édition',calendar:'Calendrier',history:'Mes lectures'},defaults=()=>[[{type:'weather',size:2},{type:'series',size:2}],[{type:'poll',size:2},{type:'clock',size:2}]];
 let election=null;let owner='guest',layout=defaults(),editing=false,selected=null,addRow=null,galleryOpen=false,remoteStatus='',lastAlert=null,drag=null,press=0,ignoreClick=false;
@@ -131,7 +132,7 @@ function updateLabUI(){const allowed=!!lab&&owner!=='guest'&&window.TIVI5_LAUNCH
 window.addEventListener('tivi5-launch-account',()=>{queueMicrotask(()=>{load();editing=false;selected=null;galleryOpen=false;draw();window.dispatchEvent(new Event('tivi5-site-mode-changed'))})});
 const editionList=()=>lab.published(window.TIVI5_EDITIONS);
 const dataReady=()=>window.TIVI5_SERIES_STATE;
-function labData(t){const list=editionList(),stats=window.TIVI5_WIDGET_STATS,series=dataReady();switch(t){case 'agenda':return lab.agenda(list,election);case 'figure':return lab.figure(list[0]);case 'weekly':return lab.weekly(stats);case 'collection':return lab.badges(series,stats);case 'nextbadge':return lab.nextBadge(series,stats);case 'favorites':return window.TIVI5_COLLECTION?.items()||[];case 'local':return lab.localStories(list);case 'polls':return [pollAllowed(),pollSignature()];case 'campaign':return electionSlides().filter(x=>['campaign','check'].includes(x.kind));case 'election':return [election?.firstRoundDate,electionMode(),$('presidential').hidden];case 'live':return !$('live').hidden;default:return null}}
+function labData(t){const list=editionList(),stats=window.TIVI5_WIDGET_STATS,series=dataReady();switch(t){case 'agenda':return lab.agenda(list,election);case 'figure':return lab.figure(list[0]);case 'weekly':return lab.weekly(stats);case 'collection':return lab.badges(series,stats);case 'nextbadge':return lab.nextBadge(series,stats);case 'favorites':return window.TIVI5_COLLECTION?.items()||[];case 'local':return lab.localStories(list);case 'polls':return [pollAllowed(),pollSignature()];case 'campaign':return electionSlides().filter(x=>['campaign','check'].includes(x.kind));case 'election':return [election?.firstRoundDate,electionMode(),$('presidential').hidden];case 'live':return !$('live').hidden?liveWidgetProgramme:null;default:return null}}
 const dateShort=d=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
 function labTile(tile,w,line,val,sub,full){const t=w.type,d=labData(t),size=w.size;tile.classList.remove('hub-news-view');delete tile.dataset.pollSlide;const icon=make('span','hub-lab-icon',lab.icons[t]);icon.setAttribute('aria-hidden','true');
  const metric=(v,desc)=>{val.textContent=v;sub.textContent=desc;line.append(icon);tile.append(line,sub)};
@@ -145,7 +146,7 @@ function labTile(tile,w,line,val,sub,full){const t=w.type,d=labData(t),size=w.si
  else if(t==='local'){article(d[0],'En attente d’actualité locale');if(size===4&&d[1])tile.append(make('span','hub-sub',d[1].title))}
  else if(t==='polls'||t==='election'){const body=make('div','hub-poll-body');tile.append(body);if(t==='polls'&&!pollAllowed()){body.append(make('span','hub-sub','Sondages indisponibles'));return}pollTile(body,w,line,val,sub,true,{kind:t==='polls'?'poll':'countdown'})}
  else if(t==='campaign'){const x=d[0];if(x){const body=make('div','hub-poll-body');tile.append(body);renderNewsSlide(body,x,full)}else article(null,'Aucun article publié')}
- else if(t==='live'){metric(d?'TIVI5 Live':'À venir',d?'Accéder à l’antenne privée':'Antenne indisponible')}
+ else if(t==='live'){val.classList.add('hub-lab-headline');metric(d?.name||'TIVI5 Live',d?.next?'À suivre · '+d.next:'Accéder à l’antenne privée')}
 }
 function openLab(w,anchor){try{renderLabDetail(w,anchor)}catch(error){console.warn('TIVI5 widget detail',w.type,error);detailType=w.type;detailTitle.textContent=lab.names[w.type];detailCard.dataset.type=w.type;detailCard.dataset.size='4';detailCard.classList.remove('hub-news-view','hub-wx-real');detailCard.replaceChildren(make('p','hub-sub','Le détail est temporairement indisponible. Réessayez dans un instant.'));detailAction.hidden=false;detailAction.textContent='Fermer';detailAction.onclick=()=>detail.close();if(!detail.open)detail.showModal()}}
 function renderLabDetail(w,anchor){const t=w.type;if(t==='polls'&&pollAllowed()&&window.TIVI5_POLL_OPEN_HOME){window.TIVI5_POLL_OPEN_HOME(anchor);return}if(t==='live'&&!$('live').hidden){nav('live');return}
@@ -164,4 +165,21 @@ function renderLabDetail(w,anchor){const t=w.type;if(t==='polls'&&pollAllowed()&
 }
 window.addEventListener('tivi5-presidential-seen-changed',refresh);
 window.addEventListener('tivi5-favorites-changed',()=>{refresh();if(detail.open&&detailType==='favorites')openLab({type:'favorites',size:4})});draw();window.dispatchEvent(new Event('tivi5-hub-ready'));
+// The private Live widget follows the same clock and conductor as Control.
+
+async function updateLiveWidget(){
+ if(!preview()||$('live').hidden||!layout.some(row=>row.some(w=>w.type==='live'))||liveWidgetBusy)return;
+ liveWidgetBusy=true;try{
+ const engine=liveWidgetModule??=await import('/live-engine.mjs?v=158');
+ if(Date.now()-liveWidgetFetched>60000){liveWidgetFetched=Date.now();try{liveWidgetFeed=await engine.loadFeed()}catch{}}
+ if(!preview()||$('live').hidden)return;
+ const p=engine.chooseProgramme(Date.now(),engine.readState(),liveWidgetFeed);
+ const n={name:p.id==='direct'?'Direct annoncé · '+p.name:p.id==='waiting'?'Le journal · en attente':p.name,next:p.next};
+ if(JSON.stringify(n)!==JSON.stringify(liveWidgetProgramme)){liveWidgetProgramme=n;if(!editing)draw()}
+ }catch{}finally{liveWidgetBusy=false}
+}
+setInterval(updateLiveWidget,10000);
+window.addEventListener('tivi5-live-control',updateLiveWidget);
+window.addEventListener('tivi5-site-mode-changed',updateLiveWidget);
+
 })();
