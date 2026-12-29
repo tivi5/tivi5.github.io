@@ -1,4 +1,4 @@
-import {clean,chooseProgramme,parisClock,availableDirects,graphicCommand,liveCommand,applyCommand,MAX_AGE} from '../live-engine.mjs?v=170';
+import {clean,chooseProgramme,parisClock,availableDirects,graphicCommand,liveCommand,applyCommand,MAX_AGE} from '../live-engine.mjs?v=173';
 import {localAnswer,snapshot} from './control-assistant.mjs?v=170';
 export const NAME='Milo';
 export const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();

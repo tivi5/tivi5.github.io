@@ -1,5 +1,5 @@
-import {clean,videoId,MAX_AGE,availableDirects,chooseProgramme,applyCommand,parisClock,parisDate} from '../live-engine.mjs?v=170';
-import {searchNews,buildSpecial} from './control-news.mjs?v=170';
+import {OFFICIAL_CHANNELS,clean,videoId,MAX_AGE,availableDirects,chooseProgramme,applyCommand,parisClock,parisDate} from '../live-engine.mjs?v=173';
+import {searchNews,buildSpecial} from './control-news.mjs?v=173';
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
 const bounded=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -9,7 +9,7 @@ export function readOnlyRequest(q){return /\b(?:ne (?:modifie|change|applique|fa
 export function preserveScope(q,plan){
  const n=fold(q),noSpecial=/\b(?:sans (?:passer|basculer|mettre|lancer) (?:en |une )?(?:edition )?speciale|ne (?:passe|bascule|mets|lance) pas (?:en |une )?(?:edition )?speciale)\b/.test(n);
  const keepProgramme=/\b(?:conserve|garde|maintien[s]?) (?:mon |l |la |le )?(?:emission|programme|programmation)(?: actuelle?| en cours)?\b|sans (?:changer|interrompre) (?:mon |l |la |le )?(?:emission|programme|programmation)/.test(n);
- const forbidden=c=>noSpecial&&(c.kind==='special'||c.kind==='theme'&&c.theme==='special')||keepProgramme&&['special','auto','resume','journal','off','confirmLive','endLive'].includes(c.kind);
+ const forbidden=c=>noSpecial&&(c.kind==='special'||c.kind==='theme'&&c.theme==='special')||keepProgramme&&['special','auto','resume','journal','off','confirmLive','endLive','officialTake'].includes(c.kind);
  return {allowed:plan.filter(c=>!forbidden(c)),blocked:plan.filter(forbidden)};
 }
 export function consentText(q){const n=fold(q);if(readOnlyRequest(q)||/\b(?:non|pas|attends|demain|plus tard|si on|et si)\b/.test(n))return false;return /^(?:(?:oui|si|ok|d accord|c est bon|vas[- ]y|go|je confirme|confirme|je valide|valide|fais[- ]le|fait[- ]le|fais le|fait le|tu peux le faire|fais ca|si tu le fai[st])(?:[ ,!]+(?:milo|s il te plait|vas[- ]y|fais[- ]le|confirme|valide|affiche[- ]le|applique[- ]le|lance[- ]le|affiche le bandeau(?: maintenant)?|applique le plan(?: maintenant)?|maintenant))?)[.! ]*$/.test(n)}
@@ -34,13 +34,13 @@ export function validatePlan(actions,state,feed,now=Date.now()){
 }
 export function directorContext(state,feed,alert,telemetry,section,pending,candidates,lastTopic,now=Date.now()){
  const p=chooseProgramme(now,state,feed,alert),obs=telemetry&&Number.isFinite(telemetry.at)&&now>=telemetry.at&&now-telemetry.at<12000&&!telemetry.demo?telemetry:null;
- return {section,date:parisDate(now),time:parisClock(now),revision:state.rev,mode:state.mode,programme:p.name,next:p.next,graphics:state.graphics,ticker:state.ticker,river:state.riverCustom,speaker:state.speaker,special:state.special?{title:state.special.title,items:state.special.items.slice(0,6).map(x=>({title:x.title,source:x.source}))}:null,liveImage:state.liveImage,autoLive:state.autoLive,alertBridge:state.alertBridge,undoAvailable:!!state.undo,events:p.events.slice(0,16).map(e=>({id:e.id,title:e.title,source:e.source,status:e.status,start:e.start,end:e.end})),observed:obs?{name:obs.name,mode:obs.mode,images:obs.images||null,revision:obs.rev,reason:obs.reason||''}:null,alert:alert?.title||null,pending:pending||null,candidates:candidates.slice(0,8).map(x=>({id:x.id,title:x.title,source:x.source,liveVerified:x.liveVerified,authorized:x.authorized===true})),lastTopic};
+ return {section,date:parisDate(now),time:parisClock(now),revision:state.rev,mode:state.mode,programme:p.name,next:p.next,graphics:state.graphics,ticker:state.ticker,river:state.riverCustom,speaker:state.speaker,special:state.special?{title:state.special.title,items:state.special.items.slice(0,6).map(x=>({title:x.title,source:x.source}))}:null,liveImage:state.liveImage,autoLive:state.autoLive,autoSources:state.autoSources,officialWatch:{status:feed?.status||'non chargée',scannedAt:feed?.scannedAt||0,agenda:(feed?.agenda||[]).slice(0,12),received:(feed?.events||[]).slice(0,15).map(e=>({id:e.id,title:e.title,source:e.source,status:e.status,start:e.start,end:e.end,checked:e.checked,priority:e.priority,authorized:state.autoSources.includes(e.channelId)}))},alertBridge:state.alertBridge,undoAvailable:!!state.undo,events:p.events.slice(0,16).map(e=>({id:e.id,title:e.title,source:e.source,status:e.status,start:e.start,end:e.end})),observed:obs?{name:obs.name,mode:obs.mode,images:obs.images||null,revision:obs.rev,reason:obs.reason||''}:null,alert:alert?.title||null,pending:pending||null,candidates:candidates.slice(0,8).map(x=>({id:x.id,title:x.title,source:x.source,liveVerified:x.liveVerified,authorized:x.authorized===true})),lastTopic};
 }
 export function createDirector(io){
  let evidence=null,topic='',candidates=new Map(),authorizedVideos=new Map(),sessionTurns=[];
  const remember=(q,a)=>{sessionTurns.push({q,a});sessionTurns=sessionTurns.slice(-5)};
  const current=()=>io.getState();
- const recentEvent=id=>{const now=Date.now(),live=current().state.liveImage,old=authorizedVideos.get(id);return [live?.approved===true?live:null,old].find(e=>e&&videoId(e.url)===id&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE)||null};
+ const recentEvent=id=>{const now=Date.now(),s=current(),live=s.state.liveImage,old=authorizedVideos.get(id),official=(s.feed?.events||[]).find(e=>videoId(e.url)===id&&s.state.autoSources.includes(e.channelId));return [live?.approved===true?live:null,old,official].find(e=>e&&videoId(e.url)===id&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE)||null};
  const candidateList=()=>[...candidates.values()].slice(-8).map(v=>({...v,authorized:!!recentEvent(v.id)}));
  const summarize=plan=>plan.map(c=>({kind:c.kind,...(c.target?{target:c.target,visible:c.visible}:{}),...(typeof c.text==='string'?{text:c.text}:{}),...(c.title?{title:c.title}:{}),...(c.event?{title:c.event.title}:{}),...(c.theme?{theme:c.theme}:{}),...(c.seconds?{seconds:c.seconds}:{})}));
  async function mutate(plan,q,seen){
@@ -59,6 +59,19 @@ export function createDirector(io){
  async function refresh(){try{await io.refresh()}catch{}}
  async function tool(call,q,seen){
   const a=call.args||{},name=call.name;
+  if(name==='official_directs'){
+   io.phase('Je consulte les directs institutionnels et leur agenda…');await refresh();
+   const s=current(),now=Date.now(),f=s.feed;
+   const signals=(f?.events||[]).filter(e=>e.end>now).map(e=>({id:e.id,title:e.title,source:e.source,url:e.url,start:e.start,end:e.end,checked:e.checked,priority:e.priority,status:e.status==='confirmed'&&now-e.checked<MAX_AGE&&e.checked<=now+60000?'verified_live':e.status==='planned'?'planned':'stale',authorized:s.state.autoSources.includes(e.channelId)})).sort((a,b)=>(b.priority||0)-(a.priority||0)).slice(0,16);
+   return {status:f?.status||'Veille indisponible',scannedAt:f?.scannedAt||0,sources:f?.sources||[],agenda:f?.agenda||[],signals,limitation:'Agenda annoncé ≠ signal vidéo vérifié. Seuls les signaux frais et préautorisés peuvent être pris automatiquement.'};
+  }
+  if(name==='take_official_direct'){
+   await refresh();const s=current(),now=Date.now(),e=(s.feed?.events||[]).find(x=>x.id===a.id&&x.status==='confirmed'&&x.start<=now&&x.end>now&&x.checked<=now+60000&&now-x.checked<MAX_AGE);
+   if(!e)return {status:'not_executed',detail:'Aucun signal actif et frais pour cet identifiant. Le journal reste à l’antenne.'};
+   if(!s.state.autoSources.includes(e.channelId))return {status:'rights_required',detail:'Source non préautorisée. Dans Réglages, coche le diffuseur uniquement si tu disposes des droits nécessaires.'};
+   if(!s.state.autoLive)return {status:'not_executed',detail:'Directs officiels automatiques désactivés dans les réglages.'};
+   return mutate([{kind:'officialTake',id:e.id}],q,seen);
+  }
   if(name==='search_news'){
    if(seen.has(name))throw Error('Recherche déjà exécutée dans ce tour.');seen.add(name);
    if(!Array.isArray(a.terms)||!a.terms.length||a.terms.length>7||a.terms.some(t=>typeof t!=='string'||!/^[-\p{L}\p{N}]{1,50}$/u.test(t)))throw Error('Mots clés invalides.');
@@ -135,7 +148,7 @@ export function createDirector(io){
    if(observations.length>=10)break;
   }
   if(!answer)answer='Je suis arrivé à la limite du tour. Les opérations réellement effectuées et les recherches sont indiquées ci-dessus ; je ne relance rien automatiquement.';
-  const writes=observations.filter(o=>['execute_regie','prepare_special','confirm_plan','select_video'].includes(o.tool)&&o.result?.status);if(writes.some(o=>['unverified','conflict','not_connected','not_executed','session_closed'].includes(o.result.status)))answer+='\nCertaines opérations n’ont pas été vérifiées : consulte les reçus de régie ci-dessus.';
+  const writes=observations.filter(o=>['execute_regie','prepare_special','confirm_plan','select_video','take_official_direct'].includes(o.tool)&&o.result?.status);if(writes.some(o=>['unverified','conflict','not_connected','not_executed','session_closed'].includes(o.result.status)))answer+='\nCertaines opérations n’ont pas été vérifiées : consulte les reçus de régie ci-dessus.';
   if(sessionTurns.length)answer=answer.replace(/^(?:Salut|Bonjour|Coucou)(?: Paul)?[ !,.:–—]+/i,'').trim();
   remember(q,answer);return {answer,observations};
  },authorizeVideo(event){if(event?.approved===true&&videoId(event.url))authorizedVideos.set(videoId(event.url),event)},reset(){evidence=null;topic='';candidates.clear();authorizedVideos.clear();sessionTurns=[]}};

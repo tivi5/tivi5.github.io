@@ -30,6 +30,27 @@ class Watch(unittest.TestCase):
             data=w.scan({'events':prior},NOW,'secret')
         self.assertEqual(data['events'][0]['checked'],NOW-3600000)
         self.assertNotIn('secret',str(data))
+    def test_un_agenda_and_channel(self):
+        html=b'<h2>Live Now</h2><a href="/en/asset/test"><h3>Security Council - test meeting</h3></a><h2>Coming Up</h2><h4>General Assembly - test</h4><h2>Previously</h2><h3>Old</h3>'
+        agenda=w.parse_un_agenda(html,NOW)
+        self.assertEqual(len(agenda),2)
+        self.assertEqual(agenda[0]['status'],'announced_live')
+        self.assertEqual(agenda[0]['url'],'https://webtv.un.org/en/asset/test')
+        self.assertEqual(w.CHANNELS['UC5O114-PQNYkurlTg6hekZw'],'Nations unies')
+        r=self.row();r['snippet'].update(channelId='UC5O114-PQNYkurlTg6hekZw',title='Security Council - test')
+        self.assertEqual(w.video_events([r],NOW)[0]['priority'],100)
+        r['snippet']['title']='United Nations - LIVE';self.assertEqual(w.video_events([r],NOW),[])
+    def test_budget_and_metadata(self):
+        r=self.row();r['snippet'].update(channelId='UC5O114-PQNYkurlTg6hekZw',title='Security Council - test')
+        atom=b'<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:videoId>abcdefghijk</yt:videoId></entry></feed>'
+        def provider(method,key,**kw):
+            if method=='search':return {'items':[]}
+            return {'items':[r]}
+        with patch.object(w,'read',return_value=atom),patch.object(w,'api',side_effect=provider):
+            out=w.scan({},NOW,'secret')
+        self.assertEqual(out['events'][0]['status'],'confirmed')
+        self.assertEqual(out['events'][0]['channelId'],'UC5O114-PQNYkurlTg6hekZw')
+        self.assertLessEqual(out['searchBudget']['count'],w.SEARCH_CAP)
     def test_no_key(self):
         with patch.object(w,'read',return_value=b'<rss/>'),patch.object(w,'api') as api:
             data=w.scan({},NOW,'')

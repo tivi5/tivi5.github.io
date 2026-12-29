@@ -1,4 +1,4 @@
-import {normalizeState,applyCommand,STATE_KEY} from '../live-engine.mjs?v=170';
+import {normalizeState,applyCommand,STATE_KEY} from '../live-engine.mjs?v=173';
 const receiptList=v=>Array.isArray(v)?v.filter(x=>x&&typeof x.id==='string'&&/^[a-zA-Z0-9-]{8,80}$/.test(x.id)&&Number.isSafeInteger(x.rev)).slice(-16).map(x=>({id:x.id,rev:x.rev})):[];
 export function decodeRegie(data){if(!data||typeof data.state!=='string'||data.state.length>90000)return null;try{const v=JSON.parse(data.state);if(v.version!==1||!Number.isSafeInteger(v.rev))return null;return {...normalizeState(v),receipts:receiptList(v.receipts)}}catch{return null}}
 export function installRegieState(state){localStorage.setItem(STATE_KEY,JSON.stringify(normalizeState(state)));window.dispatchEvent(new Event('tivi5-live-control'))}

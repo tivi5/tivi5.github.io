@@ -38,7 +38,7 @@ assert.equal(readOnlyRequest('Prépare mais ne modifie rien à la régie'),true)
 // Real Worker orchestration with fake provider: prose promise is recovered through a structured model second pass.
 let n=0;const payload={q:'Retire ce bandeau',context:{mode:'auto'},observations:[],memory:[]};
 const out=await runAgent({run:async(_,params)=>{n++;if(n===1){assert.ok(params.tools.some(t=>t.function.name==='execute_regie'));return {response:'Je te propose de retirer le bandeau si tu es d’accord.'}}return {response:'{"calls":[{"name":"execute_regie","args":{"actions":[{"kind":"headline","text":""}]}}],"answer":""}'}}},payload);
-assert.equal(n,2);assert.equal(out.version,172);assert.equal(out.calls[0].name,'execute_regie');
+assert.equal(n,2);assert.equal(out.version,173);assert.equal(out.calls[0].name,'execute_regie');
 assert.throws(()=>normalizeReview({response:'{"calls":[{"name":"publish_public","args":{}}]}' }));
 assert.ok(agentMessages(payload)[0].content.includes('une demande explicite de Paul vaut autorisation'));
 assert.ok(!AGENT_TOOLS.some(t=>t.function.name==='publish_public'));
