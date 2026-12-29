@@ -41,6 +41,18 @@
   ],
   "headlines": [
     {
+      "title": "Israël: le chef de la diplomatie recadre les liens des ambassades avec les partis extrémistes étrangers",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261229-isra%C3%ABl-le-chef-de-la-diplomatie-recadre-les-liens-des-ambassades-avec-les-partis-extr%C3%A9mistes-%C3%A9trangers",
+      "published": 1798580284000
+    },
+    {
+      "title": "Centrafrique: nouveaux combats meurtriers dans la région de la Vakaga",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261229-centrafrique-nouveaux-combats-meurtriers-dans-la-r%C3%A9gion-de-la-vakaga",
+      "published": 1798579772000
+    },
+    {
       "title": "Crise cubaine : l'ONU prisonnière du droit de veto ?",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261229-crise-cubaine-l-onu-prisonni%C3%A8re-du-droit-de-veto",
@@ -173,18 +185,6 @@
       "published": 1798561806000
     },
     {
-      "title": "La médiation entre l'Iran et les États-Unis peine à produire des résultats",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261229-la-m%C3%A9diation-entre-l-iran-et-les-%C3%A9tats-unis-peine-%C3%A0-produire-des-r%C3%A9sultats",
-      "published": 1798561247000
-    },
-    {
-      "title": "Birmanie: la junte lance des consultations locales de paix, mais exclut d'importants groupes armés ethniques",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-birmanie-la-junte-lance-des-consultations-locales-de-paix-mais-exclut-d-importants-groupes-arm%C3%A9s-ethniques",
-      "published": 1798560480000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
@@ -194,172 +194,172 @@
   "events": [],
   "agenda": [
     {
+      "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
+      "status": "upcoming",
+      "checked": 1798580942195
+    },
+    {
       "title": "(Resumed) Fifth Committee, 15th plenary meeting - General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k15/k1518mbms0",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "Secretary-General's Departure from United Nations Headquarters…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
-      "title": "General Assembly: 55th plenary meeting, 81st session",
+      "title": "General Assembly: Resumed 54th plenary meeting, 81st session",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11gdqo4tu",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798578774283
-    },
-    {
-      "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
-      "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
+    },
+    {
+      "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
+      "status": "upcoming",
+      "checked": 1798580942195
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798578774283
-    },
-    {
-      "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
-      "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
+    },
+    {
+      "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
+      "status": "upcoming",
+      "checked": 1798580942195
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(5th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1e7q6ugnz",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "(6th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k14pyi0cxq",
       "status": "upcoming",
-      "checked": 1798578774283
-    },
-    {
-      "title": "2981st Meeting, 102nd Session, Committee on the Rights of the…",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1o/k1o02wgeb8",
-      "status": "upcoming",
-      "checked": 1798578774283
-    },
-    {
-      "title": "2982nd Meeting, 102nd Session, Committee on the Rights of the…",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1k/k1ks2k22cq",
-      "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798578774283
+      "checked": 1798580942195
+    },
+    {
+      "title": "Khaled Khiari (DPPA & DPO) on threats to international peace…",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1g/k1gne7npzx",
+      "status": "upcoming",
+      "checked": 1798580942195
     }
   ],
   "discoveryByChannel": {
@@ -375,5 +375,5 @@
     "count": 21
   },
   "lastDiscovery": 1798578774283,
-  "scannedAt": 1798578774283
+  "scannedAt": 1798580942195
 }
