@@ -3,7 +3,16 @@ import {searchNews,buildSpecial} from './control-news.mjs?v=170';
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
 const bounded=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-export function consentText(q){return /^(?:(?:oui|si|ok|d accord|c est bon|vas[- ]y|go|confirme|valide|fais[- ]le|fait[- ]le|tu peux le faire|fais ca|si tu le fai[st])(?:[ ,!]+(?:milo|s il te plait|vas[- ]y|fais[- ]le|confirme|valide))?)[.! ]*$/.test(fold(q))}
+// These are safety boundaries, not an intent router: Mistral selects every action.
+export function readOnlyRequest(q){return /\b(?:ne (?:modifie|change|applique|fais) rien|ne touche pas (?:a la regie|au conducteur|a l antenne)|sans (?:rien modifier|modifier (?:la regie|le conducteur|l antenne)|changer quoi que ce soit)|brouillon (?:uniquement|seulement)|sans l afficher|ne l affiche pas)\b/.test(fold(q))}
+// A negated scope can never be silently changed by a model-generated plan.
+export function preserveScope(q,plan){
+ const n=fold(q),noSpecial=/\b(?:sans (?:passer|basculer|mettre|lancer) (?:en |une )?(?:edition )?speciale|ne (?:passe|bascule|mets|lance) pas (?:en |une )?(?:edition )?speciale)\b/.test(n);
+ const keepProgramme=/\b(?:conserve|garde|maintien[s]?) (?:mon |l |la |le )?(?:emission|programme|programmation)(?: actuelle?| en cours)?\b|sans (?:changer|interrompre) (?:mon |l |la |le )?(?:emission|programme|programmation)/.test(n);
+ const forbidden=c=>noSpecial&&(c.kind==='special'||c.kind==='theme'&&c.theme==='special')||keepProgramme&&['special','auto','resume','journal','off','confirmLive','endLive'].includes(c.kind);
+ return {allowed:plan.filter(c=>!forbidden(c)),blocked:plan.filter(forbidden)};
+}
+export function consentText(q){const n=fold(q);if(readOnlyRequest(q)||/\b(?:non|pas|attends|demain|plus tard|si on|et si)\b/.test(n))return false;return /^(?:(?:oui|si|ok|d accord|c est bon|vas[- ]y|go|je confirme|confirme|je valide|valide|fais[- ]le|fait[- ]le|fais le|fait le|tu peux le faire|fais ca|si tu le fai[st])(?:[ ,!]+(?:milo|s il te plait|vas[- ]y|fais[- ]le|confirme|valide|affiche[- ]le|applique[- ]le|lance[- ]le|affiche le bandeau(?: maintenant)?|applique le plan(?: maintenant)?|maintenant))?)[.! ]*$/.test(n)}
 export function validatePlan(actions,state,feed,now=Date.now()){
  if(!Array.isArray(actions)||!actions.length||actions.length>8)throw Error('Plan vide ou trop long.');
  let simulated=state;const result=[];
@@ -25,13 +34,27 @@ export function validatePlan(actions,state,feed,now=Date.now()){
 }
 export function directorContext(state,feed,alert,telemetry,section,pending,candidates,lastTopic,now=Date.now()){
  const p=chooseProgramme(now,state,feed,alert),obs=telemetry&&Number.isFinite(telemetry.at)&&now>=telemetry.at&&now-telemetry.at<12000&&!telemetry.demo?telemetry:null;
- return {section,date:parisDate(now),time:parisClock(now),revision:state.rev,mode:state.mode,programme:p.name,next:p.next,graphics:state.graphics,ticker:state.ticker,river:state.riverCustom,speaker:state.speaker,special:state.special?{title:state.special.title,items:state.special.items.slice(0,6).map(x=>({title:x.title,source:x.source}))}:null,liveImage:state.liveImage,autoLive:state.autoLive,alertBridge:state.alertBridge,undoAvailable:!!state.undo,events:p.events.slice(0,16).map(e=>({id:e.id,title:e.title,source:e.source,status:e.status,start:e.start,end:e.end})),observed:obs?{name:obs.name,mode:obs.mode,images:obs.images||null,revision:obs.rev,reason:obs.reason||''}:null,alert:alert?.title||null,pending:pending||null,candidates:candidates.slice(0,8).map(x=>({id:x.id,title:x.title,source:x.source,liveVerified:x.liveVerified})),lastTopic};
+ return {section,date:parisDate(now),time:parisClock(now),revision:state.rev,mode:state.mode,programme:p.name,next:p.next,graphics:state.graphics,ticker:state.ticker,river:state.riverCustom,speaker:state.speaker,special:state.special?{title:state.special.title,items:state.special.items.slice(0,6).map(x=>({title:x.title,source:x.source}))}:null,liveImage:state.liveImage,autoLive:state.autoLive,alertBridge:state.alertBridge,undoAvailable:!!state.undo,events:p.events.slice(0,16).map(e=>({id:e.id,title:e.title,source:e.source,status:e.status,start:e.start,end:e.end})),observed:obs?{name:obs.name,mode:obs.mode,images:obs.images||null,revision:obs.rev,reason:obs.reason||''}:null,alert:alert?.title||null,pending:pending||null,candidates:candidates.slice(0,8).map(x=>({id:x.id,title:x.title,source:x.source,liveVerified:x.liveVerified,authorized:x.authorized===true})),lastTopic};
 }
 export function createDirector(io){
- let evidence=null,topic='',candidates=new Map(),sessionTurns=[];
+ let evidence=null,topic='',candidates=new Map(),authorizedVideos=new Map(),sessionTurns=[];
  const remember=(q,a)=>{sessionTurns.push({q,a});sessionTurns=sessionTurns.slice(-5)};
  const current=()=>io.getState();
- const candidateList=()=>[...candidates.values()].slice(-8);
+ const recentEvent=id=>{const now=Date.now(),live=current().state.liveImage,old=authorizedVideos.get(id);return [live?.approved===true?live:null,old].find(e=>e&&videoId(e.url)===id&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE)||null};
+ const candidateList=()=>[...candidates.values()].slice(-8).map(v=>({...v,authorized:!!recentEvent(v.id)}));
+ const summarize=plan=>plan.map(c=>({kind:c.kind,...(c.target?{target:c.target,visible:c.visible}:{}),...(typeof c.text==='string'?{text:c.text}:{}),...(c.title?{title:c.title}:{}),...(c.event?{title:c.event.title}:{}),...(c.theme?{theme:c.theme}:{}),...(c.seconds?{seconds:c.seconds}:{})}));
+ async function mutate(plan,q,seen){
+  if(readOnlyRequest(q))return {status:'not_executed',detail:'Paul a demandé de ne rien modifier. Utiliser un brouillon.'};
+  if(seen.has('write_uncertain'))return {status:'not_executed',detail:'Écriture précédente non vérifiée. Aucune nouvelle commande automatique.'};
+  const scope=preserveScope(q,plan);if(scope.blocked.length){if(plan.some(c=>c.kind==='special')||!scope.allowed.length)return {status:'scope_protected',detail:'Paul a demandé de conserver la programmation, aucune bascule effectuée.'};plan=scope.allowed;}
+  const fingerprint='write:'+JSON.stringify(plan);
+  if(seen.has(fingerprint))return {status:'duplicate',detail:'Cette commande a déjà été tentée dans ce tour. Ne pas la répéter.'};
+  if([...seen].filter(k=>k.startsWith('write:')).length>=3)return {status:'limit',detail:'Limite de trois lots par tour.'};
+  seen.add(fingerprint);
+  const r=await io.executePlan(plan);
+  if(!['verified','superseded','local_demo'].includes(r?.status))seen.add('write_uncertain');
+  return {...r,actions:summarize(plan),...(scope.blocked.length?{blocked:summarize(scope.blocked),detail:'Les actions hors périmètre ont été écartées.'}:{})};
+ }
  const safeVideo=v=>{const id=videoId(v?.url);if(!id||typeof v.title!=='string'||typeof v.source!=='string')return null;return {id,title:clean(v.title,140),source:clean(v.source,80),url:'https://www.youtube.com/watch?v='+id,liveVerified:v.liveVerified===true,checked:Number(v.checked)||Date.now(),event:v.event||null}};
  async function refresh(){try{await io.refresh()}catch{}}
  async function tool(call,q,seen){
@@ -41,7 +64,7 @@ export function createDirector(io){
    if(!Array.isArray(a.terms)||!a.terms.length||a.terms.length>7||a.terms.some(t=>typeof t!=='string'||!/^[-\p{L}\p{N}]{1,50}$/u.test(t)))throw Error('Mots clés invalides.');
    topic=a.terms.join(' ');io.phase('Je consulte les sources sur '+topic+'…');let online=null;await Promise.all([refresh(),io.brain.news(a.terms).then(v=>online=v).catch(()=>{})]);
    const s=current();evidence=searchNews('actualité concernant '+topic,{feed:s.feed,alert:s.alert,editions:s.editions,online,previous:topic});
-   io.showSources(evidence.items);return {topic,accessible:evidence.online,sources:evidence.items.map((x,i)=>({index:i+1,title:x.title,source:x.source,detail:x.detail,url:x.url,published:x.published,kind:x.kind})),limitation:'Résumés RSS et corpus TIVI5, articles complets non vérifiés.'};
+   io.showSources(evidence.items,evidence);return {topic,accessible:evidence.online,sources:evidence.items.map((x,i)=>({index:i+1,title:x.title,source:x.source,detail:x.detail,url:x.url,published:x.published,publishedParis:x.published?parisDate(x.published)+' '+parisClock(x.published).slice(0,5):null,kind:x.kind})),limitation:'Résumés RSS et corpus TIVI5, articles complets non vérifiés. Ne pas prétendre avoir vérifié indépendamment les faits.'};
   }
   if(name==='search_video'){
    if(seen.has(name))throw Error('Recherche vidéo déjà effectuée dans ce tour.');seen.add(name);
@@ -51,7 +74,7 @@ export function createDirector(io){
    const local=availableDirects(s.state,s.feed,now).filter(e=>e.origin==='scanner'&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE&&keys.some(k=>fold(e.title+' '+e.source).includes(k))).map(e=>({...e,liveVerified:true,event:e}));
    const found=[...local,...(Array.isArray(remote.items)?remote.items:[])].map(safeVideo).filter(Boolean);for(const v of found)candidates.set(v.id,v);
    const selected=[...new Map(found.map(v=>[v.id,v])).values()].slice(0,8);
-   io.showVideos(selected,term);return {topic:term,items:selected.map(({event,...v})=>v),youtubeApi:remote.status,limitation:'Droits à confirmer par Paul; statut de lecture observé seulement côté lecteur. Sans API, recherche limitée aux signaux de la veille.'};
+   io.showVideos(selected,term);return {topic:term,items:selected.map(({event,...v})=>({...v,authorized:!!recentEvent(v.id)})),youtubeApi:remote.status,limitation:'Les droits sont requis seulement pour un signal nouveau ; le statut de lecture est observé côté lecteur. Sans API, recherche limitée aux signaux de la veille.'};
   }
   if(name==='inspect_video'){
    if(seen.has(name))throw Error('Lien déjà vérifié dans ce tour.');seen.add(name);const raw=bounded(a.url,500),id=videoId(raw)||(/^[-_A-Za-z0-9]{11}$/.test(raw)?raw:'');if(!id)throw Error('Lien YouTube invalide.');
@@ -61,34 +84,59 @@ export function createDirector(io){
    io.phase('Je vérifie le lien YouTube…');const v=safeVideo(await io.brain.video(id));if(!v)throw Error('Métadonnées indisponibles.');candidates.set(v.id,v);io.showVideos([v],topic,false);return {...v,limitation:'Métadonnées seulement; le direct et les droits doivent être confirmés.'};
   }
   if(name==='select_video'){
-   const v=candidates.get(a.id);if(!v)throw Error('Candidat inconnu. Recherche ou inspecte le lien fourni.');io.showVideos([v],topic,false);return {selected:v.title,requiresHuman:true,modeUnchanged:true,detail:'Le bouton Autoriser et afficher les images est obligatoire pour attester les droits; le modèle ne peut pas les accorder.'};
+   const v=candidates.get(a.id);if(!v)throw Error('Candidat inconnu. Recherche ou inspecte le lien fourni.');
+   const approved=recentEvent(v.id);
+   if(a.mode==='execute'&&approved){const live=current().state.liveImage;if(live?.approved===true&&videoId(live.url)===v.id)return {status:'already_active',title:v.title,modeUnchanged:true,detail:'Signal déjà inscrit au conducteur ; lecture à vérifier.'};return mutate([{kind:'image',event:approved,approved:true}],q,seen)}
+   io.showVideos([v],topic,false);return {selected:v.title,requiresHuman:!approved,modeUnchanged:true,detail:approved?'Signal déjà autorisé ; execute en cas de demande explicite.':'Seule l’attestation de droits et, si nécessaire, du direct de ce signal est requise. Les autres actions et recherches n’attendent pas.'};
   }
   if(name==='prepare_special'){
-   if(seen.has('mutation'))throw Error('Un seul plan par tour.');seen.add('mutation');if(!evidence||!Array.isArray(a.indices)||!a.indices.length||a.indices.length>6||new Set(a.indices).size!==a.indices.length||a.indices.some(i=>!Number.isInteger(i)||i<1||i>evidence.items.length))throw Error('Recherche sourcée requise avant la spéciale.');
-   const s=current(),result={...evidence,items:a.indices.map(i=>evidence.items[i-1])};const p=buildSpecial(result,s.state,s.feed);if(!p)throw Error('Aucun élément récent utilisable.');if(!await io.propose(p.commands))throw Error("Proposition refusée par le moteur de régie.");return {prepared:true,requiresConfirmation:true,actions:p.commands.map(c=>c.kind),title:p.commands[0].title};
+   if(!evidence||!Array.isArray(a.indices)||!a.indices.length||a.indices.length>6||new Set(a.indices).size!==a.indices.length||a.indices.some(i=>!Number.isInteger(i)||i<1||i>evidence.items.length))throw Error('Recherche sourcée requise avant la spéciale.');
+   const s=current(),result={...evidence,items:a.indices.map(i=>evidence.items[i-1])};const p=buildSpecial(result,s.state,s.feed);if(!p)throw Error('Aucun élément récent utilisable.');
+   if(a.mode==='execute'&&!readOnlyRequest(q))return mutate(p.commands,q,seen);
+   if(preserveScope(q,p.commands).blocked.length)return {status:'scope_protected',detail:'Paul a demandé de ne pas passer en spéciale.'};
+   if(!await io.propose(p.commands))throw Error('Brouillon refusé par le moteur de régie.');return {prepared:true,draft:true,actions:summarize(p.commands),title:p.commands[0].title};
   }
-  if(name==='propose_regie'){
-   if(seen.has('mutation'))throw Error('Un seul plan par tour.');seen.add('mutation');const s=current(),plan=validatePlan(a.actions,s.state,s.feed);if(!await io.propose(plan))throw Error('Proposition refusée par le moteur de régie.');return {prepared:true,requiresConfirmation:true,actions:plan};
+  if(name==='execute_regie'||name==='propose_regie'){
+   const s=current();let plan=validatePlan(a.actions,s.state,s.feed);const scope=preserveScope(q,plan);if(!scope.allowed.length)return {status:'scope_protected',detail:'La demande interdit cette bascule.'};plan=scope.allowed;
+   // A scanner signal not previously scheduled with rights must still use human approval.
+   if(plan.some(c=>c.kind==='confirmLive'&&c.event?.origin==='scanner')){
+    const safe=plan.filter(c=>!(c.kind==='confirmLive'&&c.event?.origin==='scanner'));
+    const result=name==='execute_regie'&&safe.length&&!readOnlyRequest(q)?await mutate(safe,q,seen):null;
+    return {status:result?.status||'rights_required',completed:result,requiresHuman:true,detail:'Pour prendre un nouveau direct en plein écran, atteste son signal et ses droits dans le conducteur. Les autres actions demandées restent indépendantes.'};
+   }
+   if(name==='execute_regie'&&!readOnlyRequest(q))return mutate(plan,q,seen);
+   if(!await io.propose(plan))throw Error('Brouillon refusé par le moteur de régie.');return {prepared:true,draft:true,actions:summarize(plan)};
   }
   if(name==='confirm_plan'){
-   if(seen.has('mutation'))throw Error('Un seul plan par tour.');seen.add('mutation');if(!io.pending()||!consentText(q))return {confirmed:false,detail:'Accord explicite nécessaire : bouton Confirmer ou oui/fais-le pour ce plan précis.'};
-   return await io.confirm();
+   if(seen.has('confirm_plan'))return {status:'duplicate',detail:'Brouillon déjà traité pour ce tour.'};
+   if(!io.pending())return {status:'no_draft',detail:'Aucun brouillon en attente. Si Paul demande clairement une action identifiable dans la conversation, appelle execute_regie maintenant.'};
+   if(!consentText(q))return {confirmed:false,detail:'Si Paul demande une action ordinaire identifiable, utilise execute_regie ; ne redemande pas un accord général.'};
+   if(seen.has('write_uncertain'))return {status:'not_executed'};
+   seen.add('confirm_plan');const r=await io.confirm();if(!['verified','superseded','local_demo'].includes(r?.status))seen.add('write_uncertain');return r;
   }
-  if(name==='cancel_plan'){if(seen.has('mutation'))throw Error('Un seul plan par tour.');seen.add('mutation');io.cancel();return {cancelled:true}}
+  if(name==='cancel_plan'){io.cancel();return {cancelled:true}}
   throw Error('Outil inconnu.');
  }
  return {async ask(q){
   const observations=[],seen=new Set();let answer='';
-  for(let round=0;round<4;round++){
+  // An unambiguous affirmative against an existing exact draft is authorization,
+  // not free-form intent recognition. Still execute via the normal receipt path.
+  if(io.pending()&&consentText(q)){
+   const r=await io.confirm();answer=r?.message||(r?.status==='verified'?'C’est fait, le conducteur a été vérifié.':r?.status==='superseded'?'La commande a été enregistrée, puis le conducteur a changé.':'Je n’ai pas pu vérifier l’application du brouillon.');
+   remember(q,answer);return {answer,observations:[{tool:'confirm_plan',result:r}]};
+  }
+  for(let round=0;round<5;round++){
    const s=current(),ctx=directorContext(s.state,s.feed,s.alert,s.telemetry,s.section,io.pending(),candidateList(),topic);
    ctx.sessionTurns=sessionTurns;io.phase(round?'Mistral examine les résultats…':'Mistral comprend ta demande…');
-   const out=await io.brain.agent(q,ctx,observations,round===3);
+   const out=await io.brain.agent(q,ctx,observations,round===4);
    if(!out.calls.length){answer=out.answer;break}
-   if(round===3)throw Error('Plan trop complexe pour ce tour.');
+   if(round===4)break;
    for(const call of out.calls.slice(0,5)){try{const result=await tool(call,q,seen);observations.push({tool:call.name,result})}catch(e){observations.push({tool:call.name,error:bounded(String(e.message||e),220)})}}
    if(observations.length>=10)break;
   }
-  if(!answer)answer='J’ai atteint la limite de préparation de ce tour. Les résultats et éventuelles propositions sont affichés; rien n’est appliqué sans confirmation.';
+  if(!answer)answer='Je suis arrivé à la limite du tour. Les opérations réellement effectuées et les recherches sont indiquées ci-dessus ; je ne relance rien automatiquement.';
+  const writes=observations.filter(o=>['execute_regie','prepare_special','confirm_plan','select_video'].includes(o.tool)&&o.result?.status);if(writes.some(o=>['unverified','conflict','not_connected','not_executed','session_closed'].includes(o.result.status)))answer+='\nCertaines opérations n’ont pas été vérifiées : consulte les reçus de régie ci-dessus.';
+  if(sessionTurns.length)answer=answer.replace(/^(?:Salut|Bonjour|Coucou)(?: Paul)?[ !,.:–—]+/i,'').trim();
   remember(q,answer);return {answer,observations};
- },reset(){evidence=null;topic='';candidates.clear();sessionTurns=[]}};
+ },authorizeVideo(event){if(event?.approved===true&&videoId(event.url))authorizedVideos.set(videoId(event.url),event)},reset(){evidence=null;topic='';candidates.clear();authorizedVideos.clear();sessionTurns=[]}};
 }

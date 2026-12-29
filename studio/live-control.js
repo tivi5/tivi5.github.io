@@ -1,4 +1,4 @@
-import {createDirector} from './milo-director.mjs?v=171';
+import {createDirector} from './milo-director.mjs?v=172';
 import {companionAnswer,deskStatus,checkedPlan} from './regie-companion.mjs?v=170';
 import {readState,writeStateBatch,subscribeState,chooseProgramme,eventsFor,loadFeed,parisClock,parisDate,videoId,clean,programmeRows,riverItems} from '../live-engine.mjs?v=170';
 const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent?.append(n);return n};
@@ -23,7 +23,7 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
  const link=el('a','lc-open','Ouvrir l’antenne ↗',hero);link.href='/live/';link.target='_blank';link.rel='noopener noreferrer';
  const tabs=el('nav','lc-tabs',null,root);tabs.setAttribute('aria-label','Sections Milo');let currentTab='assistant';const tabButtons={};
  const panel=el('section','lc-panel',null,root),ph=el('div','lc-panel-title',null,panel);el('h3','','La régie avec Milo',ph);const badge=el('span','lc-chip','Mistral Cloud',ph);
- el('p','lc-help','Discute avec Milo ou prépare une action. Mistral comprend tes demandes et prépare le lot de modifications. Tu valides une seule fois.',panel);
+ el('p','lc-help','Demande une modification à Milo : il l’applique et vérifie le conducteur. Un brouillon reste un brouillon ; seuls les droits d’un nouveau signal doivent être attestés.',panel);
  const chat=el('div','lc-chat',null,panel);chat.setAttribute('role','log');chat.setAttribute('aria-live','polite');
  function say(value,who='assistant'){historyMessages.push({role:who,text:clean(value,1200)});historyMessages=historyMessages.slice(-12);const b=el('div','lc-message '+(who==='user'?'lc-user':''),value,chat);while(chat.childNodes.length>12)chat.firstChild.remove();chat.scrollTop=chat.scrollHeight;return b}
  async function writeReply(value){const text=String(value||'');if(matchMedia('(prefers-reduced-motion: reduce)').matches||text.length<35){say(text);return}const b=say(text);b.setAttribute('aria-label',text);b.setAttribute('aria-live','off');b.textContent='';phase('Je t’affiche ma réponse…');const step=Math.max(3,Math.ceil(text.length/20));for(let i=step;i<text.length+step;i+=step){if(!valid())return;b.textContent=text.slice(0,i);chat.scrollTop=chat.scrollHeight;await new Promise(r=>setTimeout(r,23))}b.textContent=text;}
@@ -38,7 +38,7 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
  const proposals=el('div','lc-quick',null,panel);
  for(const [txt,cmd] of [['Où en est-on ?',{kind:'status'}],['Journal',{kind:'journal'}],['Automatique',{kind:'auto'}],['Fermer',{kind:'off'}]])button(txt,()=>cmd.kind==='status'?status():propose(cmd),proposals,'lc-secondary');
  button('Annuler dernière action',()=>propose({kind:'undo'}),proposals,'lc-secondary');
- const confirmBox=el('div','lc-confirm',null,panel);confirmBox.hidden=true;el('small','','COMMANDE À VALIDER',confirmBox);const proposalTitle=el('strong','',null,confirmBox),proposalText=el('p','',null,confirmBox),confirmActions=el('div','lc-actions',null,confirmBox);
+ const confirmBox=el('div','lc-confirm',null,panel);confirmBox.hidden=true;el('small','','BROUILLON DE RÉGIE',confirmBox);const proposalTitle=el('strong','',null,confirmBox),proposalText=el('p','',null,confirmBox),confirmActions=el('div','lc-actions',null,confirmBox);
  button('Confirmer',()=>execute(),confirmActions,'lc-primary');button('Annuler',()=>{cancelPlan();say('Commande annulée.')},confirmActions,'lc-secondary');
  const editor=el('section','lc-panel',null,root);el('h3','','Préparer un direct',editor);el('p','lc-help','Renseigne uniquement un flux officiel ou dont tu as l’autorisation. Le journal reste à l’antenne tant que son démarrage n’est pas confirmé.',editor);
  const form=el('form','lc-form',null,editor);
@@ -62,7 +62,8 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
  let startedChat=false;const stopMemory=brain?.subscribe?.(turns=>{if(!valid()||startedChat)return;if(turns.length){chat.replaceChildren();historyMessages=[];for(const t of turns){say(t.q,'user');say(t.a)}}});
  function status(){say(companionAnswer('état de l’antenne',state,feed,alert,telemetryNow(),null).reply)}
  function cancelPlan(){pending=null;operationId=null;context=null;confirmBox.hidden=true;}
- function propose(cmd,immediate=false){if(!valid()||executing)return false;const plan=Array.isArray(cmd)?cmd:[cmd];try{if(plan.length===1&&plan[0].kind==='undo'){if(!state.undo)throw Error('Aucune action récente à annuler.')}else checkedPlan(state,plan)}catch(e){say('Je ne peux pas préparer cette action : '+e.message);return false}pending=plan;operationId=crypto.randomUUID();proposalRev=state.rev;context={pending:true};showTab('assistant');proposalTitle.textContent=pending.map(desc).join(' · puis · ');proposalText.textContent=pending.map(c=>c.kind==='special'?(c.items?.length?c.items.length+' informations sourcées · ':'')+(c.detail||''):c.kind==='schedule'?labelTime(c.event.start)+' · '+c.event.source:'').filter(Boolean).join(' · ')||'Antenne privée TIVI5 Live.';confirmBox.hidden=false;if(immediate){void execute();return true}confirmBox.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;}
+ function propose(cmd,hidden=false){if(!valid()||executing)return false;const plan=Array.isArray(cmd)?cmd:[cmd];try{if(plan.length===1&&plan[0].kind==='undo'){if(!state.undo)throw Error('Aucune action récente à annuler.')}else checkedPlan(state,plan)}catch(e){say('Je ne peux pas préparer cette action : '+e.message);return false}pending=plan;operationId=crypto.randomUUID();proposalRev=state.rev;context={pending:true};showTab('assistant');proposalTitle.textContent=pending.map(desc).join(' · puis · ');proposalText.textContent=pending.map(c=>c.kind==='special'?(c.items?.length?c.items.length+' informations sourcées · ':'')+(c.detail||''):c.kind==='schedule'?labelTime(c.event.start)+' · '+c.event.source:'').filter(Boolean).join(' · ')||'Antenne privée TIVI5 Live.';confirmBox.hidden=hidden;if(hidden)return true;confirmBox.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;}
+ async function executePlan(plan){if(!valid()||executing||!propose(plan,true))return {status:'not_executed'};return execute()}
  async function execute(){
   if(!pending||!valid()||executing)return {status:'not_executed'};
   if(shared&&shareStatus!=='shared'){say('Je n’ai pas de connexion confirmée au conducteur partagé. Je conserve ta proposition, sans rien modifier localement.');return {status:'not_connected'}}
@@ -72,16 +73,16 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
    const result=await shared.commit(state,c,id);if(!valid())return {status:'session_closed'};
    if(result.state)state=result.state;const ok=result.status==='verified'||result.status==='superseded';
    // An acknowledged transaction is never automatically repeated on a missing readback.
-   const message=ok?(result.status==='superseded'?'Commande enregistrée, puis conducteur modifié ailleurs. ':'C’est fait, Paul : ')+c.map(desc).join(' · ')+'. Reçu Firebase, révision '+result.rev+'.'+(c.some(x=>x.kind==='image'||x.kind==='confirmLive')?' La lecture vidéo doit encore être confirmée par le lecteur.':''):'Firebase a accepté l’écriture, mais je n’ai pas pu vérifier son reçu. Je ne la répète pas automatiquement.';
+   const message=ok?(result.status==='superseded'?'Commande enregistrée, puis conducteur modifié ailleurs. ':'C’est fait : ')+c.map(desc).join(' · ')+'. Reçu Firebase, révision '+result.rev+'.'+(c.some(x=>x.kind==='image'||x.kind==='confirmLive')?' La lecture vidéo doit encore être confirmée par le lecteur.':''):'Firebase a accepté l’écriture, mais je n’ai pas pu vérifier son reçu. Je ne la répète pas automatiquement.';
    cancelPlan();say(message);void brain?.remember?.('Action demandée : '+c.map(desc).join(' · '),message);render();return {status:result.status,revision:result.rev,message};
   }catch(e){if(valid()){cancelPlan();say('Je n’ai pas pu confirmer cette commande : '+clean(e.message,200)+'. Je ne la relance pas automatiquement.');render()}return {status:'unverified',message:clean(e.message,200)}}finally{executing=false;phase('')}
  }
- function sourcesMessage(items){if(!items?.length)return;const wrap=el('div','lc-evidence',null,chat);el('small','','Sources consultées',wrap);for(const [i,x] of items.slice(0,7).entries()){if(x.url&&/^https:\/\//i.test(x.url)){const a=el('a','lc-source-link','['+(i+1)+'] '+x.source+' · '+x.title,wrap);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer'}else el('span','lc-source-link','['+(i+1)+'] '+x.source+' · '+x.title,wrap)}chat.scrollTop=chat.scrollHeight}
+ function sourcesMessage(items,evidence){if(!items?.length)return;const wrap=el('div','lc-evidence',null,chat);el('small','','Sources consultées · titres et résumés, non vérifiés indépendamment',wrap);if(evidence?.online?.length)el('p','lc-help',evidence.online.filter(x=>x.ok).length+'/'+evidence.online.length+' sources ou index accessibles',wrap);for(const [i,x] of items.slice(0,7).entries()){if(x.url&&/^https:\/\//i.test(x.url)){const a=el('a','lc-source-link','['+(i+1)+'] '+x.source+' · '+x.title,wrap);a.href=x.url;a.target='_blank';a.rel='noopener noreferrer'}else el('span','lc-source-link','['+(i+1)+'] '+x.source+' · '+x.title,wrap);if(x.published)el('small','lc-help',labelTime(x.published)+' (heure de Paris)',wrap)}chat.scrollTop=chat.scrollHeight}
  function catalog(){return window.TIVI5_EDITIONS?.editions||[]}
  function telemetryNow(){try{return JSON.parse(localStorage.getItem('tivi5-live-monitor-v1'))}catch{return null}}
 
  let videoCards=new Map(),sourceCards=null;
- function showSources(items){if(sourceCards)sourceCards.remove();if(!items?.length)return;sourcesMessage(items);sourceCards=chat.lastElementChild;}
+ function showSources(items,evidence){if(sourceCards)sourceCards.remove();if(!items?.length)return;sourcesMessage(items,evidence);sourceCards=chat.lastElementChild;}
  function showVideos(items,topic,includeSearch=true){
   if(!valid())return;
   let wrap=chat.querySelector('.lc-video-results');if(!wrap||!wrap.isConnected){wrap=el('div','lc-evidence lc-video-results',null,chat);el('small','','Images en direct · sources et autorisation',wrap);videoCards=new Map();}
@@ -89,16 +90,16 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
   for(const v of items){if(videoCards.has(v.id)&&videoCards.get(v.id).isConnected)videoCards.get(v.id).remove();const box=el('div','lc-video-choice',null,wrap);videoCards.set(v.id,box);const a=el('a','lc-source-link',v.source+' · '+v.title,box);a.href=v.url;a.target='_blank';a.rel='noopener noreferrer';
    el('p','lc-help',v.liveVerified?'Signal annoncé actif par la source.':'Métadonnées vérifiées, statut direct non confirmé.',box);
    const label=el('label','lc-check',null,box),check=el('input','',null,label);check.type='checkbox';el('span','',v.liveVerified?'Je dispose des droits d’intégration de ce signal.':'Je confirme le direct et les droits d’intégration.',label);
-   const b=button('Autoriser et afficher les images',async()=>{if(!check.checked||!valid()||busy||executing)return;const at=Date.now();if(v.liveVerified&&at-v.checked>45*60000){say('Ce signal doit être vérifié de nouveau avant de le prendre à l’antenne.');return}const event=v.event||{id:'manual-'+v.id,title:v.title,source:v.source,url:v.url,start:at-1000,end:at+2*3600e3,status:'confirmed',checked:v.liveVerified?v.checked:at,origin:'manual'};if(!propose({kind:'image',event,approved:true}))return;b.disabled=true;const result=await execute();if(result.status==='verified'||result.status==='superseded'){b.textContent='Conducteur enregistré';check.disabled=true}else{b.textContent='Vérifier le conducteur';check.checked=false;check.disabled=true;}},box,'lc-primary');b.disabled=true;check.onchange=()=>b.disabled=!check.checked;
+   const b=button('Autoriser et afficher les images',async()=>{if(!check.checked||!valid()||busy||executing)return;const at=Date.now();if(v.liveVerified&&at-v.checked>45*60000){say('Ce signal doit être vérifié de nouveau avant de le prendre à l’antenne.');return}const event=v.event||{id:'manual-'+v.id,title:v.title,source:v.source,url:v.url,start:at-1000,end:at+2*3600e3,status:'confirmed',checked:v.liveVerified?v.checked:at,origin:'manual'};b.disabled=true;const result=await executePlan([{kind:'image',event,approved:true}]);if(result.status==='verified'||result.status==='superseded'){director.authorizeVideo({...event,approved:true});b.textContent='Conducteur enregistré';check.disabled=true}else{b.textContent='Vérifier le conducteur';check.checked=false;check.disabled=true;}},box,'lc-primary');b.disabled=true;check.onchange=()=>b.disabled=!check.checked;
   }
   chat.scrollTop=chat.scrollHeight;
  }
- const director=createDirector({brain,getState:()=>({state,feed,alert,telemetry:telemetryNow(),editions:catalog(),section:studioContext()}),refresh,phase,showSources,showVideos,propose:plan=>propose(plan),pending:()=>pending?{revision:proposalRev,actions:pending.map(desc)}:null,confirm:execute,cancel:cancelPlan});
+ const director=createDirector({brain,getState:()=>({state,feed,alert,telemetry:telemetryNow(),editions:catalog(),section:studioContext()}),refresh,phase,showSources,showVideos,propose:plan=>propose(plan),executePlan,pending:()=>pending?{revision:proposalRev,actions:pending.map(desc)}:null,confirm:execute,cancel:cancelPlan});
  async function ask(){
   const q=input.value.trim();if(!q||!valid()||busy||executing)return;input.value='';startedChat=true;say(q,'user');
   busy=true;send.disabled=true;sourceCards=null;
   try{const response=await director.ask(q);if(!valid())return;await writeReply(response.answer);if(valid())void brain?.remember?.(q,response.answer)}
-  catch(e){if(valid()){const msg='Je n’ai pas pu terminer cette demande avec Mistral : '+clean(e.message,220)+'. Aucune nouvelle commande n’est lancée sans confirmation.';say(msg);void brain?.remember?.(q,msg)}}
+  catch(e){if(valid()){const msg='Je n’ai pas pu terminer cette demande avec Mistral : '+clean(e.message,220)+'. Si une commande a déjà été enregistrée, son reçu figure ci-dessus. Je ne la répète pas automatiquement.';say(msg);void brain?.remember?.(q,msg)}}
   finally{busy=false;send.disabled=false;phase('');render()}
  }
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();ask()}});

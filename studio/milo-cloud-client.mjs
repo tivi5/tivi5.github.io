@@ -16,7 +16,7 @@ export function createCloudBrain({ref,db,runTransaction,onSnapshot,serverTimesta
  }
  async function check(force=false){
   if(!valid()||checking||(!force&&Date.now()-lastCheck<30000))return;checking=true;lastCheck=Date.now();
-  try{const r=await request('/health',{},8000);if(valid())status=r.status===200&&r.data.ready===true&&r.data.agent===true?(status==='online'?'online':'ready'):r.status===401?'permission':'offline'}catch{if(valid())status='offline'}finally{checking=false}
+  try{const r=await request('/health',{},8000);if(valid())status=r.status===200&&r.data.ready===true&&r.data.agent===true&&r.data.agentVersion===172?(status==='online'?'online':'ready'):r.status===401?'permission':'offline'}catch{if(valid())status='offline'}finally{checking=false}
  }
  async function prompt(value){
   if(!valid())throw Error('Session fermée.');
@@ -31,7 +31,7 @@ export function createCloudBrain({ref,db,runTransaction,onSnapshot,serverTimesta
   const r=await request('/news',{terms},18000);if(r.status!==200||!Array.isArray(r.data.items)||!Array.isArray(r.data.sources))throw Error('Recherche Cloud indisponible.');return r.data;
  }
  async function video(id){const r=await request('/video',{id},12000);if(r.status!==200||r.data.id!==id||typeof r.data.title!=='string'||typeof r.data.source!=='string')throw Error('Métadonnées YouTube indisponibles.');return r.data;}
- async function agent(q,context,observations=[],final=false){const r=await request('/agent',{q,context,observations,final,memory:turns.slice(-8).map(({q,a})=>({q,a}))},90000);if(r.status===429)throw Error('Quota gratuit Mistral épuisé ou modèle momentanément occupé.');if(r.status===404)throw Error('Le Worker Cloudflare doit être mis à jour vers V171.');if(r.status!==200||!Array.isArray(r.data.calls)||typeof r.data.answer!=='string')throw Error('Mistral Cloud n’a pas renvoyé de réponse exploitable.');status='online';return r.data;}
+ async function agent(q,context,observations=[],final=false){const r=await request('/agent',{q,context,observations,final,memory:turns.slice(-8).map(({q,a})=>({q,a}))},90000);if(r.status===429)throw Error('Quota gratuit Mistral épuisé ou modèle momentanément occupé.');if(r.status===404)throw Error('Le Worker Cloudflare doit être mis à jour vers V172.');if(r.status===200&&r.data.version!==172)throw Error('Le Worker Cloudflare est encore en V171 : déploie le code V172.');if(r.status!==200||!Array.isArray(r.data.calls)||typeof r.data.answer!=='string')throw Error('Mistral Cloud n’a pas renvoyé de réponse exploitable.');status='online';return r.data;}
  async function videoSearch(topic){const r=await request('/video-search',{topic},18000);if(r.status!==200||!Array.isArray(r.data.items))throw Error('Recherche vidéo indisponible.');return r.data;}
  async function remember(q,a){
   if(!valid()||memoryStatus==='permission')return false;

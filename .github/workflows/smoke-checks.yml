@@ -14,6 +14,7 @@ on:
       - tests/milo-brain.mjs
       - tests/milo-cloud.mjs
       - tests/milo-v171.mjs
+      - tests/milo-v172.mjs
       - studio/regie-sync.mjs
       - backend/milo-cloud-worker.mjs
       - scripts/live_watch.py
@@ -88,6 +89,7 @@ jobs:
           node tests/milo-brain.mjs
           node tests/milo-cloud.mjs
           node tests/milo-v171.mjs
+          node tests/milo-v172.mjs
           node --check studio/milo-cloud-client.mjs
           node --check backend/milo-cloud-worker.mjs
           node tests/regie-companion.mjs
