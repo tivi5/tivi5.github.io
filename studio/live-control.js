@@ -1,6 +1,6 @@
 import {createDirector} from './milo-director.mjs?v=171';
 import {companionAnswer,deskStatus,checkedPlan} from './regie-companion.mjs?v=170';
-import {readState,subscribeState,chooseProgramme,eventsFor,loadFeed,parisClock,parisDate,videoId,clean,programmeRows,riverItems} from '../live-engine.mjs?v=170';
+import {readState,writeStateBatch,subscribeState,chooseProgramme,eventsFor,loadFeed,parisClock,parisDate,videoId,clean,programmeRows,riverItems} from '../live-engine.mjs?v=170';
 const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent?.append(n);return n};
 const button=(label,fn,parent,cls='')=>{const b=el('button',cls,label,parent);b.type='button';b.onclick=fn;return b};
 const labelTime=t=>parisDate(t)+' · '+parisClock(t).slice(0,5);
@@ -65,9 +65,10 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain,o
  function propose(cmd,immediate=false){if(!valid()||executing)return false;const plan=Array.isArray(cmd)?cmd:[cmd];try{if(plan.length===1&&plan[0].kind==='undo'){if(!state.undo)throw Error('Aucune action récente à annuler.')}else checkedPlan(state,plan)}catch(e){say('Je ne peux pas préparer cette action : '+e.message);return false}pending=plan;operationId=crypto.randomUUID();proposalRev=state.rev;context={pending:true};showTab('assistant');proposalTitle.textContent=pending.map(desc).join(' · puis · ');proposalText.textContent=pending.map(c=>c.kind==='special'?(c.items?.length?c.items.length+' informations sourcées · ':'')+(c.detail||''):c.kind==='schedule'?labelTime(c.event.start)+' · '+c.event.source:'').filter(Boolean).join(' · ')||'Antenne privée TIVI5 Live.';confirmBox.hidden=false;if(immediate){void execute();return true}confirmBox.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;}
  async function execute(){
   if(!pending||!valid()||executing)return {status:'not_executed'};
-  if(!shared||shareStatus!=='shared'){say('Je n’ai pas de connexion confirmée au conducteur partagé. Je conserve ta proposition, sans rien modifier localement.');return {status:'not_connected'}}
+  if(shared&&shareStatus!=='shared'){say('Je n’ai pas de connexion confirmée au conducteur partagé. Je conserve ta proposition, sans rien modifier localement.');return {status:'not_connected'}}
   const c=pending,id=operationId;if(proposalRev!==state.rev){cancelPlan();say('Le conducteur a changé depuis cette proposition. Je ne réapplique pas un ancien ordre.');return {status:'conflict'}}
   executing=true;phase('J’applique et je vérifie le conducteur…');try{
+   if(!shared){state=writeStateBatch(c);cancelPlan();say('Conducteur de démonstration local enregistré · aucune synchronisation Firebase.');render();return {status:'local_demo'}}
    const result=await shared.commit(state,c,id);if(!valid())return {status:'session_closed'};
    if(result.state)state=result.state;const ok=result.status==='verified'||result.status==='superseded';
    // An acknowledged transaction is never automatically repeated on a missing readback.
