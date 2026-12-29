@@ -21,6 +21,13 @@ window.TIVI5_LIVE_EDITION=()=>({date:'2026-12-29',stories:Array.from({length:5},
 const page=new N();mount(page);assert.equal(page.dataset.mounted,'true');assert.ok(page.querySelector('.live-now').textContent);page.querySelector('.live-demo').onclick();assert.equal(page.querySelector('.live-control-status').textContent,'Simulation 6 h');page.querySelector('.live-play').onclick();assert.equal(page.querySelector('.live-paused').hidden,false);page.querySelector('.live-return').onclick();assert.equal(page.querySelector('.live-paused').hidden,true);
 const parent=new N();mountLiveControl(parent,()=>true);const nodes=n=>[n,...n.childNodes.flatMap(nodes)];const find=(label)=>nodes(parent).find(n=>n.textContent===label&&n.tagName==='BUTTON');
 find('Journal').onclick();assert.equal(readState().mode,'auto');find('Confirmer').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Annuler').onclick();assert.equal(readState().mode,'journal');find('Automatique').onclick();find('Confirmer').onclick();assert.equal(readState().mode,'auto');assert.ok(store.has(STATE_KEY));
+find('Veille').onclick();
+assert.equal(nodes(parent).find(n=>n.className==='lc-root').dataset.tab,'watch');
+assert.equal(nodes(parent).find(n=>n.className==='lc-panel lc-watch-panel').hidden,false);
+assert.ok(nodes(parent).find(n=>n.textContent==='Signaux vérifiés'));
+find('Réglages').onclick();assert.equal(nodes(parent).find(n=>n.className==='lc-panel lc-watch-panel').hidden,true);
+find('Milo').onclick();assert.equal(nodes(parent).find(n=>n.className==='lc-root').dataset.tab,'assistant');
+console.log('PASS V174 : navigation Milo, veille et réglages (DOM simulé).');
 console.log('PASS : montage DOM simulé, simulation, pause/reprise et confirmation Studio.');
 
 const {writeState,parisClock}=await import('../live-engine.mjs');
