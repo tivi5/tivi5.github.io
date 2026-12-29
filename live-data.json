@@ -41,10 +41,64 @@
   ],
   "headlines": [
     {
+      "title": "Cuba-Venezuela : peut-on comparer Díaz-Canel et Maduro ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-venezuela-peut-on-comparer-d%C3%ADaz-canel-et-maduro",
+      "published": 1798565320000
+    },
+    {
+      "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel",
+      "published": 1798564974000
+    },
+    {
+      "title": "REPLAY : réunion du Conseil de sécurité de l'ONU après les frappes sur Cuba",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-replay-r%C3%A9union-du-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-apr%C3%A8s-les-frappes-sur-cuba",
+      "published": 1798564802000
+    },
+    {
+      "title": "Quel est le coût économique du changement climatique ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique",
+      "published": 1798564686000
+    },
+    {
+      "title": "États-Unis : quelles règles encadrent l'action américaine à Cuba ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-%C3%A9tats-unis-quelles-r%C3%A8gles-encadrent-l-action-am%C3%A9ricaine-%C3%A0-cuba",
+      "published": 1798564601000
+    },
+    {
+      "title": "Cuba : \"Nous n'engageons pas de dialogue sous la pression\"",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-nous-n-engageons-pas-de-dialogue-sous-la-pression",
+      "published": 1798564532000
+    },
+    {
+      "title": "Le président du BHV jugé pour \"travail dissimulé\" en septembre 2027",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/france/20261229-pr%C3%A9sident-bhv-grand-magasin-jug%C3%A9-travail-dissimul%C3%A9-septembre-2027-proc%C3%A8s-justice",
+      "published": 1798564415000
+    },
+    {
+      "title": "Les grands patrons de l'IA auditionnés par le Congrès américain le 9 février",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-les-grands-patrons-de-l-ia-auditionn%C3%A9s-par-le-congr%C3%A8s-am%C3%A9ricain-le-9-f%C3%A9vrier",
+      "published": 1798563990000
+    },
+    {
       "title": "Le Bangladesh accuse l'Inde d'avoir facilité la venue de Sheikh Hasina à sa frontière, New Delhi dément",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-le-bangladesh-accuse-l-inde-d-avoir-facilit%C3%A9-la-venue-de-sheikh-hasina-%C3%A0-sa-fronti%C3%A8re-new-delhi-d%C3%A9ment",
       "published": 1798562314000
+    },
+    {
+      "title": "En Israël, les ambitions militaires du nouveau gouvernement se heurtent aux exigences budgétaires",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/en-israel-les-ambitions-militaires-du-nouveau-gouvernement-se-heurtent-aux-exigences-budgetaires_6826281_3210.html",
+      "published": 1798561807000
     },
     {
       "title": "Cuba : le chef de l'ONU appelle à la retenue",
@@ -65,18 +119,6 @@
       "published": 1798560910000
     },
     {
-      "title": "La Côte d’Ivoire envoie des militaires pour la lutte contre les gangs en Haïti",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/la-cote-d-ivoire-envoie-a-son-tour-des-militaires-pour-la-lutte-contre-les-gangs-en-haiti_6826279_3212.html",
-      "published": 1798560639000
-    },
-    {
-      "title": "Afrique du Sud : le documentaire \"WireCar Grand Prix\" primé aux Emmy Awards",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-afrique-du-sud-le-documentaire-wirecar-grand-prix-prim%C3%A9-au-emmy-awards",
-      "published": 1798560590000
-    },
-    {
       "title": "Birmanie: la junte lance des consultations locales de paix, mais exclut d'importants groupes armés ethniques",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-birmanie-la-junte-lance-des-consultations-locales-de-paix-mais-exclut-d-importants-groupes-arm%C3%A9s-ethniques",
@@ -89,13 +131,7 @@
       "published": 1798560010000
     },
     {
-      "title": "Pourquoi Vladimir Poutine a reconnu qu'un de ses missiles a franchi la frontière de l'Otan",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/europe/20261229-pourquoi-vladimir-poutine-reconnu-missiles-franchi-fronti%C3%A8re-otan",
-      "published": 1798559342000
-    },
-    {
-      "title": "EN DIRECT, Cuba : à la réunion d’urgence de l’ONU à la suite du bombardement américain, le secrétaire général demande aux deux pays de « renoncer à toute action",
+      "title": "EN DIRECT, Cuba : devant l’ONU, les Etats-Unis justifient leur attaque en affirmant qu’ils « ne laisseront pas » l’île devenir « les houthistes des Caraïbes »",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html",
       "published": 1798558896000
@@ -113,16 +149,16 @@
       "published": 1798558444000
     },
     {
+      "title": "Taïwan : une petite phrase après l’autre, Donald Trump cède à la Chine sur le statut de l’île",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/taiwan-une-petite-phrase-apres-l-autre-donald-trump-cede-a-la-chine-sur-le-statut-de-l-ile_6826272_3210.html",
+      "published": 1798557761000
+    },
+    {
       "title": "Le surendettement des femmes, reflet de la monoparentalité et de trajectoires professionnelles plus fragiles",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/economie/article/2026/12/29/le-surendettement-des-femmes-reflet-de-la-monoparentalite-et-de-trajectoires-professionnelles-plus-fragiles_6826271_3234.html",
       "published": 1798557305000
-    },
-    {
-      "title": "\"Arrêtez les guerres\" : le message de paix de Cristiano Ronaldo",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-arr%C3%AAtez-les-guerres-le-message-de-paix-de-cristiano-ronaldo",
-      "published": 1798557124000
     },
     {
       "title": "Gaza: «Le blocus empêche les humanitaires de faire entrer du matériel pour aider à la population»",
@@ -137,52 +173,16 @@
       "published": 1798556358000
     },
     {
-      "title": "En Amérique latine, le phénomène climatique El Niño risque d'affecter la production d'électricité",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-en-am%C3%A9rique-latine-le-ph%C3%A9nom%C3%A8ne-climatique-el-ni%C3%B1o-risque-d-affecter-la-production-d-%C3%A9lectricit%C3%A9",
-      "published": 1798555857000
-    },
-    {
-      "title": "Guerre en Ukraine : des frappes russes sur la ville de Zaporijjia font au moins trois morts",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/europe/20261229-guerre-ukraine-frappes-russes-drones-lance-roquettes-ville-zaporijjia-font-trois-morts",
-      "published": 1798554698000
-    },
-    {
       "title": "Espagne : Alberto Nuñez Feijoo, dirigeant de droite actuellement en négociation avec l’extrême droite, est chargé de former un gouvernement",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/29/espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_6826265_3210.html",
       "published": 1798554436000
     },
     {
-      "title": "L'Algérie se repositionne dans le Sahel",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-l-alg%C3%A9rie-se-repositionne-dans-le-sahel",
-      "published": 1798553745000
-    },
-    {
       "title": "Disparition de Joy Valentin : l’autopsie confirme l’origine accidentelle de la mort de l’adolescente, annonce le parquet de Nancy",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/societe/article/2026/12/29/disparition-de-joy-valentin-l-autopsie-confirme-l-origine-accidentelle-de-la-mort-de-l-adolescente-annonce-le-parquet-de-nancy_6826263_3224.html",
       "published": 1798553501000
-    },
-    {
-      "title": "« Erstein aux Ersteinois » : après un courrier raciste envoyé à un habitant d’une commune d’Alsace, le gouvernement saisit la justice à la suite",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/29/un-habitant-d-une-commune-en-alsace-recoit-un-courrier-raciste-aurore-berge-saisit-la-justice_6826261_3224.html",
-      "published": 1798553332000
-    },
-    {
-      "title": "Turquie : un immeuble de 11 étages s'effondre à Istanbul",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-turquie-un-immeuble-de-11-%C3%A9tages-s-effondre-%C3%A0-istanbul",
-      "published": 1798552756000
-    },
-    {
-      "title": "Panne sur l'ISS : troisième sortie spatiale pour achever les réparations",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-panne-sur-l-iss-troisi%C3%A8me-sortie-spatiale-pour-achever-les-r%C3%A9parations",
-      "published": 1798552635000
     },
     {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
@@ -200,10 +200,10 @@
       "title": "Threats to international peace and security (Cuba) - Security Council, 10314th meeting",
       "source": "Nations unies · UN Web TV",
       "start": 1798562786078,
-      "end": 1798564359348,
+      "end": 1798566654737,
       "status": "planned",
       "probe": true,
-      "checked": 1798563459348,
+      "checked": 1798565754737,
       "origin": "scanner",
       "channelId": "un-webtv",
       "priority": 100,
@@ -212,12 +212,17 @@
         "reason": "Événement institutionnel majeur ou exceptionnel",
         "evidence": [
           {
+            "source": "France 24 · Monde",
+            "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
+            "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
+          },
+          {
             "source": "Le Monde",
-            "title": "EN DIRECT, Cuba : à la réunion d’urgence de l’ONU à la suite du bombardement américain, le secrétaire général demande aux deux pays de « renoncer à toute action",
+            "title": "EN DIRECT, Cuba : devant l’ONU, les Etats-Unis justifient leur attaque en affirmant qu’ils « ne laisseront pas » l’île devenir « les houthistes des Caraïbes »",
             "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html"
           }
         ],
-        "at": 1798563459348
+        "at": 1798565754737
       }
     }
   ],
@@ -227,12 +232,12 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k128nlf27d",
       "status": "announced_live",
-      "checked": 1798563459348,
+      "checked": 1798565754737,
       "editorial": {
         "action": "keep",
         "reason": "Rendez-vous ordinaire ou importance insuffisamment établie",
         "evidence": [],
-        "at": 1798563459348
+        "at": 1798565754737
       },
       "videoStatus": "player_check"
     },
@@ -241,18 +246,23 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
       "status": "announced_live",
-      "checked": 1798563459348,
+      "checked": 1798565754737,
       "editorial": {
         "action": "break",
         "reason": "Événement institutionnel majeur ou exceptionnel",
         "evidence": [
           {
+            "source": "France 24 · Monde",
+            "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
+            "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
+          },
+          {
             "source": "Le Monde",
-            "title": "EN DIRECT, Cuba : à la réunion d’urgence de l’ONU à la suite du bombardement américain, le secrétaire général demande aux deux pays de « renoncer à toute action",
+            "title": "EN DIRECT, Cuba : devant l’ONU, les Etats-Unis justifient leur attaque en affirmant qu’ils « ne laisseront pas » l’île devenir « les houthistes des Caraïbes »",
             "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html"
           }
         ],
-        "at": 1798563459348
+        "at": 1798565754737
       },
       "videoStatus": "player_check"
     },
@@ -261,158 +271,158 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(5th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1e7q6ugnz",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "(6th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k14pyi0cxq",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2981st Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1o02wgeb8",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "2982nd Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1k/k1ks2k22cq",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798563459348
+      "checked": 1798565754737
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798562787078,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798565754737,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798559465509,
@@ -421,8 +431,8 @@
   },
   "searchBudget": {
     "day": "2026-12-29",
-    "count": 8
+    "count": 9
   },
-  "lastDiscovery": 1798562787078,
-  "scannedAt": 1798563459348
+  "lastDiscovery": 1798565754737,
+  "scannedAt": 1798565754737
 }
