@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "Sénat · vidéos",
@@ -28,6 +28,30 @@
     }
   ],
   "headlines": [
+    {
+      "title": "Cyberattaques: en 2026, l'intelligence artificielle a mis le piratage à la portée de tous",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/france/20261229-cyberattaques-en-2026-l-intelligence-artificielle-a-mis-le-piratage-%C3%A0-la-port%C3%A9e-de-tous",
+      "published": 1798516597000
+    },
+    {
+      "title": "Cuba en direct : l'île sous la menace de nouvelles frappes américaines",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-cuba-en-direct-sous-la-menace-nouvelles-frappes-americaines-etats-unis-europe-donald-trump-condamnation-onu",
+      "published": 1798514481000
+    },
+    {
+      "title": "Haïti: l'armée ivoirienne déploie ses premiers effectifs au sein de la mission multinationale de répression des gangs",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261229-ha%C3%AFti-l-arm%C3%A9e-ivoirienne-d%C3%A9ploie-ses-premiers-effectifs-au-sein-de-la-mission-multinationale-de-r%C3%A9pression-des-gangs",
+      "published": 1798513246000
+    },
+    {
+      "title": "Israël: à Jaffa, l'inquiétude des citoyens arabes face à une vague d'agressions racistes",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261229-isra%C3%ABl-%C3%A0-jaffa-l-inqui%C3%A9tude-des-citoyens-arabes-face-%C3%A0-une-vague-d-agressions-racistes",
+      "published": 1798510139000
+    },
     {
       "title": "Les frappes de Donald Trump sur Cuba condamnées à travers le monde, de nombreux appels au dialogue",
       "source": "France 24 · Monde",
@@ -77,12 +101,6 @@
       "published": 1798494390000
     },
     {
-      "title": "Attaque meurtrière contre l'armée tchadienne: l'Algerie se pose en médiatrice entre le Niger et le Tchad",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261228-attaque-meurtri%C3%A8re-contre-l-arm%C3%A9e-tchadienne-l-algerie-se-pose-en-m%C3%A9diatrice-entre-le-niger-et-le-tchad",
-      "published": 1798493581000
-    },
-    {
       "title": "Après les frappes états-uniennes à Cuba, la guerre des fausses images en ligne",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-apr%C3%A8s-frappes-%C3%A9tats-uniennes-cuba-guerre-fausses-images-ligne",
@@ -101,12 +119,6 @@
       "published": 1798490396000
     },
     {
-      "title": "Israël: le possible recours au Shin Bet pour identifier les émeutiers irrite Benyamin Netanyahu",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261228-isra%C3%ABl-le-possible-recours-au-shin-bet-pour-identifier-les-%C3%A9meutiers-irrite-benyamin-netanyahu",
-      "published": 1798488668000
-    },
-    {
       "title": "Bercy annonce avoir été victime d’un nouveau « vol de données » après une intrusion sur son service de consultation du plan cadastral",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
@@ -119,12 +131,6 @@
       "published": 1798488237000
     },
     {
-      "title": "Missile abattu en Finlande: Vladimir Poutine reconnaît la responsabilité de la Russie",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20261228-missile-abattu-en-finlande-vladimir-poutine-reconna%C3%AEt-la-responsabilit%C3%A9-de-la-russie",
-      "published": 1798487483000
-    },
-    {
       "title": "Cuba : Donald Trump peine à clarifier sa stratégie et laisse planer le doute sur la possibilité de nouvelles frappes",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-donald-trump-peine-a-clarifier-sa-strategie-et-laisse-planer-le-doute-sur-la-possibilite-de-nouvelles-frappes_6826089_3210.html",
@@ -135,12 +141,6 @@
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/france/20261228-plusieurs-rassemblements-en-france-pour-d%C3%A9noncer-l-attaque-am%C3%A9ricaine-%C3%A0-cuba",
       "published": 1798482591000
-    },
-    {
-      "title": "Guinée : les familles réticentes à confier leurs manuscrits au musée",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-guin%C3%A9e-les-familles-r%C3%A9ticentes-%C3%A0-confier-leurs-manuscrits-au-mus%C3%A9e",
-      "published": 1798482064000
     },
     {
       "title": "EN DIRECT, guerre en Ukraine : Volodymyr Zelensky dit que la Russie prépare une offensive de grande ampleur, à la veille d’une deuxième trêve",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798509262903
+  "scannedAt": 1798517190849
 }
