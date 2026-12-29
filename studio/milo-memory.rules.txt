@@ -1,0 +1,16 @@
+// V167 — mémoire privée Milo. Insérer DANS match /databases/{database}/documents.
+// Ne pas remplacer les autres règles.
+match /miloMemory/{uid} {
+  function miloOwner() {
+    return isStudioAdmin() && request.auth.uid == uid
+      && request.auth.token.email == 'paulallouis10@gmail.com';
+  }
+  allow get: if miloOwner();
+  allow list, delete: if false;
+  allow create, update: if miloOwner()
+    && request.resource.data.keys().hasOnly(['turns', 'updatedAt'])
+    && request.resource.data.keys().hasAll(['turns', 'updatedAt'])
+    && request.resource.data.turns is list
+    && request.resource.data.turns.size() <= 12
+    && request.resource.data.updatedAt == request.time;
+}
