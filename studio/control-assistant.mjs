@@ -1,4 +1,4 @@
-import {clean,availableDirects,chooseProgramme,graphicCommand,liveCommand,interpretOrder,parisClock,parisDate,applyCommand} from '../live-engine.mjs?v=165';
+import {clean,availableDirects,chooseProgramme,graphicCommand,liveCommand,interpretOrder,parisClock,parisDate,applyCommand} from '../live-engine.mjs?v=170';
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
 export const help='Je peux piloter la régie TIVI5 : bandeau principal, rivière d’info, vitesse de rotation, logo et heure, nom/fonction, coming next, couleurs classique ou spéciale, direct, journal et programmation. Les actions sont validées avant exécution.';
 export function snapshot(state,feed,alert,telemetry,now=Date.now()){
@@ -73,4 +73,5 @@ export function parseConversation(text,state,feed,alert,telemetry,now=Date.now()
  for(const line of actionLines.slice(0,4)){if(!allowAction)break;if(/^\s*ACTIONS\s*:/i.test(line)){try{const actions=JSON.parse(line.replace(/^\s*ACTIONS\s*:\s*/i,''));if(!Array.isArray(actions)||actions.some(x=>x?.kind==='special'))continue;const commands=validateModelActions(actions,simulated,feed,now);let next=simulated;for(const c of commands)next=applyCommand(next,c,now);simulated=next;proposed.push(...commands)}catch{}continue;}const result=localAnswer(line.replace(/^\s*ACTION\s*:\s*/i,''),simulated,feed,alert,telemetry,null,now);if(!result?.commands)continue;try{const commands=validateModelActions(result.commands,simulated,feed,now);for(const c of commands)simulated=applyCommand(simulated,c,now);proposed.push(...commands)}catch{}}
  return {reply:reply||'Voici ce que je te propose, Paul.',commands:proposed.length<=8?proposed:[]};
 }
+
 

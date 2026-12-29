@@ -72,15 +72,25 @@ export async function collectNews(terms,fetcher=fetch,now=Date.now()){
  return {items,checkedAt:now,sources:batches.map(({name,ok})=>({name,ok}))};
 }
 
+
+// No URL supplied by the browser is fetched. Only YouTube's fixed metadata endpoint.
+export async function videoMetadata(id,fetcher=fetch){
+ if(typeof id!=='string'||!/^[-_A-Za-z0-9]{11}$/.test(id))throw Error('video_id');
+ const u=new URL('https://www.youtube.com/oembed');u.searchParams.set('url','https://www.youtube.com/watch?v='+id);u.searchParams.set('format','json');
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),6500);
+ try{const r=await fetcher(u.href,{signal:ctl.signal,redirect:'error'});if(!r.ok)throw Error('metadata');const data=await r.json();if(typeof data.title!=='string'||typeof data.author_name!=='string')throw Error('metadata');return {id,title:data.title.slice(0,140),source:data.author_name.slice(0,80),url:'https://www.youtube.com/watch?v='+id,liveVerified:false};}finally{clearTimeout(timer)}
+}
+
 const headers={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type','Cache-Control':'no-store','Content-Type':'application/json','Vary':'Origin'};
 const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers});
 export default {async fetch(req,env){
  if(req.headers.get('Origin')!==ORIGIN)return reply(403,{error:'origin'});
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
- const path=new URL(req.url).pathname;if(req.method!=='POST'||!['/health','/chat','/news'].includes(path))return reply(404,{error:'route'});
+ const path=new URL(req.url).pathname;if(req.method!=='POST'||!['/health','/chat','/news','/video'].includes(path))return reply(404,{error:'route'});
  try{await verify((req.headers.get('Authorization')||'').replace(/^Bearer /,''))}catch{return reply(401,{error:'private_access'})}
  if(!env.AI?.run)return reply(503,{error:'binding_missing'});
- if(path==='/health')return reply(200,{ready:true,model:MODEL,news:true});
+ if(path==='/health')return reply(200,{ready:true,model:MODEL,news:true,video:true});
+ if(path==='/video'){try{const data=await boundedJSON(req);return reply(200,await videoMetadata(data.id))}catch{return reply(422,{error:'video_unverified'})}}
  if(path==='/news'){try{const data=await boundedJSON(req);return reply(200,await collectNews(data.terms))}catch{return reply(400,{error:'invalid_news_query'})}}
  let messages;try{messages=messagesFor(await boundedJSON(req))}catch{return reply(400,{error:'invalid_input'})}
  try{
@@ -90,4 +100,5 @@ export default {async fetch(req,env){
  return reply(200,{answer,model:MODEL});
  }catch(e){const msg=String(e?.message||'');if(e?.status===429||e?.code===3036||/3036|quota|rate limit|429/i.test(msg))return reply(429,{error:'quota_or_capacity'});return reply(503,{error:'model_unavailable'})}
 }};
+
 

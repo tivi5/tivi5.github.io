@@ -11,7 +11,7 @@ export function createCloudBrain({ref,db,runTransaction,onSnapshot,serverTimesta
  async function request(path,data,ms){
   if(!valid())throw Error('Session fermée.');
   const token=await getToken();if(!valid())throw Error('Session fermée.');
-  const ctl=new AbortController();if(path==='/chat'||path==='/news')controller=ctl;const timer=setTimeout(()=>ctl.abort(),ms);
+  const ctl=new AbortController();if(path==='/chat'||path==='/news'||path==='/video')controller=ctl;const timer=setTimeout(()=>ctl.abort(),ms);
   try{const r=await fetcher(endpoint+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',cache:'no-store',signal:ctl.signal});if(!valid())throw Error('Session fermée.');return {status:r.status,data:await r.json()}}finally{clearTimeout(timer);if(controller===ctl)controller=null}
  }
  async function check(force=false){
@@ -30,6 +30,7 @@ export function createCloudBrain({ref,db,runTransaction,onSnapshot,serverTimesta
  async function news(terms){
   const r=await request('/news',{terms},18000);if(r.status!==200||!Array.isArray(r.data.items)||!Array.isArray(r.data.sources))throw Error('Recherche Cloud indisponible.');return r.data;
  }
+ async function video(id){const r=await request('/video',{id},12000);if(r.status!==200||r.data.id!==id||typeof r.data.title!=='string'||typeof r.data.source!=='string')throw Error('Métadonnées YouTube indisponibles.');return r.data;}
  async function remember(q,a){
   if(!valid()||memoryStatus==='permission')return false;
   const turn={id:crypto.randomUUID(),q:String(q).slice(0,900),a:String(a).slice(0,3000)};
@@ -40,6 +41,7 @@ export function createCloudBrain({ref,db,runTransaction,onSnapshot,serverTimesta
   try{await runTransaction(db,async tx=>{if(!valid())throw Error('Session fermée.');tx.set(ref,{turns:[],updatedAt:serverTimestamp()})});return true}catch{if(valid())memoryStatus='permission';return false}
  }
  void check(true);
- return {status(){void check();return status},memoryStatus:()=>memoryStatus,prompt,news,remember,clear,history:()=>turns.slice(),subscribe(f){listeners.add(f);f(turns);return ()=>listeners.delete(f)},close(){closed=true;off();controller?.abort();listeners.clear()}};
+ return {status(){void check();return status},memoryStatus:()=>memoryStatus,prompt,news,video,remember,clear,history:()=>turns.slice(),subscribe(f){listeners.add(f);f(turns);return ()=>listeners.delete(f)},close(){closed=true;off();controller?.abort();listeners.clear()}};
 }
+
 

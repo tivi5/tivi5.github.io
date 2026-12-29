@@ -192,10 +192,10 @@ onAuthStateChanged(auth,async user=>{
   const admin=result.claims.studioAdmin===true&&result.claims.email_verified===true;
   studioLink.hidden=!admin;
   if(owner&&admin&&result.claims.email?.toLowerCase()==='paulallouis10@gmail.com'){
-   const lab=await import('./live-lab.js?v=160');
+   const lab=await import('./live-lab.js?v=170');
    if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
    lab.mount(document.getElementById('live'));
-   const sync=await import('./studio/regie-sync.mjs?v=165');if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
+   const sync=await import('./studio/regie-sync.mjs?v=170');if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
    stopRegie=onSnapshot(doc(db,'liveRegie','current'),{includeMetadataChanges:true},snap=>{if(n!==studioEpoch||auth.currentUser?.uid!==user.uid||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;const v=sync.decodeRegie(snap.data());if(v)sync.installRegieState(v)},()=>{});
    liveAuthorized=true;applyLiveMode();
   }else window.TIVI5_ROUTE?.liveAccess(false);
@@ -245,4 +245,5 @@ onAuthStateChanged(auth,async user=>{
 });
 window.addEventListener('tivi5-site-mode-changed',renderReleaseFlags);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderReleaseFlags();});
 setInterval(()=>{if(!document.hidden)renderReleaseFlags();},15000);
+
 

@@ -1887,7 +1887,7 @@ button.addEventListener('click',async()=>{
   }
  }catch(e){window.TIVI5_CORRECTION_STATUS=String(e)}finally{clearTimeout(timeout)}
  const script=document.createElement('script');script.textContent=document.getElementById('tivi5-reader-source').textContent;document.head.append(script);
- for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=24',''],['./series-finale.js?v=22',''],['/widget-lab.js?v=4',''],['/daily-hub.js?v=30',''],['./welcome-v189.js?v=28',''],['./reader-auth.js?v=165','module']]){
+ for(const [src,type] of [['./header-clock.js?v=17.3',''],['./weather.js?v=24',''],['./series-finale.js?v=22',''],['/widget-lab.js?v=4',''],['/daily-hub.js?v=30',''],['./welcome-v189.js?v=28',''],['./reader-auth.js?v=170','module']]){
   const el=document.createElement('script');el.src=src;if(type)el.type=type;el.async=false;if(src.includes('weather.js'))el.addEventListener('error',()=>{window.TIVI5_WEATHER_BOOT_READY=true;window.dispatchEvent(new Event('tivi5-weather-boot-ready'))});if(type==='module')el.addEventListener('error',()=>{window.TIVI5_READER_AUTH_BOOT_FAILED=true;window.dispatchEvent(new Event('tivi5-auth-boot-failed'));window.TIVI5_PACK_STATE?.release();const panel=document.getElementById('localLogin'),status=document.getElementById('authStatus');if(panel)panel.hidden=false;if(status)status.textContent='Connexion indisponible. Actualisez la page pour réessayer.';});document.body.append(el);
  }
 })();
