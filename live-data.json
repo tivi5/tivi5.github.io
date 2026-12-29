@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "Sénat · vidéos",
@@ -29,16 +29,94 @@
   ],
   "headlines": [
     {
-      "title": "Cuba : une vraie menace pour les États-Unis ?",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-une-vraie-menace-pour-les-%C3%A9tats-unis",
-      "published": 1798549695000
+      "title": "En Amérique latine, le phénomène climatique El Niño risque d'affecter la production d'électricité",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-en-am%C3%A9rique-latine-le-ph%C3%A9nom%C3%A8ne-climatique-el-ni%C3%B1o-risque-d-affecter-la-production-d-%C3%A9lectricit%C3%A9",
+      "published": 1798555857000
     },
     {
-      "title": "Incendie de Crans-Montana, en Suisse : le témoignage d'un survivant de 20 ans",
+      "title": "Guerre en Ukraine : des frappes russes sur la ville de Zaporijjia font au moins trois morts",
       "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-incendie-de-crans-montana-en-suisse-le-t%C3%A9moignage-d-un-survivant-de-20-ans",
-      "published": 1798549637000
+      "url": "https://www.france24.com/fr/europe/20261229-guerre-ukraine-frappes-russes-drones-lance-roquettes-ville-zaporijjia-font-trois-morts",
+      "published": 1798554698000
+    },
+    {
+      "title": "Espagne : le chef de la droite, Alberto Nuñez Feijoo, chargé de former un gouvernement après sa victoire aux législatives",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_6826265_3210.html",
+      "published": 1798554436000
+    },
+    {
+      "title": "L'Algérie se repositionne dans le Sahel",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-l-alg%C3%A9rie-se-repositionne-dans-le-sahel",
+      "published": 1798553745000
+    },
+    {
+      "title": "Disparition de Joy Valentin : l’autopsie confirme l’origine accidentelle de la mort de l’adolescente, annonce le parquet de Nancy",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/29/disparition-de-joy-valentin-l-autopsie-confirme-l-origine-accidentelle-de-la-mort-de-l-adolescente-annonce-le-parquet-de-nancy_6826263_3224.html",
+      "published": 1798553501000
+    },
+    {
+      "title": "Un habitant d’une commune en Alsace reçoit un courrier raciste ; Aurore Bergé saisit la justice",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/29/un-habitant-d-une-commune-en-alsace-recoit-un-courrier-raciste-aurore-berge-saisit-la-justice_6826261_3224.html",
+      "published": 1798553336000
+    },
+    {
+      "title": "Belgique: la multiplication des cyberattaques plombe les fêtes de fin d’année, les collectivités et les banques visées",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/europe/20261229-belgique-la-multiplication-des-cyberattaques-plombe-les-f%C3%AAtes-de-fin-d-ann%C3%A9e-les-collectivit%C3%A9s-et-les-banques-vis%C3%A9es",
+      "published": 1798552963000
+    },
+    {
+      "title": "Adji Sarr, poussée à fuir le Sénégal après avoir accusé Ousmane Sonko de viol, poursuit son combat en exil : « Les juges m’ont sacrifiée pour que la paix revien",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/adji-sarr-poussee-a-fuir-le-senegal-apres-avoir-accuse-ousmane-sonko-de-viol-poursuit-son-combat-en-exil-les-juges-m-ont-sacrifiee-pour-que-la-paix-revienne_6826260_3212.html",
+      "published": 1798552820000
+    },
+    {
+      "title": "En Chine, l’effondrement du marché automobile déroute les experts",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/29/en-chine-l-effondrement-du-marche-automobile-deroute-les-experts_6826257_3234.html",
+      "published": 1798552805000
+    },
+    {
+      "title": "Turquie : un immeuble de 11 étages s'effondre à Istanbul",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-turquie-un-immeuble-de-11-%C3%A9tages-s-effondre-%C3%A0-istanbul",
+      "published": 1798552756000
+    },
+    {
+      "title": "Panne sur l'ISS : troisième sortie spatiale pour achever les réparations",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-panne-sur-l-iss-troisi%C3%A8me-sortie-spatiale-pour-achever-les-r%C3%A9parations",
+      "published": 1798552635000
+    },
+    {
+      "title": "Frappes à Cuba : \"Les Cubains ont toujours eu ce fantôme derrière eux\"",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-les-cubains-ont-toujours-eu-ce-fant%C3%B4me-derri%C3%A8re-eux",
+      "published": 1798552545000
+    },
+    {
+      "title": "La présidente mexicaine Claudia Sheinbaum s'oppose aux frappes américaines",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-la-pr%C3%A9sidente-mexicaine-claudia-sheinbaum-s-oppose-aux-frappes-am%C3%A9ricaines",
+      "published": 1798552262000
+    },
+    {
+      "title": "Guerre en Ukraine : au moins trois personnes tuées à Soumy",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-guerre-en-ukraine-au-moins-trois-personnes-tu%C3%A9es-%C3%A0-soumy",
+      "published": 1798552176000
+    },
+    {
+      "title": "Frappes des États-Unis à Cuba : le jour d'après",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-des-%C3%A9tats-unis-%C3%A0-cuba-le-jour-d-apr%C3%A8s",
+      "published": 1798552080000
     },
     {
       "title": "« Qui est l’imposteur ? », « Jure c’est à toi », « Qui des 30 ? »… : comment le « concept », format roi de YouTube, séduit aujourd’hui la télévision",
@@ -47,34 +125,22 @@
       "published": 1798549209000
     },
     {
-      "title": "L'Ukraine et la Russie annoncent un nouvel échange de 700 prisonniers",
+      "title": "L'Ukraine et la Russie annoncent un nouvel échange de 1400 prisonniers",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/europe/20261229-l-ukraine-et-la-russie-annoncent-un-nouvel-%C3%A9change-de-700-prisonniers",
       "published": 1798548876000
     },
     {
-      "title": "Les astronautes de l'ISS à nouveau dans l'espace pour réparer le système de refroidissement",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261229-les-astronautes-de-l-iss-%C3%A0-nouveau-dans-l-espace-pour-r%C3%A9parer-le-syst%C3%A8me-de-refroidissement",
-      "published": 1798548835000
-    },
-    {
-      "title": "Cuba : des rassemblements de soutien partout dans le monde",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-des-rassemblements-de-soutien-partout-dans-le-monde",
-      "published": 1798548144000
-    },
-    {
-      "title": "Cameroun : les organisateurs du concert de Tiakola interpellés",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cameroun-les-organisateurs-du-concert-de-tiakola-interpell%C3%A9s",
-      "published": 1798547122000
+      "title": "EN DIRECT, Cuba : « La chute du régime castriste est une grande obsession du secrétaire d’Etat américain, Marco Rubio »",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-le-dialogue-entre-la-russie-et-les-etats-unis-se-poursuivra-malgre-l-attaque-a-la-havane-dit-le-porte-parole-du-kremlin_6826037_3210.html",
+      "published": 1798546287000
     },
     {
       "title": "Louis Garrel, épris d’Italie, à l’affiche des nouveaux films de Nanni Moretti et de Marco Bellocchio",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/culture/article/2026/12/29/louis-garrel-epris-d-italie-a-l-affiche-des-nouveaux-films-de-nanni-moretti-et-de-marco-bellocchio_6826248_3246.html",
-      "published": 1798545607000
+      "published": 1798545604000
     },
     {
       "title": "Bangladesh: «On ne peut pas interdire un parti qui a mené l’indépendance», estime le fils de Sheikh Hasina",
@@ -83,64 +149,10 @@
       "published": 1798544055000
     },
     {
-      "title": "A Cuba, l’administration Trump engagée dans une nouvelle errance stratégique",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/a-cuba-l-administration-trump-engagee-dans-une-nouvelle-errance-strategique_6826246_3210.html",
-      "published": 1798543760000
-    },
-    {
-      "title": "La Mongolie intronise un garçon de 11 ans comme chef spirituel de la branche locale du bouddhisme, principale religion du pays, au risque d’irriter la Chine",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/la-mongolie-intronise-un-garcon-de-11-ans-comme-chef-spirituel-de-la-branche-locale-du-bouddhisme-principale-religion-du-pays-au-risque-d-irriter-la-chine_6826242_3210.html",
-      "published": 1798543135000
-    },
-    {
-      "title": "Frappes à Cuba : \"Avec Trump, Poutine et Xi, on passe de la force du droit au droit du plus fort\"",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-frappes-cuba-trump-poutine-xi-passe-force-droit-plus-fort",
-      "published": 1798542827000
-    },
-    {
-      "title": "Au Japon, le gouvernement accélère le rythme des exécutions capitales",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/au-japon-le-gouvernement-accelere-le-rythme-des-executions-capitales_6826241_3210.html",
-      "published": 1798542821000
-    },
-    {
       "title": "Présidentielle en France: en Martinique, Teddy Riner veut propulser sa campagne malgré un accueil mitigé",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/france/20261229-pr%C3%A9sidentielle-en-france-en-martinique-teddy-riner-veut-propulser-sa-campagne-malgr%C3%A9-un-accueil-mitig%C3%A9",
       "published": 1798542535000
-    },
-    {
-      "title": "Vigipirate : Sébastien Lecornu annonce le maintien des niveaux d’alerte actuels : « Cette posture marque l’effort sur la sécurisation des grandes fêtes religieu",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/societe/article/2026/12/29/vigipirate-sebastien-lecornu-annonce-le-maintien-des-niveaux-d-alerte-actuels-cette-posture-marque-l-effort-sur-la-securisation-des-grandes-fetes-religieuses-et-des-echeances-electorales-nationales-du-printemps_6826240_3224.html",
-      "published": 1798542454000
-    },
-    {
-      "title": "\"Ici, personne ne se rend, merde !\" : le message de Cuba aux États-Unis après les frappes",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-ici-personne-ne-se-rend-merde-le-message-de-cuba-aux-%C3%A9tats-unis-apr%C3%A8s-les-frappes",
-      "published": 1798542145000
-    },
-    {
-      "title": "En images : 2026, l'année où l'IA est (vraiment) entrée dans nos vies",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261229-en-images-2026-ann%C3%A9e-o%C3%B9-ia-est-vraiment-entr%C3%A9e-dans-nos-vies-intelligence-artificielle-tech",
-      "published": 1798541491000
-    },
-    {
-      "title": "En Côte d’Ivoire, derrière le cacao labellisé, une grande confusion",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/en-cote-d-ivoire-derriere-le-cacao-labellise-une-grande-confusion_6826238_3212.html",
-      "published": 1798540902000
-    },
-    {
-      "title": "SNCF : des retards de TGV vers le Sud-Est en raison de la panne d’un train entre Le Creusot et Mâcon",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/29/sncf-des-retards-de-tgv-vers-le-sud-est-en-raison-de-la-panne-d-un-train-entre-le-creusot-et-macon_6826237_3234.html",
-      "published": 1798540667000
     },
     {
       "title": "Le paracétamol au principe actif «made in France» en pharmacie dès juillet 2027",
@@ -161,18 +173,6 @@
       "published": 1798533913000
     },
     {
-      "title": "Thaïlande: un vaste scandale de corruption et de fraude électorale vise de nombreux sénateurs et le gouvernement",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-tha%C3%AFlande-un-vaste-scandale-de-corruption-et-fraude-%C3%A9lectorale-vise-de-nombreux-s%C3%A9nateurs-et-le-gouvernement",
-      "published": 1798533856000
-    },
-    {
-      "title": "Pourquoi le Canada est l’autre victime des frappes américaines sur Cuba",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-pourquoi-le-canada-est-l-autre-victime-des-frappes-am%C3%A9ricaines-sur-cuba",
-      "published": 1798533061000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798551809370
+  "scannedAt": 1798556209945
 }
