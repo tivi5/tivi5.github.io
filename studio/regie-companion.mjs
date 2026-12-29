@@ -1,5 +1,5 @@
 import {clean,chooseProgramme,parisClock,availableDirects,graphicCommand,liveCommand,applyCommand,MAX_AGE} from '../live-engine.mjs?v=165';
-import {localAnswer,snapshot} from './control-assistant.mjs?v=165';
+import {localAnswer,snapshot} from './control-assistant.mjs?v=169';
 export const NAME='Milo';
 export const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
 export function deskStatus(state,feed,alert,telemetry,now=Date.now()){
@@ -32,3 +32,4 @@ export function safeConversation(reply,prompt){
  if(!text||text.length>3000||/contexte de la regie|contexte de la régie|tu es control|tu es milo|derniers échanges|\[INST\]|<\|im_start\|>/i.test(text)||text.includes(prompt))return null;
  return text;
 }
+
