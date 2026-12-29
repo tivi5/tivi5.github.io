@@ -14,11 +14,11 @@ const alert={id,publishedAt:100000,updatedAt:120000};
 assert.deepEqual(alertDates(alert),{published:100000,updated:120000});
 // Exercise the actual hub routine against a minimal DOM model.
 const src=readFileSync(new URL('../daily-hub.js',import.meta.url),'utf8');
-const body=src.slice(src.indexOf('function syncAlert(){'),src.indexOf("window.addEventListener('tivi5-breaking-state',syncAlert)"));
+const body=src.slice(src.indexOf('const hubSwitches=new Map()'),src.indexOf("window.addEventListener('tivi5-breaking-state',syncAlert)"));
 let card,slot,home;
 const events=[];
 const floor2={hidden:false,before(n){n.nextElementSibling=this;events.push('moved')},classList:{remove(){},add(k){events.push(k)}},offsetWidth:100};
-slot={hidden:true,nextElementSibling:null,append(n){n.parentElement=this}};
+slot={hidden:true,nextElementSibling:null,classList:{remove(){}},append(n){n.parentElement=this}};
 home={prepend(n){n.parentElement=this}};
 card={hidden:false,dataset:{display:'full'},parentElement:home};
 const ctx=vm.createContext({document:{querySelector:()=>card},hub:{hidden:false},floors:[{},floor2],alertSlot:slot,$:()=>home,lastAlert:null,editing:false});

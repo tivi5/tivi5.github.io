@@ -752,3 +752,9 @@ html[data-reader-input="pointer"] body #pollResults.hub-poll-modal #pollClose:fo
 /* V140 — subtle catalogue entrance and shared presidential novelty marker. */
 @media(prefers-reduced-motion:no-preference){.hub-gallery:not([hidden]){animation:hubGalleryEnter .27s cubic-bezier(.2,.8,.2,1) both}@keyframes hubGalleryEnter{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}}
 .hub-tile.hub-presi-unread::after{content:"";position:absolute;top:10px;right:10px;width:9px;height:9px;background:#ff005c;border-radius:50%;box-shadow:0 0 0 3px #ff005c25;pointer-events:none}
+
+/* V163 — coherent entrance of the hub and editorial replacement of its second floor. */
+#dailyHub .hub-switching{min-height:0!important;overflow:hidden!important;box-sizing:border-box;pointer-events:none}
+#dailyHub .hub-switching .breaking-card{animation:none}
+html[data-reader-loading] #dailyHub,html[data-reader-loading] #hubFloor2,html[data-reader-loading] #dailyHub .breaking-card,html[data-reader-loading] #waitContent.wait-enter *{animation:none!important}
+@media(prefers-reduced-motion:reduce){#dailyHub .hub-switching{animation:none!important}}

@@ -16,7 +16,7 @@ assert.match(write,/tx\.delete\(illustrationRef\)/);
 assert.match(write,/snap\.data\(\)\?\.id!==id/);
 assert.doesNotMatch(write,/tx\.(update|set)\(ref,|dispatch\(|campaign_id/);
 const publicCode=readFileSync(new URL('../breaking-news.js',import.meta.url),'utf8');
-assert.match(publicCode,/if\(current\?\.id!==id\)stopIllustration\(true\)/);
+assert.match(publicCode,/if\(current\?\.id!==id\)\{current=null;stopIllustration\(true\)/);
 assert.match(publicCode,/stopPresentation\(true\);stopIllustration\(true\)/);
 assert.match(publicCode,/stopPresentation\(\);stopIllustration\(\)/);
 assert.match(publicCode,/data-display="compact"\] .breaking-cover-photo/);
