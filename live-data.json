@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "indisponible"
+      "status": "ok"
     },
     {
       "name": "Sénat · vidéos",
@@ -29,10 +29,46 @@
   ],
   "headlines": [
     {
+      "title": "Pourquoi le Canada est l’autre victime des frappes américaines sur Cuba",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-pourquoi-le-canada-est-l-autre-victime-des-frappes-am%C3%A9ricaines-sur-cuba",
+      "published": 1798533061000
+    },
+    {
+      "title": "Le Mexique exige le \"respect\" de la \"souveraineté\" de Cuba après l'attaque américaine",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-le-mexique-exige-le-respect-de-la-souverainet%C3%A9-de-cuba-apr%C3%A8s-l-attaque-am%C3%A9ricaine",
+      "published": 1798531318000
+    },
+    {
+      "title": "Hippopotame, crocodile, moustique… quels sont les animaux les plus dangereux pour l'Homme?",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/questions-d-environnement/20261229-hippopotame-crocodile-moustique-quels-sont-les-animaux-les-plus-dangereux-pour-l-homme",
+      "published": 1798530808000
+    },
+    {
+      "title": "Frappes américaines sur Cuba: «un énorme avertissement à la dictature», selon l'auteur d'opposition Jacobo Machover",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/le-grand-invit%C3%A9-international/20261229-frappes-am%C3%A9ricaines-sur-cuba-un-%C3%A9norme-avertissement-%C3%A0-la-dictature-selon-l-auteur-d-opposition-jacobo-machover",
+      "published": 1798530501000
+    },
+    {
+      "title": "Bande de Gaza : 75 000 personnes ont été tuées depuis le début de la guerre, selon le ministère de la santé du Hamas",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/guerre-au-proche-orient/article/2026/12/29/bande-de-gaza-75-000-personnes-ont-ete-tuees-depuis-le-debut-de-la-guerre-selon-le-ministere-de-la-sante-du-hamas_6826223_6325529.html",
+      "published": 1798530435000
+    },
+    {
       "title": "Kylian Mbappé récompensé pour sa saison aux Globe Soccer Awards à Dubaï",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/%C3%A9missions/sports/20261229-kylian-mbapp%C3%A9-r%C3%A9compens%C3%A9-pour-sa-saison-aux-globe-soccer-awards-%C3%A0-duba%C3%AF",
       "published": 1798528333000
+    },
+    {
+      "title": "Les pays d’Asie du Sud-Est s’alarment du recrutement de leurs ressortissants dans l’armée russe",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/les-pays-d-asie-du-sud-est-s-alarment-du-recrutement-de-leurs-ressortissants-dans-l-armee-russe_6826222_3210.html",
+      "published": 1798527612000
     },
     {
       "title": "Derrière les frappes américaines sur Cuba, les motivations divergentes de Donald Trump et de Marco Rubio",
@@ -59,10 +95,22 @@
       "published": 1798524560000
     },
     {
+      "title": "Du Guggenheim Abu Dhabi au musée Kanal, cinq grands événements qui ont marqué l’architecture en 2026",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/culture/article/2026/12/29/du-guggenheim-abu-dhabi-au-musee-kanal-cinq-grands-evenements-qui-ont-marque-l-architecture-en-2026_6826219_3246.html",
+      "published": 1798524005000
+    },
+    {
       "title": "Ukraine: la Russie poursuit ses frappes avant la trêve du Nouvel An et fait plusieurs morts",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/europe/20261229-ukraine-la-russie-poursuit-ses-frappes-avant-la-tr%C3%AAve-du-nouvel-an-et-fait-plusieurs-morts",
       "published": 1798523811000
+    },
+    {
+      "title": "Marco Rubio, figure centrale des frappes américaines contre Cuba",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-marco-rubio-figure-centrale-des-frappes-am%C3%A9ricaines-contre-cuba",
+      "published": 1798522574000
     },
     {
       "title": "EN DIRECT, guerre en Ukraine : Kiev et la Russie annoncent un échange de 700 prisonniers cette semaine",
@@ -75,6 +123,12 @@
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine",
       "published": 1798521376000
+    },
+    {
+      "title": "A La Havane, les Cubains partagés entre crainte de l’escalade et espoir de changement",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/a-la-havane-les-cubains-partages-entre-crainte-d-une-escalade-et-espoir-de-changement_6826201_3210.html",
+      "published": 1798520450000
     },
     {
       "title": "Davantage que le « super El Niño », le réchauffement d’origine humaine est responsable des catastrophes climatiques de 2026",
@@ -95,7 +149,7 @@
       "published": 1798520423000
     },
     {
-      "title": "DIRECT - Frappes américaines sur Cuba: le Conseil de sécurité de l'ONU tiendra une réunion d'urgence",
+      "title": "DIRECT - Les frappes contre Cuba risquent de «saper» la paix en Amérique latine et dans les Caraïbes, selon Pékin",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-frappes-am%C3%A9ricaines-sur-cuba-le-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-tiendra-une-r%C3%A9union-d-urgence",
       "published": 1798519995000
@@ -107,70 +161,16 @@
       "published": 1798517316000
     },
     {
-      "title": "Selon les experts, l’armée cubaine ne représente pas une menace pour les Etats-Unis, contrairement à ce qu’affirme Donald Trump",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/selon-les-experts-l-armee-cubaine-ne-represente-pas-une-menace-pour-les-etats-unis-contrairement-a-ce-qu-affirme-donald-trump_6826154_3210.html",
-      "published": 1798516805000
-    },
-    {
       "title": "Cyberattaques: en 2026, l'intelligence artificielle a mis le piratage à la portée de tous",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/france/20261229-cyberattaques-en-2026-l-intelligence-artificielle-a-mis-le-piratage-%C3%A0-la-port%C3%A9e-de-tous",
       "published": 1798516597000
     },
     {
-      "title": "Cuba en direct : le Conseil de sécurité de l'ONU va se réunir en urgence",
+      "title": "Cuba en direct : la Chine estime que les frappes américaines risquent de \"saper\" la paix régionale",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-cuba-en-direct-sous-la-menace-nouvelles-frappes-americaines-etats-unis-europe-donald-trump-condamnation-onu",
       "published": 1798514481000
-    },
-    {
-      "title": "Haïti: l'armée ivoirienne déploie ses premiers effectifs au sein de la mission multinationale de répression des gangs",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261229-ha%C3%AFti-l-arm%C3%A9e-ivoirienne-d%C3%A9ploie-ses-premiers-effectifs-au-sein-de-la-mission-multinationale-de-r%C3%A9pression-des-gangs",
-      "published": 1798513246000
-    },
-    {
-      "title": "Israël: à Jaffa, l'inquiétude des citoyens arabes face à une vague d'agressions racistes",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261229-isra%C3%ABl-%C3%A0-jaffa-l-inqui%C3%A9tude-des-citoyens-arabes-face-%C3%A0-une-vague-d-agressions-racistes",
-      "published": 1798510139000
-    },
-    {
-      "title": "Les frappes américaines à Cuba condamnées à travers le monde",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-frappes-donald-trump-etats-unis-cuba-condamnation-monde-appels-dialogue-onu-ue-colombie-argentin-chine-russie-iran-france-italie-espagne-bresil-canada-mexique-allemagne",
-      "published": 1798505180000
-    },
-    {
-      "title": "Indonésie: à Bornéo, les habitants inquiets par les feux de forêt",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/reportage-international/20261228-indon%C3%A9sie-%C3%A0-born%C3%A9o-les-habitants-inquiets-par-les-feux-de-for%C3%AAt",
-      "published": 1798498804000
-    },
-    {
-      "title": "USA / Cuba : le retour d'un bras de fer historique",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261228-usa-cuba-le-retour-d-un-bras-de-fer-historique",
-      "published": 1798497567000
-    },
-    {
-      "title": "Bercy annonce avoir été victime d’un nouveau « vol de données » après une intrusion sur son service de consultation du plan cadastral",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/pixels/article/2026/12/28/bercy-annonce-avoir-ete-victime-d-un-nouveau-vol-de-donnees-apres-une-intrusion-sur-son-service-de-consultation-du-plan-cadastral_6826092_4408996.html",
-      "published": 1798488279000
-    },
-    {
-      "title": "Renforcement des pouvoirs des préfets : la réforme validée par le Conseil d’Etat",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/politique/article/2026/12/28/renforcement-des-pouvoirs-des-prefets-la-reforme-validee-par-le-conseil-d-etat_6826091_823448.html",
-      "published": 1798488237000
-    },
-    {
-      "title": "L’enseignement supérieur a accueilli 32 000 étudiants supplémentaires en 2025-2026",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/campus/article/2026/12/28/l-enseignement-superieur-a-accueilli-32-000-etudiants-supplementaires-en-2025-2026_6826085_4401467.html",
-      "published": 1798480803000
     },
     {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798529231820
+  "scannedAt": 1798533369462
 }
