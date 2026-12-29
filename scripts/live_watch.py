@@ -22,9 +22,11 @@ FEEDS = {
     "Assemblée nationale": "https://www.assemblee-nationale.fr/rss/communiques-de-presse.xml",
     "Sénat": "https://www.senat.fr/rss/presse.rss",
     "Sénat · vidéos": "https://videos.senat.fr/video/videos.rss",
-    "France 24 · Monde": "https://www.france24.com/fr/monde/rss",
     "RFI": "https://www.rfi.fr/fr/rss",
-    "Le Monde": "https://www.lemonde.fr/rss/une.xml",
+    "ONU Info": "https://news.un.org/feed/subscribe/fr/news/all/rss.xml",
+    "The Conversation France": "https://theconversation.com/fr/articles.atom",
+    "Reporterre": "https://reporterre.net/spip.php?page=backend-simple",
+    "France diplomatie": "https://www.diplomatie.gouv.fr/fr/spip.php?page=backend",
 }
 CHANNELS = {
     "UC5O114-PQNYkurlTg6hekZw": "Nations unies",
@@ -83,10 +85,10 @@ def parse_rss(raw, source, now):
         if not link:
             link = next((x.attrib.get("href","") for x in item if tag(x)=="link" and x.attrib.get("rel","alternate")=="alternate"),"")
         title = text(val("title"),160)
-        published = stamp(val("pubDate","published","updated","date"))
-        if title and safe_url(link) and now-48*3600_000 <= published <= now+120_000:
+        published = stamp(val("pubDate","published","date"))
+        if title and safe_url(link) and now-12*3600_000 <= published <= now+120_000:
             result.append({"title":title,"source":source,"url":link,"published":published})
-    return sorted(result,key=lambda x:-x["published"])[:8]
+    return sorted(result,key=lambda x:-x["published"])[:12]
 
 class AgendaHTML(HTMLParser):
     """Read public headings/links, never infer a verified video or a real start time."""
@@ -242,7 +244,7 @@ def scan(old, now, key):
     def rss(pair):
         name,url=pair
         try:return name,parse_rss(read(url),name,now),True
-        except Exception:return name,[x for x in old.get("headlines",[]) if x.get("source")==name and now-48*3600_000<=x.get("published",0)<=now],False
+        except Exception:return name,[x for x in old.get("headlines",[]) if x.get("source")==name and now-12*3600_000<=x.get("published",0)<=now],False
     with ThreadPoolExecutor(max_workers=6) as pool:
         for name,found,ok in pool.map(rss,FEEDS.items()):
             headlines.extend(found);sources.append({"name":name,"status":"ok" if ok else "indisponible"})
@@ -304,18 +306,10 @@ def scan(old, now, key):
 
 def main():
     now=dt.datetime.now(dt.timezone.utc)
-    local=now.astimezone(PARIS)
-    if local.hour==6 and local.minute<30 and "--force" not in sys.argv:
-        # Keep the morning publication lane clear if the essentials are running late.
-        try:
-            catalog=json.loads((ROOT/"editions-v164.js").read_text().split("=",1)[1].strip().rstrip(";"))
-            if not any(e.get("date")==local.date().isoformat() and len(e.get("stories",[]))==5 for e in catalog.get("editions",[])):
-                print("Édition du matin en attente ; veille reportée.");return
-        except Exception:
-            print("Catalogue non vérifiable ; veille reportée.");return
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     new=scan(old,int(now.timestamp()*1000),os.getenv("YOUTUBE_DATA_API_KEY",""))
     if new!=old:
         OUT.write_text(json.dumps(new,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Veille:",len(new["headlines"]),"titres,",len(new["events"]),"signaux.")
 if __name__=="__main__": main()
+

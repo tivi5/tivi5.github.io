@@ -7,6 +7,8 @@ on:
       - live-engine.mjs
       - live-lab.js
       - live-lab.css
+      - live/programmes.mjs
+      - tests/live-v178.mjs
       - studio/live-control.js
       - studio/live-control.css
       - studio/milo-*.mjs
@@ -91,6 +93,7 @@ jobs:
           node --check studio/live-control.js
           node tests/live-engine.mjs
           node tests/live-ui.mjs
+          node tests/live-v178.mjs
           node tests/milo-brain.mjs
           node tests/milo-cloud.mjs
           node tests/milo-v171.mjs

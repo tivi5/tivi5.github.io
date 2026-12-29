@@ -5,7 +5,7 @@ let count=0;function eq(a,b){assert.equal(a,b);count++}function ok(v){assert.ok(
 let s=defaultState();
 eq(chooseProgramme(t('05:59:59'),s,empty).id,'night');
 eq(chooseProgramme(t('06:00:02'),s,empty).id,'opening');
-eq(chooseProgramme(t('06:00:10'),s,empty).id,'titles');
+eq(chooseProgramme(t('06:00:20'),s,empty).id,'titles');
 eq(chooseProgramme(t('09:30:01'),s,empty).id,'titles');
 eq(chooseProgramme(t('09:32:00'),s,empty).id,'journal');
 eq(chooseProgramme(t('09:38:00'),s,empty).id,'headlines');
@@ -18,7 +18,7 @@ eq(parisClock(Date.parse('2027-07-12T04:00:00Z')),'06:00:00');
 eq(parisDate(t('00:00:00')),date);
 const event={id:'manual-test',title:'Direct de test',source:'Source de test',url:'https://www.youtube.com/watch?v=abcdefghijk',start:t('15:00:00'),end:t('18:00:00')};
 s=applyCommand(s,{kind:'schedule',event},t('14:00:00'));
-eq(chooseProgramme(t('14:59:00'),s,empty).id,'promo');
+eq(chooseProgramme(t('14:59:40'),s,empty).id,'promo');
 eq(chooseProgramme(t('15:00:00'),s,empty).id,'waiting');
 eq(chooseProgramme(t('15:20:00'),s,empty).id,'waiting');
 assert.throws(()=>applyCommand(s,{kind:'confirmLive',id:event.id},t('14:00:00')));count++;
@@ -71,7 +71,7 @@ const orders158=v158.interpretOrder('lance le journal puis efface le bandeau',no
 assert.deepEqual(orders158.commands.map(x=>x.kind),['journal','ticker']);
 assert.equal(v158.interpretOrder('nom : Test | fonction',normal158,null,t158).commands[0].role,'fonction');
 assert.equal(v158.interpretOrder('texte : nouveau texte',normal158,null,t158,{kind:'special',title:'Test'}).commands[0].title,'Test');
-assert.equal(v158.programmeRows(t158,normal158,null)[0].name,'Les titres');
+assert.equal(v158.programmeRows(t158,normal158,null)[0].name,'L’essentiel maintenant');
 assert.ok(v158.programmeRows(t158,normal158,null).length>3);
 const event158=(id,video)=>({id,url:'https://www.youtube.com/watch?v='+video,title:id,source:'Source',start:t158-1000,end:t158+60000,status:'confirmed',origin:'manual'});
 const st158={...normal158,events:[event158('a','abcdefghijk'),event158('b','abcdefghijl')]};
@@ -129,3 +129,4 @@ assert.equal(conversational.reply,'Bien sûr Paul !');assert.equal(conversationa
 assert.equal(parseConversation('Je te propose ceci.\nACTION: lance le journal',defaultState(),empty,null,null,now160,true).commands[0].kind,'journal');
 assert.equal(parseConversation('Je te propose ceci.\nACTION: lance le journal',defaultState(),empty,null,null,now160,false).commands.length,0);
 console.log('PASS V160 : requête réelle reproduite, recherche sourcée, spéciale, suivi contextuel, conversation sans JSON obligatoire.');
+
