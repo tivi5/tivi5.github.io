@@ -132,11 +132,13 @@ main{max-width:1080px}.cockpit{grid-template-columns:1.15fr 1fr;gap:12px;margin:
 .alert-carousel [hidden]{display:none!important}.alert-carousel .com-screen{max-width:380px;touch-action:pan-y}.alert-carousel-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0}.alert-carousel-nav button{min-width:44px;min-height:44px;border-radius:50%;font-size:23px;margin:0;padding:0}.alert-carousel-list{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.alert-carousel-list button{min-width:34px;min-height:34px;padding:5px;margin:0}.alert-carousel-list button[aria-pressed=true]{background:var(--special);color:white;border-color:var(--special)}.alert-carousel .com-controls textarea{width:100%;resize:vertical;min-height:50px}.alert-carousel .com-controls{min-width:0}.alert-carousel .com-formats{margin:8px 0}.alert-carousel .com-controls button{max-width:100%}.alert-com-shell>.com-formats{margin:6px 0 15px}
 
 .alert-display-panel{display:grid;gap:8px;margin:12px 0 18px}.alert-display-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.alert-display-options button{margin:0;min-width:0;font:inherit;font-weight:700;border-radius:16px;padding:12px 8px}.alert-display-options button[aria-pressed="true"]{background:linear-gradient(135deg,#d00050,#a50048);color:white;opacity:1;border-color:#ffffff30}.alert-display-options button:not([aria-pressed="true"]){background:var(--surface2, #ffffff12);color:inherit}.alert-display-panel p{margin:0;font-size:12px;line-height:1.45}.studio-preview[data-display="compact"]{padding:14px!important;border-radius:20px!important}.studio-preview[data-display="compact"] h2{font-size:clamp(17px,3.8vw,23px)!important;line-height:1.22;margin:9px 0 0}.studio-preview[data-display="compact"] p{display:none}
-</style><link rel="stylesheet" href="/studio/live-control.css?v=166"></head><body><div class="bg" aria-hidden="true"></div><header><div class="nav-top"><a class="logo" href="./" aria-label="TIVI5 Studio">tivi5<span class="logo-dot"></span><span class="logo-studio">studio</span></a><a class="return" href="../">les 5 essentiels ↗</a></div></header><main><section id="gate" class="panel"><h1>studio.</h1><p id="status" role="status">Vérification de votre compte…</p><a class="button" href="../">Se connecter aux 5 essentiels</a></section><section id="dashboard" hidden><span class="tag eyebrow">espace rédaction · V13</span><h1 id="greeting">Bienvenue.</h1><div class="cockpit" id="cockpit" aria-label="Tableau de bord"><section class="cockpit-card cockpit-focus"><div class="cockpit-clock" id="cockpitClock">—</div><p id="cockpitDay" class="muted"></p><h2 id="cockpitFocus">Votre journée</h2><p id="cockpitFocusText" class="muted"></p><div class="cockpit-actions"><button id="cockpitAction">Suivre la production</button></div></section><section class="cockpit-card cockpit-edition"><h2>Prochaine édition</h2><strong id="cockpitNext" class="cockpit-next">—</strong><p id="cockpitEdition" class="muted"></p><div class="cockpit-edition-bottom"><small>Dernière édition disponible</small><strong id="date"></strong><p id="editionStatus" class="muted"></p><button id="edition">Modifier les cartes</button></div></section><div class="cockpit-metrics" id="cockpitMetrics"></div><div class="cockpit-toolbar"><p class="cockpit-caption" id="cockpitStatus" role="status">Connexion aux statistiques…</p><button id="cockpitRefresh" class="quiet-btn">Actualiser ↻</button></div></div><div class="grid" id="modules"></div><section class="panel" id="detail" hidden style="margin-top:16px"><div class="line"><h2 id="detailTitle"></h2><button id="close">Fermer</button></div><p id="detailText"></p><div id="workspace"></div><p id="workStatus" role="status" class="muted"></p><a id="source" hidden>Ouvrir la source ↗</a></section><p class="foot"><small>V13 · TIVI5 Studio</small></p></section></main><script src="../editions-v164.js"></script><script>
+</style><link rel="stylesheet" href="/studio/live-control.css?v=166"><style>.com-panel[data-edition-special='true'] .com-screen{box-shadow:0 0 0 1px #ff005c80,0 12px 35px #ff005c35}</style></head><body><div class="bg" aria-hidden="true"></div><header><div class="nav-top"><a class="logo" href="./" aria-label="TIVI5 Studio">tivi5<span class="logo-dot"></span><span class="logo-studio">studio</span></a><a class="return" href="../">les 5 essentiels ↗</a></div></header><main><section id="gate" class="panel"><h1>studio.</h1><p id="status" role="status">Vérification de votre compte…</p><a class="button" href="../">Se connecter aux 5 essentiels</a></section><section id="dashboard" hidden><span class="tag eyebrow">espace rédaction · V13</span><h1 id="greeting">Bienvenue.</h1><div class="cockpit" id="cockpit" aria-label="Tableau de bord"><section class="cockpit-card cockpit-focus"><div class="cockpit-clock" id="cockpitClock">—</div><p id="cockpitDay" class="muted"></p><h2 id="cockpitFocus">Votre journée</h2><p id="cockpitFocusText" class="muted"></p><div class="cockpit-actions"><button id="cockpitAction">Suivre la production</button></div></section><section class="cockpit-card cockpit-edition"><h2>Prochaine édition</h2><strong id="cockpitNext" class="cockpit-next">—</strong><p id="cockpitEdition" class="muted"></p><div class="cockpit-edition-bottom"><small>Dernière édition disponible</small><strong id="date"></strong><p id="editionStatus" class="muted"></p><button id="edition">Modifier les cartes</button></div></section><div class="cockpit-metrics" id="cockpitMetrics"></div><div class="cockpit-toolbar"><p class="cockpit-caption" id="cockpitStatus" role="status">Connexion aux statistiques…</p><button id="cockpitRefresh" class="quiet-btn">Actualiser ↻</button></div></div><div class="grid" id="modules"></div><section class="panel" id="detail" hidden style="margin-top:16px"><div class="line"><h2 id="detailTitle"></h2><button id="close">Fermer</button></div><p id="detailText"></p><div id="workspace"></div><p id="workStatus" role="status" class="muted"></p><a id="source" hidden>Ouvrir la source ↗</a></section><p class="foot"><small>V13 · TIVI5 Studio</small></p></section></main><script src="../editions-v164.js"></script><script>
 (function(){
 'use strict';
 const W=1080,H=1920,D=13,cream='#f5f5ef',navy='#06235b',pink='#ff005c';
 const colors={info:'#4197fb',sport:'#ffc700',politique:'#ff6b00',special:pink,podcast:'#002db5'};
+const isSpecialEdition=e=>!!e&&(e.special===true||e.kind==='special'||/^édition spéciale\b/i.test(e.label||''));
+const specialWave=[pink,'#ff679f','#ffc3d9',pink],specialInk='#350019';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=v=>1-Math.pow(1-clamp(v),3), smooth=v=>{v=clamp(v);return v*v*(3-2*v)}, mix=(a,b,t)=>a+(b-a)*t;
 function font(ctx,size,weight=900){ctx.font=weight+' '+size+'px Poppins, Arial, sans-serif'}
 function words(ctx,str,max){const lines=[];let line='';for(const word of String(str||'').split(/\s+/)){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>max){lines.push(line);line=word}else line=next;}if(line)lines.push(line);return lines}
@@ -146,21 +148,22 @@ function art(c,col,x,y,r){c.save();c.globalAlpha=.22;c.fillStyle=col;for(let i=3
 function cover(c,img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height);c.drawImage(img,x+(w-img.width*scale)/2,y+(h-img.height*scale)/2,img.width*scale,img.height*scale)}
 function loadImage(url){return new Promise(resolve=>{let done=false;const img=new Image();img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v)};const timer=setTimeout(()=>finish(null),6500);img.onload=()=>finish(img);img.onerror=()=>finish(null);try{const u=new URL(url,location.href);if(u.protocol!=='https:'&&u.origin!==location.origin)return finish(null);img.src=u.href}catch{finish(null)}})}
 function eligible(story){const q=story.imageCredit||{};return !!(story.image&&q.author&&q.url&&q.license&&/domaine public|public domain|CC\s*0|CC BY(?:-SA)?\s+[0-9]/i.test(q.license))}
-function prepareCard(story,index,image){const cv=document.createElement('canvas');cv.width=720;cv.height=920;const c=cv.getContext('2d');const col=colors[story.cat]||colors.info;
-rect(c,0,0,720,920,52);c.clip();c.fillStyle=navy;c.fillRect(0,0,720,920);
-if(image){cover(c,image,0,0,720,920);const g=c.createLinearGradient(0,0,0,920);g.addColorStop(0,'rgba(6,35,91,.12)');g.addColorStop(.35,'rgba(6,35,91,.16)');g.addColorStop(.62,'rgba(6,35,91,.86)');g.addColorStop(1,navy);c.fillStyle=g;c.fillRect(0,0,720,920)}else{const g=c.createLinearGradient(0,0,720,690);g.addColorStop(0,col);g.addColorStop(1,navy);c.fillStyle=g;c.fillRect(0,0,720,920);art(c,cream,650,40,520);text(c,String(index+1),365,490,'rgba(245,245,239,.23)',365,900,'center')}
-font(c,32,800);const tag=story.cat||'info';const tw=c.measureText(tag).width+44;rect(c,35,35,tw,57,29);c.fillStyle=col;c.fill();text(c,tag,57,75,story.cat==='special'||story.cat==='podcast'?cream:navy,32,800);rect(c,592,36,95,52,26);c.fillStyle='rgba(6,35,91,.7)';c.fill();text(c,(index+1)+' / 5',640,72,cream,27,800,'center');
+function prepareCard(story,index,image,special=false){const cv=document.createElement('canvas');cv.width=720;cv.height=920;const c=cv.getContext('2d');const col=special?pink:(colors[story.cat]||colors.info),base=special?specialInk:navy;
+rect(c,0,0,720,920,52);c.clip();c.fillStyle=base;c.fillRect(0,0,720,920);
+if(image){cover(c,image,0,0,720,920);const g=c.createLinearGradient(0,0,0,920);g.addColorStop(0,special?'#ff005c35':'rgba(6,35,91,.12)');g.addColorStop(.35,special?'#b0004928':'rgba(6,35,91,.16)');g.addColorStop(.62,special?'#6c0026de':'rgba(6,35,91,.86)');g.addColorStop(1,base);c.fillStyle=g;c.fillRect(0,0,720,920)}else{const g=c.createLinearGradient(0,0,720,690);g.addColorStop(0,col);g.addColorStop(1,base);c.fillStyle=g;c.fillRect(0,0,720,920);art(c,cream,650,40,520);text(c,String(index+1),365,490,'rgba(245,245,239,.23)',365,900,'center')}
+font(c,32,800);const tag=story.cat||'info';const tw=c.measureText(tag).width+44;rect(c,35,35,tw,57,29);c.fillStyle=col;c.fill();text(c,tag,57,75,special||story.cat==='special'||story.cat==='podcast'?cream:navy,32,800);rect(c,592,36,95,52,26);c.fillStyle=special?'#350019b3':'rgba(6,35,91,.7)';c.fill();text(c,(index+1)+' / 5',640,72,cream,27,800,'center');
 let size=57,lines;do{font(c,size);lines=words(c,story.title,630);if(lines.length<=5||size<=38)break;size-=2}while(true);const step=size*1.12, y=810-(lines.length-1)*step;lines.forEach((l,i)=>text(c,l,42,y+i*step,cream,size,900));
 if(image){const q=story.imageCredit;let credit=q.author+' · '+q.license+( /archive/i.test(q.caption||'')?' · archive':'');font(c,18,500);let parts=words(c,credit,630);if(parts.length>2){font(c,15,500);parts=words(c,credit,630)}parts.slice(0,2).forEach((l,i)=>text(c,l,42,862+i*21,cream,parts.length>2?15:18,500));}
-c.strokeStyle='rgba(245,245,239,.65)';c.lineWidth=4;rect(c,2,2,716,916,50);c.stroke();cv.accent=col;return cv}
+c.strokeStyle=special?'#ff82b4':'rgba(245,245,239,.65)';c.lineWidth=special?7:4;rect(c,2,2,716,916,50);c.stroke();cv.accent=col;cv.editionSpecial=special;return cv}
 function cubic(x,a,b,c,d){x=clamp(x);let lo=0,hi=1,t=x;const v=(p,q,z)=>3*p*z*(1-z)**2+3*q*z*z*(1-z)+z**3;for(let i=0;i<14;i++){t=(lo+hi)/2;if(v(a,c,t)<x)lo=t;else hi=t}return v(b,d,t)}
 const soft=x=>cubic(x,.22,1,.36,1),flow=x=>cubic(x,.65,0,.2,1);
 const FIRST=2.35,STEP=1.30,FLIGHT=.70,STACK=FIRST+4*STEP+1.25,OUT=STACK+1.05,END=13;
 function hexAlpha(col,a){return col+Math.round(clamp(a)*255).toString(16).padStart(2,'0')}
 function glow(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,hexAlpha(col,a));g.addColorStop(.52,hexAlpha(col,a*.48));g.addColorStop(1,hexAlpha(col,0));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
 function ink(c,s,x,y,color,size,opacity,scale=1,blur=0){if(opacity<=0)return;c.save();c.globalAlpha=clamp(opacity);c.translate(x,y);c.scale(scale,scale);if(blur>.5)c.filter='blur('+blur.toFixed(1)+'px)';text(c,s,0,0,color,size,900,'center');c.restore()}
-function typographic(c,t){
+function typographic(c,t,special=false){
  const entrance=soft(t/.55),out=flow((t-1.65)/.63),a=entrance*(1-out);
+ if(special){const p=soft((t-.30)/.55),n=soft((t-.64)/.54);ink(c,'édition',540,625+(1-entrance)*115-out*90,navy,156,a,.90+.10*entrance+.12*out,22*(1-entrance)+20*out);ink(c,'spéciale.',540,805+(1-p)*75-out*105,pink,164,p*(1-out),1+.12*out,15*(1-p)+15*out);ink(c,'les 5 essentiels',540,986+(1-n)*82-out*125,navy,92,n*(1-out),.94+.06*n+.10*out,18*(1-n)+18*out);return;}
  // Original booster opening: blur + upward travel, followed by optical zoom.
  ink(c,'à la une',540,606+(1-entrance)*115-out*90,navy,178,a,.90+.10*entrance+.12*out,22*(1-entrance)+20*out);
  const p=soft((t-.34)/.55);
@@ -187,34 +190,34 @@ function tile(c,cv,p,alpha=1,trail=false){
  if(trail){c.filter='blur(18px)';}else{c.shadowColor='rgba(6,35,91,.28)';c.shadowBlur=28;c.shadowOffsetY=16;}
  c.drawImage(cv,-360,-460);c.restore();
 }
-function circles(c,t){
+function circles(c,t,special=false){
  const p=soft((t-(OUT-.31))/.75),q=soft((t-OUT-.12)/.65),r=soft((t-OUT-.24)/.65),z=soft((t-OUT-.38)/.70);
  const cx=540,cy=686,rad=305;
- for(const [color,factor,progress] of [[pink,1,p],['#ff6b00',.87,q],['#ffc700',.75,r],['#3d90e8',.615,z]]){
+ for(const [color,factor,progress] of [[pink,1,p],[special?specialWave[1]:'#ff6b00',.87,q],[special?specialWave[2]:'#ffc700',.75,r],[special?pink:'#3d90e8',.615,z]]){
   if(progress<=0)continue;c.save();c.globalAlpha=progress;c.beginPath();c.arc(cx,cy,rad*factor*(.39+.61*progress),0,Math.PI*2);c.fillStyle=color;c.fill();c.restore();
  }
  const v=soft((t-OUT-.48)/.66);ink(c,'5',540,731+(1-v)*72,'#f5f5ef',256,v,.65+.35*v,18*(1-v));
  const a=soft((t-OUT-.69)/.55);ink(c,'essentiels',540,810+(1-a)*39,navy,70,a,.85+.15*a,11*(1-a));
- const b=soft((t-OUT-.85)/.62);ink(c,'bonne lecture',540,1142+(1-b)*75,navy,103,b,.95+.05*b,16*(1-b));
- if(b>0){font(c,103);const w=c.measureText('bonne lecture').width;c.fillStyle=pink;c.globalAlpha=b;c.beginPath();c.arc(540+w/2+17,1133+(1-b)*75,12*b,0,Math.PI*2);c.fill();c.globalAlpha=1}
+ const b=soft((t-OUT-.85)/.62),closing=special?'à lire maintenant':'bonne lecture',closingSize=special?89:103;ink(c,closing,540,1142+(1-b)*75,navy,closingSize,b,.95+.05*b,16*(1-b));
+ if(b>0){font(c,closingSize);const w=c.measureText(closing).width;c.fillStyle=pink;c.globalAlpha=b;c.beginPath();c.arc(540+w/2+17,1133+(1-b)*75,12*b,0,Math.PI*2);c.fill();c.globalAlpha=1}
 }
 // Same four filled concentric discs and proportions as the public booster.
 const brandWave=['#ff005c','#ff6b00','#ffc700','#3d90e8'];
 function blendColor(a,b,t){return '#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),t)).toString(16).padStart(2,'0')).join('')}
-function cardWave(col){return [navy,blendColor(col,navy,.48),blendColor(col,navy,.19),col]}
+function cardWave(col,special=false){const base=special?specialInk:navy;return [base,blendColor(col,base,.48),blendColor(col,base,.19),col]}
 function brandDiscs(c,x,y,r,palette,opacity=1){
  c.save();c.globalAlpha=opacity;[1,.87,.75,.615].forEach((ratio,i)=>{c.fillStyle=palette[i];c.beginPath();c.arc(x,y,r*ratio,0,Math.PI*2);c.fill()});c.restore();
 }
 // Broad, feathered chromatic layers: a continuous camera-like zoom, not bouncing rings.
-function movingWave(c,t,cards){
+function movingWave(c,t,cards,special=false){
  const intro=1-flow((t-1.40)/1.10);
  const outro=soft((t-OUT+.45)/1.05);
- glow(c,230,485,670,'#4197fb',.30*intro);
+ glow(c,230,485,670,special?'#ff679f':'#4197fb',.30*intro);
  glow(c,870,960,590,pink,.22*intro);
- let palette=cardWave(cards[0]?.accent||colors.info),travel=0,shift=0;
+ let palette=cardWave(cards[0]?.accent||colors.info,special),travel=0,shift=0;
  for(let i=0;i<cards.length;i++){
   const u=clamp((t-(FIRST+i*STEP-.28))/.86),p=flow(u);
-  const target=cardWave(cards[i].accent||colors.info);
+  const target=cardWave(cards[i].accent||colors.info,special);
   palette=palette.map((v,j)=>blendColor(v,target[j],p));
   travel+=p*78;shift+=p*(i%2===0?36:-36);
  }
@@ -228,15 +231,15 @@ function movingWave(c,t,cards){
   c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);
  }
  if(outro>0){
-  glow(c,270,515,570,'#4197fb',.24*outro);
+  glow(c,270,515,570,special?'#ff679f':'#4197fb',.24*outro);
   glow(c,840,850,590,pink,.20*outro);
-  glow(c,560,850,450,'#ffc700',.13*outro);
+  glow(c,560,850,450,special?'#ffc3d9':'#ffc700',.13*outro);
  }
 }
 function renderFixed(c,cards,mode,date){
- const story=mode==='story',h=story?1920:1350;c.fillStyle=cream;c.fillRect(0,0,W,h);c.save();c.beginPath();c.rect(0,0,W,story?1400:h);c.clip();
+ const special=cards[0]?.editionSpecial===true,story=mode==='story',h=story?1920:1350;c.fillStyle=cream;c.fillRect(0,0,W,h);c.save();c.beginPath();c.rect(0,0,W,story?1400:h);c.clip();
  const pts=story?[[193,605,-.105],[540,645,.06],[881,590,.11],[345,1085,-.09],[745,1110,.10]]:[[195,486,-.10],[540,515,.055],[885,480,.11],[342,930,-.08],[744,955,.09]];
- const sc=story ? .455 : .41;brandDiscs(c,540,story?835:735,story?670:590,brandWave,.92);
+ const sc=story ? .455 : .41;brandDiscs(c,540,story?835:735,story?670:590,special?specialWave:brandWave,.92);
  // Keep both text areas on solid cream; fade only the background, never the cards.
  const topClear=story?390:300,topEnd=story?565:450;
  const topFade=c.createLinearGradient(0,topClear,0,topEnd);topFade.addColorStop(0,cream);topFade.addColorStop(.50,'#f5f5efb0');topFade.addColorStop(1,'#f5f5ef00');
@@ -244,12 +247,12 @@ function renderFixed(c,cards,mode,date){
  const bottomStart=story?1260:1080,bottomEnd=story?1390:1210;
  const bottomFade=c.createLinearGradient(0,bottomStart,0,bottomEnd);bottomFade.addColorStop(0,'#f5f5ef00');bottomFade.addColorStop(1,cream);
  c.fillStyle=bottomFade;c.fillRect(0,bottomStart,W,bottomEnd-bottomStart);c.fillStyle=cream;c.fillRect(0,bottomEnd,W,h-bottomEnd);
- text(c,'à la une de vos',540,story?218:124,navy,79,900,'center');text(c,'5 essentiels.',540,story?320:220,'#3d90e8',112,900,'center');
+ if(special){text(c,'édition spéciale.',540,story?218:124,pink,86,900,'center');text(c,'les 5 essentiels',540,story?320:220,navy,82,900,'center')}else{text(c,'à la une de vos',540,story?218:124,navy,79,900,'center');text(c,'5 essentiels.',540,story?320:220,'#3d90e8',112,900,'center')}
  const day=new Date(date+'T12:00:00Z').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'});text(c,day,540,story?375:282,navy,34,700,'center');
  for(let i=0;i<5;i++){const [x,y,angle]=pts[i];tile(c,cards[i],{x,y,angle,scale:sc,skew:0,squeeze:1,alpha:1});}
- if(!story){text(c,'bonne lecture.',540,1253,navy,56,900,'center');text(c,'tivi5.github.io',540,1312,navy,30,700,'center')}
+ if(!story){text(c,special?'à lire maintenant.':'bonne lecture.',540,1253,navy,56,900,'center');text(c,'tivi5.github.io',540,1312,navy,30,700,'center')}
  c.restore();
- if(story){text(c,'bonne lecture.',540,1400,navy,56,900,'center')}
+ if(story){text(c,special?'à lire maintenant.':'bonne lecture.',540,1400,navy,56,900,'center')}
 }
 const SIGNATURE_START=53.25;
 function signatureDB(){return new Promise((ok,no)=>{const r=indexedDB.open('tivi5-communication-local',1);r.onupgradeneeded=()=>r.result.createObjectStore('audio');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -287,8 +290,9 @@ function audioTrack(audio,offset,movieDuration,timescale){
 }
 
 function render(c,t,cards){
+ const special=cards[0]?.editionSpecial===true;
  c.fillStyle=cream;c.fillRect(0,0,W,H);c.save();c.beginPath();c.rect(0,0,W,1400);c.clip();
- movingWave(c,t,cards);
+ movingWave(c,t,cards,special);
  const poses=cards.map((_,i)=>pose(i,t));
  const end=soft((t-OUT+.45)/1.05);
  // Restore the small colour glows around each card, following the original poses.
@@ -300,11 +304,12 @@ function render(c,t,cards){
   glow(c,p.x+80,p.y+300,420,col,.14*p.alpha);
  }
  const fade=c.createLinearGradient(0,1100,0,1390);fade.addColorStop(0,'#f5f5ef00');fade.addColorStop(1,cream);c.fillStyle=fade;c.fillRect(0,1100,W,300);
- if(t<2.32)typographic(c,t);
+ if(t<2.32)typographic(c,t,special);
  for(let i=0;i<cards.length;i++){const p=poses[i];if(!p)continue;
   if(p.motion>.13){tile(c,cards[i],pose(i,t-.07),.13,true);tile(c,cards[i],pose(i,t-.035),.19,true);}
   tile(c,cards[i],p);}
- if(end>0)circles(c,t);
+ if(end>0)circles(c,t,special);
+ if(special&&t>=2.1){const opacity=soft((t-2.1)/.32);c.save();c.globalAlpha=opacity;rect(c,290,130,500,82,41);c.fillStyle=pink;c.fill();text(c,'ÉDITION SPÉCIALE',540,181,cream,40,900,'center');c.restore()}
  c.restore();
  // Sticker safe area is plain cream: x 150–930, y 1420–1650.
 }
@@ -465,14 +470,14 @@ async function playNow(withSound=false){
 }
 function updateMode(){stop();clearResult();exportStatus.textContent='';canvas.width=W;canvas.height=mode==='post'?1350:H;switches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));guide.hidden=mode==='post';musicPanel.hidden=mode!=='motion';play.hidden=mode!=='motion';dimensions.textContent=mode==='motion'?'9:16 · 1080 × 1920 · 13 s · 30 i/s':mode==='story'?'9:16 · 1080 × 1920 · PNG':'4:5 · 1080 × 1350 · PNG';exportBtn.textContent=mode==='motion'?'Générer le MP4':'Télécharger le PNG';exportBtn.disabled=recording||!cards.length||(mode==='motion'&&!encoderConfig&&!nativeMime);details.textContent=mode==='motion'?(!encoderConfig&&!nativeMime?'Encodage MP4 indisponible sur ce navigateur. Les deux PNG restent disponibles.':appleMobile?'Export adapté à iPhone · garde Studio ouvert et l’écran allumé.':'Le repère du sticker n’est jamais exporté. MP4 calculé image par image.'):'PNG HD · véritable composition de l’édition, sans capture d’écran.';if(cards.length)playNow()}
 switches.forEach(b=>b.onclick=()=>{if(recording)return;mode=b.dataset.mode;updateMode()});
-async function rebuild(){const id=++loadId;stop();clearResult();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i]));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;check.disabled=false;updateMode()}catch(e){if(live())status.textContent='Impossible de préparer les visuels : '+e.message;check.disabled=false}}
+async function rebuild(){const id=++loadId;stop();clearResult();play.disabled=exportBtn.disabled=credits.disabled=true;check.disabled=true;try{images=check.checked?await Promise.all(edition.stories.map(s=>eligible(s)?loadImage(s.image):null)):edition.stories.map(()=>null);if(id!==loadId||!live())return;cards=edition.stories.map((s,i)=>prepareCard(s,i,images[i],isSpecialEdition(edition)));const count=images.filter(Boolean).length;photoStatus.textContent=check.checked?count+' / 5 photos disponibles avec crédits. Les autres cartes utilisent leur habillage graphique.':'Cartes sans photos : titres et couleurs de l’édition.';credits.disabled=!count;play.disabled=false;encoderConfig=await config();if(id!==loadId||!live())return;check.disabled=false;updateMode()}catch(e){if(live())status.textContent='Impossible de préparer les visuels : '+e.message;check.disabled=false}}
 play.onclick=()=>playNow(true);check.onchange=rebuild;
 importer.onchange=async()=>{if(recording||!importer.files[0])return;stop();clearResult();file=importer.files[0];cachedAudio=null;audioToggle.checked=true;offset.value=String(SIGNATURE_START);musicUI();try{await signatureStore({file,offset:Number(offset.value)});if(live())musicUI()}catch{musicStatus.textContent='Musique prête pour cette session seulement (stockage local indisponible).'}};
 offset.onchange=async()=>{cachedAudio=null;stop();clearResult();if(file)try{await signatureStore({file,offset:Number(offset.value)})}catch{}};
 audioToggle.onchange=()=>{stop();clearResult();if(cards.length)playNow(false)};
 remove.onclick=async()=>{stop();clearResult();file=null;cachedAudio=null;audioToggle.checked=false;importer.value='';musicUI();try{await signatureStore(null);musicStatus.textContent='Musique supprimée de cet appareil.'}catch{musicStatus.textContent='Impossible de supprimer la copie locale.'}};
 credits.onclick=async()=>{const value=edition.stories.map((s,i)=>images[i]?s.title+' — '+s.imageCredit.author+' · '+s.imageCredit.license+' · '+s.imageCredit.url+' · '+(s.imageCredit.licenseUrl||'')+' (recadrage et habillage)':null).filter(Boolean).join('\n');try{await navigator.clipboard.writeText(value);status.textContent='Crédits copiés.'}catch{saveBlob(new Blob([value],{type:'text/plain;charset=utf-8'}),'credits-story-'+edition.date+'.txt')}};
-exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!=='motion'){try{renderFixed(c,cards,mode,edition.date);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG vide');saveBlob(blob,'TIVI5-'+(mode==='story'?'story-fixe':'post')+'-'+edition.date+'.png');status.textContent='PNG HD téléchargé.'}catch(e){status.textContent='Export impossible : '+e.message}return}
+exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!=='motion'){try{renderFixed(c,cards,mode,edition.date);const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob)throw Error('PNG vide');saveBlob(blob,'TIVI5-'+(isSpecialEdition(edition)?'speciale-':'')+(mode==='story'?'story-fixe':'post')+'-'+edition.date+'.png');status.textContent='PNG HD téléchargé.'}catch(e){status.textContent='Export impossible : '+e.message}return}
  if(!encoderConfig&&!nativeMime)return;recording=true;clearResult();play.disabled=exportBtn.disabled=check.disabled=importer.disabled=offset.disabled=remove.disabled=audioToggle.disabled=true;switches.forEach(b=>b.disabled=true);progress.hidden=false;progress.value=0;cancelBtn.hidden=false;feedback('Préparation du MP4…',0);let aborted=false;cancelExport=()=>{aborted=true};
  const cancelled=()=>aborted||!live();
  // Unlock the audio context directly in the click gesture before asynchronous preparation.
@@ -501,7 +506,7 @@ exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!==
   }
   if(!blob)throw lastError||Error('Aucun encodeur MP4 compatible.');
   if(live()&&!aborted){
-   resultBlob=blob;resultName='TIVI5-story-'+edition.date+'.mp4';readyPanel.hidden=false;shareBtn.hidden=!canShareVideo();downloadBtn.hidden=false;
+   resultBlob=blob;resultName='TIVI5-'+(isSpecialEdition(edition)?'speciale-':'')+'story-'+edition.date+'.mp4';readyPanel.hidden=false;shareBtn.hidden=!canShareVideo();downloadBtn.hidden=false;
    feedback('MP4 prêt · 1080 × 1920 · '+(method==='native'?'jusqu’à 30 i/s':'30 i/s')+(buffer?' · avec musique':'')+' · '+(blob.size/1048576).toFixed(1)+' Mo. '+(appleMobile?'Touche Partager ou Télécharger.':''),100);
    status.textContent='Story MP4 générée.';render(c,D,cards);if(!appleMobile)saveBlob(blob,resultName);
   }
@@ -510,7 +515,7 @@ exportBtn.onclick=async()=>{if(recording||!cards.length)return;stop();if(mode!==
 
 const ob=new MutationObserver(()=>{if(!root.isConnected){disposed=true;stop();cancelExport?.();ob.disconnect()}});ob.observe(parent,{childList:true});
 (async()=>{try{const saved=await signatureStore();if(saved?.file&&live()&&!file){file=saved.file;offset.value=String(saved.offset??SIGNATURE_START);audioToggle.checked=true;musicUI()}}catch{}})();
-(async()=>{try{edition=await loadEdition();if(!live())return;if(!edition||edition.stories?.length!==5)throw Error('Aucune édition officielle de cinq cartes disponible.');await Promise.race([Promise.all([document.fonts.load('900 100px Poppins'),document.fonts.load('800 32px Poppins'),document.fonts.load('500 18px Poppins')]),new Promise(r=>setTimeout(r,3500))]);if(!live())return;status.textContent='Édition du '+new Date(edition.date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'});await rebuild()}catch(e){if(live())status.textContent=e.message}})();
+(async()=>{try{edition=await loadEdition();if(!live())return;if(!edition||edition.stories?.length!==5)throw Error('Aucune édition officielle de cinq cartes disponible.');await Promise.race([Promise.all([document.fonts.load('900 100px Poppins'),document.fonts.load('800 32px Poppins'),document.fonts.load('500 18px Poppins')]),new Promise(r=>setTimeout(r,3500))]);if(!live())return;root.dataset.editionSpecial=String(isSpecialEdition(edition));status.textContent=(isSpecialEdition(edition)?'Édition spéciale · ':'Édition du ')+new Date(edition.date+'T12:00:00Z').toLocaleDateString('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'});await rebuild()}catch(e){if(live())status.textContent=e.message}})();
 }
 async function renderCustomMP4(painter,duration,notify,cancelled){
  const cfg=await config();if(cancelled())throw Error('Export annulé.');
@@ -840,7 +845,7 @@ studioGroups.forEach((g,i)=>{const b=add('button',null,'tile',el('modules'));b.s
 el('edition').onclick=()=>show(-1);el('close').onclick=()=>{if(dirty&&!confirm('Quitter les corrections non enregistrées ?'))return;dirty=false;el('detail').hidden=true;area.replaceChildren()};const e=current();el('date').textContent=e?new Intl.DateTimeFormat('fr-FR',{dateStyle:'long',timeZone:'Europe/Paris'}).format(new Date(e.date+'T12:00:00Z')):'Édition indisponible';el('editionStatus').textContent=e?'5 cartes éditables.':'Aucune édition chargée.';el('edition').disabled=!e;
 let generation=0;onAuthStateChanged(auth,async u=>{studioLiveOwner=false;el('liveControlTile').hidden=true;studioUser=null;dirty=false;clearCockpit();area.replaceChildren();el("workStatus").textContent="";const g=++generation;el('dashboard').hidden=true;el('gate').hidden=false;el('detail').hidden=true;if(!u){el('status').textContent='Connectez-vous avec votre compte lecteur existant.';return}try{const token=await u.getIdTokenResult(true);if(g!==generation)return;if(token.claims.studioAdmin!==true||token.claims.email_verified!==true){el('status').textContent='Ce compte ne dispose pas encore du rôle administrateur Studio. Faites activer votre accès.';return}el('greeting').textContent=window.TIVI5_GREETING.text(u.displayName?u.displayName.trim().split(/\s+/)[0]:'');studioUser=u.uid;studioLiveOwner=u.emailVerified===true&&u.email?.toLowerCase()==='paulallouis10@gmail.com'&&token.claims.email?.toLowerCase()==='paulallouis10@gmail.com';el('liveControlTile').hidden=!studioLiveOwner;el('gate').hidden=true;el('dashboard').hidden=false;updateCockpit();refreshCockpit()}catch(e){if(g===generation)el('status').textContent='Impossible de vérifier les droits. Rechargez la page.'}});
 </script><script>
-(()=>{const VERSION='2026.12.29.167';let busy=false,pending='';
+(()=>{const VERSION='2026.12.29.168';let busy=false,pending='';
 const reload=()=>{const u=new URL(location.href);u.searchParams.set('refresh',Date.now());if(pending)u.searchParams.set('appVersion',pending);location.replace(u.href)};
 const button=document.createElement('button');button.type='button';button.textContent='Actualiser Studio';button.className='quiet-btn';button.style.cssText='display:block;margin:16px auto;font:inherit;cursor:pointer';button.onclick=()=>{if(confirm('Actualiser Studio ? Les modifications non enregistrées seront perdues.'))reload()};document.body.append(button);
 async function check(){if(busy||document.hidden)return;busy=true;try{const r=await fetch('/studio/version.json?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();if(typeof v.version==='string'&&/^[0-9]{4}[.][0-9]{2}[.][0-9]{2}[.][0-9]+$/.test(v.version)&&v.version.split('.').map(Number).reduce((a,n)=>a*10000+n,0)>VERSION.split('.').map(Number).reduce((a,n)=>a*10000+n,0)){pending=v.version;button.textContent='Nouvelle version · Actualiser Studio';if(document.getElementById('detail')?.hidden){const u=new URL(location.href);if(u.searchParams.get('appVersion')!==pending||Date.now()-Number(u.searchParams.get('refresh')||0)>120000)reload()}}}catch{}finally{busy=false}}
