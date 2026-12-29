@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "indisponible"
+      "status": "ok"
     },
     {
       "name": "Sénat · vidéos",
@@ -28,6 +28,12 @@
     }
   ],
   "headlines": [
+    {
+      "title": "Les frappes de Donald Trump sur Cuba condamnées à travers le monde, de nombreux appels au dialogue",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-frappes-donald-trump-etats-unis-cuba-condamnation-monde-appels-dialogue-onu-ue-colombie-argentin-chine-russie-iran-france-italie-espagne-bresil-canada-mexique-allemagne",
+      "published": 1798505180000
+    },
     {
       "title": "Indonésie: à Bornéo, les habitants inquiets par les feux de forêt",
       "source": "RFI",
@@ -161,12 +167,6 @@
       "published": 1798480178000
     },
     {
-      "title": "Frappes sur Cuba : Donald Trump se vante d'un succès total",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-frappes-sur-cuba-donald-trump-se-vante-d-un-succ%C3%A8s-total",
-      "published": 1798479479000
-    },
-    {
       "title": "Ultradroite : deux hommes condamnés à un an de prison avec sursis pour « violences volontaires » dans un bar du Gard proche du PCF",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/societe/article/2026/12/28/ultradroite-deux-hommes-condamnes-a-un-an-de-prison-avec-sursis-pour-violences-volontaires-dans-un-bar-du-gard-proche-du-pcf_6826078_3224.html",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798504154816
+  "scannedAt": 1798509262903
 }
