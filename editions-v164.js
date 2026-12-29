@@ -2,6 +2,170 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-29",
+      "special": true,
+      "label": "édition spéciale · Cuba · mardi 29 décembre",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "Après les frappes à Cuba, le Conseil de sécurité se réunit en urgence",
+          "fact": "Le Conseil de sécurité de l’ONU se réunira ce mardi à New York pour examiner les frappes américaines contre le port de La Havane. La Russie et la Chine ont demandé cette séance après le bombardement de lundi.",
+          "why": "Depuis les premières explosions, la crise a aussi pris une tournure diplomatique. Cuba a annoncé la rupture de ses relations avec Washington. Les deux gouvernements se contredisent sur l’existence de discussions depuis l’attaque.",
+          "sources": [
+            [
+              "Le Figaro · 28 décembre 2026, actualisé le 29",
+              "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228"
+            ],
+            [
+              "Europa Press · 28 décembre 2026",
+              "https://www.europapress.es/internacional/noticia-consejo-seguridad-reune-martes-sesion-emergencia-bombardeo-eeuu-cuba-20261228221139.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "16 h",
+            "context": "Heure de Paris prévue pour le début de la réunion, soit 10 h à New York."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/UN_Security_Council_Nov_16_2023.jpg/1280px-UN_Security_Council_Nov_16_2023.jpg",
+          "imageCredit": {
+            "author": "Wikiweeki",
+            "caption": "La salle du Conseil de sécurité de l’ONU à New York, le 16 novembre 2023. Archive.",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:UN_Security_Council_Nov_16_2023.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "À La Havane, des maisons touchées près du site militaire",
+          "fact": "Le président cubain Miguel Díaz-Canel a fait état lundi d’une personne blessée lors de l’attaque du port de La Havane. Selon son récit, les pompiers ont éteint un incendie de faible ampleur sur le site militaire touché.",
+          "why": "Les dégâts s’étendent au quartier voisin. À Casa Blanca, des habitants ont montré à un photographe des impacts de projectiles sur leurs maisons. L’une d’elles se trouve à quelques mètres de l’entrée du complexe.",
+          "sources": [
+            [
+              "EFE via El Comercio · 28 décembre 2026",
+              "https://elcomercio.pe/mundo/centroamerica/cuba-confirma-un-herido-tras-el-ataque-de-estados-unidos-contra-una-instalacion-militar-en-la-habana-noticia/?outputType=amp"
+            ],
+            [
+              "Le Figaro · 28 décembre 2026, actualisé le 29",
+              "https://www.lefigaro.fr/international/en-direct-cuba-les-etats-unis-lance-une-premiere-frappe-a-la-havane-et-menacent-d-une-attaque-plus-puissante-20261228"
+            ],
+            [
+              "franceinfo avec AFP · 28 décembre 2026",
+              "https://www.franceinfo.fr/monde/cuba/en-images-apres-les-frappes-americaines-a-cuba-les-habitants-de-la-havane-decouvrent-les-degats-et-ceux-de-miami-celebrent-donald-trump_8347157.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Un blessé",
+            "context": "Bilan communiqué lundi par la présidence cubaine. Il reste provisoire."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Havana_Port_%2840389777970%29.jpg/1280px-Havana_Port_%2840389777970%29.jpg",
+          "imageCredit": {
+            "author": "kuhnmi",
+            "caption": "Le port de La Havane le 23 avril 2018. Cette archive ne montre pas les dégâts.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Havana_Port_%2840389777970%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Cuba demande le départ des diplomates américains",
+          "fact": "Le ministre cubain des Affaires étrangères, Bruno Rodríguez, a annoncé lundi que son gouvernement fixerait un délai pour le départ des diplomates américains en poste à Cuba. Cette mesure découle de la rupture des relations diplomatiques annoncée après les frappes.",
+          "why": "La décision touche aussi les migrants. La Havane a annoncé la suspension des vols par lesquels les États-Unis renvoyaient des ressortissants cubains sur l’île dans le cadre d’accords entre les deux pays.",
+          "sources": [
+            [
+              "EFE · 28 décembre 2026",
+              "https://efe.com/mundo/2026-12-28/cuba-relaciones-diplomaticas-eeuu-ataque-militar-habana/"
+            ],
+            [
+              "Europa Press · 28 décembre 2026",
+              "https://www.europapress.es/internacional/noticia-cuba-rompe-relaciones-diplomaticas-eeuu-ataque-contra-habana-20261228151235.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Vols de retour",
+            "context": "La suspension annoncée vise les renvois de migrants cubains depuis les États-Unis."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Embassy_of_Cuba_in_Washington%2C_D.C._-_2.jpg/1280px-Embassy_of_Cuba_in_Washington%2C_D.C._-_2.jpg",
+          "imageCredit": {
+            "author": "APK",
+            "caption": "L’ambassade de Cuba à Washington, le 27 mars 2025. Archive.",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Embassy_of_Cuba_in_Washington%2C_D.C._-_2.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Washington et La Havane se parlent-ils encore ?",
+          "fact": "Donald Trump a affirmé lundi que les États-Unis étaient en contact avec La Havane. Le président cubain Miguel Díaz-Canel a démenti toute reprise du dialogue après les frappes, lors d’un rassemblement devant l’ambassade américaine dans la capitale cubaine.",
+          "why": "Le président cubain a aussi posé ses conditions pour un éventuel échange. Devant les manifestants, le dirigeant cubain a déclaré qu’il refusait de négocier sous la pression ou la menace. Aucune reprise des négociations n’est donc confirmée par les deux parties.",
+          "sources": [
+            [
+              "EFE · 28 décembre 2026",
+              "https://efe.com/mundo/2026-12-28/cuba-relaciones-diplomaticas-eeuu-ataque-militar-habana/"
+            ],
+            [
+              "El País · 28 décembre 2026",
+              "https://elpais.com/internacional/2026-12-28/el-gobierno-de-cuba-condena-el-ataque-de-estados-unidos-patria-o-muerte.html"
+            ],
+            [
+              "franceinfo avec AFP · 28 décembre 2026",
+              "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/cuba-ne-dialoguera-pas-avec-les-etats-unis-sous-la-pression-la-contrainte-ou-des-actes-d-intimidation-affirme-le-president-diaz-canel_8347646.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Deux versions",
+            "context": "Washington évoque des contacts. La présidence cubaine conteste qu’un dialogue ait repris."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/U.S._Flag_Flaps_Outside_U.S._Embassy_in_Havana%2C_Cuba_%2825998479275%29.jpg/1280px-U.S._Flag_Flaps_Outside_U.S._Embassy_in_Havana%2C_Cuba_%2825998479275%29.jpg",
+          "imageCredit": {
+            "author": "Département d’État américain",
+            "caption": "L’ambassade américaine à La Havane le 22 mars 2016. Archive antérieure à la manifestation.",
+            "license": "Domaine public américain",
+            "url": "https://commons.wikimedia.org/wiki/File:U.S._Flag_Flaps_Outside_U.S._Embassy_in_Havana%2C_Cuba_%2825998479275%29.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Les compagnies européennes invitées à éviter le ciel cubain",
+          "fact": "L’Agence européenne de la sécurité aérienne recommande aux compagnies concernées d’éviter la zone de contrôle aérien de La Havane, quelle que soit l’altitude. Cet avis publié lundi concerne aussi les avions qui survolent la région sans se poser à Cuba.",
+          "why": "L’agence estime que les défenses antiaériennes pourraient confondre un avion civil avec une menace militaire. Sa recommandation de sécurité ne constitue pas une interdiction générale de vol.",
+          "sources": [
+            [
+              "Agence européenne de la sécurité aérienne · 28 décembre 2026",
+              "https://www.easa.europa.eu/en/domains/air-operations/czibs/czib-2026-10"
+            ],
+            [
+              "EFE · 28 décembre 2026",
+              "https://efe.com/economia/2026-12-28/agencia-ue-seguridad-aerea-recomienda-no-viajar-cuba-hasta-4-enero/"
+            ],
+            [
+              "Flightradar24 · 29 décembre 2026",
+              "https://www.flightradar24.com/blog/aviation-news/airspace-restrictions-in-place-following-us-strikes-on-cuba/"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "4 janvier",
+            "context": "L’avis européen est valable jusqu’au 4 janvier 2027, sauf révision anticipée."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Torrecontrolhabana.JPG/1280px-Torrecontrolhabana.JPG",
+          "imageCredit": {
+            "author": "Happypepe",
+            "caption": "La tour de contrôle de l’aéroport de La Havane, le 18 septembre 2007. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Torrecontrolhabana.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-28",
       "label": "édition du lundi 28 décembre · actualités du matin",
       "stories": [
