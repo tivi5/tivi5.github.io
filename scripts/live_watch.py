@@ -142,14 +142,11 @@ def scan(old, now, key):
             sources.append({"name":"YouTube officiel","status":"indisponible"})
     else: discovery=0
     result={"schema":1,"status":status,"sources":sources,"headlines":headlines,"events":events,"lastDiscovery":discovery}
-    unchanged=all(old.get(k)==v for k,v in result.items())
-    result["scannedAt"]=old.get("scannedAt",now) if unchanged else now
+    result["scannedAt"]=now
     return result
 
 def main():
     now=dt.datetime.now(dt.timezone.utc)
-    if not 6<=now.astimezone(PARIS).hour<24 and "--force" not in sys.argv:
-        print("Hors antenne, aucune collecte.");return
     local=now.astimezone(PARIS)
     if local.hour==6 and local.minute<30 and "--force" not in sys.argv:
         # Keep the morning publication lane clear if the essentials are running late.

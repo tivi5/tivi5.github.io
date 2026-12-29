@@ -12,3 +12,17 @@
 /* V160: conversation and editorial references */
 .lc-message{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}.lc-evidence{display:grid;gap:6px;max-width:95%;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--surface2,var(--bg));font-size:12px}.lc-evidence small{font-weight:800;color:var(--fg-dim)}.lc-source-link{font-size:12px;line-height:1.4;color:var(--fg);overflow-wrap:anywhere;text-decoration:underline}.lc-chat{max-height:min(480px,55dvh)}.lc-root .lc-input{min-height:84px}
 @media(max-width:600px){.lc-chat{max-height:42dvh}.lc-actions{gap:6px}.lc-actions .lc-secondary{white-space:normal}}
+/* Milo: friendly studio companion, independent from the playout engine. */
+.lc-mascot{position:relative;flex:0 0 106px;width:106px;height:103px;isolation:isolate;filter:drop-shadow(0 10px 12px #0004);animation:milo-float 5s ease-in-out infinite}
+.lc-mascot-face{position:absolute;inset:23px 13px 10px;border-radius:32px;background:linear-gradient(145deg,#fff,#bed9f9 68%,#7ba7e2);box-shadow:inset 0 2px 3px #fff,inset 0 -7px 15px #1c549f29;border:1px solid #fff9}
+.lc-mascot-headset{position:absolute;inset:6px 6px 15px;border:9px solid #284b83;border-bottom:0;border-radius:50px 50px 30px 30px;box-shadow:inset 0 2px 1px #ffffff42;z-index:2;pointer-events:none}
+.lc-mascot-headset:before,.lc-mascot-headset:after{content:'';position:absolute;top:31px;width:15px;height:33px;background:linear-gradient(145deg,#fa3d89,#c30050);border-radius:8px;box-shadow:0 3px 6px #0004}
+.lc-mascot-headset:before{left:-13px}.lc-mascot-headset:after{right:-13px}
+.lc-eye{position:absolute;top:24px;width:10px;height:14px;border-radius:8px;background:#092657;animation:milo-blink 7s infinite}.lc-eye:first-child{left:23px}.lc-eye:nth-child(2){right:23px}.lc-eye:after{content:'';position:absolute;top:2px;left:2px;width:3px;height:3px;border-radius:50%;background:white}
+.lc-smile{position:absolute;left:50%;top:43px;width:17px;height:10px;border-bottom:3px solid #092657;border-radius:0 0 50% 50%;transform:translateX(-50%)}
+.lc-mic{position:absolute;right:4px;bottom:15px;width:29px;height:18px;border:4px solid #2e4a77;border-left:0;border-top:0;border-radius:0 0 12px 0;z-index:3}.lc-mic:before{content:'';position:absolute;left:-3px;bottom:-6px;background:#ff1c69;border-radius:6px;width:10px;height:9px}
+.lc-mascot[data-busy=true] .lc-eye{animation:milo-blink 2s infinite}.lc-desk{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}.lc-desk span{padding:7px 10px;border-radius:11px;background:#ffffff12;border:1px solid #ffffff25;font-size:11px;color:#e3edff}
+.lc-model-settings{font-size:12px;border-top:1px solid var(--border);padding-top:10px}.lc-model-settings summary{font-size:12px;color:var(--fg-dim);cursor:pointer}.lc-model-settings[open]{display:grid;gap:10px}.lc-chat{min-height:180px}.lc-message:not(.lc-user){border-left:3px solid #77b5ff}.lc-root button.lc-primary{background:linear-gradient(135deg,#164891,#06235b)}
+@keyframes milo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes milo-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
+@media(max-width:550px){.lc-mascot{transform:scale(.84);transform-origin:top right;flex-basis:87px;width:87px;height:94px}.lc-mascot-face{inset:23px 8px 10px}.lc-eye:first-child{left:17px}.lc-eye:nth-child(2){right:17px}.lc-desk span{font-size:10px}.lc-root .lc-chat{min-height:140px}}
+@media(prefers-reduced-motion:reduce){.lc-mascot,.lc-eye{animation:none!important}}

@@ -26,3 +26,24 @@ Le ticker V5.16 est désormais l'unique rivière (rotation par défaut 10 second
 
 ### V160 — conversation locale et continuité
 Control dissocie les commandes validées, la recherche dans les contenus disponibles (alerte publiée, éditions des sept derniers jours, RSS récents) et le dialogue libre. La spéciale thématique est construite avec les titres et sources retrouvés, sans fabriquer de nouveaux faits ni de flux. Les requêtes éditoriales ne constituent pas une recherche web en temps réel. La veille inclut aussi France 24, RFI et Le Monde, selon la disponibilité de leurs RSS. Le modèle portable Qwen2.5 0.5B Instruct (ONNX q8, Transformers.js, WASM) est proposé en téléchargement opt-in sur chaque appareil ; environ 550 Mo et mémoire disponible nécessaires. Le téléchargement externe et la compatibilité effective iOS/Android ne sont pas garantis. Le modèle ne transmet pas les messages à une API de génération. Le moteur de commandes reste disponible sans modèle ; aucune synchronisation distante de la régie n'est introduite. Le lecteur conserve son iframe si l'application est mise en arrière-plan, garde en mémoire un retour à l'onglet Live pendant deux minutes et ne montre jamais le journal derrière le signal actif. Le ticker d'origine utilise un cartouche framboise pour les alertes, un fond bleu nuit, le texte défilant si nécessaire et le nom de la source. Aucun changement de publication quotidienne, de notifications ni de droits Firebase.
+
+## V165 — Milo
+Le compagnon de régie remplace Control dans Studio. Le moteur de conduite reste indépendant du modèle de langage : commandes préparées, vérifiées et confirmées, diagnostic de veille et de lecture réelle, mascotte et conversation contextualisée. Le modèle natif reste facultatif et le petit modèle portable est expérimental. Gemini n'est pas intégré. La veille RSS continue sur 24 h, avec un horodatage de passage même sans changement de titres et la protection de la publication matinale. La découverte des directs YouTube dépend toujours de la configuration de la clé dédiée et de la disponibilité des sources.
+
+Synchronisation privée : ajouter ce bloc à l'intérieur de `match /databases/{database}/documents` des règles Firestore existantes, avant le refus final. Aucun accès public. Le premier ordre confirmé initialise le conducteur partagé si le document n'existe pas. Les commandes concurrentes sont refusées si la révision a changé. Sans autorisation, le mode local reste utilisable.
+```
+match /liveRegie/{id} {
+  function regieOwner() {
+    return isStudioAdmin()
+      && request.auth.token.email == 'paulallouis10@gmail.com';
+  }
+  allow get: if id == 'current' && regieOwner();
+  allow list, delete: if false;
+  allow create, update: if id == 'current' && regieOwner()
+    && request.resource.data.keys().hasOnly(['state', 'updatedAt'])
+    && request.resource.data.keys().hasAll(['state', 'updatedAt'])
+    && request.resource.data.state is string
+    && request.resource.data.state.size() <= 90000
+    && request.resource.data.updatedAt == request.time;
+}
+```

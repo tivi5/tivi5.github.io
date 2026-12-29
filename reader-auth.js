@@ -180,9 +180,9 @@ if(pushButton&&off){onAuthStateChanged(auth,repairPush);window.addEventListener(
 const studioLink=document.createElement('a');
 studioLink.href='/studio/';studioLink.className='glass-btn studio-entry';studioLink.textContent='Ouvrir TIVI5 Studio ↗';studioLink.hidden=true;
 document.getElementById('profileDashboard')?.prepend(studioLink);
-let studioEpoch=0,liveAuthorized=null;function applyLiveMode(){if(liveAuthorized===null)return;window.TIVI5_ROUTE?.liveAccess(liveAuthorized&&window.TIVI5_HUB_PREFS?.isPreview()===true)}window.addEventListener('tivi5-site-mode-changed',applyLiveMode);
+let studioEpoch=0,liveAuthorized=null,stopRegie=null;function applyLiveMode(){if(liveAuthorized===null)return;window.TIVI5_ROUTE?.liveAccess(liveAuthorized&&window.TIVI5_HUB_PREFS?.isPreview()===true)}window.addEventListener('tivi5-site-mode-changed',applyLiveMode);
 onAuthStateChanged(auth,async user=>{
- const n=++studioEpoch;studioLink.hidden=true;liveAuthorized=null;
+ const n=++studioEpoch;stopRegie?.();stopRegie=null;studioLink.hidden=true;liveAuthorized=null;
  const owner=!!user?.emailVerified&&user.email?.toLowerCase()==='paulallouis10@gmail.com';
  if(!owner)window.TIVI5_ROUTE?.liveAccess(false);
  if(!user)return;
@@ -195,6 +195,8 @@ onAuthStateChanged(auth,async user=>{
    const lab=await import('./live-lab.js?v=160');
    if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
    lab.mount(document.getElementById('live'));
+   const sync=await import('./studio/regie-sync.mjs?v=165');if(n!==studioEpoch||auth.currentUser?.uid!==user.uid)return;
+   stopRegie=onSnapshot(doc(db,'liveRegie','current'),{includeMetadataChanges:true},snap=>{if(n!==studioEpoch||auth.currentUser?.uid!==user.uid||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;const v=sync.decodeRegie(snap.data());if(v)sync.installRegieState(v)},()=>{});
    liveAuthorized=true;applyLiveMode();
   }else window.TIVI5_ROUTE?.liveAccess(false);
  }catch{if(n===studioEpoch)window.TIVI5_ROUTE?.liveAccess(false)}

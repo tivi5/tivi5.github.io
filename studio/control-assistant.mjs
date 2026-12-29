@@ -1,6 +1,6 @@
-import {clean,availableDirects,chooseProgramme,graphicCommand,liveCommand,interpretOrder,parisClock,parisDate,applyCommand} from '../live-engine.mjs?v=160';
+import {clean,availableDirects,chooseProgramme,graphicCommand,liveCommand,interpretOrder,parisClock,parisDate,applyCommand} from '../live-engine.mjs?v=165';
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ');
-export const help='Je peux piloter la régie V5.16 : bandeau principal, rivière d’info, vitesse de rotation, logo et heure, nom/fonction, coming next, couleurs classique ou spéciale, direct, journal et programmation. Les actions sont validées avant exécution.';
+export const help='Je peux piloter la régie TIVI5 : bandeau principal, rivière d’info, vitesse de rotation, logo et heure, nom/fonction, coming next, couleurs classique ou spéciale, direct, journal et programmation. Les actions sont validées avant exécution.';
 export function snapshot(state,feed,alert,telemetry,now=Date.now()){
  const p=chooseProgramme(now,state,feed,alert);
  const observed=telemetry&&now-telemetry.at<12000&&!telemetry.demo?telemetry:null;
@@ -63,7 +63,7 @@ export function validateModelActions(actions,state,feed,now=Date.now()){
 }
 export function modelPrompt(q,state,feed,alert,telemetry,history,now=Date.now()){
  const context=snapshot(state,feed,alert,telemetry,now);
- return 'Tu es Control, le partenaire de réalisation de Paul pour TIVI5 Live. Tutoie-le, sois naturel, enthousiaste sans exagérer. Réponds normalement en français, PAS en JSON et sans code. Tu ne connais que les faits du contexte ; n’invente pas d’actualité, de source, de signal ni de résultat. Si Paul demande une action non comprise, propose une reformulation naturelle ou pose UNE question. Tu peux suggérer une commande dans une dernière ligne commençant par ACTION: (ex. ACTION: masque la rivière, ACTION: lance le journal). Ne dis jamais qu’un ordre a été exécuté. Si la question est éditoriale, indique les limites du corpus. Contexte de la régie : '+JSON.stringify(context)+' ; derniers échanges : '+JSON.stringify(history.slice(-6))+' ; Paul : '+JSON.stringify(q);
+ return 'Tu es Milo, le partenaire de réalisation de Paul pour TIVI5 Live. Tutoie-le, sois naturel, enthousiaste sans exagérer. Réponds normalement en français, PAS en JSON et sans code. Tu ne connais que les faits du contexte ; n’invente pas d’actualité, de source, de signal ni de résultat. Si Paul demande une action non comprise, propose une reformulation naturelle ou pose UNE question. Tu peux suggérer une commande dans une dernière ligne commençant par ACTION: (ex. ACTION: masque la rivière, ACTION: lance le journal). Ne dis jamais qu’un ordre a été exécuté. Si la question est éditoriale, indique les limites du corpus. Contexte de la régie : '+JSON.stringify(context)+' ; derniers échanges : '+JSON.stringify(history.slice(-6))+' ; Paul : '+JSON.stringify(q);
 }
 export function parseConversation(text,state,feed,alert,telemetry,now=Date.now(),allowAction=false){
  const raw=String(text||'').trim().slice(0,3000);if(!raw)return {reply:'Je suis là, Paul. Peux-tu préciser ce que tu veux faire ?'};
