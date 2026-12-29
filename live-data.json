@@ -29,6 +29,24 @@
   ],
   "headlines": [
     {
+      "title": "Indonésie: à Bornéo, les habitants inquiets par les feux de forêt",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/reportage-international/20261228-indon%C3%A9sie-%C3%A0-born%C3%A9o-les-habitants-inquiets-par-les-feux-de-for%C3%AAt",
+      "published": 1798498804000
+    },
+    {
+      "title": "Des lieux, des vies: en Italie, des cours de langue pour les enfants suisses d'origine italienne",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/les-s%C3%A9ries-des-m%C3%A9dias-francophones-publics/20261228-des-lieux-des-vies-en-italie-des-cours-de-langue-pour-les-enfants-suisses-d-origine-italienne",
+      "published": 1798498803000
+    },
+    {
+      "title": "Produits africains et fêtes de fin d'année: Sweet Choco, le chocolat de Yaoundé qui séduit jusqu'à la papauté [2/5]",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261228-produits-africains-et-f%C3%AAtes-de-fin-d-ann%C3%A9e-sweet-choco-le-chocolat-de-yaound%C3%A9-qui-s%C3%A9duit-jusqu-%C3%A0-la-papaut%C3%A9-2-5",
+      "published": 1798498802000
+    },
+    {
       "title": "USA / Cuba : le retour d'un bras de fer historique",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261228-usa-cuba-le-retour-d-un-bras-de-fer-historique",
@@ -65,6 +83,12 @@
       "published": 1798491902000
     },
     {
+      "title": "Gaza : le bilan de la guerre a atteint 75 000 morts, selon le ministère de la Santé",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/moyen-orient/20261228-gaza-le-bilan-de-la-guerre-a-atteint-75-000-morts-selon-le-minist%C3%A8re-de-la-sant%C3%A9",
+      "published": 1798490991000
+    },
+    {
       "title": "Cameroun: après le drame du concert de Tiakola, la société civile exige une enquête transparente",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/afrique/20261228-cameroun-apr%C3%A8s-le-drame-du-concert-de-tiakola-la-soci%C3%A9t%C3%A9-civile-exige-une-enqu%C3%AAte-transparente",
@@ -95,22 +119,10 @@
       "published": 1798487483000
     },
     {
-      "title": "ONU: les attaques contre les personnes LGBTQ+ menacent aussi la démocratie, alerte Volker Türk",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/monde/20261228-onu-les-attaques-contre-les-personnes-lgbtq-menacent-aussi-la-d%C3%A9mocratie-alerte-volker-t%C3%BCrk",
-      "published": 1798486860000
-    },
-    {
       "title": "Cuba : Donald Trump peine à clarifier sa stratégie et laisse planer le doute sur la possibilité de nouvelles frappes",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/28/cuba-donald-trump-peine-a-clarifier-sa-strategie-et-laisse-planer-le-doute-sur-la-possibilite-de-nouvelles-frappes_6826089_3210.html",
       "published": 1798486808000
-    },
-    {
-      "title": "L'investiture de Saddam Haftar au commandement de l'ANL annonce une nouvelle période en Libye",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261228-l-investiture-de-saddam-haftar-au-commandement-de-l-anl-annonce-une-nouvelle-p%C3%A9riode-en-libye",
-      "published": 1798484469000
     },
     {
       "title": "Plusieurs rassemblements en France pour dénoncer l'attaque américaine à Cuba",
@@ -131,16 +143,10 @@
       "published": 1798481763000
     },
     {
-      "title": "Palestine: le bilan des morts à Gaza atteint les 75 000 personnes, selon le ministère de la Santé",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261228-palestine-le-bilan-des-morts-%C3%A0-gaza-atteint-75-000-personnes-selon-le-minist%C3%A8re-de-la-sant%C3%A9",
-      "published": 1798481588000
-    },
-    {
       "title": "Philippe Druillet, auteur de BD et artiste protéiforme : « J’espère avoir une petite place dans une éternité réduite »",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/culture/article/2026/12/28/philippe-druillet-auteur-de-bd-et-artiste-proteiforme-j-espere-avoir-une-petite-place-dans-une-eternite-reduite_6826084_3246.html",
-      "published": 1798480805000
+      "published": 1798480803000
     },
     {
       "title": "L’enseignement supérieur a accueilli 32 000 étudiants supplémentaires en 2025-2026",
@@ -167,12 +173,6 @@
       "published": 1798479018000
     },
     {
-      "title": "Guerre en Ukraine : au moins quatre morts dans une frappe russe dans la région de Kharkiv",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/europe/20261228-guerre-ukraine-moins-quatre-morts-frappe-russe-r%C3%A9gion-kharkiv",
-      "published": 1798478787000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798498745229
+  "scannedAt": 1798504154816
 }
