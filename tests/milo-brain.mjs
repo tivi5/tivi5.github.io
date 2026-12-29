@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {online,occupied,newJob,initialHost,canClaim,canFinish,HOST_TTL,JOB_TTL} from '../studio/milo-brain-core.mjs';
+const a='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb',job='12345678-1234-1234-1234-123456789012',now=Date.now();
+let d=initialHost(a,now);
+assert.equal(online(d,now),true);assert.equal(online(d,now+HOST_TTL),false);
+assert.throws(()=>newJob(d,job,'x'.repeat(18001),now));assert.throws(()=>newJob(d,job,'test',now+HOST_TTL));
+d=newJob(d,job,'Salut Milo',now);assert.equal(d.phase,'queued');assert.equal(occupied(d,now),true);assert.throws(()=>newJob(d,job,'autre',now));assert.equal(canClaim(d,b,now),false);assert.equal(canClaim(d,a,now),true);
+d={...d,phase:'running'};assert.equal(canFinish(d,a,job,now),true);assert.equal(canFinish(d,a,b,now),false);assert.equal(canFinish(d,b,job,now),false);assert.equal(canFinish(d,a,job,now+JOB_TTL),false);
+assert.equal(occupied(d,now+JOB_TTL),false);assert.equal(online({...d,host:''},now),false);
+console.log('PASS Milo : hote prive, un seul travail, controle de concurrence, expiration et protection des reponses.');

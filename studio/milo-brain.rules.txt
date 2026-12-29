@@ -1,0 +1,37 @@
+// V166 — MILO : CERVEAU MISTRAL PRIVE
+// A inserer avant la securite par defaut (dans match /databases/{database}/documents).
+match /miloBrain/{id} {
+  function miloOwner() {
+    return isStudioAdmin()
+      && request.auth.token.email == 'paulallouis10@gmail.com';
+  }
+  allow get: if id == 'current' && miloOwner();
+  allow list, delete: if false;
+  allow create, update: if id == 'current'
+    && miloOwner()
+    && request.resource.data.keys().hasAll([
+      'host', 'heartbeat', 'jobId', 'phase',
+      'prompt', 'answer', 'requestedAt', 'updatedAt'
+    ])
+    && request.resource.data.keys().hasOnly([
+      'host', 'heartbeat', 'jobId', 'phase',
+      'prompt', 'answer', 'requestedAt', 'updatedAt'
+    ])
+    && request.resource.data.host is string
+    && (request.resource.data.host == ''
+      || request.resource.data.host.matches('^[a-f0-9-]{36}$'))
+    && request.resource.data.heartbeat is timestamp
+    && request.resource.data.jobId is string
+    && (request.resource.data.jobId == ''
+      || request.resource.data.jobId.matches('^[a-f0-9-]{36}$'))
+    && request.resource.data.phase in [
+      'idle', 'queued', 'running', 'done', 'error'
+    ]
+    && request.resource.data.prompt is string
+    && request.resource.data.prompt.size() <= 18000
+    && request.resource.data.answer is string
+    && request.resource.data.answer.size() <= 4000
+    && request.resource.data.requestedAt is int
+    && request.resource.data.requestedAt >= 0
+    && request.resource.data.updatedAt == request.time;
+}

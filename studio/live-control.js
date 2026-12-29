@@ -1,6 +1,6 @@
 import {isNewsRequest,specialRequest,searchNews,formatEvidence,buildSpecial} from './control-news.mjs?v=165';
 import {workerModel} from './control-model.mjs?v=160';
-import {parseConversation,modelPrompt} from './control-assistant.mjs?v=165';
+import {parseConversation,modelPrompt} from './control-assistant.mjs?v=166';
 import {companionAnswer,deskStatus,checkedPlan,safeConversation} from './regie-companion.mjs?v=165';
 import {readState,writeState,subscribeState,chooseProgramme,eventsFor,parseCommand,loadFeed,parisClock,parisDate,videoId,clean,interpretOrder,writeStateBatch,programmeRows,riverItems} from '../live-engine.mjs?v=165';
 const el=(tag,cls,text,parent)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;parent?.append(n);return n};
@@ -15,7 +15,7 @@ function localTime(v){
  return parisDate(ms)+'T'+parisClock(ms).slice(0,5)===v?ms:NaN;
 }
 const localOptions={expectedInputs:[{type:'text',languages:['fr']}],expectedOutputs:[{type:'text',languages:['fr']}]};
-export function mountLiveControl(parent,authorized,subscribeAlert,shared){
+export function mountLiveControl(parent,authorized,subscribeAlert,shared,brain){
  const root=el('div','lc-root',null,parent);let feed=null,state=readState(),pending=null,proposalRev=null,session=null,active=true,busy=false,alert=null,context=null,historyMessages=[],lastTopic='',localModelKind='',lastEvidence=null,shareStatus=shared?'checking':'local',executing=false;
  const valid=()=>active&&root.isConnected&&authorized()===true;
  const hero=el('section','lc-hero',null,root),head=el('div','lc-head',null,hero),hcopy=el('div','',null,head);
@@ -32,7 +32,8 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared){
  say('Salut Paul ! Je suis à la régie. On prépare le prochain direct, on fait le point sur l’actualité ou on change l’habillage ?');
  const input=el('textarea','lc-input',null,panel);input.rows=2;input.maxLength=900;input.placeholder='Parle-moi de l’actualité ou donne-moi un ordre de réalisation…';
  const row=el('div','lc-actions',null,panel),send=button('Envoyer ↑',()=>ask(),row,'lc-primary');
- const aiSettings=el('details','lc-model-settings',null,panel);el('summary','','Conversation IA locale (facultative)',aiSettings);const modelActions=el('div','lc-actions',null,aiSettings);
+ const brainBar=el('div','lc-brain-bar',null,panel),brainStatus=el('strong','','Mistral · connexion…',brainBar);const brainLink=el('a','lc-secondary','Connecter le Lenovo ↗',brainBar);brainLink.href='/studio/milo-host.html';brainLink.target='_blank';brainLink.rel='noopener noreferrer';
+ const aiSettings=el('details','lc-model-settings',null,panel);el('summary','','Autres modèles (secours facultatif)',aiSettings);const modelActions=el('div','lc-actions',null,aiSettings);
  const ai=button('Activer le modèle du navigateur',()=>activateModel(),modelActions,'lc-secondary');
  const portable=button('Modèle expérimental (≈ 550 Mo)',()=>activatePortable(),modelActions,'lc-secondary');
  const aiInfo=el('p','lc-help','Milo fonctionne partout pour les commandes, la veille et le conducteur. La conversation libre requiert un modèle compatible sur cet appareil. Le petit modèle expérimental peut se tromper ; il ne peut jamais publier une commande de lui-même.',aiSettings);
@@ -91,20 +92,21 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared){
   if(res?.confirm&&pending){execute();return}
   if(res?.commands){if(res.reply)say(res.reply);propose(res.commands);return}
   // Known operational replies are grounded. Give genuine model conversation on open requests.
-  if(res?.reply){say(res.reply);if(res.context)context=res.context;else if(res.clarify)context={kind:res.clarify};return}
-  if(!session&&globalThis.LanguageModel)await activateModel(true);
-  if(session){busy=true;send.disabled=true;try{
-    const prompt=modelPrompt(q,state,feed,alert,telemetry,historyMessages);const response=await session.prompt(prompt);
+  if(res?.reply&&(brain?.status()!=='online'||res.context||res.clarify||/ne modifie rien|aucun retour|conducteur|lecteur|signaux|veille/i.test(res.reply)&&!/^salut paul/i.test(res.reply))){say(res.reply);if(res.context)context=res.context;else if(res.clarify)context={kind:res.clarify};return}
+  const mistral=brain?.status()==='online';
+  if(!mistral&&!session&&globalThis.LanguageModel)await activateModel(true);
+  if(mistral||session){busy=true;send.disabled=true;try{
+    const prompt=modelPrompt(q,state,feed,alert,telemetry,historyMessages);const response=await (mistral?brain.prompt(prompt):session.prompt(prompt));
     if(!valid())return;const action=/\b(?:lance|mets|mettre|bascule|passe|affiche|masque|change|modifie|ajoute|supprime|retire|prepare|programme|termine|arrete)\b/i.test(q.normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&!/^(?:comment|pourquoi|quel|qu est)/i.test(q);
     const safe=safeConversation(response,prompt);if(!safe){say('Mon modèle local vient de produire une réponse incohérente. Je préfère ne pas te raconter n’importe quoi. On peut consulter le conducteur ou les sources.');return}const parsed=parseConversation(safe,state,feed,alert,telemetry,Date.now(),action);say(parsed.reply);if(parsed.commands.length)propose(parsed.commands);return;
-   }catch(e){if(valid())say('Le modèle local a décroché, Paul. On peut tout de même continuer avec le conducteur et les informations disponibles. Tu veux que je reformule ou que je prépare la prochaine action ?');if(localModelKind==='portable'){session?.destroy?.();session=null;localModelKind='';portable.disabled=false;ai.disabled=false;badge.textContent='Régie automatisée';portable.textContent='Réinstaller / relancer l’IA locale'}}
+   }catch(e){if(valid())say((mistral?'Mistral : '+clean(e.message,200):'Le modèle local a décroché')+'. Le conducteur et les informations disponibles restent accessibles.');if(localModelKind==='portable'){session?.destroy?.();session=null;localModelKind='';portable.disabled=false;ai.disabled=false;badge.textContent='Régie automatisée';portable.textContent='Réinstaller / relancer l’IA locale'}}
    finally{busy=false;send.disabled=false}return
   }
-  say('Je n’ai pas de modèle de conversation libre actif ici. Je peux quand même te faire le point sur le conducteur, les signaux, les actualités collectées et préparer une spéciale. On commence par quoi ?');
+  say('Le cerveau Mistral est hors ligne. Connecte le Lenovo une seule fois depuis le bouton ci-dessus : tu pourras ensuite me parler depuis tous tes appareils. Le conducteur reste disponible.');
  }
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();ask()}});
  function render(){
-  if(!valid())return;const t=Date.now(),p=chooseProgramme(t,state,feed,alert);clock.textContent=parisClock(t);let telemetry;try{telemetry=JSON.parse(localStorage.getItem('tivi5-live-monitor-v1'))}catch{}const actual=telemetry&&t-telemetry.at<10000&&t>=telemetry.at&&!telemetry.demo;monitorLabel.textContent=actual?'LECTEUR LIVE · OBSERVÉ':'CONDUCTEUR PRÉVU';now.textContent=actual?clean(telemetry.name,140):p.id==='direct'?'Signal confirmé · '+p.name:p.name;next.textContent=actual&&telemetry.reason?telemetry.reason+' · À suivre : '+p.next:'À suivre : '+p.next;auto.checked=state.autoLive;bridge.checked=state.alertBridge;const ds=deskStatus(state,feed,alert,telemetry,t);scanChip.textContent=ds.feedState+' · '+ds.headlines+' titres'+(ds.scan?' · '+parisClock(ds.scan).slice(0,5):'');signalChip.textContent=ds.liveCheck;mascot.dataset.busy=String(busy);
+  if(!valid())return;const t=Date.now(),p=chooseProgramme(t,state,feed,alert);clock.textContent=parisClock(t);let telemetry;try{telemetry=JSON.parse(localStorage.getItem('tivi5-live-monitor-v1'))}catch{}const actual=telemetry&&t-telemetry.at<10000&&t>=telemetry.at&&!telemetry.demo;monitorLabel.textContent=actual?'LECTEUR LIVE · OBSERVÉ':'CONDUCTEUR PRÉVU';now.textContent=actual?clean(telemetry.name,140):p.id==='direct'?'Signal confirmé · '+p.name:p.name;next.textContent=actual&&telemetry.reason?telemetry.reason+' · À suivre : '+p.next:'À suivre : '+p.next;auto.checked=state.autoLive;bridge.checked=state.alertBridge;const ds=deskStatus(state,feed,alert,telemetry,t);scanChip.textContent=ds.feedState+' · '+ds.headlines+' titres'+(ds.scan?' · '+parisClock(ds.scan).slice(0,5):'');signalChip.textContent=ds.liveCheck;mascot.dataset.busy=String(busy);const bs=brain?.status();brainStatus.textContent=bs==='online'?'● Mistral connecté · tous tes appareils':bs==='permission'?'Mistral · règles Firebase à autoriser':'Mistral · cerveau hors ligne';brainBar.dataset.online=String(bs==='online');brainLink.textContent=bs==='online'?'Gérer le cerveau ↗':'Connecter le Lenovo ↗';
   const rows=programmeRows(t,state,feed,alert),sigRows=JSON.stringify(rows.map(r=>[r.key,r.name,r.status]));if(programme.dataset.key!==sigRows){programme.dataset.key=sigRows;programme.replaceChildren();for(const r of rows){const line=el('div','lc-plan-row',null,programme);el('time','',r.status==='Maintenant'?'Maintenant':parisClock(r.at).slice(0,5),line);el('strong','',r.name,line);el('small','',r.status,line)}}
   const entries=riverItems(t,state,feed,[],alert),riverKey=JSON.stringify(entries);if(riverList.dataset.key!==riverKey){riverList.dataset.key=riverKey;riverList.replaceChildren();for(const x of entries){const line=el('div','lc-plan-row',null,riverList);el('small','',x.urgent?'ALERTE INFO':x.source,line);el('strong','',x.title,line)}if(!entries.length)el('p','lc-help','Aucun titre de veille récent.',riverList)}
   const ev=[...state.events.filter(e=>e.end>t-3600e3),...eventsFor(state,feed,t).filter(e=>e.origin==='scanner')],key=JSON.stringify(ev.map(e=>[e.id,e.status,e.start,e.end,e.start<=t+10*60e3&&e.end>t]));
@@ -119,6 +121,6 @@ export function mountLiveControl(parent,authorized,subscribeAlert,shared){
   feedInfo.textContent=feed?'Veille : '+feed.status+(feed.sources.length?' · '+feed.sources.map(s=>s.name+' : '+s.status).join(' · '):''):'Veille en attente de données.';
  }
  let fetching=false;async function refresh(){if(fetching||!valid())return;fetching=true;try{feed=await loadFeed()}catch{if(valid())feedInfo.textContent='Veille indisponible ; le conducteur local est conservé.'}finally{fetching=false;render()}}
- const unsub=subscribeState(s=>{state=s;render()});const stopShared=shared?.subscribe(value=>{if(!valid())return;shareStatus='shared';sharedStatus.textContent='Conducteur partagé · tes appareils connectés';if(value){state=value;render()}},()=>{if(!valid())return;shareStatus=shareStatus==='shared'?'checking':'local';sharedStatus.textContent=shareStatus==='local'?'Conducteur local · synchronisation Firebase à autoriser':'Connexion partagée interrompue · commandes suspendues';});const stopAlert=subscribeAlert?.(d=>{alert=d?.active?{title:clean(d.title,140),detail:clean(d.summary,650),body:String(d.body||'').slice(0,12000),source:clean(d.source,120),sourceUrl:d.sourceUrl,updatedAt:d.updatedAt,publishedAt:d.publishedAt}:null;render()},()=>{});const interval=setInterval(()=>{if(!valid()){active=false;clearInterval(interval);clearInterval(refreshTimer);unsub();stopShared?.();stopAlert?.();session?.destroy?.();return}render()},1000);const refreshTimer=setInterval(refresh,60000);
+ const unsub=subscribeState(s=>{state=s;render()});const stopShared=shared?.subscribe(value=>{if(!valid())return;shareStatus='shared';sharedStatus.textContent='Conducteur partagé · tes appareils connectés';if(value){state=value;render()}},()=>{if(!valid())return;shareStatus=shareStatus==='shared'?'checking':'local';sharedStatus.textContent=shareStatus==='local'?'Conducteur local · synchronisation Firebase à autoriser':'Connexion partagée interrompue · commandes suspendues';});const stopAlert=subscribeAlert?.(d=>{alert=d?.active?{title:clean(d.title,140),detail:clean(d.summary,650),body:String(d.body||'').slice(0,12000),source:clean(d.source,120),sourceUrl:d.sourceUrl,updatedAt:d.updatedAt,publishedAt:d.publishedAt}:null;render()},()=>{});const interval=setInterval(()=>{if(!valid()){active=false;clearInterval(interval);clearInterval(refreshTimer);unsub();stopShared?.();stopAlert?.();brain?.close();session?.destroy?.();return}render()},1000);const refreshTimer=setInterval(refresh,60000);
  render();refresh();
 }

@@ -26,3 +26,4 @@
 @keyframes milo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes milo-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.12)}}
 @media(max-width:550px){.lc-mascot{transform:scale(.84);transform-origin:top right;flex-basis:87px;width:87px;height:94px}.lc-mascot-face{inset:23px 8px 10px}.lc-eye:first-child{left:17px}.lc-eye:nth-child(2){right:17px}.lc-desk span{font-size:10px}.lc-root .lc-chat{min-height:140px}}
 @media(prefers-reduced-motion:reduce){.lc-mascot,.lc-eye{animation:none!important}}
+.lc-brain-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--bg);flex-wrap:wrap}.lc-brain-bar strong{font-size:12px;line-height:1.3}.lc-brain-bar[data-online=true]{border-color:#2ca36a88}.lc-brain-bar[data-online=true] strong{color:#2ca36a}.lc-brain-bar a{font-size:12px!important}

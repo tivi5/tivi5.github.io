@@ -9,6 +9,9 @@ on:
       - live-lab.css
       - studio/live-control.js
       - studio/live-control.css
+      - studio/milo-*.mjs
+      - studio/milo-host.js
+      - tests/milo-brain.mjs
       - scripts/live_watch.py
       - tests/live-engine.mjs
       - tests/live-ui.mjs
@@ -77,6 +80,10 @@ jobs:
           node --check studio/live-control.js
           node tests/live-engine.mjs
           node tests/live-ui.mjs
+          node tests/milo-brain.mjs
+          node tests/regie-companion.mjs
+          node --check studio/milo-host.js
+          node --check studio/milo-brain-client.mjs
           python3 tests/live-watch.py
       - name: Check embedded JavaScript syntax
         run: |

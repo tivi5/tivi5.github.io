@@ -47,3 +47,8 @@ match /liveRegie/{id} {
     && request.resource.data.updatedAt == request.time;
 }
 ```
+
+## V166 — Cerveau Mistral partagé
+Le modèle retenu est `ministral-3:3b` d'Ollama (environ 3 Go, Apache 2.0). Le Lenovo exécute le modèle ; la page privée **Milo → Connecter le Lenovo** relie Ollama à Firebase sans ouvrir de port réseau. Le lanceur Windows `studio/demarrer-milo.cmd` utilise exclusivement 127.0.0.1:11435, une origine CORS précise, un seul modèle à la fois et le mode local sans cloud. Il propose l'installation officielle d'Ollama si nécessaire et télécharge le modèle. La connexion est annoncée seulement après une réponse réelle du modèle. La page doit rester ouverte et l'ordinateur allumé. Le premier démarrage nécessite l'accord de Windows et du navigateur pour l'accès local ; les performances sur GTX 1650 / 8 Go restent à mesurer.
+
+Ajouter le bloc de `studio/milo-brain.rules.txt` aux règles Firestore existantes. Ne pas modifier le bloc liveRegie. La boîte aux lettres est privée, avec une seule requête simultanée, un délai maximal, contrôle de l'hôte et confirmation humaine avant commande. Le modèle ne possède pas de droits de publication. Les informations de veille et les commandes déterministes restent utilisables sans Mistral. Le chat est encore contextualisé par appareil ; il ne possède pas d'historique partagé persistant. Aucun compte Mistral, API payante ou abonnement n'est utilisé.
