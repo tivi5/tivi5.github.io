@@ -208,7 +208,7 @@ window.addEventListener('tivi5-favorites-changed',()=>{refresh();if(detail.open&
 async function updateLiveWidget(){
  if(!preview()||$('live').hidden||!layout.some(row=>row.some(w=>w.type==='live'))||liveWidgetBusy)return;
  liveWidgetBusy=true;try{
- const engine=liveWidgetModule??=await import('/live-engine.mjs?v=160');
+ const engine=liveWidgetModule??=await import('/live-engine.mjs?v=176');
  if(Date.now()-liveWidgetFetched>60000){liveWidgetFetched=Date.now();try{liveWidgetFeed=await engine.loadFeed()}catch{}}
  if(!preview()||$('live').hidden)return;
  const p=engine.chooseProgramme(Date.now(),engine.readState(),liveWidgetFeed);

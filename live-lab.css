@@ -137,3 +137,39 @@ nav.tabs:has(button[data-tab="live"]:not([hidden])) button[data-tab="live"]{whit
 #live .live-direct-side{inset:9% 0 16% 71%;border-left:1px solid #ffffff20;background:linear-gradient(145deg,#173b76,#0b2556)}
 #live .live-reconnect{position:absolute;z-index:5;left:2%;top:12%;color:#fff;background:#06235bd9;border-radius:999px;padding:.5em 1em;font-size:clamp(8px,1.4cqw,14px);pointer-events:none}
 #live .live-scene{bottom:20%}
+
+/* V176 · écran d’antenne à géométrie constante. L’iframe 1920×1080 reste
+   montée et n’est que transformée, y compris au plein écran et sur iPhone. */
+#live .live-lab-screen{aspect-ratio:16/9!important;min-height:0!important;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
+#live .live-lab-screen img{-webkit-user-drag:none;user-select:none}
+#live .live-overlay-host{overflow:hidden;pointer-events:none;z-index:6}
+#live .live-overlay-host iframe{position:absolute!important;inset:auto!important;left:0!important;top:0!important;width:1920px!important;height:1080px!important;max-width:none!important;max-height:none!important;transform:scale(var(--overlay-scale,0));transform-origin:top left;pointer-events:none}
+#live .live-scene{inset:15% 5% 21%;gap:3.5%}
+#live .live-kicker{font-size:1.55cqw;letter-spacing:.045em;font-weight:750;margin:0 0 1.7%}
+#live .live-headline{font-size:4.15cqw;line-height:1.08;letter-spacing:-.04em;-webkit-line-clamp:4}
+#live .live-detail,#live [data-scene="journal"] .live-detail{font-size:2cqw;line-height:1.33;margin-top:2.2%}
+#live .live-source{font-size:1.15cqw;margin-top:1.5%}
+#live .live-visual{border-radius:1.05cqw}
+#live .has-visual .live-headline{font-size:3.55cqw}
+#live .has-visual .live-detail{font-size:1.72cqw}
+#live .has-results .live-headline{font-size:3.5cqw}
+#live .has-results .live-detail{font-size:1.65cqw}
+#live .live-results>div{font-size:1.65cqw;gap:1cqw}
+#live .live-credit{font-size:1.05cqw}
+#live .live-test-mark{font-size:1.12cqw;right:5%}
+#live [data-scene="night"] .live-headline,#live [data-scene="opening"] .live-headline{font-size:8cqw}
+#live [data-scene="special"] .live-headline{font-size:5.25cqw}
+#live [data-scene="promo"] .live-scene{inset:12% 5% 20%;align-items:center;text-align:left}
+#live [data-scene="promo"] .live-scene-copy{max-width:83%;border-left:.55cqw solid #ff005c;padding-left:3cqw}
+#live [data-scene="promo"] .live-kicker{color:#ffb3cf;letter-spacing:.12em}
+#live [data-scene="promo"] .live-headline{font-size:6.4cqw;font-weight:850;line-height:1.02}
+#live [data-scene="promo"] .live-detail{font-size:2.15cqw;color:#e5e9f5}
+#live [data-scene="promo"]:before{background:radial-gradient(ellipse at 82% 55%,#ff005c55,transparent 55%),linear-gradient(135deg,#06235b,#113e92 70%,#002db5);}
+#live .live-direct-side{padding:2.5% 2%;gap:5%}
+#live .live-side-copy small{font-size:1.1cqw}#live .live-side-copy strong{font-size:1.8cqw}#live .live-side-copy p,#live .live-side-next{font-size:1.1cqw}
+#live .live-player:fullscreen,#live .live-player.live-expanded{display:grid;grid-template-rows:minmax(0,1fr) auto 3px;align-items:center;justify-items:stretch;width:100%;height:100%;border:0}
+#live .live-player:fullscreen .live-lab-screen,#live .live-player.live-expanded .live-lab-screen{width:min(100%,calc((100dvh - 64px)*16/9));height:auto;max-height:none;align-self:center;justify-self:center;margin:0}
+#live .live-player:fullscreen .live-controls,#live .live-player.live-expanded .live-controls{margin:0}
+#live .live-sound{font-size:11px;white-space:nowrap;min-width:68px}
+#live .live-volume{width:clamp(38px,9vw,100px);accent-color:#ff005c;flex-shrink:0;cursor:pointer}
+@media (max-width:480px){#live .live-volume{width:42px}#live .live-control-status{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#live .live-sound{font-size:10px;min-width:54px}}

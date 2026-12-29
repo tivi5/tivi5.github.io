@@ -72,7 +72,7 @@ export function cleanFeed(v){
 }
 export function eventsFor(state,feed,now=Date.now()){
  const s=normalizeState(state),f=cleanFeed(feed),m=new Map();
- if(s.autoLive)for(const e of f.events)if(e.end>now&&e.start<now+48*3600e3)m.set(e.video,{...e,autoAllowed:!!e.channelId&&s.autoSources.includes(e.channelId)});
+ if(s.autoLive)for(const e of f.events)if(e.end>now&&e.start<now+48*3600e3)m.set(e.provider==='un-webtv'?e.entryId:e.video,{...e,autoAllowed:!!e.channelId&&s.autoSources.includes(e.channelId)});
  for(const e of s.events)if(e.end>now&&e.status!=='ended')m.set(e.video,e);
  return [...m.values()].filter(e=>e.end>now&&!s.suppress.includes(e.id)).sort((a,b)=>a.start-b.start||a.id.localeCompare(b.id));
 }
@@ -101,11 +101,15 @@ export function chooseProgramme(now,state,feed,alert=null,retained=null){
  let p;
  if(h===6&&m===0&&sec<6)p=['opening','Ouverture de l’antenne',0,6,'Les titres'];
  else if(at<60)p=['titles','Les titres',h===6&&m===0?6:0,60,'Le journal'];
+ else if(at<400)p=['journal','Le journal',60,400,'À suivre'];
+ else if(at<420&&s.graphics.promo)p=['promo','À suivre',400,420,'La veille de l’actualité'];
  else if(at<420)p=['journal','Le journal',60,420,'La veille'];
  else if(at<780)p=['headlines','La veille de l’actualité',420,780,'Le dossier'];
+ else if(at<1180)p=['dossier','Le dossier',780,1180,'À suivre'];
+ else if(at<1200&&s.graphics.promo)p=['promo','À suivre',1180,1200,'L’agenda des directs'];
  else if(at<1200)p=['dossier','Le dossier',780,1200,'L’agenda'];
- else if(at<1620)p=['agenda','L’agenda des directs',1200,1620,'À suivre'];
- else p=['promo','À suivre',1620,1800,'Les titres'];
+ else if(at<1710||!s.graphics.promo)p=['agenda','L’agenda des directs',1200,s.graphics.promo?1710:1800,s.graphics.promo?'À suivre':'Les titres'];
+ else p=['promo','À suivre',1710,1800,'Les titres'];
  return {id:p[0],name:p[1],elapsed:Math.max(0,at-p[2]),duration:p[3]-p[2],next:upcoming?parisClock(upcoming.start).slice(0,5)+' · '+upcoming.title:p[4],seq,events};
 }
 const folded=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
@@ -190,7 +194,7 @@ export function graphicCommand(raw){
  return null;
 }
 export function allowProgrammeJingle(previous,block,p,continuous){
- return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
+ return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles','promo'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
 }
 export function interpretOrder(raw,state,feed,now=Date.now(),context=null){
  const q=clean(raw,900),n=folded(q);if(!q)return null;

@@ -22,6 +22,9 @@
  window.addEventListener('message',e=>{
   if(e.source!==parent||e.origin!==origin||e.data?.type!=='tivi5-un-command'||e.data.nonce!==nonce||!player)return;
   if(e.data.command==='play'){try{player.muted=true;player.play()}catch{fail()}}
+  if(e.data.command==='mute'){try{player.muted=true}catch{}}
+  if(e.data.command==='unmute'){try{player.muted=false}catch{}}
+  if(e.data.command==='volume'&&Number.isFinite(e.data.value)){try{player.volume=Math.max(0,Math.min(1,e.data.value/100))}catch{}}
   if(e.data.command==='pause'){try{player.pause()}catch{}}
  });
  const script=document.createElement('script');script.src='https://cdnapisec.kaltura.com/p/2503451/embedPlaykitJs/uiconf_id/49754663';script.async=true;script.onerror=fail;

@@ -1042,9 +1042,21 @@ body.safety-mask #liveIntro,body.safety-mask #liveFlash{opacity:0!important;poin
  #alertRow{font-size:3vw}#tickerItemDisplay{font-size:2.4vw}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* V176 · grille commune, limitée au lecteur intégré ; OBS inchangé. */
+body[data-antenna="true"]{user-select:none;-webkit-user-select:none;--antenna-gutter:5vw}
+body[data-antenna="true"] #bandeau{left:0;right:0;width:100%;bottom:0}
+body[data-antenna="true"] #alertRow{padding:0 var(--antenna-gutter);font-size:2.05vw;letter-spacing:-.022em;line-height:1.1;font-weight:750;text-transform:lowercase;max-height:0;height:0;transition:opacity .28s,clip-path .4s,height .4s,max-height .4s}
+body[data-antenna="true"] #alertRow.in{height:8.2vh;max-height:8.2vh;box-shadow:inset .55vw 0 #ff005c}
+body[data-antenna="true"] #alertText{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body[data-antenna="true"] #tickerRow.ticker-live{padding:0 var(--antenna-gutter);gap:1.3vw;border-top:1px solid #ffffff30;background:#071c42!important}
+body[data-antenna="true"] #tickerRow.in{height:6vh}
+body[data-antenna="true"] #tickerRow.ticker-live .ticker-label{box-sizing:border-box;flex:0 0 10.8vw;justify-content:flex-start;padding:0 1vw 0 0;font-size:1.13vw;letter-spacing:.025em;background:transparent;color:#9bcaff;border-right:.15vw solid #4197fb;}
+body[data-antenna="true"] #tickerRow.ticker-live.ticker-urgent .ticker-label{color:#ff8bb5;background:transparent;border-color:#ff005c}
+body[data-antenna="true"] #tickerRow.ticker-live #tickerItemDisplay{font-size:1.38vw;letter-spacing:0;line-height:1.2;overflow:hidden;}
+body[data-antenna="true"] #alertRow .shine-sweep{opacity:.2}
 </style>
 </head>
-<body data-overlay-mode="info"><canvas id="showJingle" hidden></canvas>
+<body data-overlay-mode="info"><script>if(new URLSearchParams(location.search).get("antenna")==="1")document.body.dataset.antenna="true";</script><canvas id="showJingle" hidden></canvas>
 
 <div id="countOverlay" aria-hidden="true" data-seconds="0"><div id="largeCountdown"><div class="promo-content"><div id="largeDial"><svg viewBox="0 0 100 100"><defs><linearGradient id="largeGradient"><stop stop-color="var(--antenna-from)"/><stop offset="1" stop-color="var(--antenna-to)"/></linearGradient></defs><circle cx="50" cy="50" r="46" stroke="#ffffff30" stroke-width="3" fill="none"/><circle id="largeRing" cx="50" cy="50" r="46" stroke="#f5f5ef" stroke-width="3.8" stroke-linecap="round" fill="none" stroke-dasharray="289.03"/></svg><div id="largeDigits"></div></div></div></div>
   <div id="countCircle"><svg viewBox="0 0 100 100"><defs><linearGradient id="countGradient"><stop stop-color="#ff005c"/><stop offset="1" stop-color="#718bff"/></linearGradient></defs><circle cx="50" cy="50" r="46" stroke="#ffffff24" stroke-width="3" fill="none"/><circle id="countRing" cx="50" cy="50" r="46" stroke="url(#countGradient)" stroke-width="3.8" stroke-linecap="round" fill="none" stroke-dasharray="289.03"/></svg><div id="countCircleText"><div id="countDigits"><span class="count-minutes" id="countMinutes"><span id="countMinuteSlots" style="display:inline-flex"></span><span class="count-colon">:</span></span><span class="count-slot" id="countSecTens"></span><span class="count-slot" id="countSecUnits"></span></div></div></div>
@@ -1471,7 +1483,7 @@ function applyState(state) {
 
   document.getElementById('liveText').textContent = c.liveText || 'direct';
   const liveTag = document.getElementById('liveTag');
-  if (!jingleSuppress && c.liveVisible && !prevLiveVisible && !document.body.classList.contains('count-takeover') && !countdownMasked) {
+  if (document.body.dataset.antenna!=='true' && !jingleSuppress && c.liveVisible && !prevLiveVisible && !document.body.classList.contains('count-takeover') && !countdownMasked) {
     // transition d'entrée façon "priorité au direct" :
     // la colonne data part dès le début du jingle plein écran, et revient
     // seulement au moment où "direct" vient se loger dans le bloc heure.

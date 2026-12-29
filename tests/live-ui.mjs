@@ -11,11 +11,11 @@ class N extends EventTarget{
  setAttribute(k,v){this.attrs[k]=v}getAttribute(k){return this.attrs[k]}removeAttribute(k){delete this.attrs[k]}
  querySelector(q){return (this.q??={})[q]??=((q==='img')?new N('img'):new N())}
  get firstChild(){return this.childNodes[0]}get scrollHeight(){return 1}
- scrollIntoView(){} animate(){}
+ scrollIntoView(){} animate(){} getBoundingClientRect(){return {width:640,height:360}} pause(){this.paused=true} play(){this.paused=false;return Promise.resolve()}
 }
 const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
 globalThis.window=new EventTarget();globalThis.location={origin:'https://tivi5.github.io'};globalThis.document=new EventTarget();document.hidden=false;document.head=new N();document.createElement=t=>new N(t);document.querySelector=()=>null;
-globalThis.matchMedia=()=>({matches:true});globalThis.MutationObserver=class{observe(){}};
+globalThis.matchMedia=()=>({matches:true});globalThis.MutationObserver=class{observe(){}};globalThis.ResizeObserver=class{observe(){}};
 globalThis.setInterval=()=>1;globalThis.clearInterval=()=>{};globalThis.fetch=async()=>({ok:true,json:async()=>({schema:1,events:[],headlines:[],status:'test'})});
 window.TIVI5_LIVE_EDITION=()=>({date:'2026-12-29',stories:Array.from({length:5},(_,i)=>({title:'Carte '+i,fact:'Fait de test',why:'Contexte de test',cat:'info',sources:[['Source','https://example.test']]}))});
 const page=new N();mount(page);assert.equal(page.dataset.mounted,'true');assert.ok(page.querySelector('.live-now').textContent);page.querySelector('.live-demo').onclick();assert.equal(page.querySelector('.live-control-status').textContent,'Simulation 6 h');page.querySelector('.live-play').onclick();assert.equal(page.querySelector('.live-paused').hidden,false);page.querySelector('.live-return').onclick();assert.equal(page.querySelector('.live-paused').hidden,true);
@@ -50,3 +50,4 @@ callbacks.onStateChange({data:0});assert.notEqual(fresh.querySelector('.live-now
 assert.ok(!fresh.innerHTML.includes('live-river-track'),'duplicate river removed');
 Date.now=realNow;
 console.log('PASS V159 : lecteur simulé, consentement, bascule effective, fin de flux, habillage original.');
+
