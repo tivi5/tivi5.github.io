@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "veille institutionnelle · signaux vérifiés par API YouTube · ONU : 1 candidat(s) lecteur",
+  "status": "veille institutionnelle · signaux vérifiés par API YouTube · ONU : 0 candidat(s) lecteur",
   "sources": [
     {
       "name": "Assemblée nationale",
@@ -36,15 +36,39 @@
     },
     {
       "name": "UN Web TV · vidéo",
-      "status": "contrôle lecteur requis"
+      "status": "aucun candidat exploitable"
     }
   ],
   "headlines": [
+    {
+      "title": "Crise cubaine : l'ONU prisonnière du droit de veto ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261229-crise-cubaine-l-onu-prisonni%C3%A8re-du-droit-de-veto",
+      "published": 1798577578000
+    },
+    {
+      "title": "Menace réelle ou coup de bluff ? Ce que montrent les images de drones cubains partagées par Trump",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-menace-r%C3%A9elle-coup-bluff-montrent-images-drones-cubains-partag%C3%A9es-trump",
+      "published": 1798577037000
+    },
+    {
+      "title": "Le navigateur Kevin Escoffier renonce à faire appel de sa condamnation pour agressions sexuelles",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/societe/article/2026/12/29/le-navigateur-kevin-escoffier-renonce-a-faire-appel-de-sa-condamnation-pour-agressions-sexuelles_6826295_3224.html",
+      "published": 1798576688000
+    },
     {
       "title": "Congo-Brazzaville: les opposants Jean-Marie Michel Mokoko et André Okombi Salissa libérés de prison",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/afrique/20261229-congo-brazzaville-les-opposants-jean-marie-michel-mokoko-et-andr%C3%A9-okombi-salissa-lib%C3%A9r%C3%A9s-de-prison",
       "published": 1798575765000
+    },
+    {
+      "title": "Joseph Menconi, figure du grand banditisme corse, assassiné à Cannes",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/france/20261229-joseph-menconi-figure-du-grand-banditisme-corse-assassin%C3%A9-%C3%A0-cannes",
+      "published": 1798573095000
     },
     {
       "title": "En Mongolie, un garçon de 11 ans intronisé nouveau chef spirituel bouddhiste",
@@ -107,6 +131,12 @@
       "published": 1798566190000
     },
     {
+      "title": "En RDC, les sous-sols du palais présidentiel soupçonnés d’abriter des prisons secrètes",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/en-rdc-les-sous-sols-du-palais-presidentiel-soupconnes-d-abriter-des-prisons-secretes_6826288_3212.html",
+      "published": 1798565830000
+    },
+    {
       "title": "« You Can See Everything », une immersion dans l’univers d’Elizabeth Holmes : l’info-spectacle en pleine action",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/culture/article/2026/12/29/you-can-see-everything-une-immersion-dans-l-univers-d-elizabeth-holmes-l-info-spectacle-en-pleine-action_6826286_3246.html",
@@ -117,24 +147,6 @@
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-venezuela-peut-on-comparer-d%C3%ADaz-canel-et-maduro",
       "published": 1798565320000
-    },
-    {
-      "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel",
-      "published": 1798564974000
-    },
-    {
-      "title": "REPLAY : réunion du Conseil de sécurité de l'ONU après les frappes sur Cuba",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-replay-r%C3%A9union-du-conseil-de-s%C3%A9curit%C3%A9-de-l-onu-apr%C3%A8s-les-frappes-sur-cuba",
-      "published": 1798564802000
-    },
-    {
-      "title": "Quel est le coût économique du changement climatique ?",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-quel-est-le-co%C3%BBt-%C3%A9conomique-du-changement-climatique",
-      "published": 1798564686000
     },
     {
       "title": "Les grands patrons de l'IA auditionnés par le Congrès américain le 9 février",
@@ -167,22 +179,10 @@
       "published": 1798561247000
     },
     {
-      "title": "Huawei, le géant chinois des télécoms, a mis en vente son usine flambant neuve en Alsace",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/29/huawei-le-geant-chinois-des-telecoms-a-mis-en-vente-son-usine-flambant-neuve-en-alsace_6826280_3234.html",
-      "published": 1798560910000
-    },
-    {
       "title": "Birmanie: la junte lance des consultations locales de paix, mais exclut d'importants groupes armés ethniques",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-birmanie-la-junte-lance-des-consultations-locales-de-paix-mais-exclut-d-importants-groupes-arm%C3%A9s-ethniques",
       "published": 1798560480000
-    },
-    {
-      "title": "Bangladesh : « L’ex-dirigeante Sheikh Hasina a fini par parasiter l’ensemble de la relation bilatérale de Dacca et Delhi »",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/bangladesh-l-ex-dirigeante-sheikh-hasina-a-fini-par-parasiter-l-ensemble-de-la-relation-bilaterale-de-dacca-et-delhi_6826274_3210.html",
-      "published": 1798558201000
     },
     {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
@@ -191,228 +191,179 @@
       "published": 1798476664000
     }
   ],
-  "events": [
-    {
-      "id": "un-1_dkmbjo9l",
-      "provider": "un-webtv",
-      "entryId": "1_dkmbjo9l",
-      "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
-      "title": "Threats to international peace and security (Cuba) - Security Council, 10314th meeting",
-      "source": "Nations unies · UN Web TV",
-      "start": 1798576173322,
-      "end": 1798577074322,
-      "status": "planned",
-      "probe": true,
-      "checked": 1798576174322,
-      "origin": "scanner",
-      "channelId": "un-webtv",
-      "priority": 100,
-      "editorial": {
-        "action": "break",
-        "reason": "Événement institutionnel majeur ou exceptionnel",
-        "evidence": [
-          {
-            "source": "France 24 · Monde",
-            "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
-            "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
-          }
-        ],
-        "at": 1798576174322
-      }
-    }
-  ],
+  "events": [],
   "agenda": [
     {
-      "title": "Security Council Media Stakeout",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k12/k128nlf27d",
-      "status": "announced_live",
-      "checked": 1798576174322,
-      "editorial": {
-        "action": "keep",
-        "reason": "Rendez-vous ordinaire ou importance insuffisamment établie",
-        "evidence": [],
-        "at": 1798576174322
-      },
-      "videoStatus": "player_check"
-    },
-    {
-      "title": "Threats to international peace and security (Cuba) - Security…",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
-      "status": "announced_live",
-      "checked": 1798576174322,
-      "editorial": {
-        "action": "break",
-        "reason": "Événement institutionnel majeur ou exceptionnel",
-        "evidence": [
-          {
-            "source": "France 24 · Monde",
-            "title": "Frappes à Cuba : qui est le dirigeant de l'île, Miguel Diaz-Canel ?",
-            "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-qui-est-le-dirigeant-de-l-%C3%AEle-miguel-diaz-canel"
-          }
-        ],
-        "at": 1798576174322
-      },
-      "videoStatus": "player_check"
-    },
-    {
-      "title": "Fifth Committee, 15th plenary meeting (resumed) - General Assembly…",
+      "title": "(Resumed) Fifth Committee, 15th plenary meeting - General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k15/k1518mbms0",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "Secretary-General's Departure from United Nations Headquarters…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
+    },
+    {
+      "title": "General Assembly: 55th plenary meeting, 81st session",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k11/k11gdqo4tu",
+      "status": "upcoming",
+      "checked": 1798578774283
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798576174322
-    },
-    {
-      "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
-      "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
+    },
+    {
+      "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
+      "status": "upcoming",
+      "checked": 1798578774283
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(5th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1e7q6ugnz",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "(6th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k14pyi0cxq",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "2981st Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1o02wgeb8",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
+    },
+    {
+      "title": "2982nd Meeting, 102nd Session, Committee on the Rights of the…",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1k/k1ks2k22cq",
+      "status": "upcoming",
+      "checked": 1798578774283
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798576174322
+      "checked": 1798578774283
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798576174322,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798578774283,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798573977390,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798576174322,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798573977390,
@@ -421,8 +372,8 @@
   },
   "searchBudget": {
     "day": "2026-12-29",
-    "count": 20
+    "count": 21
   },
-  "lastDiscovery": 1798576174322,
-  "scannedAt": 1798576174322
+  "lastDiscovery": 1798578774283,
+  "scannedAt": 1798578774283
 }
