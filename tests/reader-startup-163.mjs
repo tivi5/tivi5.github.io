@@ -33,7 +33,11 @@ motions.forEach(a=>a.end());await Promise.resolve();assert.equal(floor.hidden,fa
 card.hidden=true;sync();motions.forEach(a=>a.end());await Promise.resolve();assert.equal(slot.hidden,true);assert.equal(card.parentElement,home);
 const breaking=readFileSync(new URL('../breaking-news.js',import.meta.url),'utf8');
 assert.match(breaking,/cover\.append\(photoFigure,top,hero\)/);
-assert.match(breaking,/check\.naturalWidth\/check\.naturalHeight/);
+assert.doesNotMatch(breaking,/cover-ratio|check\.naturalWidth\/check\.naturalHeight/);
+assert.match(breaking,/\.breaking-cover\[data-photo="true"\]\{background:#a50048;color:#fff\}/);
+assert.match(breaking,/\.breaking-photo-figure\{position:absolute;inset:0/);
+assert.match(breaking,/\.breaking-photo-figure img\{display:block;width:100%;height:100%;object-fit:cover/);
+assert.match(breaking,/\.breaking-cover\[data-photo="true"\] \.breaking-hero\{text-shadow:[^}]+\}/);
 assert.match(breaking,/width:48%;height:100%;object-fit:cover/);
 assert.match(breaking,/presentationReady\|\|!illustrationReady/);
-console.log('PASS V163: night readiness gate, animated floor handoff, compact restoration, embedded cover ratio and optional alert readiness.');
+console.log('PASS V163: night readiness gate, animated floor handoff, compact restoration, content-sized cover and optional alert readiness.');
