@@ -37,6 +37,24 @@
   ],
   "headlines": [
     {
+      "title": "Afrique du Sud : le documentaire \"WireCar Grand Prix\" primé au Emmy Awards",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-afrique-du-sud-le-documentaire-wirecar-grand-prix-prim%C3%A9-au-emmy-awards",
+      "published": 1798560590000
+    },
+    {
+      "title": "Birmanie: la junte lance des consultations locales de paix, mais exclut d'importants groupes armés ethniques",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-birmanie-la-junte-lance-des-consultations-locales-de-paix-mais-exclut-d-importants-groupes-arm%C3%A9s-ethniques",
+      "published": 1798560480000
+    },
+    {
+      "title": "Soudan-Éthiopie: «Il y a une convergence d'intérêts entre Addis-Abeba et les FSR»",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/invit%C3%A9-afrique-midi/20261229-soudan-%C3%A9thiopie-il-y-a-une-convergence-d-int%C3%A9r%C3%AAts-entre-addis-abeba-et-les-fsr",
+      "published": 1798560010000
+    },
+    {
       "title": "Pourquoi Vladimir Poutine a reconnu qu'un de ses missiles a franchi la frontière de l'Otan",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/europe/20261229-pourquoi-vladimir-poutine-reconnu-missiles-franchi-fronti%C3%A8re-otan",
@@ -157,28 +175,10 @@
       "published": 1798552545000
     },
     {
-      "title": "La présidente mexicaine Claudia Sheinbaum s'oppose aux frappes américaines",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-la-pr%C3%A9sidente-mexicaine-claudia-sheinbaum-s-oppose-aux-frappes-am%C3%A9ricaines",
-      "published": 1798552262000
-    },
-    {
       "title": "L'Ukraine et la Russie annoncent un nouvel échange de 1400 prisonniers",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/europe/20261229-l-ukraine-et-la-russie-annoncent-un-nouvel-%C3%A9change-de-700-prisonniers",
       "published": 1798548876000
-    },
-    {
-      "title": "Bangladesh: «On ne peut pas interdire un parti qui a mené l’indépendance», estime le fils de Sheikh Hasina",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-bangladesh-on-ne-peut-pas-interdire-un-parti-qui-a-men%C3%A9-l-ind%C3%A9pendance-estime-le-fils-de-sheikh-hasina",
-      "published": 1798544055000
-    },
-    {
-      "title": "Présidentielle en France: en Martinique, Teddy Riner veut propulser sa campagne malgré un accueil mitigé",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/france/20261229-pr%C3%A9sidentielle-en-france-en-martinique-teddy-riner-veut-propulser-sa-campagne-malgr%C3%A9-un-accueil-mitig%C3%A9",
-      "published": 1798542535000
     },
     {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
@@ -194,172 +194,172 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k128nlf27d",
       "status": "announced_live",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "Threats to international peace and security (Cuba) - Security…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
       "status": "announced_live",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(5th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1e7q6ugnz",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(6th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k14pyi0cxq",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2981st Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1o02wgeb8",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "2982nd Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1k/k1ks2k22cq",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "(7th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k1057rdqhl",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798559465509
+      "checked": 1798560807207
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798559465509,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798560807207,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798559465509,
@@ -368,8 +368,8 @@
   },
   "searchBudget": {
     "day": "2026-12-29",
-    "count": 6
+    "count": 7
   },
-  "lastDiscovery": 1798559465509,
-  "scannedAt": 1798559465509
+  "lastDiscovery": 1798560807207,
+  "scannedAt": 1798560807207
 }
