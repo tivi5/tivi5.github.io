@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "veille institutionnelle · signaux vérifiés par API YouTube",
+  "status": "veille institutionnelle · signaux vérifiés par API YouTube · ONU : 1 candidat(s) lecteur",
   "sources": [
     {
       "name": "Assemblée nationale",
@@ -33,11 +33,45 @@
     {
       "name": "YouTube officiel",
       "status": "ok"
+    },
+    {
+      "name": "UN Web TV · vidéo",
+      "status": "contrôle lecteur requis"
     }
   ],
   "headlines": [
     {
-      "title": "Afrique du Sud : le documentaire \"WireCar Grand Prix\" primé au Emmy Awards",
+      "title": "Le Bangladesh accuse l'Inde d'avoir facilité la venue de Sheikh Hasina à sa frontière, New Delhi dément",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/asie-pacifique/20261229-le-bangladesh-accuse-l-inde-d-avoir-facilit%C3%A9-la-venue-de-sheikh-hasina-%C3%A0-sa-fronti%C3%A8re-new-delhi-d%C3%A9ment",
+      "published": 1798562314000
+    },
+    {
+      "title": "Cuba : le chef de l'ONU appelle à la retenue",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-le-chef-de-l-onu-appelle-%C3%A0-la-retenue",
+      "published": 1798561619000
+    },
+    {
+      "title": "La médiation entre l'Iran et les États-Unis peine à produire des résultats",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261229-la-m%C3%A9diation-entre-l-iran-et-les-%C3%A9tats-unis-peine-%C3%A0-produire-des-r%C3%A9sultats",
+      "published": 1798561247000
+    },
+    {
+      "title": "Huawei, le géant chinois des télécoms, a mis en vente son usine flambant neuve en Alsace",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/29/huawei-le-geant-chinois-des-telecoms-a-mis-en-vente-son-usine-flambant-neuve-en-alsace_6826280_3234.html",
+      "published": 1798560910000
+    },
+    {
+      "title": "La Côte d’Ivoire envoie des militaires pour la lutte contre les gangs en Haïti",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/la-cote-d-ivoire-envoie-a-son-tour-des-militaires-pour-la-lutte-contre-les-gangs-en-haiti_6826279_3212.html",
+      "published": 1798560639000
+    },
+    {
+      "title": "Afrique du Sud : le documentaire \"WireCar Grand Prix\" primé aux Emmy Awards",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-afrique-du-sud-le-documentaire-wirecar-grand-prix-prim%C3%A9-au-emmy-awards",
       "published": 1798560590000
@@ -82,7 +116,7 @@
       "title": "Le surendettement des femmes, reflet de la monoparentalité et de trajectoires professionnelles plus fragiles",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/economie/article/2026/12/29/le-surendettement-des-femmes-reflet-de-la-monoparentalite-et-de-trajectoires-professionnelles-plus-fragiles_6826271_3234.html",
-      "published": 1798557307000
+      "published": 1798557305000
     },
     {
       "title": "\"Arrêtez les guerres\" : le message de paix de Cristiano Ronaldo",
@@ -115,6 +149,12 @@
       "published": 1798554698000
     },
     {
+      "title": "Espagne : Alberto Nuñez Feijoo, dirigeant de droite actuellement en négociation avec l’extrême droite, est chargé de former un gouvernement",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/espagne-le-chef-de-la-droite-alberto-nunez-feijoo-charge-de-former-un-gouvernement_6826265_3210.html",
+      "published": 1798554436000
+    },
+    {
       "title": "L'Algérie se repositionne dans le Sahel",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-l-alg%C3%A9rie-se-repositionne-dans-le-sahel",
@@ -133,30 +173,6 @@
       "published": 1798553332000
     },
     {
-      "title": "Belgique: la multiplication des cyberattaques plombe les fêtes de fin d’année, les collectivités et les banques visées",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20261229-belgique-la-multiplication-des-cyberattaques-plombe-les-f%C3%AAtes-de-fin-d-ann%C3%A9e-les-collectivit%C3%A9s-et-les-banques-vis%C3%A9es",
-      "published": 1798552963000
-    },
-    {
-      "title": "Adji Sarr, poussée à fuir le Sénégal après avoir accusé Ousmane Sonko de viol, poursuit son combat en exil : « Les juges m’ont sacrifiée pour que la paix revien",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/adji-sarr-poussee-a-fuir-le-senegal-apres-avoir-accuse-ousmane-sonko-de-viol-poursuit-son-combat-en-exil-les-juges-m-ont-sacrifiee-pour-que-la-paix-revienne_6826260_3212.html",
-      "published": 1798552815000
-    },
-    {
-      "title": "« Apple représente aux yeux des marchés la valeur refuge à l’ère de l’IA, qui charrie autant de promesses que d’inquiétudes »",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/29/apple-represente-aux-yeux-des-marches-la-valeur-refuge-a-l-ere-de-l-ia-qui-charrie-autant-de-promesses-que-d-inquietudes_6826258_3232.html",
-      "published": 1798552807000
-    },
-    {
-      "title": "En Chine, l’effondrement du marché automobile déroute les experts",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/29/en-chine-l-effondrement-du-marche-automobile-deroute-les-experts_6826257_3234.html",
-      "published": 1798552803000
-    },
-    {
       "title": "Turquie : un immeuble de 11 étages s'effondre à Istanbul",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-turquie-un-immeuble-de-11-%C3%A9tages-s-effondre-%C3%A0-istanbul",
@@ -169,197 +185,234 @@
       "published": 1798552635000
     },
     {
-      "title": "Frappes à Cuba : \"Les Cubains ont toujours eu ce fantôme derrière eux\"",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-les-cubains-ont-toujours-eu-ce-fant%C3%B4me-derri%C3%A8re-eux",
-      "published": 1798552545000
-    },
-    {
-      "title": "L'Ukraine et la Russie annoncent un nouvel échange de 1400 prisonniers",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20261229-l-ukraine-et-la-russie-annoncent-un-nouvel-%C3%A9change-de-700-prisonniers",
-      "published": 1798548876000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
       "published": 1798476664000
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "un-1_dkmbjo9l",
+      "provider": "un-webtv",
+      "entryId": "1_dkmbjo9l",
+      "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
+      "title": "Threats to international peace and security (Cuba) - Security Council, 10314th meeting",
+      "source": "Nations unies · UN Web TV",
+      "start": 1798562786078,
+      "end": 1798563687078,
+      "status": "planned",
+      "probe": true,
+      "checked": 1798562787078,
+      "origin": "scanner",
+      "channelId": "un-webtv",
+      "priority": 100,
+      "editorial": {
+        "action": "break",
+        "reason": "Événement institutionnel majeur ou exceptionnel",
+        "evidence": [
+          {
+            "source": "Le Monde",
+            "title": "EN DIRECT, Cuba : à la réunion d’urgence de l’ONU à la suite du bombardement américain, le secrétaire général demande aux deux pays de « renoncer à toute action",
+            "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html"
+          }
+        ],
+        "at": 1798562787078
+      }
+    }
+  ],
   "agenda": [
     {
       "title": "Security Council Media Stakeout",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k128nlf27d",
       "status": "announced_live",
-      "checked": 1798560807207
+      "checked": 1798562787078,
+      "editorial": {
+        "action": "keep",
+        "reason": "Rendez-vous ordinaire ou importance insuffisamment établie",
+        "evidence": [],
+        "at": 1798562787078
+      },
+      "videoStatus": "player_check"
     },
     {
       "title": "Threats to international peace and security (Cuba) - Security…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
       "status": "announced_live",
-      "checked": 1798560807207
+      "checked": 1798562787078,
+      "editorial": {
+        "action": "break",
+        "reason": "Événement institutionnel majeur ou exceptionnel",
+        "evidence": [
+          {
+            "source": "Le Monde",
+            "title": "EN DIRECT, Cuba : à la réunion d’urgence de l’ONU à la suite du bombardement américain, le secrétaire général demande aux deux pays de « renoncer à toute action",
+            "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-cuba-a-la-reunion-d-urgence-de-l-onu-apres-le-bombardement-americain-le-secretaire-general-demande-aux-deux-pays-de-renoncer-a-toute-action-militaire_6826037_3210.html"
+          }
+        ],
+        "at": 1798562787078
+      },
+      "videoStatus": "player_check"
+    },
+    {
+      "title": "Secretary-General's Departure from United Nations Headquarters…",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
+      "status": "upcoming",
+      "checked": 1798562787078
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(5th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1e7q6ugnz",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "(6th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k14pyi0cxq",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2981st Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1o02wgeb8",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "2982nd Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1k/k1ks2k22cq",
       "status": "upcoming",
-      "checked": 1798560807207
-    },
-    {
-      "title": "(7th meeting) First Meeting of the Conference of the Parties…",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k10/k1057rdqhl",
-      "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798560807207
+      "checked": 1798562787078
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798560807207,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798562787078,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798559465509,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798559465509,
@@ -368,8 +421,8 @@
   },
   "searchBudget": {
     "day": "2026-12-29",
-    "count": 7
+    "count": 8
   },
-  "lastDiscovery": 1798560807207,
-  "scannedAt": 1798560807207
+  "lastDiscovery": 1798562787078,
+  "scannedAt": 1798562787078
 }
