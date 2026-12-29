@@ -55,4 +55,22 @@ class Watch(unittest.TestCase):
         with patch.object(w,'read',return_value=b'<rss/>'),patch.object(w,'api') as api:
             data=w.scan({},NOW,'')
         api.assert_not_called();self.assertEqual(data['events'],[])
+    def test_v175_decision_and_un(self):
+        title="Threats to international peace and security (Cuba) - Security Council"
+        self.assertEqual(w.editorial_decision(title,"Nations unies",[],NOW)["action"],"break")
+        self.assertEqual(w.editorial_decision("Security Council - routine meeting","Nations unies",[],NOW)["action"],"keep")
+        self.assertEqual(w.editorial_decision("Security Council Media Stakeout","Nations unies",[],NOW)["action"],"keep")
+        url="https://webtv.un.org/en/asset/k1d/k1dkmbjo9l"
+        raw=("<title>"+title+" | UN Web TV</title><script src='"+w.UN_PLAYER+"'></script><script>const kentryID = '1_dkmbjo9l'; const config={provider:{uiConfId:49754663,partnerId:2503451}};</script>").encode()
+        self.assertEqual(w.un_asset(raw,url)[0],"1_dkmbjo9l")
+        self.assertIsNone(w.un_asset(raw,"https://wrong.test/en/asset/k1d/k1dkmbjo9l"))
+        self.assertIsNone(w.un_asset(raw.replace(b"2503451",b"1234"),url))
+        for status,expected in [(True,"confirmed"),(None,"planned"),(False,None)]:
+            ag=[{"title":title,"url":url,"status":"announced_live"}]
+            with patch.object(w,"read",return_value=raw),patch.object(w,"un_live_status",return_value=status):
+                found,_=w.un_events(ag,{},[],NOW)
+            self.assertEqual(found[0]["status"] if found else None,expected)
+            if found:self.assertEqual(found[0]["probe"],status is None)
+        with patch.object(w,"read",return_value=b'{"objectType":"KalturaAPIException"}'):
+            self.assertIsNone(w.un_live_status("1_dkmbjo9l"))
 if __name__=='__main__':unittest.main()

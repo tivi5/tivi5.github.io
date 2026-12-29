@@ -1,5 +1,5 @@
-import {OFFICIAL_CHANNELS,clean,videoId,MAX_AGE,availableDirects,chooseProgramme,applyCommand,parisClock,parisDate} from '../live-engine.mjs?v=173';
-import {searchNews,buildSpecial} from './control-news.mjs?v=173';
+import {OFFICIAL_CHANNELS,clean,videoId,MAX_AGE,availableDirects,chooseProgramme,applyCommand,parisClock,parisDate} from '../live-engine.mjs?v=175';
+import {searchNews,buildSpecial} from './control-news.mjs?v=175';
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
 const bounded=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -40,7 +40,7 @@ export function createDirector(io){
  let evidence=null,topic='',candidates=new Map(),authorizedVideos=new Map(),sessionTurns=[];
  const remember=(q,a)=>{sessionTurns.push({q,a});sessionTurns=sessionTurns.slice(-5)};
  const current=()=>io.getState();
- const recentEvent=id=>{const now=Date.now(),s=current(),live=s.state.liveImage,old=authorizedVideos.get(id),official=(s.feed?.events||[]).find(e=>videoId(e.url)===id&&s.state.autoSources.includes(e.channelId));return [live?.approved===true?live:null,old,official].find(e=>e&&videoId(e.url)===id&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE)||null};
+ const recentEvent=id=>{const now=Date.now(),s=current(),live=s.state.liveImage,old=authorizedVideos.get(id),official=(s.feed?.events||[]).find(e=>videoId(e.url)===id&&s.state.autoSources.includes(e.channelId));return [live?.approved===true?live:null,old,official].find(e=>e&&videoId(e.url)===id&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<(e.provider==='un-webtv'?15*60e3:MAX_AGE))||null};
  const candidateList=()=>[...candidates.values()].slice(-8).map(v=>({...v,authorized:!!recentEvent(v.id)}));
  const summarize=plan=>plan.map(c=>({kind:c.kind,...(c.target?{target:c.target,visible:c.visible}:{}),...(typeof c.text==='string'?{text:c.text}:{}),...(c.title?{title:c.title}:{}),...(c.event?{title:c.event.title}:{}),...(c.theme?{theme:c.theme}:{}),...(c.seconds?{seconds:c.seconds}:{})}));
  async function mutate(plan,q,seen){
@@ -62,11 +62,11 @@ export function createDirector(io){
   if(name==='official_directs'){
    io.phase('Je consulte les directs institutionnels et leur agenda…');await refresh();
    const s=current(),now=Date.now(),f=s.feed;
-   const signals=(f?.events||[]).filter(e=>e.end>now).map(e=>({id:e.id,title:e.title,source:e.source,url:e.url,start:e.start,end:e.end,checked:e.checked,priority:e.priority,status:e.status==='confirmed'&&now-e.checked<MAX_AGE&&e.checked<=now+60000?'verified_live':e.status==='planned'?'planned':'stale',authorized:s.state.autoSources.includes(e.channelId)})).sort((a,b)=>(b.priority||0)-(a.priority||0)).slice(0,16);
+   const signals=(f?.events||[]).filter(e=>e.end>now).map(e=>({id:e.id,title:e.title,source:e.source,url:e.url,start:e.start,end:e.end,checked:e.checked,priority:e.priority,editorial:e.editorial,provider:e.provider,status:e.status==='confirmed'&&now-e.checked<(e.provider==='un-webtv'?15*60e3:MAX_AGE)&&e.checked<=now+60000?'verified_live':e.probe?'player_check':e.status==='planned'?'planned':'stale',authorized:s.state.autoSources.includes(e.channelId)})).sort((a,b)=>(b.priority||0)-(a.priority||0)).slice(0,16);
    return {status:f?.status||'Veille indisponible',scannedAt:f?.scannedAt||0,sources:f?.sources||[],agenda:f?.agenda||[],signals,limitation:'Agenda annoncé ≠ signal vidéo vérifié. Seuls les signaux frais et préautorisés peuvent être pris automatiquement.'};
   }
   if(name==='take_official_direct'){
-   await refresh();const s=current(),now=Date.now(),e=(s.feed?.events||[]).find(x=>x.id===a.id&&x.status==='confirmed'&&x.start<=now&&x.end>now&&x.checked<=now+60000&&now-x.checked<MAX_AGE);
+   await refresh();const s=current(),now=Date.now(),e=(s.feed?.events||[]).find(x=>x.id===a.id&&x.status==='confirmed'&&x.start<=now&&x.end>now&&x.checked<=now+60000&&now-x.checked<(x.provider==='un-webtv'?15*60e3:MAX_AGE));
    if(!e)return {status:'not_executed',detail:'Aucun signal actif et frais pour cet identifiant. Le journal reste à l’antenne.'};
    if(!s.state.autoSources.includes(e.channelId))return {status:'rights_required',detail:'Source non préautorisée. Dans Réglages, coche le diffuseur uniquement si tu disposes des droits nécessaires.'};
    if(!s.state.autoLive)return {status:'not_executed',detail:'Directs officiels automatiques désactivés dans les réglages.'};
@@ -84,7 +84,7 @@ export function createDirector(io){
    const term=bounded(a.topic,120);if(!term)throw Error('Sujet absent.');
    topic=term;io.phase('Je recherche des images de '+term+'…');let remote={status:'not_configured',items:[]};await Promise.all([refresh(),io.brain.videoSearch(term).then(v=>remote=v).catch(()=>{remote={status:'unavailable',items:[]}})]);
    const now=Date.now(),s=current(),keys=fold(term).split(/\s+/).filter(t=>t.length>2);
-   const local=availableDirects(s.state,s.feed,now).filter(e=>e.origin==='scanner'&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<MAX_AGE&&keys.some(k=>fold(e.title+' '+e.source).includes(k))).map(e=>({...e,liveVerified:true,event:e}));
+   const local=availableDirects(s.state,s.feed,now).filter(e=>e.origin==='scanner'&&e.status==='confirmed'&&e.start<=now&&e.end>now&&e.checked<=now+60000&&now-e.checked<(e.provider==='un-webtv'?15*60e3:MAX_AGE)&&keys.some(k=>fold(e.title+' '+e.source).includes(k))).map(e=>({...e,liveVerified:true,event:e}));
    const found=[...local,...(Array.isArray(remote.items)?remote.items:[])].map(safeVideo).filter(Boolean);for(const v of found)candidates.set(v.id,v);
    const selected=[...new Map(found.map(v=>[v.id,v])).values()].slice(0,8);
    io.showVideos(selected,term);return {topic:term,items:selected.map(({event,...v})=>({...v,authorized:!!recentEvent(v.id)})),youtubeApi:remote.status,limitation:'Les droits sont requis seulement pour un signal nouveau ; le statut de lecture est observé côté lecteur. Sans API, recherche limitée aux signaux de la veille.'};

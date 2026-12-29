@@ -10,6 +10,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -34,6 +35,8 @@ ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 UA = "TIVI5-Live/1.0 (institutional feed monitor; https://tivi5.github.io)"
 MAX = 2_000_000
 UN_WEBTV = "https://webtv.un.org/en/webtv"
+UN_PLAYER = "https://cdnapisec.kaltura.com/p/2503451/embedPlaykitJs/uiconf_id/49754663"
+UN_ASSET = re.compile(r"^https://webtv\.un\.org/(?:en|fr)/asset/k[a-z0-9]{2}/k[0-9a-z]{9}$")
 PACIFIC = ZoneInfo("America/Los_Angeles")
 SEARCH_CAP = 72
 
@@ -134,6 +137,79 @@ def editorial_priority(title,source):
         return 40
     if re.search(r"questions au gouvernement|séance publique|déclaration du gouvernement|motion de censure",t):return 90
     return 45
+
+def fold(value):
+    return "".join(c for c in unicodedata.normalize("NFD",str(value).lower()) if unicodedata.category(c)!="Mn")
+
+def editorial_decision(title, source, headlines, now):
+    """Bounded, auditable editorial desk; never infer facts from a model or a headline."""
+    t=fold(title)
+    # Routine institutional sessions and continuous channels are not breaking news.
+    urgent=bool(re.search(r"emergency|urgent|extraordinary|exceptionnel|threats? to international peace|menaces? contre la paix|motion de censure|declaration du gouvernement|vote de confiance",t))
+    council=bool(re.search(r"security council|conseil de securite|threats? to international peace|menaces? contre la paix",t))
+    routine=bool(re.search(r"committee on|comite des|side event|24.?7|24 hour|stakeout|press briefing|press conference|conference de presse",t))
+    # A specific subject, matched in independent recent editorial feeds, raises priority.
+    subjects=set(re.findall(r"\(([a-z][a-z -]{2,45})\)",t))
+    words=set(re.findall(r"[a-z]{4,}",t))-set("security council threats international peace meeting nations united general assembly session public official seance nationale parlement conseil securite internationale reunion urgence".split())
+    topics={x for x in subjects if not re.fullmatch(r"\d+.*|part .*|meeting.*",x)}
+    topics|=words
+    evidence=[]
+    for h in headlines:
+        if not now-6*3600_000<=h.get("published",0)<=now+120_000:continue
+        ht=fold(h.get("title",""))
+        if any(re.search(r"\b"+re.escape(w)+r"\b",ht) for w in topics) and re.search(r"urgence|urgent|frapp|crise|attaque|conseil de securite|conflict|guerre|censure|confiance|rupture",ht):
+            if h.get("source") not in {x["source"] for x in evidence}:
+                evidence.append({"source":h["source"],"title":h["title"],"url":h["url"]})
+    major=not routine and (urgent and (council or "general assembly" in t or "assemblee generale" in t or source in ("Assemblée nationale","Sénat")) or council and len(evidence)>=2)
+    return {"action":"break" if major else "keep","reason":"Événement institutionnel majeur ou exceptionnel" if major and urgent else "Sujet institutionnel recoupé par plusieurs rédactions" if major else "Rendez-vous ordinaire ou importance insuffisamment établie","evidence":evidence[:3],"at":now}
+
+def un_asset(raw, url):
+    """Read only the public UN player configuration; never execute source HTML."""
+    if not UN_ASSET.fullmatch(url):return None
+    h=raw.decode("utf-8","replace")
+    if UN_PLAYER not in h or not re.search(r"partnerId\s*:\s*2503451\b",h) or not re.search(r"uiConfId\s*:\s*49754663\b",h):return None
+    m=re.search(r"const\s+kentryID\s*=\s*['\"](1_[a-z0-9]{8})['\"]",h)
+    if not m:return None
+    # The canonical title is often longer than the truncated schedule title.
+    title=re.search(r"<title[^>]*>(.*?)</title>",h,re.I|re.S)
+    import html
+    name=text(html.unescape(title.group(1)).split("| UN Web TV")[0],140) if title else ""
+    return m.group(1),name
+
+def un_live_status(entry):
+    """Public Kaltura isLive API, not a bypass of protected playback. Fail closed."""
+    q=urllib.parse.urlencode({"format":1,"partnerId":2503451,"entryId":entry,"protocol":"auto"})
+    try:
+        v=json.loads(read("https://www.kaltura.com/api_v3/service/livestream/action/islive?"+q))
+        if v is True or v is False:return v
+    except Exception:pass
+    return None
+
+def un_events(agenda, old, headlines, now):
+    prior={e["id"]:e for e in old.get("events",[]) if e.get("provider")=="un-webtv"}
+    events=[]; diagnostics=[]; decisions=[]
+    # Only current official announcements, bounded to avoid overloading the provider.
+    for a in [x for x in agenda if x["status"]=="announced_live"][:6]:
+        decision=editorial_decision(a["title"],"Nations unies",headlines,now)
+        a["editorial"]=decision
+        if not UN_ASSET.fullmatch(a["url"]):continue
+        try:found=un_asset(read(a["url"]),a["url"])
+        except Exception:found=None
+        if not found:
+            diagnostics.append("configuration absente");continue
+        entry,title=found;title=title or a["title"];decision=editorial_decision(title,"Nations unies",headlines,now)
+        a["editorial"]=decision
+        live=un_live_status(entry)
+        a["videoStatus"]="verified_live" if live is True else "not_live" if live is False else "player_check"
+        diagnostics.append(a["videoStatus"])
+        if live is False:continue
+        # Unknown API status permits an invisible, consented player probe only. No replay on air.
+        if live is None and decision["action"]!="break":continue
+        id="un-"+entry;start=prior.get(id,{}).get("start",now-1000)
+        if now-start>12*3600_000:continue
+        events.append({"id":id,"provider":"un-webtv","entryId":entry,"url":a["url"],"title":title,"source":"Nations unies · UN Web TV","start":start,"end":min(start+24*3600_000,now+15*60_000),"status":"confirmed" if live is True else "planned","probe":live is None,"checked":now,"origin":"scanner","channelId":"un-webtv","priority":100 if decision["action"]=="break" else 40,"editorial":decision})
+    return events,diagnostics
+
 def api(method, key, **params):
     q = urllib.parse.urlencode({**params, "key":key})
     return json.loads(read("https://www.googleapis.com/youtube/v3/"+method+"?"+q))
@@ -176,7 +252,7 @@ def scan(old, now, key):
     except Exception:
         sources.append({"name":"UN Web TV","status":"indisponible"})
     headlines=sorted({x["url"]:x for x in headlines}.values(),key=lambda x:-x["published"])[:64]
-    prior=[e for e in old.get("events",[]) if e.get("end",0)>now]
+    prior=[e for e in old.get("events",[]) if e.get("end",0)>now and e.get("provider")!="un-webtv"]
     events=[]; status="agenda institutionnel · clé YouTube absente, directs non vérifiables"
     discovery=old.get("discoveryByChannel",{}) if isinstance(old.get("discoveryByChannel"),dict) else {}
     day=dt.datetime.fromtimestamp(now/1000,dt.timezone.utc).astimezone(PACIFIC).date().isoformat()
@@ -215,6 +291,13 @@ def scan(old, now, key):
             events=prior;status="veille institutionnelle · API YouTube indisponible"
             sources.append({"name":"YouTube officiel","status":"indisponible"})
     else:sources.append({"name":"YouTube officiel","status":"clé absente"})
+    # Cloud editorial decision for each YouTube candidate; no rights are inferred here.
+    for e in events:
+        e["editorial"]=editorial_decision(e["title"],e["source"],headlines,now) if e["checked"]==now else e.get("editorial",{"action":"keep","reason":"Vérification ancienne","at":e["checked"],"evidence":[]})
+    un,diagnostics=un_events(agenda,old,headlines,now)
+    sources.append({"name":"UN Web TV · vidéo","status":"ok" if "verified_live" in diagnostics else "contrôle lecteur requis" if "player_check" in diagnostics else "aucun signal actif vérifié" if diagnostics else "aucun candidat exploitable"})
+    events.extend(un)
+    status+=" · ONU : "+str(len(un))+" candidat(s) lecteur"
     result={"schema":1,"status":status,"sources":sources,"headlines":headlines,"events":events,"agenda":agenda,"discoveryByChannel":discovery,"searchBudget":{"day":day,"count":count},"lastDiscovery":max(discovery.values(),default=0)}
     result["scannedAt"]=now
     return result

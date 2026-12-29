@@ -16,6 +16,10 @@ on:
       - tests/milo-v171.mjs
       - tests/milo-v172.mjs
       - tests/milo-v173.mjs
+      - tests/milo-v175.mjs
+      - tests/un-player-175.mjs
+      - live/un-player.js
+      - live/un-player.html
       - studio/regie-sync.mjs
       - backend/milo-cloud-worker.mjs
       - scripts/live_watch.py
@@ -92,6 +96,9 @@ jobs:
           node tests/milo-v171.mjs
           node tests/milo-v172.mjs
           node tests/milo-v173.mjs
+          node tests/milo-v175.mjs
+          node tests/un-player-175.mjs
+          node --check live/un-player.js
           node --check studio/milo-cloud-client.mjs
           node --check backend/milo-cloud-worker.mjs
           node tests/regie-companion.mjs

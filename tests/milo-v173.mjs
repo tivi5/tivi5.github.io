@@ -4,7 +4,7 @@ import {createDirector} from '../studio/milo-director.mjs';
 import {nextRegie,verifyRegieReceipt} from '../studio/regie-sync.mjs';
 import {AGENT_TOOLS,agentMessages} from '../backend/milo-cloud-worker.mjs';
 const now=Date.parse('2026-12-29T15:15:00Z'),un='UC5O114-PQNYkurlTg6hekZw',an='UCnflyRN1KOXDp6VM-_EZJgw';
-const mk=(id,channelId,priority,title)=>({id:'yt-'+id,url:'https://www.youtube.com/watch?v='+id,channelId,priority,title,source:OFFICIAL_CHANNELS[channelId],start:now-60000,end:now+3600000,checked:now,status:'confirmed',origin:'scanner'});
+const mk=(id,channelId,priority,title)=>({id:'yt-'+id,url:'https://www.youtube.com/watch?v='+id,channelId,priority,title,source:OFFICIAL_CHANNELS[channelId],start:now-60000,end:now+3600000,checked:now,status:'confirmed',origin:'scanner',editorial:{action:'break',at:now,reason:'Test'}});
 const uno=mk('abcdefghijk',un,100,'Security Council — fixture'),fr=mk('ABCDEFGHIJK',an,75,'Séance publique — fixture'),feed=cleanFeed({events:[fr,uno],scannedAt:now,status:'Test'});
 let state=defaultState();assert.notEqual(chooseProgramme(now,state,feed).id,'direct');
 state=applyCommand(state,{kind:'officialSource',channelId:an,enabled:true},now);assert.equal(chooseProgramme(now,state,feed).event.id,fr.id);assert.equal(parallelEvent(chooseProgramme(now,state,feed),now),null);
@@ -20,7 +20,7 @@ state=applyCommand(state,{kind:'officialTake',id:fr.id},now);assert.equal(choose
 const rec=nextRegie(null,state,[{kind:'officialSource',channelId:un,enabled:false}],now,'operation-173');assert.equal(verifyRegieReceipt({state:rec.state},'operation-173',rec.next).status,'verified');assert.deepEqual(rec.next.autoSources,[an]);
 assert.ok(AGENT_TOOLS.some(t=>t.function.name==='official_directs'));assert.ok(AGENT_TOOLS.some(t=>t.function.name==='take_official_direct'));
 assert.match(agentMessages({q:'Directs officiels',context:{},observations:[],memory:[]})[0].content,/official_directs en premier/);
-const at=Date.now(),active={...uno,start:at-1000,end:at+600000,checked:at};let actions=[],step=0;state=applyCommand(defaultState(),{kind:'officialSource',channelId:un,enabled:true},at);
+const at=Date.now(),active={...uno,start:at-1000,end:at+600000,checked:at,editorial:{action:'break',at,reason:'Test'}};let actions=[],step=0;state=applyCommand(defaultState(),{kind:'officialSource',channelId:un,enabled:true},at);
 const brain={history:()=>[],async agent(q,c,o){step++;if(step===1)return {calls:[{name:'official_directs',args:{}}],answer:''};if(step===2){assert.equal(o[0].result.signals[0].status,'verified_live');assert.equal(o[0].result.signals[0].authorized,true);return {calls:[{name:'take_official_direct',args:{id:uno.id}}],answer:''}}return {calls:[],answer:'Signal sélectionné.'}}};
 const d=createDirector({brain,getState:()=>({state,feed:cleanFeed({events:[active]}),alert:null,section:'Studio'}),refresh:async()=>{},phase:()=>{},showSources:()=>{},showVideos:()=>{},pending:()=>null,cancel:()=>{},executePlan:async p=>{actions=p;return {status:'verified',rev:1}}});
 await d.ask('Il y a des directs importants, détecte lequel et bascule.');assert.equal(actions[0].kind,'officialTake');
