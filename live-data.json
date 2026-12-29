@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "Sénat · vidéos",
@@ -29,15 +29,63 @@
   ],
   "headlines": [
     {
-      "title": "EN DIRECT, guerre en Ukraine : Kiev et Moscou annoncent un échange de 700 prisonniers cette semaine",
+      "title": "Kylian Mbappé récompensé pour sa saison aux Globe Soccer Awards à Dubaï",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/%C3%A9missions/sports/20261229-kylian-mbapp%C3%A9-r%C3%A9compens%C3%A9-pour-sa-saison-aux-globe-soccer-awards-%C3%A0-duba%C3%AF",
+      "published": 1798528333000
+    },
+    {
+      "title": "Derrière les frappes américaines sur Cuba, les motivations divergentes de Donald Trump et de Marco Rubio",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261229-derri%C3%A8re-les-frappes-am%C3%A9ricaines-sur-cuba-les-motivations-divergentes-de-donald-trump-et-de-marco-rubio",
+      "published": 1798526925000
+    },
+    {
+      "title": "Le Bangladesh accuse l'Inde d'avoir facilité l'apparition d'Hasina à la frontière",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/asie-pacifique/20261229-le-bangladesh-accuse-l-inde-d-avoir-facilit%C3%A9-l-apparition-d-hasina-%C3%A0-la-fronti%C3%A8re",
+      "published": 1798526622000
+    },
+    {
+      "title": "Mali: nouvelle vague d'«arrestations» par la sécurité d'État",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261229-mali-nouvelle-vague-d-arrestations-par-la-s%C3%A9curit%C3%A9-d-%C3%A9tat",
+      "published": 1798525513000
+    },
+    {
+      "title": "Guerre au Soudan : derrière le soutien éthiopien aux FSR, l'engrenage régional",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/afrique/20261229-guerre-soudan-derri%C3%A8re-soutien-%C3%A9thiopien-fsr-engrenage-r%C3%A9gional",
+      "published": 1798524560000
+    },
+    {
+      "title": "Ukraine: la Russie poursuit ses frappes avant la trêve du Nouvel An et fait plusieurs morts",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/europe/20261229-ukraine-la-russie-poursuit-ses-frappes-avant-la-tr%C3%AAve-du-nouvel-an-et-fait-plusieurs-morts",
+      "published": 1798523811000
+    },
+    {
+      "title": "EN DIRECT, guerre en Ukraine : Kiev et la Russie annoncent un échange de 700 prisonniers cette semaine",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/live/2026/12/29/en-direct-guerre-en-ukraine-kiev-et-moscou-annoncent-un-echange-de-700-prisonniers-cette-semaine_6825724_3210.html",
       "published": 1798521637000
     },
     {
+      "title": "Kiev et Moscou annoncent un nouvel échange de 700 prisonniers",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/europe/20261229-kiev-et-moscou-annoncent-un-%C3%A9change-de-700-prisonniers-cette-semaine",
+      "published": 1798521376000
+    },
+    {
       "title": "Davantage que le « super El Niño », le réchauffement d’origine humaine est responsable des catastrophes climatiques de 2026",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/planete/article/2026/12/29/davantage-que-le-super-el-nino-le-rechauffement-d-origine-humaine-est-responsable-des-catastrophes-climatiques-de-2026_6826199_3244.html",
+      "published": 1798520438000
+    },
+    {
+      "title": "Présidentielle 2027 : « La violence politique est un poison pour la démocratie »",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/idees/article/2026/12/29/presidentielle-2027-la-violence-politique-est-un-poison-pour-la-democratie_6826198_3232.html",
       "published": 1798520438000
     },
     {
@@ -53,16 +101,16 @@
       "published": 1798519995000
     },
     {
-      "title": "Frappes américaines à Cuba : en Europe, des réactions prudentes ; à Moscou et Pékin, des condamnations non dénuées d’arrière-pensées",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/international/article/2026/12/29/frappes-americaines-a-cuba-en-europe-des-reactions-prudentes-a-moscou-et-pekin-des-condamnations-non-denuees-d-arriere-pensees_6826187_3210.html",
-      "published": 1798519170000
-    },
-    {
       "title": "À Miami, la diaspora cubaine se réjouit",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-%C3%A0-miami-la-diaspora-cubaine-se-r%C3%A9jouit",
       "published": 1798517316000
+    },
+    {
+      "title": "Selon les experts, l’armée cubaine ne représente pas une menace pour les Etats-Unis, contrairement à ce qu’affirme Donald Trump",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/international/article/2026/12/29/selon-les-experts-l-armee-cubaine-ne-represente-pas-une-menace-pour-les-etats-unis-contrairement-a-ce-qu-affirme-donald-trump_6826154_3210.html",
+      "published": 1798516805000
     },
     {
       "title": "Cyberattaques: en 2026, l'intelligence artificielle a mis le piratage à la portée de tous",
@@ -71,7 +119,7 @@
       "published": 1798516597000
     },
     {
-      "title": "Cuba en direct : l'île sous la menace de nouvelles frappes américaines",
+      "title": "Cuba en direct : le Conseil de sécurité de l'ONU va se réunir en urgence",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-cuba-en-direct-sous-la-menace-nouvelles-frappes-americaines-etats-unis-europe-donald-trump-condamnation-onu",
       "published": 1798514481000
@@ -89,7 +137,7 @@
       "published": 1798510139000
     },
     {
-      "title": "Les frappes de Donald Trump sur Cuba condamnées à travers le monde, de nombreux appels au dialogue",
+      "title": "Les frappes américaines à Cuba condamnées à travers le monde",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/am%C3%A9riques/20261229-frappes-donald-trump-etats-unis-cuba-condamnation-monde-appels-dialogue-onu-ue-colombie-argentin-chine-russie-iran-france-italie-espagne-bresil-canada-mexique-allemagne",
       "published": 1798505180000
@@ -101,52 +149,10 @@
       "published": 1798498804000
     },
     {
-      "title": "Des lieux, des vies: en Italie, des cours de langue pour les enfants suisses d'origine italienne",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/les-s%C3%A9ries-des-m%C3%A9dias-francophones-publics/20261228-des-lieux-des-vies-en-italie-des-cours-de-langue-pour-les-enfants-suisses-d-origine-italienne",
-      "published": 1798498803000
-    },
-    {
-      "title": "Produits africains et fêtes de fin d'année: Sweet Choco, le chocolat de Yaoundé qui séduit jusqu'à la papauté [2/5]",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/afrique-%C3%A9conomie/20261228-produits-africains-et-f%C3%AAtes-de-fin-d-ann%C3%A9e-sweet-choco-le-chocolat-de-yaound%C3%A9-qui-s%C3%A9duit-jusqu-%C3%A0-la-papaut%C3%A9-2-5",
-      "published": 1798498802000
-    },
-    {
       "title": "USA / Cuba : le retour d'un bras de fer historique",
       "source": "France 24 · Monde",
       "url": "https://www.france24.com/fr/%C3%A9missions/les-cl%C3%A9s-de-l-info/20261228-usa-cuba-le-retour-d-un-bras-de-fer-historique",
       "published": 1798497567000
-    },
-    {
-      "title": "La présidente du Mexique sort de sa position de \"non ingérence\" et appelle au dialogue",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261228-la-pr%C3%A9sidente-du-mexique-sort-de-sa-position-de-non-ing%C3%A9rence-et-appelle-au-dialogue",
-      "published": 1798496497000
-    },
-    {
-      "title": "États-Unis: Donald Trump menace d'interdire les transferts d'argent vers la Somalie",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261228-%C3%A9tats-unis-donald-trump-menace-d-interdire-les-transferts-d-argent-vers-la-somalie",
-      "published": 1798495886000
-    },
-    {
-      "title": "\"Ce n'est pas vraiment une surprise\" : témoignage et images de Cuba, après les frappes américaines",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-pas-vraiment-surprise-t%C3%A9moignage-images-cuba-apr%C3%A8s-frappes-am%C3%A9ricaines",
-      "published": 1798494390000
-    },
-    {
-      "title": "Après les frappes états-uniennes à Cuba, la guerre des fausses images en ligne",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/am%C3%A9riques/20261228-apr%C3%A8s-frappes-%C3%A9tats-uniennes-cuba-guerre-fausses-images-ligne",
-      "published": 1798491902000
-    },
-    {
-      "title": "Gaza : le bilan de la guerre a atteint 75 000 morts, selon le ministère de la Santé",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/moyen-orient/20261228-gaza-le-bilan-de-la-guerre-a-atteint-75-000-morts-selon-le-minist%C3%A8re-de-la-sant%C3%A9",
-      "published": 1798490991000
     },
     {
       "title": "Bercy annonce avoir été victime d’un nouveau « vol de données » après une intrusion sur son service de consultation du plan cadastral",
@@ -167,12 +173,6 @@
       "published": 1798480803000
     },
     {
-      "title": "Après l’offensive lancée au Soudan par des paramilitaires en Ethiopie, le risque de l’escalade régionale",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/afrique/article/2026/12/28/apres-l-offensive-lancee-au-soudan-par-des-paramilitaires-depuis-l-ethiopie-le-risque-de-l-escalade-regionale_6826082_3212.html",
-      "published": 1798480178000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798523729096
+  "scannedAt": 1798529231820
 }
