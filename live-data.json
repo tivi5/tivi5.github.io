@@ -29,6 +29,48 @@
   ],
   "headlines": [
     {
+      "title": "Cuba : une vraie menace pour les États-Unis ?",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-une-vraie-menace-pour-les-%C3%A9tats-unis",
+      "published": 1798549695000
+    },
+    {
+      "title": "Incendie de Crans-Montana, en Suisse : le témoignage d'un survivant de 20 ans",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-incendie-de-crans-montana-en-suisse-le-t%C3%A9moignage-d-un-survivant-de-20-ans",
+      "published": 1798549637000
+    },
+    {
+      "title": "« Qui est l’imposteur ? », « Jure c’est à toi », « Qui des 30 ? »… : comment le « concept », format roi de YouTube, séduit aujourd’hui la télévision",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/29/qui-est-l-imposteur-jure-c-est-a-toi-qui-des-30-comment-le-concept-format-roi-de-youtube-seduit-aujourd-hui-la-television_6826252_4408996.html",
+      "published": 1798549209000
+    },
+    {
+      "title": "L'Ukraine et la Russie annoncent un nouvel échange de 700 prisonniers",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/europe/20261229-l-ukraine-et-la-russie-annoncent-un-nouvel-%C3%A9change-de-700-prisonniers",
+      "published": 1798548876000
+    },
+    {
+      "title": "Les astronautes de l'ISS à nouveau dans l'espace pour réparer le système de refroidissement",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/%C3%A9co-tech/20261229-les-astronautes-de-l-iss-%C3%A0-nouveau-dans-l-espace-pour-r%C3%A9parer-le-syst%C3%A8me-de-refroidissement",
+      "published": 1798548835000
+    },
+    {
+      "title": "Cuba : des rassemblements de soutien partout dans le monde",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-des-rassemblements-de-soutien-partout-dans-le-monde",
+      "published": 1798548144000
+    },
+    {
+      "title": "Cameroun : les organisateurs du concert de Tiakola interpellés",
+      "source": "France 24 · Monde",
+      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cameroun-les-organisateurs-du-concert-de-tiakola-interpell%C3%A9s",
+      "published": 1798547122000
+    },
+    {
       "title": "Louis Garrel, épris d’Italie, à l’affiche des nouveaux films de Nanni Moretti et de Marco Bellocchio",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/culture/article/2026/12/29/louis-garrel-epris-d-italie-a-l-affiche-des-nouveaux-films-de-nanni-moretti-et-de-marco-bellocchio_6826248_3246.html",
@@ -44,13 +86,7 @@
       "title": "A Cuba, l’administration Trump engagée dans une nouvelle errance stratégique",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/international/article/2026/12/29/a-cuba-l-administration-trump-engagee-dans-une-nouvelle-errance-strategique_6826246_3210.html",
-      "published": 1798543762000
-    },
-    {
-      "title": "Les trafics d’animaux sauvages, de plantes, d’ivoire et de coraux en expansion, selon les douanes françaises",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/planete/article/2026/12/29/les-trafics-d-animaux-sauvages-de-plantes-d-ivoire-et-de-coraux-en-expansion-selon-les-douanes-francaises_6826243_3244.html",
-      "published": 1798543296000
+      "published": 1798543760000
     },
     {
       "title": "La Mongolie intronise un garçon de 11 ans comme chef spirituel de la branche locale du bouddhisme, principale religion du pays, au risque d’irriter la Chine",
@@ -95,6 +131,12 @@
       "published": 1798541491000
     },
     {
+      "title": "En Côte d’Ivoire, derrière le cacao labellisé, une grande confusion",
+      "source": "Le Monde",
+      "url": "https://www.lemonde.fr/afrique/article/2026/12/29/en-cote-d-ivoire-derriere-le-cacao-labellise-une-grande-confusion_6826238_3212.html",
+      "published": 1798540902000
+    },
+    {
       "title": "SNCF : des retards de TGV vers le Sud-Est en raison de la panne d’un train entre Le Creusot et Mâcon",
       "source": "Le Monde",
       "url": "https://www.lemonde.fr/economie/article/2026/12/29/sncf-des-retards-de-tgv-vers-le-sud-est-en-raison-de-la-panne-d-un-train-entre-le-creusot-et-macon_6826237_3234.html",
@@ -107,46 +149,10 @@
       "published": 1798540438000
     },
     {
-      "title": "Drépanocytose : « A quoi bon dépister chaque enfant si l’on ne garantit pas ensuite à chacun, où qu’il vive, une prise en charge complète ? »",
-      "source": "Le Monde",
-      "url": "https://www.lemonde.fr/sciences/article/2026/12/29/drepanocytose-a-quoi-bon-depister-chaque-enfant-si-l-on-ne-garantit-pas-ensuite-a-chacun-ou-qu-il-vive-une-prise-en-charge-complete_6826235_1650684.html",
-      "published": 1798540215000
-    },
-    {
       "title": "De l'Iran à Cuba, les interventions militaires de Donald Trump, qui promettait d'être un «président de la paix»",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/podcasts/la-fabrique-du-monde/20261229-de-l-iran-%C3%A0-cuba-les-interventions-militaires-de-donald-trump-qui-promettait-d-%C3%AAtre-un-pr%C3%A9sident-de-la-paix",
       "published": 1798539813000
-    },
-    {
-      "title": "Frappes à Cuba : que dit le droit international ?",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-que-dit-le-droit-international",
-      "published": 1798537911000
-    },
-    {
-      "title": "Au Vatican, le pape Léon XIV accueille Max, un chow-chow à la crinière de lion",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/europe/20261229-au-vatican-le-pape-l%C3%A9on-xiv-accueille-max-un-chow-chow-%C3%A0-la-crini%C3%A8re-de-lion",
-      "published": 1798537537000
-    },
-    {
-      "title": "Des milliers de Cubains rassemblés à La Havane pour protester contre l'attaque des États-Unis",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-des-milliers-de-cubains-rassembl%C3%A9s-%C3%A0-la-havane-pour-protester-contre-l-attaque-des-%C3%A9tats-unis",
-      "published": 1798537522000
-    },
-    {
-      "title": "Frappes à Cuba : que dit le droit des États-Unis ?",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-frappes-%C3%A0-cuba-que-dit-le-droit-des-%C3%A9tats-unis",
-      "published": 1798537458000
-    },
-    {
-      "title": "Cuba : scènes de liesse à Miami après les frappes américaines",
-      "source": "France 24 · Monde",
-      "url": "https://www.france24.com/fr/vid%C3%A9o/20261229-cuba-sc%C3%A8nes-de-liesse-%C3%A0-miami-apr%C3%A8s-les-frappes-am%C3%A9ricaines",
-      "published": 1798537347000
     },
     {
       "title": "Suzanne Noël, la chirurgie esthétique au service de l’émancipation [2/2]",
@@ -167,12 +173,6 @@
       "published": 1798533061000
     },
     {
-      "title": "Hippopotame, crocodile, moustique… quels sont les animaux les plus dangereux pour l'Homme?",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/questions-d-environnement/20261229-hippopotame-crocodile-moustique-quels-sont-les-animaux-les-plus-dangereux-pour-l-homme",
-      "published": 1798530808000
-    },
-    {
       "title": "Le groupe interparlementaire d'amitié France-Caraïbes du Sénat condamne sans réserve l'intervention militaire américaine à Cuba",
       "source": "Sénat",
       "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/28-12-2026/le-gia-france-caraibes-condamne-sans-reserve-lintervention-militaire-americaine-a-cuba.html",
@@ -181,5 +181,5 @@
   ],
   "events": [],
   "lastDiscovery": 0,
-  "scannedAt": 1798547100370
+  "scannedAt": 1798551809370
 }
