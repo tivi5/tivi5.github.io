@@ -1,7 +1,8 @@
 // A single sound bus for the private TIVI5 player. No network except hosted audio.
 export function musicCue(program,jingle,now,videoVisible=false){
- if(videoVisible||!program||program.id==='night')return null;
+ if(videoVisible||!program)return null;
  if(jingle&&now>=jingle.startAt&&now<jingle.startAt+jingle.duration)return {id:jingle.id,file:'political-sting.mp3',startAt:jingle.startAt,duration:jingle.duration/1000};
+ if(program.id==='carrefour-intro')return {id:'carrefour:'+program.seq,file:program.duration>=60?'political-bed.mp3':'political-30.mp3',startAt:now-program.elapsed*1000,duration:Math.min(program.duration,program.duration>=60?89:30)};
  if(program.id==='opening')return {id:'opening:'+program.seq,file:'political-sting.mp3',startAt:now-program.elapsed*1000,duration:Math.min(4.6,program.duration)};
  if(program.id==='promo')return {id:'promo:'+program.seq+':'+program.duration+':'+program.next,file:program.duration>=60?'political-bed.mp3':'political-30.mp3',startAt:now-program.elapsed*1000,duration:Math.min(program.duration,program.duration>=60?89:30)};
  return null;

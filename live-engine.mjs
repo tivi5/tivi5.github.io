@@ -98,8 +98,10 @@ export function chooseProgramme(now,state,feed,alert=null,retained=null){
  if(waiting)return {id:'waiting',name:'En attente du direct',event:waiting,next:waiting.title,elapsed:at,duration:1800,seq,events};
  if(s.mode==='journal')return {id:'journal',name:'Le journal',next:'Retour automatique sur décision Studio',elapsed:at%300,duration:300,seq,events};
  const upcoming=events.find(e=>e.start>now&&e.start-now<=30*60e3&&(e.origin==='manual'||e.autoAllowed===true&&editorial(e)&&fresh(e)));
+ const evening=h>=21&&new Intl.DateTimeFormat('en-US',{timeZone:ZONE,weekday:'short'}).format(new Date(now))!=='Sat';
  let p;
- if(h===6&&m===0&&sec<6)p=['opening','Ouverture de l’antenne',0,6,'Les titres'];
+ if(evening&&h===21&&m===0&&sec<30)p=['carrefour-intro','Le carrefour',0,30,'Les titres de la soirée'];
+ else if(h===6&&m===0&&sec<6)p=['opening','Ouverture de l’antenne',0,6,'Les titres'];
  else if(at<60)p=['titles','Les titres',h===6&&m===0?6:0,60,'Le journal'];
  else if(at<400)p=['journal','Le journal',60,400,'À suivre'];
  else if(at<420&&s.graphics.promo)p=['promo','À suivre',400,420,'La veille de l’actualité'];
@@ -110,7 +112,7 @@ export function chooseProgramme(now,state,feed,alert=null,retained=null){
  else if(at<1200)p=['dossier','Le dossier',780,1200,'L’agenda'];
  else if(at<1710||!s.graphics.promo)p=['agenda','L’agenda des directs',1200,s.graphics.promo?1710:1800,s.graphics.promo?'À suivre':'Les titres'];
  else p=['promo','À suivre',1710,1800,'Les titres'];
- return {id:p[0],name:p[1],elapsed:Math.max(0,at-p[2]),duration:p[3]-p[2],next:upcoming?parisClock(upcoming.start).slice(0,5)+' · '+upcoming.title:p[4],seq,events};
+ return {id:p[0],name:evening&&p[0]!=='carrefour-intro'?'Le carrefour · '+p[1].toLowerCase():p[1],show:evening?'carrefour':'',elapsed:Math.max(0,at-p[2]),duration:p[3]-p[2],next:upcoming?parisClock(upcoming.start).slice(0,5)+' · '+upcoming.title:p[4],seq,events};
 }
 const folded=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,' ').trim();
 export function parseCommand(raw){
@@ -194,7 +196,7 @@ export function graphicCommand(raw){
  return null;
 }
 export function allowProgrammeJingle(previous,block,p,continuous){
- return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles','promo'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
+ return !!previous&&previous!==block&&continuous&&!['night','opening','direct','waiting','titles','promo','carrefour-intro'].includes(p.id)&&(p.id==='special'||p.elapsed<=3);
 }
 export function interpretOrder(raw,state,feed,now=Date.now(),context=null){
  const q=clean(raw,900),n=folded(q);if(!q)return null;

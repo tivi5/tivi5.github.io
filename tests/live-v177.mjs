@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {chooseProgramme,defaultState} from '../live-engine.mjs';
+import {musicCue} from '../live/antenna-audio.mjs';
+const t=(date,time)=>Date.parse(`${date}T${time}+01:00`),state=defaultState(),feed={schema:1,events:[],headlines:[]};
+const pick=(date,time,s=state)=>chooseProgramme(t(date,time),s,feed);
+assert.equal(pick('2026-12-29','20:59:59').show,'');assert.equal(pick('2026-12-29','21:00:00').id,'carrefour-intro');assert.equal(pick('2026-12-29','21:00:29').show,'carrefour');assert.equal(pick('2026-12-29','21:00:30').id,'titles');assert.equal(pick('2026-12-29','23:59:59').show,'carrefour');assert.equal(pick('2026-12-30','00:00:00').id,'night');assert.equal(pick('2027-01-02','21:00:00').show,'');assert.equal(pick('2026-12-29','21:00:00',{...state,mode:'journal'}).id,'journal');
+assert.equal(musicCue(pick('2026-12-29','21:00:00'),null,t('2026-12-29','21:00:00')).file,'political-30.mp3');
+const css=readFileSync(new URL('../live-lab.css',import.meta.url),'utf8'),overlay=readFileSync(new URL('../live-habillage.html',import.meta.url),'utf8');assert.ok(css.includes('width:min(100vw,calc((100dvh - 56px)*16/9))!important'),'fullscreen independent of intrinsic grid');assert.ok(!overlay.includes('body[data-antenna="true"] #alertRow'),'original lower third style');assert.ok(overlay.includes('line.clientWidth+copy.scrollWidth'),'ticker spans entire text lane');
+console.log('PASS V177: 21h identity, Saturday exclusion, midnight close, music, independent fullscreen CSS, original lower third and full-width ticker (static/logic).');
