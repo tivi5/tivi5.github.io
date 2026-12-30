@@ -2,6 +2,169 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-30",
+      "label": "édition du mercredi 30 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "À l’ONU, Cuba demande au Conseil de sécurité d’empêcher de nouvelles frappes",
+          "fact": "Réuni en urgence mardi à New York, le Conseil de sécurité a entendu les versions opposées de La Havane et de Washington sur le bombardement américain du port de la capitale cubaine, lundi.",
+          "why": "Le représentant cubain Ernesto Soberón a nié que son pays dispose d’armes destinées à attaquer les États-Unis. Son homologue américain Mike Waltz a défendu l’intervention en invoquant une menace militaire liée à des drones cubains.",
+          "sources": [
+            [
+              "EFE · 29 décembre 2026",
+              "https://efe.com/mundo/2026-12-29/consejo-seguridad-onu-sesion-ataques-eeuu-cuba/"
+            ],
+            [
+              "20 Minutes avec AFP · 29 décembre 2026",
+              "https://www.20minutes.fr/monde/etats-unis/4272491-20261229-direct-attaque-contre-cuba-reunion-conseil-securite-mardi-agression-injustifiee-inacceptable-havane?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "28 décembre",
+            "context": "Les frappes américaines ont visé une installation militaire dans le port de La Havane."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/UN_Security_Council_Nov_16_2023.jpg/1280px-UN_Security_Council_Nov_16_2023.jpg",
+          "imageCredit": {
+            "author": "Wikiweeki",
+            "caption": "Salle du Conseil de sécurité de l’ONU à New York, le 16 novembre 2023. Archive.",
+            "license": "CC BY 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:UN_Security_Council_Nov_16_2023.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        {
+          "cat": "alerte",
+          "title": "Du saumon fumé vendu chez Intermarché rappelé pour risque de listériose",
+          "fact": "Un contrôle a révélé la présence de Listeria dans un lot de saumon fumé Capitaine Cook vendu par deux tranches chez Intermarché, partout en France, du 2 au 18 décembre. Si vous avez encore ce produit, ne le mangez pas et rapportez-le au magasin.",
+          "why": "Si vous en avez consommé et que vous présentez de la fièvre, avec ou sans maux de tête ou courbatures, consultez votre médecin en lui signalant cette consommation.",
+          "sources": [
+            [
+              "RappelConso · 29 décembre 2026",
+              "https://rappel.conso.gouv.fr/fiche-rappel/24509/Interne"
+            ],
+            [
+              "20 Minutes · 30 décembre 2026",
+              "https://www.20minutes.fr/consommation/4272674-20261230-listeria-intermarche-rappelle-lot-saumon-fume-vendu-toute-france?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "34753B27",
+            "context": "Numéro du lot rappelé. La date limite de consommation était le 18 décembre 2026."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/2014_smoked_salmon_and_egg_salad_toasted_baguette.JPG/1280px-2014_smoked_salmon_and_egg_salad_toasted_baguette.JPG",
+          "imageCredit": {
+            "author": "Takeaway",
+            "caption": "Tartine au saumon fumé, le 17 janvier 2014. Illustration sans lien avec le lot rappelé.",
+            "license": "CC BY-SA 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:2014_smoked_salmon_and_egg_salad_toasted_baguette.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Vol de données au cadastre : ce qui a été touché",
+          "fact": "La Direction générale des finances publiques confirme le vol de données sur des parcelles et des informations d’accès au site du cadastre. Elle précise que les espaces personnels et professionnels sur impots.gouv.fr et leur contenu ne sont pas concernés.",
+          "why": "Combien de propriétaires sont touchés ? Le nombre d’identifiants avancé par le pirate ne permet pas de le savoir. Selon le site spécialisé FrenchBreaches, plusieurs identifiants peuvent correspondre à une seule personne.",
+          "sources": [
+            [
+              "Direction générale des finances publiques · 29 décembre 2026",
+              "https://www.impots.gouv.fr/actualite/acces-illegitimes-au-service-de-consultation-du-plan-cadastral"
+            ],
+            [
+              "Clubic · 29 décembre 2026",
+              "https://www.clubic.com/actualite-vol-donnees-cadastre-gouv-fr-comptes-proprietaires.html"
+            ],
+            [
+              "franceinfo · 29 décembre 2026",
+              "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/apres-la-cyberattaque-du-cadastre-35-millions-de-proprietaires-potentiellement-pirates-selon-un-site-specialise_8349053.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "24 décembre",
+            "context": "Le fisc a interrompu l’accès au portail du cadastre ce jour-là, après avoir détecté l’intrusion."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Lugny_%2871%29_-_Plan_d%27assemblage_du_cadastre_Napol%C3%A9on_%281809%29.jpg/1280px-Lugny_%2871%29_-_Plan_d%27assemblage_du_cadastre_Napol%C3%A9on_%281809%29.jpg",
+          "imageCredit": {
+            "author": "Creizh29",
+            "caption": "Plan cadastral de Lugny, dressé en 1809 et photographié le 15 décembre 2019. Illustration historique.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Lugny_%2871%29_-_Plan_d%27assemblage_du_cadastre_Napol%C3%A9on_%281809%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La station spatiale retrouve ses deux circuits de refroidissement",
+          "fact": "L’Américain Anil Menon et le Canadien Joshua Kutryk ont terminé mardi la réparation du système de refroidissement de la Station spatiale internationale. À l’extérieur de la station, ils ont raccordé quatre conduites à la pompe de remplacement.",
+          "why": "Les équipes au sol ont ensuite démarré la pompe et confirmé que le circuit fonctionnait normalement. Elles vont progressivement remettre sous tension les équipements non essentiels arrêtés après la panne du 21 décembre.",
+          "sources": [
+            [
+              "NASA · 29 décembre 2026",
+              "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/"
+            ],
+            [
+              "franceinfo · 29 décembre 2026",
+              "https://www.franceinfo.fr/sciences/espace/deux-astronautes-ont-reussi-une-reparation-a-l-exterieur-de-l-iss-apres-cinq-heures-d-intervention_8348963.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "6 h 27",
+            "context": "Durée de cette dernière sortie dans l’espace, selon la NASA."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg/1280px-The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+          "imageCredit": {
+            "author": "NASA",
+            "caption": "La Station spatiale internationale photographiée depuis la capsule Endeavour en novembre 2021. Archive.",
+            "license": "Domaine public américain",
+            "url": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Fléchettes : Beau Greaves s’arrête après une première historique",
+          "fact": "L’Anglaise Beau Greaves est devenue la première femme à atteindre les huitièmes de finale du championnat du monde de fléchettes de la PDC. Mardi soir à Londres, elle s’est inclinée face à son compatriote Rob Cross.",
+          "why": "Menée trois manches à zéro, Greaves a remporté les deux suivantes. Il lui fallait encore une manche pour égaliser, mais Cross a conclu la partie et retrouvera Luke Littler en quart de finale.",
+          "sources": [
+            [
+              "Sky Sports · 30 décembre 2026",
+              "https://www.skysports.com/darts/news/13628352/world-darts-championship-rob-cross-ends-beau-greaves-historic-run-and-sets-up-luke-littler-quarter-final-at-alexandra-palace"
+            ],
+            [
+              "The Guardian · 29 décembre 2026",
+              "https://www.theguardian.com/sport/live/2026/dec/29/pdc-world-darts-last-16-beau-greaves-v-rob-cross-luke-littler-v-cor-dekker-live"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "2–4",
+            "context": "Championnat du monde PDC · Huitième de finale à Alexandra Palace.",
+            "teams": [
+              "Greaves",
+              "Cross"
+            ],
+            "scores": [
+              2,
+              4
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Beau_Greaves_Darts_Actueel_2022.jpg/1280px-Beau_Greaves_Darts_Actueel_2022.jpg",
+          "imageCredit": {
+            "author": "@Darts Actueel",
+            "caption": "Beau Greaves en décembre 2022. Image d’archive de Darts Actueel.",
+            "license": "CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Beau_Greaves_Darts_Actueel_2022.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "special": true,
       "label": "édition spéciale · Cuba · mardi 29 décembre",
