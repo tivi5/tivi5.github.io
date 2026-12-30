@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "indisponible"
+      "status": "ok"
     },
     {
       "name": "Sénat · vidéos",
@@ -20,7 +20,7 @@
     },
     {
       "name": "ONU Info",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "The Conversation France",
@@ -48,6 +48,18 @@
     }
   ],
   "headlines": [
+    {
+      "title": "Irak: le groupe armé pro-iranien Al-Noujaba accepte le démantèlement d'une de ses brigades",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261230-irak-le-groupe-arm%C3%A9-pro-iranien-al-noujaba-accepte-le-d%C3%A9mant%C3%A8lement-d-une-de-ses-brigades",
+      "published": 1798659308000
+    },
+    {
+      "title": "L'Iran met la Corée du sud en garde après l'expansion de sa mission navale près du détroit d'Ormuz",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20261230-l-iran-met-la-cor%C3%A9e-du-sud-en-garde-apr%C3%A8s-l-expansion-de-sa-mission-navale-pr%C3%A8s-du-d%C3%A9troit-d-ormuz",
+      "published": 1798658476000
+    },
     {
       "title": "Guerre en Ukraine: à qui profitent vraiment les trêves entre Kiev et Moscou?",
       "source": "RFI",
@@ -97,7 +109,7 @@
       "published": 1798647331000
     },
     {
-      "title": "Liban: l'armée israélienne frapppe un car, l'accusant de transporter des armes pour le Hezbollah",
+      "title": "Liban: l'armée israélienne frappe un car, l'accusant de transporter des armes pour le Hezbollah",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/moyen-orient/20261230-liban-l-arm%C3%A9e-isra%C3%A9lienne-dit-avoir-frapp%C3%A9-un-v%C3%A9hicule-transportant-des-armes-pour-le-hezbollah",
       "published": 1798646393000
@@ -163,18 +175,6 @@
       "published": 1798641844000
     },
     {
-      "title": "En France, la mobilisation des lycéens et des étudiants a marqué la fin de l'année 2026",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/france/20261230-en-france-la-mobilisation-des-lyc%C3%A9ens-et-des-%C3%A9tudiants-a-marqu%C3%A9-la-fin-de-l-ann%C3%A9e-2026",
-      "published": 1798640092000
-    },
-    {
-      "title": "Irak, Iran et Cuba: comment les États-Unis ont justifié des guerres et opérations contestées",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261230-irak-iran-et-cuba-comment-les-%C3%A9tats-unis-ont-justifi%C3%A9-des-guerres-et-op%C3%A9rations-contest%C3%A9es",
-      "published": 1798639942000
-    },
-    {
       "title": "Laurent Gaudé, écrivain : « C'est l'époque qui pousse à l'engagement »",
       "source": "Reporterre",
       "url": "https://reporterre.net/Laurent-Gaude-C-est-l-epoque-qui-pousse-a-l-engagement",
@@ -194,12 +194,12 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k15/k1518mbms0",
       "status": "announced_live",
-      "checked": 1798659384624,
+      "checked": 1798661953248,
       "editorial": {
         "action": "keep",
         "reason": "Rendez-vous ordinaire ou importance insuffisamment établie",
         "evidence": [],
-        "at": 1798659384624
+        "at": 1798661953248
       },
       "videoStatus": "player_check"
     },
@@ -208,165 +208,165 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "General Assembly: Resumed 54th plenary meeting, 81st session",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11gdqo4tu",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Daily Press Briefing by the Spokespersons of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1z/k1zye10mxm",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats to international…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Threats to international peace and security (Cuba) - Security…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1dkmbjo9l",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     },
     {
       "title": "Khaled Khiari (DPPA & DPO) on threats to international peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1gne7npzx",
       "status": "upcoming",
-      "checked": 1798659384624
+      "checked": 1798661953248
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798659384624,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798661953248,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798651547646,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798659384624,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798651547646,
@@ -375,8 +375,8 @@
   },
   "searchBudget": {
     "day": "2026-12-30",
-    "count": 36
+    "count": 37
   },
-  "lastDiscovery": 1798659384624,
-  "scannedAt": 1798659384624
+  "lastDiscovery": 1798661953248,
+  "scannedAt": 1798661953248
 }
