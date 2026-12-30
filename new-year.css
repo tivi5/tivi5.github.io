@@ -14,3 +14,5 @@ html[data-new-year] #intro .intro-copy .pink,html[data-new-year] #intro .intro-c
 html[data-new-year] #intro .intro-timepiece .clock-time,html[data-new-year] #intro .intro-timepiece .clock-date,html[data-new-year] #intro .intro-skip{color:#fff2cf!important}
 html[data-new-year] #intro .intro-copy .hello{font-size:clamp(35px,8.5vw,110px);max-width:96vw;line-height:1.04}
 @media(prefers-reduced-motion:reduce){#ny-particles{display:none!important}}
+
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell:not(.first-day-collector) .pack-name{color:#fff3d4!important;transform:translate(-50%,80%)}
