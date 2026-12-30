@@ -35,7 +35,7 @@ function makeClone(w,h){
  return box;
 }
 function paint(face,special,isBack,w,h){
- const collector=face.closest('.first-day-collector')!==null;const festive=!collector&&!special&&!options.preview&&document.documentElement.hasAttribute('data-new-year');
+ const collector=face.closest('.first-day-collector')!==null;const festive=options.festive===true||(!collector&&!special&&!options.preview&&document.documentElement.hasAttribute('data-new-year'));
  const cv=document.createElement('canvas'),scale=Math.min(3,768/w);cv.width=Math.round(w*scale);cv.height=Math.round(h*scale);const c=cv.getContext('2d');c.scale(cv.width/w,cv.height/h);
  const base=face.getBoundingClientRect(),bx=base.left,by=base.top;
  const rect=el=>{const r=el.getBoundingClientRect();return {x:r.left-bx,y:r.top-by,w:r.width,h:r.height}};

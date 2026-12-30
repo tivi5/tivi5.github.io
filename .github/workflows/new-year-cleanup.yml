@@ -1,0 +1,37 @@
+name: Nouvel An 2027 - retrait automatique
+on:
+  schedule:
+    - cron: '0,15,30,45 23 1 1 *'
+    - cron: '17 0,1,6 2 1 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: new-year-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Retirer uniquement les fichiers saisonniers après minuit
+        run: |
+          if [ ! -f scripts/new-year-cleanup.py ]; then exit 0; fi
+          python3 scripts/new-year-cleanup.py
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Revert: fin de l'habillage Nouvel An 2027"
+          git push origin HEAD:main
+          echo "NY_REMOVED=yes" >> "$GITHUB_ENV"
+      - name: Demander la reconstruction du site
+        if: env.NY_REMOVED == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/pages/builds"

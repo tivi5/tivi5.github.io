@@ -94,7 +94,7 @@ jobs:
         run: |
           node --check live-lab.js
           node --check booster-foil.js
-          node tests/new-year.cjs
+          if [ -f tests/new-year.cjs ]; then node tests/new-year.cjs; fi
           node --check studio/live-control.js
           node tests/live-engine.mjs
           node tests/live-ui.mjs
