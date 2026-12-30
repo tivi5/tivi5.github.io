@@ -3,6 +3,9 @@ on:
   push:
     paths:
       - index.html
+      - new-year.js
+      - new-year.css
+      - tests/new-year.cjs
       - live/index.html
       - live-engine.mjs
       - live-lab.js
@@ -90,6 +93,8 @@ jobs:
       - name: Test private Live conductor and source monitoring
         run: |
           node --check live-lab.js
+          node --check booster-foil.js
+          node tests/new-year.cjs
           node --check studio/live-control.js
           node tests/live-engine.mjs
           node tests/live-ui.mjs

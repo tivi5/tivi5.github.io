@@ -1,0 +1,16 @@
+/* 1 January 2027: visual skin, independent from editorial special editions. */
+#ny-particles{position:fixed;inset:0 auto auto 0;z-index:2147482000;pointer-events:none!important;touch-action:none;display:block;contain:strict}
+#ny-particles[hidden]{display:none!important}
+#ny-particles[data-mode="home"]{mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)}
+.ny-foil-label{display:none}
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .ny-foil-label{display:block;position:absolute;top:15%;right:7%;font-size:clamp(12px,4vw,16px);font-weight:850;letter-spacing:.12em;color:#a67519;z-index:3}
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell .pack,
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell .back-color{background:radial-gradient(ellipse at 95% 5%,#f0cb74aa,transparent 58%),radial-gradient(ellipse at 0% 98%,#a7c7f5aa,transparent 51%),linear-gradient(145deg,#fff8e4,#eee0b9 40%,#faf6e9 68%,#d1e0f6)!important}
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell .pack-rainbow{--rings:radial-gradient(circle closest-side,#17376b 0 61.5%,#e0b75a 61.6% 75%,#f7e5a5 75.1% 87%,#8caddd 87.1% 100%);background:var(--rings)!important}
+html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell .back-smallrings{background:radial-gradient(circle,#17376b 0 47%,#e0b75a 48% 64%,#f7e5a5 65% 80%,#8caddd 81%)!important}
+html[data-new-year] #intro{background:radial-gradient(ellipse at 74% 14%,#d3a44955,transparent 55%),radial-gradient(ellipse at 0% 92%,#405f9b9e,transparent 62%),linear-gradient(140deg,#07152e,#183464 63%,#203b65)!important;color:#fff4d8}
+html[data-new-year] #intro .intro-copy .hello,html[data-new-year] #intro .intro-copy .welcome{color:#fff3d4!important}
+html[data-new-year] #intro .intro-copy .pink,html[data-new-year] #intro .intro-copy em{color:#f9ce70!important}
+html[data-new-year] #intro .intro-timepiece .clock-time,html[data-new-year] #intro .intro-timepiece .clock-date,html[data-new-year] #intro .intro-skip{color:#fff2cf!important}
+html[data-new-year] #intro .intro-copy .hello{font-size:clamp(35px,8.5vw,110px);max-width:96vw;line-height:1.04}
+@media(prefers-reduced-motion:reduce){#ny-particles{display:none!important}}
