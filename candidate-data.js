@@ -54,6 +54,8 @@ window.TIVI5_CANDIDATES = [
     "status": "declaree",
     "context": "Candidature déclarée ; discussions sur une primaire de droite et du centre.",
     "proposals": [
+      "Rétablir un mandat présidentiel de sept ans, renouvelable une fois (entretien du 28 décembre 2026).",
+      "Recourir aux ordonnances dès l’été 2027, notamment pour redresser les comptes publics, sous réserve d’une habilitation du Parlement.",
       "Réduire les impôts de production et les cotisations.",
       "Réduire les dépenses publiques.",
       "Maintenir la réforme des retraites plutôt que l'abroger."
@@ -64,7 +66,7 @@ window.TIVI5_CANDIDATES = [
     "end": "#004579",
     "source": "https://swipeyourpresident.com/candidats/david-lisnard",
     "official": null,
-    "proposalSource": "https://swipeyourpresident.com/candidats/david-lisnard",
+    "proposalSource": "https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/",
     "birthDate": "1969-02-02",
     "birthSource": "https://fr.wikipedia.org/wiki/David_Lisnard"
   },
