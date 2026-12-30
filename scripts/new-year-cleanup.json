@@ -11,6 +11,106 @@
   ],
   "index": [
     [
+      "function waitPhase(n,h){\n if(window.TIVI5_NEW_YEAR?.testing?.())return editionAvailable?'day':'late';\n if(h<5)",
+      "function waitPhase(n,h){\n if(h<5)"
+    ],
+    [
+      "const canReplayEdition=()=>editionAvailable&&window.TIVI5_OFFICIAL.dateAllowed(activeEdition.date)&&!isArchive&&window.TIVI5_NEW_YEAR?.testing?.()===true;",
+      "const canReplayEdition=()=>editionAvailable&&window.TIVI5_OFFICIAL.dateAllowed(activeEdition.date)&&!isArchive&&(window.TIVI5_NEW_YEAR?.testing?.()||activeEdition.date===dateKey(nowParis()));"
+    ],
+    [
+      "nyReplay=true;manualReplay=true;seen.clear();cur=0;packOpened=false;$('replay').hidden=false;",
+      "nyReplay=true;manualReplay=true;seen.clear();cur=0;packOpened=false;"
+    ],
+    [
+      "const test=force===true&&window.TIVI5_NEW_YEAR?.testing?.();if(window.TIVI5_NEW_YEAR?.testing?.()&&!test)return;if(!test&&",
+      "const test=force===true&&window.TIVI5_NEW_YEAR?.testing?.();if(!test&&"
+    ],
+    [
+      "/new-year.css?v=181",
+      "/new-year.css?v=180"
+    ],
+    [
+      "/new-year.js?v=181",
+      "/new-year.js?v=180"
+    ],
+    [
+      "opening=false;goTo(cur,true);if(firstOpening&&!window.TIVI5_NEW_YEAR?.testing?.())window.TIVI5_INAUGURAL?.welcome();",
+      "opening=false;goTo(cur,true);if(firstOpening)window.TIVI5_INAUGURAL?.welcome();"
+    ],
+    [
+      "showReading();if(firstOpening&&!window.TIVI5_NEW_YEAR?.testing?.())window.TIVI5_INAUGURAL?.welcome();return;",
+      "showReading();if(firstOpening)window.TIVI5_INAUGURAL?.welcome();return;"
+    ],
+    [
+      "if(firstOpening&&!skip&&!window.TIVI5_NEW_YEAR?.testing?.())window.TIVI5_INAUGURAL?.unlock();",
+      "if(firstOpening&&!skip)window.TIVI5_INAUGURAL?.unlock();"
+    ],
+    [
+      "await photoWait;if(firstOpening&&!window.TIVI5_NEW_YEAR?.testing?.())window.TIVI5_INAUGURAL?.burst(shell);if(firstOpening||window.TIVI5_NEW_YEAR?.testing?.())window.TIVI5_NEW_YEAR?.burst(shell);",
+      "await photoWait;if(firstOpening){window.TIVI5_INAUGURAL?.burst(shell);window.TIVI5_NEW_YEAR?.burst(shell);}"
+    ],
+    [
+      "/* NEW-YEAR-READER-TEST: real pack and intro, memory only. */\nlet nyReplay=false;\nwindow.TIVI5_NEW_YEAR_READER={isReplaying:()=>nyReplay,\n replay(motion=false){if(!window.TIVI5_NEW_YEAR?.testing?.()||opening||cardRevealing||readerClosing||!editionAvailable||!window.TIVI5_OFFICIAL.dateAllowed(activeEdition.date)||!$('intro').hidden)return false;\n nyReplay=true;manualReplay=true;seen.clear();cur=0;packOpened=false;waitMode='day';bypass=true;delete document.documentElement.dataset.packSync;$('packSyncStatus').hidden=true;window.TIVI5_HUB_UI?.hide();$('waitScreen').hidden=true;$('reading').hidden=true;$('finish').hidden=true;document.querySelector('.edition-head').hidden=false;$('packStage').hidden=false;$('packStage').classList.remove('opening','pack-arrival');resetPack();showTab('accueil');window.scrollTo({top:0,behavior:'instant'});if(motion)maybeStartDailyIntro(true);return true;},\n hub(){if(!window.TIVI5_NEW_YEAR?.testing?.()||opening||!window.TIVI5_HUB_UI||!$('intro').hidden)return false;nyReplay=true;waitMode='day';bypass=true;showTab('accueil');$('packStage').hidden=true;$('reading').hidden=true;$('finish').hidden=true;$('waitScreen').hidden=true;document.querySelector('.edition-head').hidden=false;window.TIVI5_HUB_UI.show();window.scrollTo({top:0,behavior:'instant'});return true;}\n};\n/* END NEW-YEAR-READER-TEST */\nwindow.TIVI5_HUB_READER={review()",
+      "window.TIVI5_HUB_READER={review()"
+    ],
+    [
+      "function applyFreshEdition(){\n if(window.TIVI5_NEW_YEAR?.testing?.())return;\n if(!freshEdition",
+      "function applyFreshEdition(){\n if(!freshEdition"
+    ],
+    [
+      "function hubCheck(){if(window.TIVI5_NEW_YEAR?.testing?.()&&window.TIVI5_NEW_YEAR_READER?.isReplaying?.())return;if(waitMode",
+      "function hubCheck(){if(waitMode"
+    ],
+    [
+      "function hubMark(){if(window.TIVI5_NEW_YEAR?.testing?.())return;hubSessionComplete=true;",
+      "function hubMark(){hubSessionComplete=true;"
+    ],
+    [
+      "function updateWaiting(){\n if(window.TIVI5_NEW_YEAR?.testing?.()&&window.TIVI5_NEW_YEAR_READER?.isReplaying?.())return;\n const n=previewNow()",
+      "function updateWaiting(){\n const n=previewNow()"
+    ],
+    [
+      "const festive=window.TIVI5_NEW_YEAR?.intro?.()===true;intro.classList.remove('auth-wait');clockTimer=setTimeout(()=>{piece.classList.add('ready');rollClock();},festive?3900:2850);introTimer=setTimeout(()=>finishIntro(false),festive?5700:4600);",
+      "intro.classList.remove('auth-wait');clockTimer=setTimeout(()=>{piece.classList.add('ready');rollClock();},2850);introTimer=setTimeout(()=>finishIntro(false),4600);"
+    ],
+    [
+      "let introDone=false;intro.classList.remove('exit');piece.classList.remove('ready','docking');piece.style.visibility='';document.body.classList.add('intro-pending');intro.classList.add('auth-wait');intro.hidden=false;void intro.offsetWidth;",
+      "let introDone=false;document.body.classList.add('intro-pending');intro.classList.add('auth-wait');intro.hidden=false;"
+    ],
+    [
+      "function maybeStartDailyIntro(force=false){const test=force===true&&window.TIVI5_NEW_YEAR?.testing?.();if(!test&&(introLaunched||packOpened||requested||document.hidden||document.documentElement.dataset.packSync||location.pathname!=='/'||nowParis().getHours()<6||activeEdition.date!==dateKey(nowParis())||matchMedia('(prefers-reduced-motion: reduce)').matches))return;introLaunched=true;",
+      "function maybeStartDailyIntro(){if(introLaunched||packOpened||requested||document.hidden||document.documentElement.dataset.packSync||location.pathname!=='/'||nowParis().getHours()<6||activeEdition.date!==dateKey(nowParis())||matchMedia('(prefers-reduced-motion: reduce)').matches)return;introLaunched=true;"
+    ],
+    [
+      "$('replay').onclick=()=>{if(!canReplayEdition())return;if(window.TIVI5_NEW_YEAR?.testing?.()){window.TIVI5_NEW_YEAR_READER?.replay(false);return;}manualReplay=true;",
+      "$('replay').onclick=()=>{if(!canReplayEdition())return;manualReplay=true;"
+    ],
+    [
+      "const canReplayEdition=()=>editionAvailable&&window.TIVI5_OFFICIAL.dateAllowed(activeEdition.date)&&!isArchive&&(window.TIVI5_NEW_YEAR?.testing?.()||activeEdition.date===dateKey(nowParis()));",
+      "const canReplayEdition=()=>editionAvailable&&window.TIVI5_OFFICIAL.dateAllowed(activeEdition.date)&&!isArchive&&activeEdition.date===dateKey(nowParis());"
+    ],
+    [
+      "restore(indexes){if(window.TIVI5_NEW_YEAR?.testing?.()||window.TIVI5_READER_SPECIAL_MODE",
+      "restore(indexes){if(window.TIVI5_READER_SPECIAL_MODE"
+    ],
+    [
+      "function reportArticleRead(index,fromCard=false){if(window.TIVI5_NEW_YEAR?.testing?.())return;if((!article.open",
+      "function reportArticleRead(index,fromCard=false){if((!article.open"
+    ],
+    [
+      "get indexes(){return window.TIVI5_NEW_YEAR?.testing?.()?[]:[...seen]}",
+      "get indexes(){return [...seen]}"
+    ],
+    [
+      "function save(){if(window.TIVI5_NEW_YEAR?.testing?.()){packOpened=true;return;}if(window.TIVI5_READER_SPECIAL_MODE===true)return;",
+      "function save(){if(window.TIVI5_READER_SPECIAL_MODE===true)return;"
+    ],
+    [
+      "window.TIVI5_READER_SPECIAL_MODE!==true&&!window.TIVI5_NEW_YEAR?.testing?.()&&!/démonstration/i",
+      "window.TIVI5_READER_SPECIAL_MODE!==true&&!/démonstration/i"
+    ],
+    [
       "<script src=\"/new-year.js?v=180\"></script><link rel=\"stylesheet\" href=\"/new-year.css?v=180\">",
       ""
     ],
