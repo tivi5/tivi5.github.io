@@ -11,6 +11,14 @@
   ],
   "index": [
     [
+      "/new-year.css?v=182",
+      "/new-year.css?v=181"
+    ],
+    [
+      "/new-year.js?v=182",
+      "/new-year.js?v=181"
+    ],
+    [
       "function waitPhase(n,h){\n if(window.TIVI5_NEW_YEAR?.testing?.())return editionAvailable?'day':'late';\n if(h<5)",
       "function waitPhase(n,h){\n if(h<5)"
     ],

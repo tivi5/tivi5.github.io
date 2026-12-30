@@ -1,7 +1,6 @@
 /* 1 January 2027: visual skin, independent from editorial special editions. */
 #ny-particles{position:fixed;inset:0 auto auto 0;z-index:2147482000;pointer-events:none!important;touch-action:none;display:block;contain:strict}
 #ny-particles[hidden]{display:none!important}
-#ny-particles[data-mode="home"]{mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 100%)}
 .ny-foil-label{display:none}
 html[data-new-year] body:not(.editorial-special):not(.special-demo) .ny-foil-label{display:block;position:absolute;top:15%;right:7%;font-size:clamp(12px,4vw,16px);font-weight:850;letter-spacing:.12em;color:#a67519;z-index:3}
 html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell .pack,
@@ -19,14 +18,13 @@ html[data-new-year] body:not(.editorial-special):not(.special-demo) .pack-shell:
 
 
 /* Dark TIVI5 glass behind the falling glitter. Layout is unchanged. */
-html[data-new-year] header{background:linear-gradient(180deg,#071b3af7 0%,#102d5ce8 56%,#1c3e70cf 100%)!important;border-bottom-color:#b9d1ff38!important;box-shadow:0 12px 35px #0e2b5938}
-html[data-new-year] header .logo,html[data-new-year] header .nav-clock .clock-time{color:#fff7e2!important}
-html[data-new-year] header .nav-clock .clock-date{color:#d8e6ff!important}
-html[data-new-year] header nav.tabs{background:#e8effbd9!important;border-color:#fff8!important;box-shadow:0 5px 15px #04163545}
-html[data-new-year] header nav.tabs button{color:#092758!important}
-html[data-new-year] header nav.tabs button[aria-current="true"]{color:#0a2b5b!important;background:#fff9!important}
-html[data-new-year] header:after{content:'';position:absolute;left:0;right:0;top:100%;height:46px;background:linear-gradient(#17346043,transparent);pointer-events:none}
-#ny-particles[data-mode="home"]{mask-image:linear-gradient(#000 0%,#000 38%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 38%,transparent 100%)}
+html[data-new-year][data-ny-light] header{background:linear-gradient(180deg,#071b3af7 0%,#102d5ce8 56%,#1c3e70cf 100%)!important;border-bottom-color:#b9d1ff38!important;box-shadow:0 12px 35px #0e2b5938}
+html[data-new-year][data-ny-light] header .logo,html[data-new-year][data-ny-light] header .nav-clock .clock-time{color:#fff7e2!important}
+html[data-new-year][data-ny-light] header .nav-clock .clock-date{color:#d8e6ff!important}
+html[data-new-year][data-ny-light] header nav.tabs{background:#e8effbd9!important;border-color:#fff8!important;box-shadow:0 5px 15px #04163545}
+html[data-new-year][data-ny-light] header nav.tabs button{color:#092758!important}
+html[data-new-year][data-ny-light] header nav.tabs button[aria-current="true"]{color:#0a2b5b!important;background:#fff9!important}
+html[data-new-year][data-ny-light] header:after{content:'';position:absolute;left:0;right:0;top:100%;height:46px;background:linear-gradient(#17346043,transparent);pointer-events:none}
 /* The morning motion retains its native clock docking. */
 html[data-new-year] #intro{background:radial-gradient(ellipse at 75% 14%,#f3c35f50,transparent 52%),radial-gradient(ellipse at 12% 90%,#416ebc88,transparent 58%),linear-gradient(135deg,#04142e,#102e5d 58%,#382d61)!important}
 html[data-new-year] #intro .intro-copy .hello{font-size:clamp(35px,8.5vw,110px);letter-spacing:-.07em;animation:ny-morning-hello 1.65s both!important}
@@ -62,7 +60,7 @@ html[data-new-year] #intro.auth-wait .intro-copy>*{animation:none!important;opac
 .ny-wishes-card[data-show="true"] .ny-wishes-hello{animation:ny-card-hello 6s ease infinite}
 .ny-wishes-card[data-show="true"] .ny-wishes-year{animation:ny-card-year 6s ease infinite}
 .ny-card-confetti{position:absolute;left:50%;top:50%;height:0;width:0;pointer-events:none}
-.ny-card-confetti i{position:absolute;width:3px;height:7px;background:hsl(var(--h) 95% 78%);border-radius:1px;box-shadow:0 0 5px #fff8;opacity:0}
+.ny-card-confetti i{position:absolute;width:3px;height:7px;background:var(--tone,#ffd574);border-radius:1px;box-shadow:0 0 5px #fff8;opacity:0}
 .ny-wishes-card[data-show="true"] .ny-card-confetti i{animation:ny-card-burst 6s ease-out infinite}
 .ny-wishes-link{font-size:clamp(9px,2.4cqw,12px);font-weight:750;margin:0 0 3px;color:#fff4dc;opacity:.95}
 @keyframes ny-card-hello{0%{opacity:0;transform:scale(.65) rotate(-5deg)}9%{opacity:1;transform:scale(1.08) rotate(1deg)}16%,38%{opacity:1;transform:none}50%,100%{opacity:0;transform:scale(1.12) translateY(-8px)}}
@@ -83,3 +81,15 @@ html[data-new-year] #intro.auth-wait .intro-copy>*{animation:none!important;opac
 .ny-dialog-body{padding:15px 26px 27px;line-height:1.7;white-space:pre-line}.ny-dialog-body:empty{display:none}.ny-signature{display:block;margin-top:24px}
 .ny-test-tools{padding:12px 14px;border:1px solid var(--border);border-radius:17px;margin:6px 0 15px;display:flex;flex-wrap:wrap;gap:7px}.ny-test-tools strong{width:100%;font-size:13px}.ny-test-tools button{margin:0;font-size:12px}.ny-test-tools[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.ny-wishes-card,.ny-dialog,#dailyHub #hubFloor2{transition:none!important;animation:none!important}.ny-wishes-card[data-show="true"] .ny-wishes-hello{animation:none!important;opacity:1}.ny-wishes-year,.ny-card-confetti{display:none}.ny-wishes-card:before,.ny-dialog-cover:before{animation:none}}
+
+/* Consistent two-line greeting on phones, tablets and large displays. */
+html[data-new-year] #intro .intro-copy .hello{white-space:normal;line-height:1.04;max-width:96vw;font-size:clamp(38px,9vw,112px);height:auto;overflow:visible}
+html[data-new-year] #intro #introHelloName{display:block;white-space:nowrap;line-height:1.04}
+html[data-new-year] #intro #introFirstName{display:inline!important;margin-left:0!important;line-height:1;white-space:nowrap}
+html[data-new-year] #intro .intro-copy .hello .pink{margin-left:.06em;vertical-align:baseline;line-height:.75}
+@media(max-width:360px){html[data-new-year] #intro .intro-copy .hello{font-size:clamp(30px,10.5vw,39px)}}
+#dailyHub .ny-wishes-motion{min-height:0}
+#dailyHub .ny-wishes-hello{font-size:clamp(28px,min(10.3cqw,calc(var(--ny-height,160px) * .46)),88px);letter-spacing:-.08em}
+#dailyHub .ny-wishes-year{font-size:clamp(46px,min(18.5cqw,calc(var(--ny-height,160px) * .72)),154px)}
+#dailyHub .ny-wishes-card{grid-template-rows:minmax(0,1fr) auto;gap:0;padding:5px 8px}
+#ny-particles{mask-image:none!important;-webkit-mask-image:none!important}
