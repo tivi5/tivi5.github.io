@@ -74,11 +74,18 @@ html[data-new-year] #intro.auth-wait .intro-copy>*{animation:none!important;opac
 .ny-dialog.ny-closing{animation:ny-dialog-out .26s ease both}
 @keyframes ny-dialog-in{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes ny-dialog-out{to{opacity:0;transform:translateY(55px) scale(.95)}}
-.ny-dialog-cover{position:relative;isolation:isolate;overflow:hidden;padding:66px 26px 34px;background:radial-gradient(ellipse at 90% 0%,#d1ac6666,transparent 60%),linear-gradient(145deg,#10264a,#3a517c,#574570);color:#fff0c8;touch-action:pan-x}
-.ny-dialog-cover h1{font-size:clamp(34px,8vw,60px);letter-spacing:-.055em;line-height:1.04;margin:10px 0}
-.ny-dialog-kicker{font-size:12px;font-weight:800;letter-spacing:.14em}
-.ny-close{position:absolute;left:15px;top:14px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff72;border-radius:50%;background:linear-gradient(145deg,#ffffff48,#ffffff14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px #fff7,0 4px 15px #071a3a45;color:#fff;font:inherit;font-size:28px;font-weight:500;line-height:1;cursor:pointer;padding:0}
-.ny-dialog-body{padding:15px 26px 27px;line-height:1.7;white-space:pre-line}.ny-dialog-body:empty{display:none}.ny-signature{display:block;margin-top:24px}
+.ny-dialog-cover{position:relative;isolation:isolate;overflow:hidden;padding:19px 65px;min-height:80px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 90% 0%,#d1ac6666,transparent 60%),linear-gradient(145deg,#10264a,#3a517c,#574570);color:#fff0c8;touch-action:pan-x}
+.ny-dialog-cover h1{font-size:clamp(24px,5vw,39px);letter-spacing:-.055em;line-height:1.1;margin:0;text-align:center;text-wrap:balance}
+.ny-dialog .ny-close{position:absolute;left:14px;top:14px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;box-sizing:border-box;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--surface2);color:var(--fg);appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;outline:none;overflow:hidden;background-clip:padding-box;touch-action:manipulation;cursor:pointer;padding:0;box-shadow:none;transition:scale .28s cubic-bezier(.18,.8,.25,1),box-shadow .22s ease}
+.ny-dialog .ny-close svg{width:20px;height:20px;display:block;margin:auto;flex:none;pointer-events:none;stroke-width:2.7px}
+.ny-dialog .ny-close:active{scale:.93}
+.ny-dialog .ny-close:focus-visible{outline:2px solid #4197fb;outline-offset:3px}
+@media(pointer:coarse){html:not([data-reader-input="keyboard"]) .ny-dialog .ny-close:focus{outline:none}}
+@media(prefers-reduced-motion:reduce){.ny-dialog .ny-close{transition:none;scale:1}}
+.ny-dialog-body{padding:22px clamp(19px,4vw,36px) 30px;line-height:1.65;font-size:clamp(14px,2.4vw,16px);text-align:left}.ny-dialog-body:empty{display:none}
+.ny-dialog-body p{display:block;margin:0;white-space:pre-line;overflow-wrap:break-word}
+.ny-dialog-body p+p{margin-top:1.05em}
+.ny-dialog-body .ny-signature{display:block;margin-top:1.5em;font-weight:800}
 .ny-test-tools{padding:12px 14px;border:1px solid var(--border);border-radius:17px;margin:6px 0 15px;display:flex;flex-wrap:wrap;gap:7px}.ny-test-tools strong{width:100%;font-size:13px}.ny-test-tools button{margin:0;font-size:12px}.ny-test-tools[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.ny-wishes-card,.ny-dialog,#dailyHub #hubFloor2{transition:none!important;animation:none!important}.ny-wishes-card[data-show="true"] .ny-wishes-hello{animation:none!important;opacity:1}.ny-wishes-year,.ny-card-confetti{display:none}.ny-wishes-card:before,.ny-dialog-cover:before{animation:none}}
 
@@ -98,4 +105,3 @@ html[data-new-year] #intro .intro-copy .hello .pink{margin-left:.06em;vertical-a
 html[data-ny-quality="low"] .ny-wishes-card:before,html[data-ny-quality="low"] .ny-dialog-cover:before{animation:none}
 html[data-ny-quality="low"] .ny-card-confetti i:nth-child(n+10){display:none}
 html[data-ny-quality="low"] .ny-dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-ny-quality="low"] .ny-close{backdrop-filter:none;-webkit-backdrop-filter:none}
