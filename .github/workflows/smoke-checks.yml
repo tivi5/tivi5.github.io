@@ -44,6 +44,9 @@ on:
       - app-version.json
       - scripts/sync_routes.py
       - editions-v164.js
+      - "editions/*/*/*.json"
+      - scripts/add_edition.py
+      - tests/dated-edition.py
       - reader-auth.js
       - series-finale.js
       - weather.js
@@ -72,6 +75,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test dated publications offline
+        run: python3 tests/dated-edition.py
       - name: Check route synchronization
         run: python scripts/sync_routes.py --check
       - name: Check JavaScript syntax
