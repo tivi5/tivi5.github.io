@@ -93,3 +93,9 @@ html[data-new-year] #intro .intro-copy .hello .pink{margin-left:.06em;vertical-a
 #dailyHub .ny-wishes-year{font-size:clamp(46px,min(18.5cqw,calc(var(--ny-height,160px) * .72)),154px)}
 #dailyHub .ny-wishes-card{grid-template-rows:minmax(0,1fr) auto;gap:0;padding:5px 8px}
 #ny-particles{mask-image:none!important;-webkit-mask-image:none!important}
+
+/* Budget-friendly festive animation on slower devices; layout and colours unchanged. */
+html[data-ny-quality="low"] .ny-wishes-card:before,html[data-ny-quality="low"] .ny-dialog-cover:before{animation:none}
+html[data-ny-quality="low"] .ny-card-confetti i:nth-child(n+10){display:none}
+html[data-ny-quality="low"] .ny-dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-ny-quality="low"] .ny-close{backdrop-filter:none;-webkit-backdrop-filter:none}
