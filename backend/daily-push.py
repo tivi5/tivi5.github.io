@@ -10,7 +10,7 @@ def fetch(path):
     req=urllib.request.Request(SITE+path+'?pushcheck='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'TIVI5-Publication-Check'})
     with urllib.request.urlopen(req,timeout=15) as r:
         if r.status!=200 or not r.geturl().startswith(SITE):raise ValueError('public resource unavailable')
-        return r.read(2000000).decode('utf-8')
+        return r.read(32000000).decode('utf-8')
 def verify(day):
     _verified_editions.pop(day,None)
     try:

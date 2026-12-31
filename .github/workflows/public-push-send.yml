@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - editions-v164.js
+      - "editions/*/*/*.json"
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
@@ -39,7 +40,41 @@ permissions:
   contents: read
   id-token: write
 jobs:
+  catalogue:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Assemble dated edition without changing previous entries
+        id: build
+        run: |
+          day=$(TZ=Europe/Paris date +%F)
+          file="editions/${day:0:4}/${day:5:2}/$day.json"
+          if ! git diff --name-only --diff-filter=A HEAD^ HEAD -- "$file" | grep -Fxq "$file"; then
+            exit 0
+          fi
+          python3 scripts/add_edition.py "$day"
+          node --check editions-v164.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- editions-v164.js
+          git commit -m "TIVI5 · catalogue $day"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request Pages rebuild
+        if: steps.build.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
   publication:
+    needs: catalogue
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
@@ -53,6 +88,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           persist-credentials: false
       - id: wait
         name: Check publication and prepare the 06:00 Paris slot

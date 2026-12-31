@@ -2,7 +2,8 @@
 
 ## Maintenance
 - `index.html` est la page source. Après toute modification, exécuter `python scripts/sync_routes.py` pour synchroniser toutes les autres entrées statiques. Le contrôle CI refuse les divergences.
-- `editions-v164.js` est la source éditoriale active, malgré son nom historique. Studio et les notifications l'utilisent.
+- Chaque nouvelle édition est un objet JSON unique dans `editions/AAAA/MM/AAAA-MM-JJ.json`, accompagné des éventuels médias nouveaux dans le même commit. Ne jamais écraser une date. Les 24 éditions historiques restent dans le catalogue.
+- Sur une copie locale de main, lancer `python3 scripts/add_edition.py AAAA-MM-JJ` puis les contrôles habituels, portraits compris. Ne pas envoyer le catalogue généré. Sur main, le workflow Notifications collectives assemble le catalogue de compatibilité `editions-v164.js`, demande la reconstruction Pages et conserve la campagne unique. Vérifier les deux commits et le contenu public avant de conclure.
 - `poll-deck.js` et `poll-deck.css` contiennent les animations validées sur mobile et ordinateur. Ne pas réintroduire d'animations CSS concurrentes sur mobile.
 - Les portraits d'articles sont générés par `scripts/prepare_portraits.py` ; conserver les images des éditions archivées.
 - Les visuels Instagram historiques et les fichiers obsolètes supprimés en V27 restent récupérables dans `backup/v26-stable`.
