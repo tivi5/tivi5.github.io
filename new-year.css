@@ -74,10 +74,22 @@ html[data-new-year] #intro.auth-wait .intro-copy>*{animation:none!important;opac
 .ny-dialog.ny-closing{animation:ny-dialog-out .26s ease both}
 @keyframes ny-dialog-in{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes ny-dialog-out{to{opacity:0;transform:translateY(55px) scale(.95)}}
-.ny-dialog-cover{position:relative;isolation:isolate;overflow:hidden;padding:19px 65px;min-height:80px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 90% 0%,#d1ac6666,transparent 60%),linear-gradient(145deg,#10264a,#3a517c,#574570);color:#fff0c8;touch-action:pan-x}
-.ny-dialog-cover h1{font-size:clamp(24px,5vw,39px);letter-spacing:-.055em;line-height:1.1;margin:0;text-align:center;text-wrap:balance}
-.ny-dialog .ny-close{position:absolute;left:14px;top:14px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;box-sizing:border-box;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--surface2);color:var(--fg);appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;outline:none;overflow:hidden;background-clip:padding-box;touch-action:manipulation;cursor:pointer;padding:0;box-shadow:none;transition:scale .28s cubic-bezier(.18,.8,.25,1),box-shadow .22s ease}
-.ny-dialog .ny-close svg{width:20px;height:20px;display:block;margin:auto;flex:none;pointer-events:none;stroke-width:2.7px}
+.ny-dialog-cover{position:relative;isolation:isolate;overflow:hidden;padding:33px 52px 25px;min-height:clamp(155px,28vw,205px);display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 90% 0%,#d1ac6666,transparent 60%),linear-gradient(145deg,#10264a,#3a517c,#574570);color:#fff0c8;touch-action:pan-x}
+.ny-dialog-cover h1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:clamp(27px,6.1vw,43px);font-weight:900;letter-spacing:-.055em;line-height:1.06;margin:0;text-align:center;text-wrap:balance}
+.ny-dialog-greeting{display:block;color:#fff4d6;animation:ny-cover-greeting .65s cubic-bezier(.15,.85,.25,1.15) both}
+.ny-dialog-year{display:flex;align-items:center;justify-content:center;line-height:.95;font-size:clamp(47px,11vw,76px);animation:ny-cover-year .85s .17s cubic-bezier(.15,.85,.25,1.2) both;text-shadow:0 6px 21px #e6b95844}
+.ny-dialog-digits{display:flex;letter-spacing:-.12em;padding-right:.09em}
+.ny-dialog-digits i{display:inline-block;font-style:normal;color:#ffd47c;transform:rotate(-9deg)}
+.ny-dialog-digits i:nth-child(2){color:#fff4d6;transform:rotate(7deg) translateY(-4%)}
+.ny-dialog-digits i:nth-child(3){color:#b4d2ff;transform:rotate(-7deg)}
+.ny-dialog-digits i:nth-child(4){color:#ffcf69;transform:rotate(11deg) translateY(-3%)}
+.ny-dialog-bang{display:block;font-size:.81em;color:#ffdc88;transform:rotate(12deg);margin-left:.09em}
+@keyframes ny-cover-greeting{from{opacity:0;transform:translateY(12px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes ny-cover-year{0%{opacity:0;transform:scale(.62) rotate(-5deg)}65%{opacity:1;transform:scale(1.05) rotate(1deg)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ny-dialog-greeting,.ny-dialog-year{animation:none!important}}
+.ny-dialog .ny-close{position:absolute;left:14px;top:14px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;box-sizing:border-box;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:50%;background:linear-gradient(145deg,#ffffff4a,#ffffff1a);color:#fff;z-index:5;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;outline:none;overflow:hidden;background-clip:padding-box;touch-action:manipulation;cursor:pointer;padding:0;box-shadow:inset 0 1px 1px #fff8,0 3px 12px #06183d5c;transition:scale .28s cubic-bezier(.18,.8,.25,1),box-shadow .22s ease}
+.ny-dialog .ny-close svg{width:20px;height:20px;display:block;margin:auto;flex:none;pointer-events:none;stroke:#fff!important;stroke-width:2.7px;opacity:1;visibility:visible}
+.ny-dialog .ny-close svg path{stroke:#fff!important;fill:none!important}
 .ny-dialog .ny-close:active{scale:.93}
 .ny-dialog .ny-close:focus-visible{outline:2px solid #4197fb;outline-offset:3px}
 @media(pointer:coarse){html:not([data-reader-input="keyboard"]) .ny-dialog .ny-close:focus{outline:none}}
@@ -85,7 +97,7 @@ html[data-new-year] #intro.auth-wait .intro-copy>*{animation:none!important;opac
 .ny-dialog-body{padding:22px clamp(19px,4vw,36px) 30px;line-height:1.65;font-size:clamp(14px,2.4vw,16px);text-align:left}.ny-dialog-body:empty{display:none}
 .ny-dialog-body p{display:block;margin:0;white-space:pre-line;overflow-wrap:break-word}
 .ny-dialog-body p+p{margin-top:1.05em}
-.ny-dialog-body .ny-signature{display:block;margin-top:1.5em;font-weight:800}
+.ny-dialog-body .ny-wish-highlight{font-weight:800;color:inherit}.ny-dialog-body .ny-signature{display:block;margin-top:1.5em;font-weight:800}
 .ny-test-tools{padding:12px 14px;border:1px solid var(--border);border-radius:17px;margin:6px 0 15px;display:flex;flex-wrap:wrap;gap:7px}.ny-test-tools strong{width:100%;font-size:13px}.ny-test-tools button{margin:0;font-size:12px}.ny-test-tools[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.ny-wishes-card,.ny-dialog,#dailyHub #hubFloor2{transition:none!important;animation:none!important}.ny-wishes-card[data-show="true"] .ny-wishes-hello{animation:none!important;opacity:1}.ny-wishes-year,.ny-card-confetti{display:none}.ny-wishes-card:before,.ny-dialog-cover:before{animation:none}}
 

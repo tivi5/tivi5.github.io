@@ -95,11 +95,14 @@ function refresh(){
  if(!on&&dialog.open)requestClose();
 }
 function requestClose(){if(!dialog?.open||closing)return;closing=true;dialog.classList.add('ny-closing');if(reduce.matches){dialog.close();return}setTimeout(()=>{if(dialog.open)dialog.close()},260)}
-function closeButton(){const b=make('button','ny-close');b.type='button';b.setAttribute('aria-label','Fermer');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg>';b.onclick=requestClose;return b}
+function closeButton(){const b=make('button','ny-close');b.type='button';b.setAttribute('aria-label','Fermer');b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18"/></svg>';b.onclick=requestClose;return b}
+const wishHighlights=["élections municipales de mars dernier",'"Les 5 atouts d\'une ville"',"5 cartes retournées face cachée",'"Landerneau 2026"',"les soirées électorales",'"Les 5 essentiels"',"chaque matin à 6h","l'élection présidentielle","Toluna et OpinionWay","TIVI5 fêtera ses 5 ans!","une très belle et heureuse année 2027","Merci pour cette belle année 2026."];
+function wishParagraph(text){const p=make('p','');const matches=wishHighlights.flatMap(term=>{const at=text.indexOf(term);return at<0?[]:[{at,term}] }).sort((a,b)=>a.at-b.at);let offset=0;for(const {at,term} of matches){if(at<offset)continue;p.append(document.createTextNode(text.slice(offset,at)),make('strong','ny-wish-highlight',term));offset=at+term.length;}p.append(document.createTextNode(text.slice(offset)));return p;}
+function wishesTitle(){const value=wishes?.title||'Bonne année 2027 !',h=make('h1','');if(value==='Bonne année 2027 !'){const line=make('span','ny-dialog-greeting','Bonne année'),year=make('span','ny-dialog-year');year.append(digits('ny-dialog-digits'),make('b','ny-dialog-bang','!'));h.append(line,document.createTextNode(' '),year);}else{h.textContent=value;}return h;}
 function renderWishes(){
- dialog.replaceChildren();const head=make('div','ny-dialog-cover');head.append(closeButton(),make('h1','',wishes?.title||'Bonne année 2027 !'));dialog.append(head);
+ dialog.replaceChildren();const head=make('div','ny-dialog-cover');head.append(closeButton(),wishesTitle());dialog.append(head);
  const body=make('div','ny-dialog-body');
- if(wishes?.body?.trim()){for(const s of wishes.body.trim().split(/\n\s*\n/))body.append(make('p','',s));if(wishes.signature)body.append(make('strong','ny-signature',wishes.signature));}else if(api.testing()||new URLSearchParams(location.search).get('fete')==='2027'){body.append(make('p','','Aperçu — les vœux de la rédaction seront ajoutés par Paul.'));}
+ if(wishes?.body?.trim()){for(const s of wishes.body.trim().split(/\n\s*\n/))body.append(wishParagraph(s));if(wishes.signature)body.append(make('strong','ny-signature',wishes.signature));}else if(api.testing()||new URLSearchParams(location.search).get('fete')==='2027'){body.append(make('p','','Aperçu — les vœux de la rédaction seront ajoutés par Paul.'));}
  dialog.append(body);
 }
 function showWishes(){if(!api.active())return;loadWishes();renderWishes();closing=false;dialog.classList.remove('ny-closing');if(!dialog.open)dialog.showModal()}
