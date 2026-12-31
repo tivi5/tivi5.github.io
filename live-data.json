@@ -44,10 +44,34 @@
     },
     {
       "name": "UN Web TV · vidéo",
-      "status": "contrôle lecteur requis"
+      "status": "aucun candidat exploitable"
     }
   ],
   "headlines": [
+    {
+      "title": "Cuba: dans l’ombre du président Miguel Diaz-Canel, comment la famille Castro continue de peser sur le pouvoir",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261231-cuba-dans-l-ombre-du-pr%C3%A9sident-miguel-diaz-canel-comment-la-famille-castro-continue-de-peser-sur-le-pouvoir",
+      "published": 1798737376000
+    },
+    {
+      "title": "Des peluches dopées à l'IA pour les tout-petits ? Une idée très dangereuse, met en garde un collectif de chercheurs",
+      "source": "Reporterre",
+      "url": "https://reporterre.net/Des-peluches-dopees-a-l-IA-pour-les-tout-petits-Une-idee-tres-dangereuse-met-en-garde-un",
+      "published": 1798737021000
+    },
+    {
+      "title": "Cuba: bloqués à l’étranger après les frappes américaines, la joie des Cubains de retour à La Havane",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261231-apr%C3%A8s-des-nuits-d-angoisse-dans-les-a%C3%A9roports-des-cubains-ont-pu-atterrir-%C3%A0-la-havane",
+      "published": 1798735232000
+    },
+    {
+      "title": "Argentine: les chaleurs extrêmes de la semaine de Noël ont fait des dizaines des morts au nord-ouest du pays",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261231-argentine-les-chaleurs-extr%C3%AAmes-de-la-semaine-de-no%C3%ABl-ont-fait-des-dizaines-des-morts-au-nord-ouest-du-pays",
+      "published": 1798734088000
+    },
     {
       "title": "Un Nord-Coréen arrêté au Cambodge pour escroquerie aux cryptomonnaies",
       "source": "RFI",
@@ -61,7 +85,7 @@
       "published": 1798731878000
     },
     {
-      "title": "« On a appelé notre première fille “Soline” » : Max et Axel, un amour né dans la lutte contre les mégabassines",
+      "title": "« On a appelé notre première fille “Soline” » : quand un amour naît dans la lutte contre les mégabassines",
       "source": "Reporterre",
       "url": "https://reporterre.net/On-a-appele-notre-premiere-fille-Soline-Max-et-Axel-un-amour-ne-dans-la-lutte-contre-les",
       "published": 1798731824000
@@ -79,7 +103,7 @@
       "published": 1798731341000
     },
     {
-      "title": "« La fin du mythe » : l'illusion de toute-puissance de la Californie rattrapée par un El Niño « sans précédent »",
+      "title": "« La fin du mythe » de toute puissance : la Californie rattrapée par un El Niño « sans précédent »",
       "source": "Reporterre",
       "url": "https://reporterre.net/La-fin-du-mythe-l-illusion-de-toute-puissance-de-la-Californie-rattrapee-par-un-El-Nino",
       "published": 1798731276000
@@ -97,13 +121,13 @@
       "published": 1798730970000
     },
     {
-      "title": "« L'État s'attaque aux petits producteurs » : Bercy veut résilier 222 000 contrats d'électricité solaire et signer l'arrêt de mort du photovoltaïque",
+      "title": "« L'État s'attaque aux petits producteurs » : Bercy veut signer l'arrêt de mort du photovoltaïque",
       "source": "Reporterre",
       "url": "https://reporterre.net/L-Etat-s-attaque-aux-petits-producteurs-Bercy-veut-resilier-222-000-contrats-d",
       "published": 1798730666000
     },
     {
-      "title": "« C'est difficile d'être en couple avec quelqu'un qui n'est pas militant » : Margaux et Lou, un amour né dans la désobéissance civile",
+      "title": "« C'est difficile d'être en couple avec quelqu'un qui n'est pas militant » : quand une histoire d'amour naît d'une lutte",
       "source": "Reporterre",
       "url": "https://reporterre.net/C-est-difficile-d-etre-en-couple-avec-quelqu-un-qui-n-est-pas-militant-Margaux-et-Lou-un",
       "published": 1798730135000
@@ -127,16 +151,10 @@
       "published": 1798726687000
     },
     {
-      "title": "« L'Europe célèbre les oiseaux sur ses billets mais fragilise les politiques qui les protègent »",
+      "title": "Des oiseaux sur nos futurs billets : « Le symbole est beau, mais la réalité est préoccupante »",
       "source": "Reporterre",
       "url": "https://reporterre.net/L-Europe-celebre-les-oiseaux-sur-ses-billets-mais-fragilise-les-politiques-qui-les",
       "published": 1798725375000
-    },
-    {
-      "title": "Le Conseil constitutionnel valide une meilleure indemnisation des victimes d'essais nucléaires",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Le-Conseil-constitutionnel-valide-une-meilleure-indemnisation-des-victimes-d-essais-nucleaires",
-      "published": 1798725070000
     },
     {
       "title": "Affaire Odebrecht: l'ex-président panaméen Ricardo Martinelli condamné à dix ans de prison",
@@ -205,28 +223,10 @@
       "published": 1798712304000
     },
     {
-      "title": "Secrétariat général de l’ONU: Antonio Guterres, un défenseur affiché de l’Afrique mais qui a peu pesé sur son sort",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20261231-secr%C3%A9tariat-g%C3%A9n%C3%A9ral-de-l-onu-antonio-guterres-un-d%C3%A9fenseur-affich%C3%A9-de-l-afrique-mais-qui-a-peu-pes%C3%A9-sur-son-sort",
-      "published": 1798712011000
-    },
-    {
-      "title": "Fin de la Finul: quel avenir pour les «casques bleus» de l’ONU?",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/la-fabrique-du-monde/20261231-fin-de-la-finul-quel-avenir-pour-les-casques-bleus-de-l-onu",
-      "published": 1798710460000
-    },
-    {
       "title": "Dans les salles de sport, la qualité de l’air n’est pas toujours bonne, mais des solutions existent",
       "source": "The Conversation France",
       "url": "https://theconversation.com/dans-les-salles-de-sport-la-qualite-de-lair-nest-pas-toujours-bonne-mais-des-solutions-existent-295193",
       "published": 1798708410000
-    },
-    {
-      "title": "«Au revoir Alexandre!» Alexandre Buccianti, notre correspondant au Caire depuis 41 ans, prend sa retraite",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20261231-au-revoir-alexandre-alexandre-buccianti-notre-correspondant-au-caire-depuis-41-ans-prend-sa-retraite",
-      "published": 1798706912000
     }
   ],
   "events": [],
@@ -235,176 +235,169 @@
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
-      "status": "announced_live",
-      "checked": 1798735939937,
-      "editorial": {
-        "action": "keep",
-        "reason": "Rendez-vous ordinaire ou importance insuffisamment établie",
-        "evidence": [],
-        "at": 1798735939937
-      },
-      "videoStatus": "player_check"
+      "status": "upcoming",
+      "checked": 1798738233923
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798735939937
-    },
-    {
-      "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
-      "source": "Nations unies · UN Web TV",
-      "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
-      "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
+    },
+    {
+      "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
+      "source": "Nations unies · UN Web TV",
+      "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
+      "status": "upcoming",
+      "checked": 1798738233923
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Lewis G. Brown (Liberia/Security Council President…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rn8i72qo",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Inside the World's Largest Humanitarian Logistics Hub (Urdu Subtitles…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1na5j8wi6",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General) at the Fifth…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1b/k1bwzvj2g3",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     },
     {
       "title": "General Assembly: Resumed 54th plenary meeting, 81st session",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11gdqo4tu",
       "status": "upcoming",
-      "checked": 1798735939937
+      "checked": 1798738233923
     }
   ],
   "discoveryByChannel": {
@@ -420,5 +413,5 @@
     "count": 25
   },
   "lastDiscovery": 1798735939937,
-  "scannedAt": 1798735939937
+  "scannedAt": 1798738233923
 }
