@@ -2,6 +2,177 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2026-12-31",
+      "label": "édition du jeudi 31 décembre · actualités du matin",
+      "stories": [
+        {
+          "cat": "info",
+          "title": "À Cuba, Washington conseille à ses ressortissants d’envisager un départ",
+          "fact": "Deux jours après les frappes américaines sur le port de La Havane, l’ambassade des États-Unis a invité mercredi les Américains présents à Cuba à envisager de quitter l’île. Elle leur recommande aussi de rester discrets dans les lieux publics.",
+          "why": "L’aéroport international José-Martí reste ouvert et certains vols ont repris dans les deux sens. Pour ceux qui souhaitent partir, l’ambassade conseille d’étudier aussi les trajets avec une correspondance dans un pays tiers sûr.",
+          "sources": [
+            [
+              "Ambassade des États-Unis à La Havane · 30 décembre 2026",
+              "https://cu.usembassy.gov/security-alert-u-s-embassy-havana-cuba-december-30-2026/"
+            ],
+            [
+              "Le Figaro · 30 décembre 2026, actualisé le 31",
+              "https://www.lefigaro.fr/international/en-direct-cuba-le-peuple-cubain-merite-de-pouvoir-determiner-qui-le-dirige-et-quelle-direction-son-pays-peut-prendre-affirme-marco-rubio-20261230"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Reprise partielle",
+            "context": "Avant de se rendre à l’aéroport, les voyageurs peuvent vérifier les départs auprès de leur compagnie."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Havana_airport_T3.JPG/1280px-Havana_airport_T3.JPG",
+          "imageCredit": {
+            "author": "Happypepe",
+            "caption": "Comptoirs d’enregistrement du terminal 3 de La Havane en septembre 2007. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Havana_airport_T3.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Ukraine : la trêve du Nouvel An est entrée en vigueur",
+          "fact": "La Russie et l’Ukraine ont entamé mercredi à 22 h 01, heure de Paris, une trêve négociée sous médiation américaine. Elle doit durer jusqu’au vendredi 1er janvier à la même heure, après une journée de frappes meurtrières.",
+          "why": "C’est la deuxième des trois pauses prévues pour les fêtes. À Noël, les deux camps s’étaient déjà accusés de violations. Cette fois encore, chacun dit se réserver le droit de riposter.",
+          "sources": [
+            [
+              "franceinfo avec AFP · 30 décembre 2026",
+              "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/guerre-en-ukraine-debut-de-la-treve-du-nouvel-an-entre-moscou-et-kiev_8350544.html"
+            ],
+            [
+              "Anadolu · 31 décembre 2026",
+              "https://mobile.aa.com.tr/en/russia-ukraine-war/new-years-ceasefire-between-russia-ukraine-goes-into-effect/4176306"
+            ],
+            [
+              "Euronews · 30 décembre 2026",
+              "https://www.euronews.com/2026/12/30/us-brokered-new-year-ceasefire-between-russia-and-ukraine-comes-into-effect"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "48 heures",
+            "context": "Durée prévue de la trêve. Son entrée en vigueur ne garantit pas l’arrêt des combats sur tout le front."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Anti-terrorist_operation_in_eastern_Ukraine_%28War_Ukraine%29_%2827843153986%29.jpg/1280px-Anti-terrorist_operation_in_eastern_Ukraine_%28War_Ukraine%29_%2827843153986%29.jpg",
+          "imageCredit": {
+            "author": "Володимир Вовкогон / ministère ukrainien de la Défense",
+            "caption": "Militaires ukrainiens dans l’est du pays en août 2014. Archive antérieure à la trêve.",
+            "license": "CC BY-SA 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Anti-terrorist_operation_in_eastern_Ukraine_%28War_Ukraine%29_%2827843153986%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Budget 2027 : la pénalité pour rendez-vous médical manqué est censurée",
+          "fact": "Le Conseil constitutionnel a validé mercredi l’essentiel des budgets de l’État et de la Sécurité sociale pour 2027. Il a toutefois écarté la mesure qui aurait fait payer une pénalité aux patients absents sans justification à un rendez-vous médical.",
+          "why": "Les juges reconnaissent l’intérêt de lutter contre ces absences. Mais le texte ne précisait pas à qui la somme serait versée, comment le patient serait informé ni de quel délai il disposerait pour annuler.",
+          "sources": [
+            [
+              "franceinfo · 30 décembre 2026",
+              "https://www.franceinfo.fr/economie/budget/le-conseil-constitutionnel-valide-l-essentiel-du-budget-de-l-etat-et-de-la-secu-pour-2027-mais-censure-la-taxe-sur-les-rendez-vous-medicaux-non-honores_8350412.html"
+            ],
+            [
+              "LCP · 30 décembre 2026",
+              "https://lcp.fr/index.php/actualites/budgets-de-l-etat-et-de-la-secu-le-conseil-constitutionnel-valide-l-essentiel-des-deux"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "« Taxe lapin »",
+            "context": "C’était le surnom de cette pénalité, qui ne pourra pas être appliquée sur la base de ce texte."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Conseil_Constitutionnel_-_Salle_des_d%C3%A9lib%C3%A9r%C3%A9s.JPG/1280px-Conseil_Constitutionnel_-_Salle_des_d%C3%A9lib%C3%A9r%C3%A9s.JPG",
+          "imageCredit": {
+            "author": "Faqscl",
+            "caption": "Salle des délibérés du Conseil constitutionnel à Paris, le 20 septembre 2014. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Conseil_Constitutionnel_-_Salle_des_d%C3%A9lib%C3%A9r%C3%A9s.JPG",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "La tempête Eric attendue vendredi entre la Bretagne et le Cotentin",
+          "fact": "Météo-France prévoit de fortes averses pour le réveillon, avant le passage de la tempête Eric vendredi 1er janvier. Les rafales les plus fortes sont attendues sur le littoral, notamment entre la Bretagne et le Cotentin.",
+          "why": "Le vent devrait aussi gagner l’intérieur des terres. Au nord d’une ligne reliant Bordeaux à Lyon, les rafales pourraient atteindre 90 à 100 km/h et localement 110 km/h, selon les prévisions de mercredi.",
+          "sources": [
+            [
+              "Météo-France · mise à jour du 30 décembre 2026",
+              "https://meteofrance.com/actualites/meteo-du-nouvel-an-la-tempete-eric-traverse-le-pays"
+            ],
+            [
+              "20 Minutes avec AFP · 30 décembre 2026",
+              "https://www.20minutes.fr/societe/4272772-20261230-meteo-quoi-attendre-tempete-eric-prevue-vendredi-grande-partie-france?at_medium=display&at_campaign=149"
+            ],
+            [
+              "franceinfo · 30 décembre 2026",
+              "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/la-tempete-eric-est-a-prendre-au-serieux-previent-predict-services-la-filiale-risques-de-meteo-france_8350514.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "100 à 120 km/h",
+            "context": "Rafales prévues sur les côtes, avec des pointes possibles à 130 km/h par endroits."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg/1280px-Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg",
+          "imageCredit": {
+            "author": "Taxiarchos228",
+            "caption": "Manche à air à l’aérodrome de Fribourg-en-Brisgau en octobre 2012. Illustration.",
+            "license": "CC BY 3.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau_-_Flugplatz_-_Windsack.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "Liverpool renverse Aston Villa après avoir encaissé deux buts",
+          "fact": "Mené à Birmingham après un but de Pau Torres et un penalty de John McGinn, Liverpool a profité de l’expulsion du défenseur d’Aston Villa Tyrone Mings à la 40e minute. Trey Nyoni a réduit l’écart juste avant la pause.",
+          "why": "Alexis Mac Allister a égalisé en seconde période. Entré en jeu, Federico Chiesa a donné l’avantage aux visiteurs dès son premier ballon. Lewis Koumas et Florian Wirtz ont ensuite creusé l’écart.",
+          "sources": [
+            [
+              "Aston Villa FC · 30 décembre 2026",
+              "https://www.avfc.co.uk/news/2026/december/30/report-aston-villa-liverpool-premier-league/"
+            ],
+            [
+              "Liverpool FC · 30 décembre 2026",
+              "https://www.liverpoolfc.com/news/aston-villa-2-5-liverpool-premier-league-match-report"
+            ],
+            [
+              "Sky Sports · 30 décembre 2026",
+              "https://www.skysports.com/football/aston-villa-vs-liverpool/report/7981742805934245232"
+            ]
+          ],
+          "key": {
+            "type": "score",
+            "value": "2–5",
+            "context": "Premier League · Mercredi 30 décembre à Villa Park.",
+            "teams": [
+              "Aston Villa",
+              "Liverpool"
+            ],
+            "scores": [
+              2,
+              5
+            ]
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Birmingham_aston_villa_park_stadium.jpg/1280px-Birmingham_aston_villa_park_stadium.jpg",
+          "imageCredit": {
+            "author": "Arne Müseler / www.arne-mueseler.com",
+            "caption": "Villa Park, le stade d’Aston Villa à Birmingham, le 2 août 2023. Archive.",
+            "license": "CC BY-SA 3.0 DE",
+            "url": "https://commons.wikimedia.org/wiki/File:Birmingham_aston_villa_park_stadium.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "label": "édition du mercredi 30 décembre · actualités du matin",
       "stories": [
