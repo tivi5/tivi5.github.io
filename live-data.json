@@ -49,6 +49,12 @@
   ],
   "headlines": [
     {
+      "title": "Est de la RDC: le FRN et Kinshasa annoncent l'entrée en vigueur d'une «pause humanitaire» d'un mois",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261231-est-de-la-rdc-le-frn-et-kinshasa-annoncent-l-entr%C3%A9e-en-vigueur-d-une-pause-humanitaire-d-un-mois",
+      "published": 1798752301000
+    },
+    {
       "title": "Pneus enflammés et quartiers paralysés: à Beyrouth, le Hezbollah poursuit ses blocages",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/moyen-orient/20261231-%C3%A0-beyrouth-le-hezbollah-provoque-blocages-et-embouteillages-pour-le-r%C3%A9veillon",
@@ -229,12 +235,6 @@
       "published": 1798718400000
     },
     {
-      "title": "Augmentation des cyberattaques au Royaume-Uni: les entreprises mises face à leurs responsabilités",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20261231-augmentation-des-cyberattaques-au-royaume-uni-les-entreprises-mises-face-%C3%A0-leurs-responsabilit%C3%A9s",
-      "published": 1798712938000
-    },
-    {
       "title": "Seconde main, amis, houmous et lettre au député : quatre résolutions réalistes et bonnes pour le climat",
       "source": "The Conversation France",
       "url": "https://theconversation.com/seconde-main-amis-houmous-et-lettre-au-depute-quatre-resolutions-realistes-et-bonnes-pour-le-climat-299683",
@@ -248,182 +248,182 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1q/k1q2e94vys",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "UN Secretary-General's last day at Headquarters",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Secretary-General Guterres last day, Yemen & other topics - Daily…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798751791539
+      "checked": 1798753856728
     }
   ],
   "discoveryByChannel": {
     "UC5O114-PQNYkurlTg6hekZw:live": 1798751791539,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798745341813,
-    "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798745341813,
+    "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798753856728,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798745341813,
-    "UCK5wDULXMDasfob_yHPI2rQ:live": 1798745341813,
+    "UCK5wDULXMDasfob_yHPI2rQ:live": 1798753856728,
     "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798745341813
   },
   "searchBudget": {
     "day": "2026-12-31",
-    "count": 35
+    "count": 37
   },
-  "lastDiscovery": 1798751791539,
-  "scannedAt": 1798751791539
+  "lastDiscovery": 1798753856728,
+  "scannedAt": 1798753856728
 }
