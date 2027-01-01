@@ -1,12 +1,31 @@
 /* New Year celebration, 1–3 January. No editorial or Firebase writes. */
 (function(root){
  'use strict';
- const zone='Europe/Paris',day=new Intl.DateTimeFormat('fr-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
- function isNewYear(date=new Date()){const p=Object.fromEntries(day.formatToParts(date).map(x=>[x.type,x.value]));return p.year==='2027'&&p.month==='01'&&['01','02','03'].includes(p.day)}
+ const zone='Europe/Paris',day=new Intl.DateTimeFormat('fr-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+ const parisParts=date=>Object.fromEntries(day.formatToParts(date).map(part=>[part.type,part.value]));
+ function isNewYear(date=new Date()){const p=parisParts(date);return p.year==='2027'&&p.month==='01'&&['01','02','03'].includes(p.day)}
  const until=Date.parse('2027-01-04T00:00:00+01:00');
  const preview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('fete')==='2027';
  const testing=()=>Date.now()<until&&root.TIVI5_HUB_PREFS?.isPreview?.()===true;
- const active=(date=new Date())=>date.getTime()<until&&(preview||testing()||isNewYear(date));
+ function specialOnAir(date){
+  const live=root.TIVI5_LIVE_EDITION;
+  let edition;
+  if(typeof live==='function')edition=live();
+  else{
+   // The festive script can load before the reader exposes the live edition.
+   const {year,month,day:dateOfMonth,hour}=parisParts(date);
+   const parisDate=year+'-'+month+'-'+dateOfMonth;
+   const editions=root.TIVI5_EDITIONS?.editions||[];
+   for(const candidate of editions){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(candidate.date)||candidate.stories?.length!==5||/démonstration/i.test(candidate.label||''))continue;
+    if(root.TIVI5_OFFICIAL?.dateAllowed?.(candidate.date)===false)continue;
+    if(candidate.date>parisDate||(candidate.date===parisDate&&hour<6))continue;
+    if(!edition||candidate.date>edition.date)edition=candidate;
+   }
+  }
+  return !!edition&&(edition.special===true||edition.kind==='special'||/^édition spéciale\b/i.test(edition.label||''));
+ }
+ const active=(date=new Date())=>date.getTime()<until&&(preview||testing()||isNewYear(date))&&!specialOnAir(date);
  root.TIVI5_NEW_YEAR=Object.freeze({active,isNewYear,word:()=>active()?'Bonne année':null,burst:()=>{}});
  if(typeof document==='undefined')return;
  const html=document.documentElement;let canvas,ctx,raf=0,mode='',w=0,h=0,scale=0,last=0,particles=[],bursting=[],previousActive=null,homeMix=0,light=false,dirtySize=true,lastTick=0,slowTime=0,fastTime=0;

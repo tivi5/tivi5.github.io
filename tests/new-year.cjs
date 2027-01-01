@@ -1,1 +1,17 @@
 const assert=require('node:assert/strict');require('../new-year.js');const a=globalThis.TIVI5_NEW_YEAR;for(const [date,expected] of [['2026-12-31T22:59:59Z',false],['2026-12-31T23:00:00Z',true],['2027-01-01T22:59:59Z',true],['2027-01-01T23:00:00Z',true],['2027-01-02T23:00:00Z',true],['2027-01-03T22:59:59Z',true],['2027-01-03T23:00:00Z',false],['2028-01-01T10:00:00Z',false]])assert.equal(a.isNewYear(new Date(date)),expected);assert.equal(a.active(new Date('2027-01-02T10:00:00Z')),true);assert.equal(a.active(new Date('2027-01-03T22:59:59Z')),true);assert.equal(a.active(new Date('2027-01-03T23:00:00Z')),false);console.log('PASS New Year boundaries in Paris and expiry.');
+const beforePublication=new Date('2027-01-02T04:59:59Z');
+const duringSpecial=new Date('2027-01-02T05:00:00Z');
+const afterSpecial=new Date('2027-01-03T05:00:00Z');
+const edition=(date,meta={})=>({date,stories:Array(5).fill({}),...meta});
+const ordinary=edition('2027-01-01');
+const special=edition('2027-01-02',{special:true});
+globalThis.TIVI5_EDITIONS={editions:[ordinary,special,edition('2027-01-03')]};
+assert.equal(a.active(beforePublication),true);
+assert.equal(a.active(duringSpecial),false);
+assert.equal(a.active(afterSpecial),true);
+globalThis.TIVI5_LIVE_EDITION=()=>special;
+assert.equal(a.active(duringSpecial),false);
+globalThis.TIVI5_LIVE_EDITION=()=>edition('2027-01-02');
+assert.equal(a.active(duringSpecial),true);
+assert.equal(a.active(new Date('2027-01-03T23:00:00Z')),false);
+console.log('PASS Festive pause during live special and resumption within the festive period.');
