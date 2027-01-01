@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "Sénat · vidéos",
@@ -48,6 +48,12 @@
     }
   ],
   "headlines": [
+    {
+      "title": "Trump exclut l’Afrique du Sud et le Rwanda d’un accord commercial préférentiel avec les États-Unis",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/%C3%A9conomie/20270101-trump-exclut-l-afrique-du-sud-et-le-rwanda-d-un-accord-commercial-pr%C3%A9f%C3%A9rentiel-avec-les-%C3%A9tats-unis",
+      "published": 1798779506000
+    },
     {
       "title": "États-Unis: Donald Trump impose des droits de douane de 15% sur le cuivre raffiné et affole les marchés",
       "source": "RFI",
@@ -115,22 +121,10 @@
       "published": 1798741868000
     },
     {
-      "title": "«Nous n’avons pas tout réussi»: pour ses derniers vœux aux Français, Emmanuel Macron dresse le bilan de sa présidence",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/france/20261231-direct-emmanuel-macron-adresse-ses-derniers-v%C5%93ux-aux-fran%C3%A7ais-en-tant-que-pr%C3%A9sident",
-      "published": 1798741357000
-    },
-    {
       "title": "Derniers vœux d'Emmanuel Macron : qui aurait pu prédire une telle inaction climatique ?",
       "source": "Reporterre",
       "url": "https://reporterre.net/Derniers-voeux-d-Emmanuel-Macron-qui-aurait-pu-predire-une-telle-inaction-climatique",
       "published": 1798738642000
-    },
-    {
-      "title": "Des peluches dopées à l'IA pour les tout-petits ? Une idée très dangereuse, met en garde un collectif de chercheurs",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Des-peluches-dopees-a-l-IA-pour-les-tout-petits-Une-idee-tres-dangereuse-met-en-garde-un",
-      "published": 1798737021000
     }
   ],
   "events": [],
@@ -140,182 +134,182 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1q/k1q2e94vys",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "UN Secretary-General's last day at Headquarters",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Secretary-General Guterres last day, Yemen & other topics - Daily…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798777174949
+      "checked": 1798780676038
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798777174949,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798780676038,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798777174949,
-    "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798770759719,
+    "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798780676038,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798777174949,
-    "UCK5wDULXMDasfob_yHPI2rQ:live": 1798770759719,
+    "UCK5wDULXMDasfob_yHPI2rQ:live": 1798780676038,
     "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798777174949
   },
   "searchBudget": {
     "day": "2026-12-31",
-    "count": 54
+    "count": 57
   },
-  "lastDiscovery": 1798777174949,
-  "scannedAt": 1798777174949
+  "lastDiscovery": 1798780676038,
+  "scannedAt": 1798780676038
 }
