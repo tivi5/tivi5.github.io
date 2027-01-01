@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "ok"
+      "status": "indisponible"
     },
     {
       "name": "Sénat · vidéos",
@@ -48,6 +48,30 @@
     }
   ],
   "headlines": [
+    {
+      "title": "Arthur Sales, joueur du Mamelodi Sundowns, est mort deux semaines après un choc violent à l'entraînement",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique-foot/20270101-arthur-sales-joueur-du-mamelodi-sundowns-est-mort-deux-semaines-apr%C3%A8s-un-choc-violent-%C3%A0-l-entra%C3%AEnement",
+      "published": 1798824639000
+    },
+    {
+      "title": "Mort de Louie Pérez, cofondateur de Los Lobos",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/musique/20270101-mort-de-louie-p%C3%A9rez-cofondateur-de-los-lobos",
+      "published": 1798824295000
+    },
+    {
+      "title": "Hacker pour protéger: Martha Root, la hackeuse allemande déguisée en Power Ranger",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/europe/20270101-hacker-pour-prot%C3%A9ger-martha-root-la-hackeuse-allemande-d%C3%A9guis%C3%A9e-en-power-ranger",
+      "published": 1798824017000
+    },
+    {
+      "title": "L'Iran resserre son blocus sur le détroit d'Ormuz contre les navires transitant par Israël",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/moyen-orient/20270101-l-iran-resserre-son-blocus-sur-le-d%C3%A9troit-d-ormuz-contre-les-navires-transitant-par-isra%C3%ABl",
+      "published": 1798822808000
+    },
     {
       "title": "Erasmus, une expérience qui marque l'histoire de la jeunesse européenne",
       "source": "RFI",
@@ -121,34 +145,10 @@
       "published": 1798806013000
     },
     {
-      "title": "Sénégal: le président a «des raisons de croire» en une année 2027 «moins rude que celle qui s'en va»",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/afrique/20270101-s%C3%A9n%C3%A9gal-le-pr%C3%A9sident-a-des-raisons-de-croire-en-une-ann%C3%A9e-2027-moins-rude-que-celle-qui-s-en-va",
-      "published": 1798805225000
-    },
-    {
       "title": "« Deepfakes » : quand prouver la vérité devient plus difficile que de créer un mensonge",
       "source": "ONU Info",
       "url": "https://news.un.org/feed/view/fr/story/2027/01/1160081",
       "published": 1798804800000
-    },
-    {
-      "title": "France: les vœux d'Emmanuel Macron suscitent les critiques de la classe politique",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/france/20270101-france-les-v%C5%93ux-d-emmanuel-macron-suscitent-les-critiques-de-la-classe-politique",
-      "published": 1798798547000
-    },
-    {
-      "title": "Palestine: au moins treize morts dans des frappes israéliennes à Gaza",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20270101-palestine-au-moins-treize-morts-dans-des-frappes-isra%C3%A9liennes-%C3%A0-gaza",
-      "published": 1798798090000
-    },
-    {
-      "title": "1877: la reine Victoria devient impératrice des Indes, alors que la famine sévit",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/connaissances/20270101-1877-la-reine-victoria-devient-imp%C3%A9ratrice-des-indes-alors-que-la-famine-s%C3%A9vit",
-      "published": 1798796432000
     },
     {
       "title": "« Si on ne s'aimait pas autant, on n'en serait pas là » : Lilith et Chacha, à deux contre le chlordécone",
@@ -170,182 +170,182 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1q/k1q2e94vys",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "UN Secretary-General's last day at Headquarters",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Secretary-General Guterres last day, Yemen & other topics - Daily…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798823916369
+      "checked": 1798825832558
     }
   ],
   "discoveryByChannel": {
     "UC5O114-PQNYkurlTg6hekZw:live": 1798823916369,
-    "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798810734320,
+    "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798825832558,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798823916369,
-    "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798810734320,
+    "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798825832558,
     "UCK5wDULXMDasfob_yHPI2rQ:live": 1798823916369,
-    "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798810734320
+    "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798825832558
   },
   "searchBudget": {
     "day": "2027-01-01",
-    "count": 28
+    "count": 31
   },
-  "lastDiscovery": 1798823916369,
-  "scannedAt": 1798823916369
+  "lastDiscovery": 1798825832558,
+  "scannedAt": 1798825832558
 }
