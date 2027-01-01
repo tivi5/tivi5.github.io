@@ -105,15 +105,13 @@ nav.tabs:not(.mobile-docked) button[aria-current="true"] {
 :where(button,a,[role="button"]):focus:not(:focus-visible){outline:none}
 :is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,#finaleClose,#cPrev,#cNext,.check-reader-close,.check-reader-step,.breaking-close,.popup-close,.archive-cal-arrow){
  appearance:none!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent!important;
- border-radius:50%!important;background-clip:padding-box;outline:none!important;
+ border-radius:50%!important;background-clip:padding-box;outline:none;
  /* The circular material is drawn without a separate backdrop-filter layer:
     avoids a rectangular WebKit compositor flash around the icon. */
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  overflow:hidden;box-sizing:border-box;
 }
-:is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,#finaleClose,#cPrev,#cNext,.check-reader-close,.check-reader-step,.breaking-close,.popup-close,.archive-cal-arrow):focus-visible{
- box-shadow:inset 0 0 0 2px #4197fb,inset 0 0 0 4px var(--bg)!important;
-}
+/* No extra inset focus ring: the reader supplies a neutral keyboard outline. */
 :is(#articleClose,#weatherClose,#checksBack,#campaignBack,#candidateDirectoryClose,#candidateDetailClose,#pollClose,#pollPrev,#pollNext,#finaleClose,#cPrev,#cNext,.check-reader-close,.check-reader-step,.breaking-close,.popup-close,.archive-cal-arrow) svg{
  background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;pointer-events:none;
 }
