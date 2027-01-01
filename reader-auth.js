@@ -135,24 +135,27 @@ document.querySelector('[data-tab="profil"]').addEventListener('click',draw);
 setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('tivi5-account-changed',{detail:{signedIn:!!u,verified:!!u?.emailVerified}}));load(u);});el('authSubmit').disabled=false;el('authGoogle').disabled=false;el('authReset').disabled=false;
 
 const pushButton=el('enablePush'),off=el('disablePush'),pushStatus=el('pushStatus');
+const localTest=document.createElement('button');localTest.type='button';localTest.className='quiet-btn';localTest.hidden=true;localTest.textContent='Tester l’affichage sur cet appareil';pushStatus?.before(localTest);
+localTest.onclick=async()=>{try{if(Notification.permission!=='granted')throw Error('Autorisation manquante');const reg=await navigator.serviceWorker.getRegistration('/');if(!reg?.active)throw Error('Service de notifications indisponible');await reg.showNotification('TIVI5 · Test local',{body:'L’affichage des notifications fonctionne sur cet appareil. Ce test ne vérifie pas le réseau.',icon:'/app-icon-192.png',data:{url:'/'}});pushStatus.textContent='Test local déclenché. Vérifiez son apparition ; la réception distante reste à tester.';}catch(e){pushStatus.textContent='Test local impossible : '+e.message;}};
 let pushBusy=false,pushEpoch=0;
-const pushModule=()=>import('./backend/public-push-registration.mjs?v=155');
+const pushModule=()=>import('./backend/public-push-registration.mjs?v=181');
 async function refreshPush(){
  const n=++pushEpoch,u=auth.currentUser;
  if(!u?.emailVerified||!pushButton||!off)return;
- let active=false,known=false;
+ let active=false,known=false,diagnostic='';
  try{
   const id=localStorage.getItem('tivi5-public-push-device-v1');
   if(id&&'serviceWorker' in navigator&&'Notification' in window&&Notification.permission==='granted'){
    const reg=await navigator.serviceWorker.getRegistration('/');
    const sub=await reg?.pushManager.getSubscription();
-   if(sub){const snap=await getDoc(doc(db,'users',u.uid,'pushDevices',id));if(snap.exists()){const saved=JSON.parse(snap.data().subscription);active=!snap.data().invalidated&&saved.endpoint===sub.endpoint;}}
+   if(sub){const snap=await getDocFromServer(doc(db,'users',u.uid,'pushDevices',id));if(snap.exists()){const saved=JSON.parse(snap.data().subscription),actual=sub.toJSON();active=!snap.data().invalidated&&saved.endpoint===sub.endpoint&&saved.keys?.p256dh===actual.keys?.p256dh&&saved.keys?.auth===actual.keys?.auth;diagnostic=snap.data().invalidated?'Abonnement expiré, réactivez sur cet appareil.':active?'Abonnement vérifié sur le serveur.':'Abonnement différent, réactivez sur cet appareil.';}else diagnostic='Appareil non enregistré sur le serveur.';}
   }
   known=true;
  }catch{}
  if(n!==pushEpoch||auth.currentUser?.uid!==u.uid)return;
  pushButton.hidden=active;off.hidden=!active&&known;
- if(!pushBusy)pushStatus.textContent=active?'Notifications activées.':known?'':'État indisponible.';
+ if(localTest)localTest.hidden=!active;
+ if(!pushBusy)pushStatus.textContent=active?'Notifications activées sur cet appareil · réception distante non vérifiée.':known?(diagnostic||(!('Notification' in window)?'Ouvrez TIVI5 depuis son icône installée.':Notification.permission==='denied'?'Notifications refusées dans les réglages de cet appareil.':'Notifications non vérifiées sur cet appareil.')):'Impossible de vérifier le serveur. Réessayez en ligne.';
 }
 async function togglePush(enable){
  if(pushBusy)return;
@@ -163,7 +166,7 @@ async function togglePush(enable){
   if(enable){await mod.registerPublicPush(db,auth,true);window.dispatchEvent(new CustomEvent('tivi5-push-ready'));}
   else await mod.removePublicPush(db,auth);
   await refreshPush();
-  pushStatus.textContent=enable?'Notifications activées.':'Notifications désactivées.';
+  pushStatus.textContent=enable?'Abonnement enregistré sur cet appareil. Réception distante non vérifiée.':'Notifications désactivées sur cet appareil.';
  }catch(e){pushStatus.textContent=e.code==='permission-denied'?'Activation refusée. Réessayez.':(e.message||'Réessayez.');}
  finally{pushBusy=false;pushButton.disabled=false;off.disabled=false;}
 }
@@ -174,7 +177,7 @@ async function repairPush(){
  lastRepairUid=u.uid;lastRepair=Date.now();pushBusy=true;pushButton.disabled=true;off.disabled=true;
  try{await (await pushModule()).repairPublicPush(db,auth);}catch{}finally{pushBusy=false;pushButton.disabled=false;off.disabled=false;refreshPush();}
 }
-if(pushButton&&off){onAuthStateChanged(auth,repairPush);window.addEventListener('focus',repairPush);window.addEventListener('online',repairPush);pushButton.onclick=()=>togglePush(true);off.onclick=()=>togglePush(false);onAuthStateChanged(auth,refreshPush);document.querySelector('[data-tab="profil"]')?.addEventListener('click',refreshPush);}
+if(pushButton&&off){onAuthStateChanged(auth,repairPush);window.addEventListener('focus',repairPush);window.addEventListener('online',repairPush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)repairPush();});pushButton.onclick=()=>togglePush(true);off.onclick=()=>togglePush(false);onAuthStateChanged(auth,refreshPush);document.querySelector('[data-tab="profil"]')?.addEventListener('click',refreshPush);}
 
 /* Studio V1: discover access from trusted Firebase token, never from reader profile. */
 const studioLink=document.createElement('a');

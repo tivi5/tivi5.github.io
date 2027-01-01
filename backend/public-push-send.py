@@ -25,26 +25,38 @@ def launch_allows(user,now=None):
     raw=user.get('createTime') or fields(user).get('createdAt',{}).get('timestampValue','')
     try:return datetime.fromisoformat(raw.replace('Z','+00:00'))<BETA_CUTOFF
     except (ValueError,TypeError,AttributeError):return False
-def eligible(category,public):
+def eligible(category,public,diagnostics=None):
     seen=set()
+    diagnostics=diagnostics if diagnostics is not None else Counter()
     for user in audit.pages('users'):
         if not launch_allows(user):continue
         prefs=fields(user).get('notifications',{}).get('mapValue',{}).get('fields',{})
         if prefs.get(category,{}).get('booleanValue') is not True:continue
+        diagnostics['opted_in_profiles']+=1
         uid=user['name'].rsplit('/',1)[1]
+        has_device=False
         for device in audit.pages('users/'+urllib.parse.quote(uid,safe='')+'/pushDevices'):
+            has_device=True
             try:
                 f=fields(device)
-                if string(f,'invalidated') in ('HTTP_404','HTTP_410'):continue
+                if string(f,'invalidated') in ('HTTP_404','HTTP_410'):
+                    diagnostics['expired_subscription']+=1;continue
                 age=(datetime.now(timezone.utc)-datetime.fromisoformat(f['updatedAt']['timestampValue'].replace('Z','+00:00'))).total_seconds()
                 sub=json.loads(string(f,'subscription'))
-                if not 0<=age<=90*86400 or not audit.valid_subscription(sub,public):continue
+                if not 0<=age<=90*86400:
+                    diagnostics['stale_subscription']+=1;continue
+                if not audit.valid_subscription(sub,public):
+                    diagnostics['invalid_subscription']+=1;continue
                 digest=hashlib.sha256(sub['endpoint'].encode()).hexdigest()
-                if digest in seen:continue
+                if digest in seen:
+                    diagnostics['duplicate_endpoint']+=1;continue
                 seen.add(digest)
+                diagnostics['eligible_devices']+=1
                 yield uid,device['name'].rsplit('/',1)[1],digest,sub
-            except (ValueError,TypeError,KeyError):continue
-def deliver_once(sub,title,body,private,url='/'):
+            except (ValueError,TypeError,KeyError):diagnostics['invalid_subscription']+=1;continue
+        if not has_device:diagnostics['profiles_without_device']+=1
+
+def deliver_once(sub,title,body,private,url='/',ttl=3600):
     from pywebpush import webpush,WebPushException
     from py_vapid import Vapid
     import requests
@@ -55,7 +67,7 @@ def deliver_once(sub,title,body,private,url='/'):
     endpoint=urllib.parse.urlsplit(sub['endpoint'])
     try:
         with SafeSession() as session:
-            res=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':title,'body':body,'url':url}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'mailto:contact@tivi5.github.io','aud':endpoint.scheme+'://'+endpoint.netloc,'exp':int(datetime.now(timezone.utc).timestamp())+3600},ttl=120,timeout=20,requests_session=session)
+            res=webpush(subscription_info={'endpoint':sub['endpoint'],'keys':sub['keys']},data=json.dumps({'title':title,'body':body,'url':url}),vapid_private_key=Vapid.from_der(private.encode('ascii')),vapid_claims={'sub':'mailto:contact@tivi5.github.io','aud':endpoint.scheme+'://'+endpoint.netloc,'exp':int(datetime.now(timezone.utc).timestamp())+3600},ttl=ttl,timeout=20,requests_session=session)
         return ('accepted' if 200<=res.status_code<300 else 'HTTP_'+str(res.status_code),res.headers.get('Retry-After'))
     except WebPushException as e:
         return ('HTTP_'+str(e.response.status_code),e.response.headers.get('Retry-After')) if e.response is not None else ('uncertain',None)
@@ -73,12 +85,12 @@ def retry_delay(status,header):
     else:delay=4
     return delay if delay<=15 else None
 
-def deliver(sub,title,body,private,url='/',before_retry=None):
-    status,header=deliver_once(sub,title,body,private,url)
+def deliver(sub,title,body,private,url='/',before_retry=None,ttl=3600):
+    status,header=deliver_once(sub,title,body,private,url,ttl)
     delay=retry_delay(status,header)
     if delay is not None and before_retry is not None:
         time.sleep(delay)
-        if before_retry():status,_=deliver_once(sub,title,body,private,url)
+        if before_retry():status,_=deliver_once(sub,title,body,private,url,ttl)
     return status
 
 def current_subscription(uid,device,sub,category,alert_id=None):
@@ -103,6 +115,9 @@ def invalidate_registration(uid,device,sub,status):
             patch(path,current,invalidated=status)
     except (ValueError,KeyError,TypeError,urllib.error.URLError):pass
 
+def campaign_ttl(category,cid):
+    return 4*3600 if category=='morning' else 1800
+
 def main():
     key=fields(request('studioPrivate/webPushKey'))
     public=string(key,'public')
@@ -116,9 +131,12 @@ def main():
         category=string(f,'audience');title=string(f,'title');body=string(f,'body');due=number(f,'dueEpoch')
         now=int(datetime.now(timezone.utc).timestamp())
         if due>now:continue
-        if category not in ('morning','special') or not (0<len(title)<=80 and 0<len(body)<=240) or due<now-3600:
-            patch(path,doc,status='expired_or_invalid');continue
-        if category=='morning':
+        expiry=number(f,'expiresEpoch') or due+3600
+        if category not in ('morning','special') or not (0<len(title)<=80 and 0<len(body)<=240):
+            patch(path,doc,status='expired_or_invalid',reason='invalid_campaign');continue
+        if now>expiry:
+            patch(path,doc,status='expired_or_invalid',reason='missed_window');print(json.dumps({'campaign':cid,'status':'expired','reason':'missed_window'}));continue
+        if category=='morning' and (cid.startswith('booster-') or string(f,'kind')!='manual'):
             target=datetime.fromtimestamp(due,daily.PARIS).date().isoformat()
             today=datetime.now(daily.PARIS).date().isoformat()
             if target!=today or datetime.now(daily.PARIS).hour<6 or (cid.startswith('booster-') and datetime.now(daily.PARIS).hour>=12) or not daily.verify(today):
@@ -143,8 +161,9 @@ def main():
             raise
         accepted=failed=skipped=0
         reasons=Counter()
+        diagnostics=Counter()
         retry_budget=3
-        for uid,device,digest,sub in eligible(category,public):
+        for uid,device,digest,sub in eligible(category,public,diagnostics):
             # Recheck both registration and preference immediately before delivery.
             try:
                 user=fields(request('users/'+urllib.parse.quote(uid,safe='')))
@@ -167,12 +186,13 @@ def main():
                 nonlocal retry_budget
                 retry_budget-=1
                 return retry_check()
-            result=deliver(sub,title,body,string(key,'private'),url,before_retry=limited_retry if retry_budget>0 else None)
+            result=deliver(sub,title,body,string(key,'private'),url,before_retry=limited_retry if retry_budget>0 else None,ttl=campaign_ttl(category,cid))
             patch(delivery,record,status=result)
             if result=='accepted':accepted+=1
             else:
                 failed+=1;reasons[result]+=1
                 invalidate_registration(uid,device,sub,result)
-        patch(path,claimed,status='completed',accepted=accepted,failed=failed,skipped=skipped,failureReasons=json.dumps(dict(reasons)))
-        print(json.dumps({'campaign':cid,'accepted':accepted,'failed':failed,'skipped':skipped,'failureReasons':dict(reasons)}))
+        status='completed' if accepted or failed else 'no_recipients' if not skipped else 'no_delivery'
+        patch(path,claimed,status=status,accepted=accepted,failed=failed,skipped=skipped,failureReasons=json.dumps(dict(reasons)),audienceDiagnostics=json.dumps(dict(diagnostics)),finishedEpoch=int(time.time()))
+        print(json.dumps({'campaign':cid,'status':status,'accepted':accepted,'failed':failed,'skipped':skipped,'failureReasons':dict(reasons),'audienceDiagnostics':dict(diagnostics)}))
 if __name__=='__main__':main()

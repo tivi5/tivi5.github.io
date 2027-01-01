@@ -12,7 +12,14 @@ async function verify(token){
  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,b64(s),new TextEncoder().encode(h+'.'+p)))throw Error('auth');
 }
-export default {async fetch(req,env){
+export default {
+// Optional Cloudflare Cron Trigger: */10 * * * * (UTC). No new secret required.
+// This only asks GitHub to process already queued campaigns, never creates a campaign.
+async scheduled(event,env,ctx){
+ if(!env.GITHUB_DISPATCH_TOKEN)throw Error('not_configured');
+ const r=await fetch('https://api.github.com/repos/tivi5/tivi5.github.io/actions/workflows/public-push-send.yml/dispatches',{method:'POST',headers:{Authorization:'Bearer '+env.GITHUB_DISPATCH_TOKEN,Accept:'application/vnd.github+json','User-Agent':'TIVI5-Push-Clock','Content-Type':'application/json'},body:JSON.stringify({ref:'main',inputs:{tick:'true',confirm:'false'}})});
+ if(!r.ok)throw Error('dispatch_rejected_'+r.status);
+},async fetch(req,env){
  const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type','Cache-Control':'no-store','Content-Type':'application/json','Vary':'Origin'};
  const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers});
  if(req.headers.get('Origin')!==origin)return reply(403,{error:'origin'});

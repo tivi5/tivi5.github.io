@@ -31,15 +31,23 @@ def failure_reasons(f,cid):
         return dict(Counter(x for x in statuses if re.fullmatch(r'HTTP_[0-9]{3}|uncertain',x)))
     except Exception:return {}
 
+def parse_diagnostics(f):
+    try:
+        v=json.loads(m.string(f,'audienceDiagnostics'))
+        return {k:n for k,n in v.items() if isinstance(k,str) and type(n) is int and n>=0} if isinstance(v,dict) else {}
+    except (ValueError,TypeError):return {}
+
 def notifications():
     key=m.fields(m.request('studioPrivate/webPushKey'))
     public=m.string(key,'public')
-    counts={c:sum(1 for _ in m.eligible(c,public)) for c in ('morning','special','reminder')}
+    counts={}; diagnostics={}
+    for c in ('morning','special','reminder'):
+        stats=Counter();counts[c]=sum(1 for _ in m.eligible(c,public,stats));diagnostics[c]=dict(stats)
     day=datetime.now(ZoneInfo('Europe/Paris')).date().isoformat()
     campaigns=[]
     for d in m.audit.pages('pushCampaigns'):
         f=m.fields(d)
-        campaigns.append({'id':d['name'].rsplit('/',1)[1],'title':m.string(f,'title'),'audience':m.string(f,'audience'),'status':m.string(f,'status'),'dueEpoch':m.number(f,'dueEpoch'),'accepted':m.number(f,'accepted'),'failed':m.number(f,'failed'),'skipped':m.number(f,'skipped')})
+        campaigns.append({'id':d['name'].rsplit('/',1)[1],'title':m.string(f,'title'),'audience':m.string(f,'audience'),'status':m.string(f,'status'),'dueEpoch':m.number(f,'dueEpoch'),'accepted':m.number(f,'accepted'),'failed':m.number(f,'failed'),'skipped':m.number(f,'skipped'),'reason':m.string(f,'reason'),'finishedEpoch':m.number(f,'finishedEpoch'),'audienceDiagnostics':parse_diagnostics(f)})
     campaigns.sort(key=lambda c:c['dueEpoch'],reverse=True)
     for c in campaigns[:30]:
         if c['failed']:
@@ -48,7 +56,7 @@ def notifications():
     reminder={'accepted':0,'failed':0,'uncertain':0}
     # Each reminder has two reservation records; count endpoint records only once
     # once explicit record kind is present. Older records cannot be distinguished.
-    return {'status':'ok','subscribers':counts,'editionDate':day,'editionValid':m.daily.verify(day),'campaigns':campaigns[:30]}
+    return {'status':'ok','subscribers':counts,'audienceDiagnostics':diagnostics,'editionDate':day,'editionValid':m.daily.verify(day),'campaigns':campaigns[:30]}
 def guest_audience(day,dates):
     result={d:{'readers':0,'completed':0,'cards':0} for d in dates}
     try:

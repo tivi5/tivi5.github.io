@@ -61,6 +61,11 @@ on:
       - tests/checks-editorial.cjs
       - studio/index.html
       - backend/public-push-send.py
+      - backend/public-push-registration.mjs
+      - backend/push-dispatch-worker.mjs
+      - backend/studio-metrics.py
+      - .github/workflows/public-push-send.yml
+      - tests/push-reliability.py
       - backend/daily-push.py
       - notification-copy.js
       - tests/daily-special-push.py
@@ -172,7 +177,11 @@ jobs:
       - name: Test special edition visual theme
         run: node tests/special-edition-theme.mjs
       - name: Test special edition morning push without sending
-        run: python3 tests/daily-special-push.py
+        run: |
+          python3 tests/daily-special-push.py
+          python3 tests/push-reliability.py
+          node --check backend/public-push-registration.mjs
+          node --check backend/push-dispatch-worker.mjs
       - name: Check motion and finale regressions
         run: |
           node - <<'JS'

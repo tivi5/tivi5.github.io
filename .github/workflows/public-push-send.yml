@@ -32,6 +32,10 @@ on:
         description: Identifiant de campagne (facultatif)
         required: false
         default: ''
+      tick:
+        description: Horloge cloud (traite uniquement les campagnes déjà enregistrées)
+        type: boolean
+        default: false
       confirm:
         description: Confirmer la diffusion réelle
         type: boolean
@@ -122,7 +126,7 @@ jobs:
     if: >-
       ${{ !cancelled() && (github.event_name == 'schedule' ||
       (github.event_name == 'push' && needs.publication.result == 'success' && needs.publication.outputs.day != '') ||
-      (github.event_name == 'workflow_dispatch' && inputs.confirm == true)) }}
+      (github.event_name == 'workflow_dispatch' && ((inputs.confirm == true && inputs.tick != true) || (inputs.tick == true && inputs.confirm != true)))) }}
     concurrency:
       group: public-push-send
       cancel-in-progress: false
@@ -151,6 +155,7 @@ jobs:
           CAMPAIGN_ID: ${{ inputs.campaign_id }}
           PUBLICATION_DAY: ${{ needs.publication.outputs.day }}
           EVENT: ${{ github.event_name }}
+          TICK: ${{ inputs.tick }}
         run: |
           cd backend
           python3 -u - <<'PY'
@@ -158,6 +163,8 @@ jobs:
           from importlib.machinery import SourceFileLoader
           m=SourceFileLoader('sender','public-push-send.py').load_module()
           from datetime import datetime
+          if os.environ.get('TICK')=='true' and os.environ['EVENT']=='workflow_dispatch':
+              os.environ['EVENT']='schedule'
           def paris_now():
               return datetime.now(m.daily.PARIS)
           if os.environ['EVENT']=='push':
@@ -210,6 +217,10 @@ jobs:
           cid=os.environ.get('CAMPAIGN_ID') or 'manual-'+os.environ['GITHUB_RUN_ID']
           if not re.fullmatch(r'[a-zA-Z0-9-]{1,80}',cid):raise SystemExit('Invalid campaign ID')
           due=int(time.time())
+          if cid.startswith('scheduled-') and not os.environ.get('DUE'):
+              raise SystemExit('Scheduled campaign missing due date; no notification created')
+          if cid.startswith('immediate-') and os.environ.get('DUE'):
+              raise SystemExit('Immediate campaign contains a due date; no notification created')
           if os.environ.get('DUE'):
               local=datetime.strptime(os.environ['DUE'],'%Y-%m-%dT%H:%M')
               zone=ZoneInfo('Europe/Paris')
@@ -218,9 +229,10 @@ jobs:
               due=int(aware.timestamp())
               if due<int(time.time())-60:raise SystemExit('Past campaign')
           try:
-              m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=title,body=body,audience=audience,status='queued',dueEpoch=due),{'currentDocument.exists':'false'})
+              m.request('pushCampaigns/'+cid,'PATCH',m.packed(title=title,body=body,audience=audience,status='queued',kind='manual',dueEpoch=due,expiresEpoch=due+(7200 if os.environ.get('DUE') and audience=='morning' else 3600)),{'currentDocument.exists':'false'})
           except urllib.error.HTTPError as e:
               if e.code not in (409,412):raise
+          print('Campaign registered:',cid,datetime.fromtimestamp(due,m.daily.PARIS).isoformat())
           m.main()
           PY
       - name: Refresh Studio metrics
