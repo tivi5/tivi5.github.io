@@ -127,4 +127,4 @@ d.addEventListener('touchend',event=>{
   setTimeout(()=>{if(d.open)clearSwipe();},240);
  }
 },{passive:true});
-d.addEventListener('touchcancel',clearSwipe,{passive:true});d.addEventListener('close',()=>{cancelThaw();cancelRestart();previewState=null;previewDone=false;delete d.dataset.seriesPreview;clearSwipe();document.body.style.overflow='';});window.addEventListener('tivi5-series-state',draw);})();
+d.addEventListener('touchcancel',clearSwipe,{passive:true});d.addEventListener('close',()=>{if(d.open)return;cancelThaw();cancelRestart();previewState=null;previewDone=false;delete d.dataset.seriesPreview;clearSwipe();document.body.style.overflow='';});window.addEventListener('tivi5-series-state',draw);})();
