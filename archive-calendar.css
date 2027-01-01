@@ -35,3 +35,9 @@
  #articles .archive-cal-month{font-size:clamp(17px,4.5vw,24px)}
  #articles .archive-cal-count{font-size:13px}
 }
+
+/* Directional month transitions; the viewport clips both calendar grids, not the controls. */
+.archive-calendar{touch-action:pan-y}
+.archive-cal-viewport{position:relative;overflow:hidden;touch-action:pan-y}
+.archive-cal-outgoing{position:absolute;inset:0 0 auto;pointer-events:none;user-select:none}
+#readerFavorites{scroll-margin-top:100px}
