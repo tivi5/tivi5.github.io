@@ -48,3 +48,19 @@ assert.equal(context.streak({...beta,'2026-12-25':complete,'2026-12-26':complete
 assert.equal(context.streak(beta,'2026-12-25',official).lastCompletedDate,'');
 assert.equal(Object.keys(beta).length,2,'Beta history kept intact');
 console.log('PASS: 9 tests bascule officielle.');
+
+const ny={...withGift,gifts:[{id:'nouvel-an-2027',date:'2027-01-01',count:1,eligibleBefore:'2027-01-01T20:38:14.871Z'}],published:new Set(['2027-01-01','2027-01-02','2027-01-03']),autoMissing:false,accountStart:'2026-12-28',accountCreatedAt:'2026-12-28T10:00:00Z'};
+const existing=context.streak({},'2027-01-01',ny);
+assert.equal(existing.balance,1);assert.equal(existing.giftAwards['nouvel-an-2027'],1);
+assert.equal(context.streak({},'2027-01-01',{...ny,accountStart:'2027-01-01',accountCreatedAt:'2027-01-01T21:00:00Z'}).balance,0,'Cutoff excludes newly created accounts');
+assert.equal(context.streak({},'2027-01-01',{...ny,accountCreatedAt:undefined}).balance,0,'No grant without verified creation date');
+assert.equal(context.streak({},'2027-01-01',{...ny,gifts:[...ny.gifts,...ny.gifts]}).balance,1,'Duplicate grant ID is ignored');
+const capped=context.streak({},'2027-01-01',{...ny,gifts:[{date:'2026-12-31',count:3},...ny.gifts]});
+assert.equal(capped.balance,3);assert.equal(capped.giftAwards['nouvel-an-2027'],0);
+const before=context.streak({'2027-01-01':complete},'2027-01-02',ny);
+assert.equal(before.streak,1);assert.equal(before.balance,1,'No premature freeze for present day');
+const after=context.streak({'2027-01-01':complete,'2027-01-03':complete},'2027-01-03',ny);
+assert.equal(after.streak,2);assert.equal(after.frozen['2027-01-02'],'personal');assert.equal(after.balance,0);
+const normal=context.streak({'2027-01-01':complete,'2027-01-02':complete},'2027-01-02',ny);
+assert.equal(normal.frozen['2027-01-01'],undefined);assert.equal(normal.streak,2);assert.equal(normal.balance,1);
+console.log('PASS: New Year grant cutoff, idempotency, capped reserve, thaw and normal progression.');

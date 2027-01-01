@@ -1,8 +1,8 @@
 name: Nouvel An 2027 - retrait automatique
 on:
   schedule:
-    - cron: '0,15,30,45 23 1 1 *'
-    - cron: '17 0,1,6 2 1 *'
+    - cron: '0,15,30,45 23 3 1 *'
+    - cron: '17 0,1,6 4 1 *'
   workflow_dispatch:
 permissions:
   contents: write

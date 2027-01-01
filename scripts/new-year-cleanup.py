@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 root = Path(__file__).resolve().parents[1]
 manifest = root / 'scripts/new-year-cleanup.json'
 dry = '--check' in sys.argv
-if not dry and datetime.datetime.now(ZoneInfo('Europe/Paris')) < datetime.datetime(2027,1,2,tzinfo=ZoneInfo('Europe/Paris')):
+if not dry and datetime.datetime.now(ZoneInfo('Europe/Paris')) < datetime.datetime(2027,1,4,tzinfo=ZoneInfo('Europe/Paris')):
     print('Not expired; no changes.'); sys.exit(0)
 if not manifest.exists():
     print('Already removed.'); sys.exit(0)

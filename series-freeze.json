@@ -9,5 +9,12 @@
     365
   ],
   "collective": [],
-  "gifts": []
+  "gifts": [
+    {
+      "id": "nouvel-an-2027",
+      "date": "2027-01-01",
+      "count": 1,
+      "eligibleBefore": "2027-01-01T20:38:14.871Z"
+    }
+  ]
 }

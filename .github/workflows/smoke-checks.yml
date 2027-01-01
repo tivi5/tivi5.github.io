@@ -49,6 +49,11 @@ on:
       - tests/dated-edition.py
       - reader-auth.js
       - series-finale.js
+      - series-freeze.css
+      - series-freeze.json
+      - scripts/new-year-cleanup.py
+      - scripts/new-year-cleanup.json
+      - tests/series-checks.cjs
       - weather.js
       - welcome-v189.js
       - breaking-news.js
@@ -105,6 +110,7 @@ jobs:
           node --check live-lab.js
           node --check booster-foil.js
           if [ -f tests/new-year.cjs ]; then node tests/new-year.cjs; fi
+          if [ -f scripts/new-year-cleanup.py ]; then python scripts/new-year-cleanup.py --check; fi
           node --check studio/live-control.js
           node tests/live-engine.mjs
           node tests/live-ui.mjs

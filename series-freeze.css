@@ -16,3 +16,30 @@
 #profil .series-freeze-top strong{font-size:13px;font-weight:650}
 #profil .series-freeze-top b{font-size:20px}
 #profil #seriesFreezeMessage{margin:4px 0 0 27px;font-size:11px;line-height:1.4}
+
+/* V182 — authentic flame, frozen then thawed after confirmed resumption. */
+#seriesFinale .finale-thaw-crack,#seriesFinale .finale-thaw-shards{opacity:0;pointer-events:none}
+#seriesFinale .finale-flame{overflow:visible}
+#seriesFinale.thawing .finale-flame,#seriesFinale.thaw-wait .finale-flame{animation:none;filter:drop-shadow(0 8px 18px #65bafa99)}
+#seriesFinale.thawing .finale-flame{animation:tivi5-thaw-flame 3.9s both}
+#seriesFinale.thawing .finale-flame>path:nth-child(1),#seriesFinale.thaw-wait .finale-flame>path:nth-child(1){fill:#4ea9e3}
+#seriesFinale.thawing .finale-flame>path:nth-child(2),#seriesFinale.thaw-wait .finale-flame>path:nth-child(2){fill:#a8e8fd}
+#seriesFinale.thawing .finale-flame>path:nth-child(3),#seriesFinale.thaw-wait .finale-flame>path:nth-child(3){fill:#effcff}
+#seriesFinale.thawing .finale-flame>path:nth-child(1){animation:tivi5-thaw-outer 3.9s both}
+#seriesFinale.thawing .finale-flame>path:nth-child(2){animation:tivi5-thaw-inner 3.9s both}
+#seriesFinale.thawing .finale-flame>path:nth-child(3){animation:tivi5-thaw-core 3.9s both}
+#seriesFinale.thawing .finale-thaw-crack{animation:tivi5-thaw-crack 3.9s both;stroke-dasharray:110;stroke-dashoffset:110}
+#seriesFinale.thawing .finale-thaw-shards{opacity:1}
+#seriesFinale.thawing .finale-thaw-shards path{fill:#b8eaff;stroke:#fff;stroke-width:.35;opacity:0;animation:tivi5-thaw-shard .95s calc(1.63s + var(--ice-delay)) both}
+#seriesFinale.thawing .finale-number,#seriesFinale.thaw-wait .finale-number{color:#408dce;text-shadow:0 2px 0 #e7fbff;animation:none}
+#seriesFinale.thawing.thaw-unlocked .finale-number{color:#ff6b00;text-shadow:none;animation:tivi5-thaw-count .67s cubic-bezier(.15,.83,.3,1.25) both}
+#seriesFinale.thawing .finale-rings,#seriesFinale.thaw-wait .finale-rings{background:repeating-radial-gradient(circle at 50% 42%,transparent 0 86px,#83c5ea55 87px 89px,transparent 90px 142px)!important}
+#seriesFinale.thawing.thaw-unlocked .finale-rings{background:repeating-radial-gradient(circle at 50% 42%,transparent 0 86px,rgba(255,131,45,.24) 87px 89px,transparent 90px 142px)!important}
+@keyframes tivi5-thaw-outer{0%,40%{fill:#4ea9e3}66%,100%{fill:#ff005c}}
+@keyframes tivi5-thaw-inner{0%,40%{fill:#a8e8fd}66%,100%{fill:#ff6b00}}
+@keyframes tivi5-thaw-core{0%,40%{fill:#effcff}66%,100%{fill:#ffc700}}
+@keyframes tivi5-thaw-crack{0%,14%{opacity:0;stroke-dashoffset:110}31%,43%{opacity:1;stroke-dashoffset:0}57%,100%{opacity:0;stroke-dashoffset:0}}
+@keyframes tivi5-thaw-shard{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--ice-x),var(--ice-y)) rotate(15deg)}}
+@keyframes tivi5-thaw-flame{0%,35%{transform:scale(1);filter:drop-shadow(0 8px 18px #65bafa99)}48%{transform:scale(.94) rotate(-3deg)}59%{transform:scale(1.13) rotate(2deg);filter:drop-shadow(0 8px 24px #ff983baa)}76%,100%{transform:none;filter:drop-shadow(0 10px 20px #ff6b0055)}}
+@keyframes tivi5-thaw-count{from{transform:translateY(12px) scale(.8);opacity:.2}65%{transform:translateY(-3px) scale(1.1);opacity:1}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#seriesFinale.thawing *,#seriesFinale.thaw-wait *{animation:none!important;transition:none!important}}

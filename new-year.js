@@ -1,9 +1,9 @@
-/* One-day visual celebration. No editorial, account, storage or Firebase writes. */
+/* New Year celebration, 1–3 January. No editorial or Firebase writes. */
 (function(root){
  'use strict';
  const zone='Europe/Paris',day=new Intl.DateTimeFormat('fr-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
- function isNewYear(date=new Date()){const p=Object.fromEntries(day.formatToParts(date).map(x=>[x.type,x.value]));return p.year==='2027'&&p.month==='01'&&p.day==='01'}
- const until=Date.parse('2027-01-02T00:00:00+01:00');
+ function isNewYear(date=new Date()){const p=Object.fromEntries(day.formatToParts(date).map(x=>[x.type,x.value]));return p.year==='2027'&&p.month==='01'&&['01','02','03'].includes(p.day)}
+ const until=Date.parse('2027-01-04T00:00:00+01:00');
  const preview=typeof location!=='undefined'&&new URLSearchParams(location.search).get('fete')==='2027';
  const testing=()=>Date.now()<until&&root.TIVI5_HUB_PREFS?.isPreview?.()===true;
  const active=(date=new Date())=>date.getTime()<until&&(preview||testing()||isNewYear(date));
@@ -49,7 +49,7 @@
  function intro(){if(!active())return false;const copy=document.querySelector('#intro .intro-copy');if(!copy)return false;const name=document.getElementById('introFirstName'),greeting=document.getElementById('introHelloName');if(name&&greeting&&!name.textContent.trim()){greeting.textContent='Bonne';name.textContent='année';}copy.querySelector('.ny-intro-year')?.remove();const year=document.createElement('span');year.className='ny-intro-year';year.setAttribute('aria-label','2027');for(const digit of '2027'){const s=document.createElement('span');s.textContent=digit;year.append(s)}copy.append(year);if(!reduce.matches)setTimeout(()=>{if(!document.getElementById('intro')?.hidden&&year.isConnected)burst(year,true)},1650);return true;}
  root.TIVI5_NEW_YEAR=Object.freeze({active,isNewYear,word:()=>active()?'Bonne année':null,burst,testing,intro});
  html.toggleAttribute('data-new-year',active());previousActive=active();syncTheme();
- function init(){sync();const obs=new MutationObserver(sync);for(const n of [document.body,document.getElementById('intro'),document.getElementById('accueil')])if(n)obs.observe(n,{attributes:true,attributeFilter:['class','hidden']});window.addEventListener('resize',()=>{dirtySize=true;sync()},{passive:true});document.addEventListener('visibilitychange',sync);window.addEventListener('tivi5-route-changed',sync);window.addEventListener('tivi5-site-mode-changed',sync);window.addEventListener('tivi5-theme-changed',syncTheme);scheme.addEventListener?.('change',syncTheme);window.addEventListener('pageshow',sync);reduce.addEventListener?.('change',sync);setInterval(sync,1000);for(const boundary of [Date.parse('2027-01-01T00:00:00+01:00'),Date.parse('2027-01-02T00:00:00+01:00')]){const delay=boundary-Date.now();if(delay>0&&delay<2147483000)setTimeout(sync,delay+30);}}
+ function init(){sync();const obs=new MutationObserver(sync);for(const n of [document.body,document.getElementById('intro'),document.getElementById('accueil')])if(n)obs.observe(n,{attributes:true,attributeFilter:['class','hidden']});window.addEventListener('resize',()=>{dirtySize=true;sync()},{passive:true});document.addEventListener('visibilitychange',sync);window.addEventListener('tivi5-route-changed',sync);window.addEventListener('tivi5-site-mode-changed',sync);window.addEventListener('tivi5-theme-changed',syncTheme);scheme.addEventListener?.('change',syncTheme);window.addEventListener('pageshow',sync);reduce.addEventListener?.('change',sync);setInterval(sync,1000);for(const boundary of [Date.parse('2027-01-01T00:00:00+01:00'),Date.parse('2027-01-04T00:00:00+01:00')]){const delay=boundary-Date.now();if(delay>0&&delay<2147483000)setTimeout(sync,delay+30);}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })(globalThis);
 
@@ -72,7 +72,7 @@ function setup(){
  dialog.addEventListener('touchend',e=>{if(!gesture)return;const t=e.changedTouches[0],dy=t.clientY-gesture.y,dx=t.clientX-gesture.x;gesture=null;if(dy>65&&dy>Math.abs(dx)*1.3&&dialog.scrollTop<4)requestClose()},{passive:true});
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)requestClose()});
  profile=make('div','ny-test-tools');profile.hidden=true;profile.append(make('strong','','Bonne année 2027'));
- const buttons=[['Rejouer le motion du matin',()=>window.TIVI5_NEW_YEAR_READER?.replay(true)],['Réouvrir le booster',()=>window.TIVI5_NEW_YEAR_READER?.replay(false)],['Voir l’accueil et les vœux',()=>window.TIVI5_NEW_YEAR_READER?.hub()]];
+ const buttons=[['Voir le cadeau de Nouvel An',()=>showGift({credited:1},true)],['Rejouer le motion du matin',()=>window.TIVI5_NEW_YEAR_READER?.replay(true)],['Réouvrir le booster',()=>window.TIVI5_NEW_YEAR_READER?.replay(false)],['Voir l’accueil et les vœux',()=>window.TIVI5_NEW_YEAR_READER?.hub()]];
  for(const [label,action] of buttons){const b=make('button','glass-btn',label);b.type='button';b.onclick=()=>{if(api.testing())action()};profile.append(b)}
  $('profileDashboard')?.append(profile);
  const attach=()=>{const panel=document.querySelector('#profileDashboard .site-mode-panel');if(panel&&profile.previousElementSibling!==panel)panel.after(profile);};
@@ -80,7 +80,7 @@ function setup(){
  window.addEventListener('tivi5-site-mode-changed',modeChange);window.addEventListener('tivi5-hub-ready',modeChange);window.addEventListener('tivi5-route-changed',refresh);window.addEventListener('tivi5-breaking-state',refresh);window.addEventListener('resize',refresh,{passive:true});
  if(window.ResizeObserver){const ro=new ResizeObserver(refresh);ro.observe(floor);ro.observe(hub)}
  const obs=new MutationObserver(refresh);obs.observe(hub,{attributes:true,attributeFilter:['hidden']});obs.observe(floor,{attributes:true,attributeFilter:['hidden']});
- setInterval(()=>{if(previousTest!==api.testing()){modeChange();return}attach();refresh()},500);modeChange();
+ setInterval(()=>{if(previousTest!==api.testing()){modeChange();return}attach();refresh();maybeGift()},500);window.addEventListener('tivi5-series-state',maybeGift);modeChange();
 }
 function loadWishes(){if(wishes!==null)return;wishes={title:'Bonne année 2027 !',body:'',signature:''};fetch('/new-year-wishes.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.body==='string')wishes={title:String(d.title||'Bonne année 2027 !'),body:d.body,signature:String(d.signature||'')};if(dialog?.open)renderWishes()}).catch(()=>{});}
 function refresh(){
@@ -106,5 +106,40 @@ function renderWishes(){
  dialog.append(body);
 }
 function showWishes(){if(!api.active())return;loadWishes();renderWishes();closing=false;dialog.classList.remove('ny-closing');if(!dialog.open)dialog.showModal()}
+
+// The grant itself is permanent in the versioned freeze policy; only this announcement is seasonal.
+let giftDialog=null,giftClosing=false,giftGesture=null,giftSeen=new Set();
+function giftAlreadySeen(key){if(giftSeen.has(key))return true;try{return localStorage.getItem(key)==='yes'}catch{return false}}
+function giftClose(){if(!giftDialog?.open||giftClosing)return;giftClosing=true;giftDialog.classList.add('ny-closing');if(reduce.matches){giftDialog.close();return}setTimeout(()=>{if(giftDialog.open)giftDialog.close()},260);}
+function showGift(g,preview=false){
+ if(!api.active()||!g||giftDialog?.open||document.querySelector('dialog[open]'))return;
+ if(!giftDialog){
+  giftDialog=make('dialog','ny-dialog ny-gift-dialog');giftDialog.setAttribute('aria-labelledby','ny-gift-title');document.body.append(giftDialog);
+  giftDialog.addEventListener('cancel',e=>{e.preventDefault();giftClose()});
+  giftDialog.addEventListener('close',()=>{giftClosing=false;giftDialog.classList.remove('ny-closing')});
+  giftDialog.addEventListener('touchstart',e=>{if(e.touches.length!==1||giftDialog.scrollTop>3)return;giftGesture={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+  giftDialog.addEventListener('touchend',e=>{if(!giftGesture)return;const t=e.changedTouches[0],dy=t.clientY-giftGesture.y,dx=t.clientX-giftGesture.x;giftGesture=null;if(dy>65&&dy>Math.abs(dx)*1.3&&giftDialog.scrollTop<4)giftClose()},{passive:true});
+  giftDialog.addEventListener('click',e=>{if(e.target!==giftDialog)return;const r=giftDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)giftClose()});
+ }
+ const cover=make('div','ny-dialog-cover ny-gift-cover'),close=closeButton();close.onclick=giftClose;
+ const title=make('h1','','Bonne année !');title.id='ny-gift-title';
+ const ice=make('div','ny-gift-ice');ice.setAttribute('aria-hidden','true');
+ ice.innerHTML='<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="nyGiftIce" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f0fcff"/><stop offset="1" stop-color="#79bdf5"/></linearGradient></defs><rect x="14" y="14" width="72" height="72" rx="19" fill="url(#nyGiftIce)" fill-opacity=".29" stroke="#dcf7ff" stroke-width="2" transform="rotate(-9 50 50)"/><g stroke="#eafaff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24V76M27.5 37L72.5 63M27.5 63L72.5 37M43 30L50 37L57 30M43 70L50 63L57 70M28 45L38 44L36 34M64 66L62 56L72 55M28 55L38 56L36 66M64 34L62 44L72 45"/></g></svg>';
+ const label=make('strong','ny-gift-label',g.credited>0?'+1 gel offert':'Votre réserve est pleine');
+ cover.append(close,title,ice,label,confetti());
+ const body=make('div','ny-dialog-body ny-gift-body');body.append(make('p','',g.credited>0?'Pour bien commencer 2027, TIVI5 vous offre un gel pour protéger votre série de lecture. Il sera utilisé automatiquement si vous manquez une édition.':'Pour bien commencer 2027, TIVI5 vous offre un gel dans la limite de votre réserve de trois. Votre réserve est déjà pleine.'));
+ const done=make('button','glass-btn','Merci !');done.type='button';done.onclick=giftClose;body.append(done);
+ giftDialog.replaceChildren(cover,body);giftClosing=false;giftDialog.classList.remove('ny-closing');giftDialog.showModal();
+ if(!preview&&g.key){giftSeen.add(g.key);try{localStorage.setItem(g.key,'yes')}catch{}}
+}
+function maybeGift(){
+ if(giftDialog?.open){if(!api.active())giftClose();return}
+ const g=window.TIVI5_SERIES_STATE?.newYearGift;
+ if(!api.active()||api.testing()||!g?.key||giftAlreadySeen(g.key)||document.hidden||document.documentElement.hasAttribute('data-reader-loading')||document.body.classList.contains('intro-pending')||document.querySelector('dialog[open]'))return;
+ const home=$('accueil'),profile=$('profil');
+ if(!home?.classList.contains('active')&&!profile?.classList.contains('active'))return;
+ showGift(g);
+}
+
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();

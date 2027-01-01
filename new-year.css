@@ -117,3 +117,15 @@ html[data-new-year] #intro .intro-copy .hello .pink{margin-left:.06em;vertical-a
 html[data-ny-quality="low"] .ny-wishes-card:before,html[data-ny-quality="low"] .ny-dialog-cover:before{animation:none}
 html[data-ny-quality="low"] .ny-card-confetti i:nth-child(n+10){display:none}
 html[data-ny-quality="low"] .ny-dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* New Year gift — uses the same centered dialog, gold/silver motion, and Liquid Glass close. */
+.ny-gift-dialog{width:min(90vw,445px);text-align:center}
+.ny-gift-cover{min-height:0;padding:36px 26px 26px;display:flex;flex-direction:column;gap:8px}
+.ny-gift-cover h1{font-size:clamp(28px,6.5vw,39px);color:#fff3d4;animation:ny-cover-greeting .65s cubic-bezier(.15,.85,.25,1.15) both}
+.ny-gift-ice{width:110px;height:110px;filter:drop-shadow(0 6px 16px #91d8ff88);animation:ny-gift-in .85s .16s cubic-bezier(.2,.8,.25,1.2) both}
+.ny-gift-ice svg{display:block;width:100%;height:100%}
+.ny-gift-label{font-size:clamp(22px,6vw,34px);line-height:1.13;font-weight:900;color:#ffdfa0;letter-spacing:-.04em;animation:ny-cover-greeting .6s .35s both}
+.ny-gift-body{text-align:center;padding:24px 24px 26px}
+.ny-gift-body .glass-btn{display:block;margin:20px auto 0;min-width:144px}
+@keyframes ny-gift-in{from{opacity:0;transform:scale(.45) rotate(-17deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ny-gift-ice,.ny-gift-label,.ny-gift-cover h1{animation:none!important}}
