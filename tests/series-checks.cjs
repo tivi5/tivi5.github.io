@@ -64,3 +64,12 @@ assert.equal(after.streak,2);assert.equal(after.frozen['2027-01-02'],'personal')
 const normal=context.streak({'2027-01-01':complete,'2027-01-02':complete},'2027-01-02',ny);
 assert.equal(normal.frozen['2027-01-01'],undefined);assert.equal(normal.streak,2);assert.equal(normal.balance,1);
 console.log('PASS: New Year grant cutoff, idempotency, capped reserve, thaw and normal progression.');
+
+const broken=context.streak({'2026-12-29':complete,'2026-12-30':complete,'2027-01-02':complete},'2027-01-02',{startDate:'2026-12-25',autoMissing:false});
+assert.equal(broken.streak,1);assert.equal(broken.lastBreak.from,2);assert.equal(broken.lastBreak.day,'2026-12-31');
+assert.equal(context.streak({'2027-01-02':complete},'2027-01-02',{startDate:'2026-12-25'}).lastBreak,null,'First ever reading is not a restart');
+assert.equal(after.lastBreak,null,'Protected gap is not a restart');
+const latest=context.streak({'2026-12-26':complete,'2026-12-27':complete,'2026-12-29':complete,'2027-01-02':complete},'2027-01-02',{startDate:'2026-12-25',autoMissing:false});
+assert.equal(latest.lastBreak.from,1,'Use the most recently lost streak not historical record');
+assert.equal(context.streak({'2027-01-01':complete},'2027-01-02',{startDate:'2026-12-25'}).lastBreak,null,'Do not break on unfinished current day');
+console.log('PASS: restart only after genuine break, first day and protected day unaffected.');
