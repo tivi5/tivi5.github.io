@@ -8,7 +8,7 @@
     },
     {
       "name": "Sénat",
-      "status": "indisponible"
+      "status": "ok"
     },
     {
       "name": "Sénat · vidéos",
@@ -53,6 +53,12 @@
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/am%C3%A9riques/20270101-%C3%A9tats-unis-donald-trump-impose-des-droits-de-douane-de-15-sur-le-cuivre-raffin%C3%A9-et-affole-les-march%C3%A9s",
       "published": 1798763377000
+    },
+    {
+      "title": "Soudan: des soldats ukrainiens auraient prêté main-forte aux FSR lors de la chute d'El-Fasher",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20270101-soudan-des-soldats-ukrainiens-auraient-pr%C3%AAt%C3%A9-main-forte-aux-fsr-lors-de-la-chute-d-el-fasher",
+      "published": 1798762960000
     },
     {
       "title": "France: un «même acteur malveillant» soupçonné derrière les cyberattaques contre les sites des services publics",
@@ -121,243 +127,195 @@
       "published": 1798738642000
     },
     {
-      "title": "Cuba: dans l’ombre du président Miguel Diaz-Canel, comment la famille Castro continue de peser sur le pouvoir",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/am%C3%A9riques/20261231-cuba-dans-l-ombre-du-pr%C3%A9sident-miguel-diaz-canel-comment-la-famille-castro-continue-de-peser-sur-le-pouvoir",
-      "published": 1798737376000
-    },
-    {
       "title": "Des peluches dopées à l'IA pour les tout-petits ? Une idée très dangereuse, met en garde un collectif de chercheurs",
       "source": "Reporterre",
       "url": "https://reporterre.net/Des-peluches-dopees-a-l-IA-pour-les-tout-petits-Une-idee-tres-dangereuse-met-en-garde-un",
       "published": 1798737021000
-    },
-    {
-      "title": "« On a appelé notre première fille “Soline” » : quand un amour naît dans la lutte contre les mégabassines",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/On-a-appele-notre-premiere-fille-Soline-Max-et-Axel-un-amour-ne-dans-la-lutte-contre-les",
-      "published": 1798731824000
-    },
-    {
-      "title": "« Pourquoi adorons-nous le loup d'Intermarché alors que nous abattons ceux de nos montagnes ? »",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Pourquoi-adorons-nous-le-loup-d-Intermarche-alors-que-nous-abattons-ceux-de-nos-montagnes",
-      "published": 1798731624000
-    },
-    {
-      "title": "« Nous n'abandonnons pas notre révolution » : en Syrie, les Kurdes du Rojava continuent de défendre leurs acquis féministes et écologistes",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Nous-n-abandonnons-pas-notre-revolution-en-Syrie-les-Kurdes-du-Rojava-continuent-de",
-      "published": 1798731341000
-    },
-    {
-      "title": "« La fin du mythe » de toute puissance : la Californie rattrapée par un El Niño « sans précédent »",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/La-fin-du-mythe-l-illusion-de-toute-puissance-de-la-Californie-rattrapee-par-un-El-Nino",
-      "published": 1798731276000
-    },
-    {
-      "title": "« Il n'y a plus rien à Cuba » : le pays du bio fragilisé par l'offensive de Trump",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/Il-n-y-a-plus-rien-a-Cuba-le-pays-du-bio-fragilise-par-l-offensive-de-Trump",
-      "published": 1798731051000
-    },
-    {
-      "title": "Les membres de la délégation parlementaire française auprès de l'OSCE appellent au respect absolu de la trêve en Ukraine et à sa prolongation, en condamnant les",
-      "source": "Sénat",
-      "url": "https://www.senat.fr//salle-de-presse/communiques-de-presse/presse/31-12-2026/la-delegation-parlementaire-francaise-aupres-de-losce-appellent-au-respect-absolu-de-la-treve-en-ukraine-et-a-sa-prolongation-en-condamnant-les-attaques-russes-dhier.html",
-      "published": 1798730970000
-    },
-    {
-      "title": "« L'État s'attaque aux petits producteurs » : Bercy veut signer l'arrêt de mort du photovoltaïque",
-      "source": "Reporterre",
-      "url": "https://reporterre.net/L-Etat-s-attaque-aux-petits-producteurs-Bercy-veut-resilier-222-000-contrats-d",
-      "published": 1798730666000
     }
   ],
   "events": [],
   "agenda": [
     {
-      "title": "Security Council Media Stakeout (Programme of work; other matters…",
+      "title": "Security Council Media Stakeout (Programme of work; Other matters…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1q/k1q2e94vys",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "UN Secretary-General's last day at Headquarters",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Secretary-General Guterres last day, Yemen & other topics - Daily…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798773765497
+      "checked": 1798777174949
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798773765497,
-    "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798761339755,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798777174949,
+    "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798777174949,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798770759719,
-    "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798761339755,
+    "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798777174949,
     "UCK5wDULXMDasfob_yHPI2rQ:live": 1798770759719,
-    "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798761339755
+    "UCK5wDULXMDasfob_yHPI2rQ:upcoming": 1798777174949
   },
   "searchBudget": {
     "day": "2026-12-31",
-    "count": 50
+    "count": 54
   },
-  "lastDiscovery": 1798773765497,
-  "scannedAt": 1798773765497
+  "lastDiscovery": 1798777174949,
+  "scannedAt": 1798777174949
 }
