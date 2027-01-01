@@ -2,6 +2,170 @@ window.TIVI5_EDITIONS = {
   "schema": 1,
   "editions": [
     {
+      "date": "2027-01-01",
+      "label": "édition du vendredi 1er janvier · actualités du matin",
+      "stories": [
+        {
+          "cat": "alerte",
+          "title": "Tempête Éric : aucun train régional en Bretagne ce vendredi",
+          "fact": "Les trains du réseau BreizhGo restent à quai toute la journée du 1er janvier. Météo-France prévoit des rafales pouvant atteindre 130 km/h sur le littoral entre la Bretagne et le Cotentin. Le vent doit ensuite gagner l’intérieur des terres.",
+          "why": "Pour ceux qui rentrent du réveillon, les autorités recommandent de reporter les trajets non indispensables. Même à pied, il faut se méfier des chutes de branches et des objets emportés par le vent.",
+          "sources": [
+            [
+              "Météo-France · 31 décembre 2026",
+              "https://meteofrance.com/actualites/meteo-du-nouvel-an-la-tempete-eric-traverse-le-pays"
+            ],
+            [
+              "franceinfo · 31 décembre 2026",
+              "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/vents-violents-transports-perturbes-deplacements-deconseilles-a-quoi-faut-il-s-attendre-au-passage-de-la-tempete-eric-le-1er-janvier_8351105.html"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Vent violent",
+            "context": "Météo-France déconseille de monter sur un toit pendant la tempête."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Prop_vane_anemometer.jpg/1280px-Prop_vane_anemometer.jpg",
+          "imageCredit": {
+            "author": "Courtesy: U.S. Department of Energy's Atmospheric Radiation Measurement Program.",
+            "caption": "Anémomètre à hélice utilisé pour mesurer le vent aux États-Unis, mai 2003. Illustration.",
+            "license": "Domaine public",
+            "url": "https://commons.wikimedia.org/wiki/File:Prop_vane_anemometer.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        },
+        {
+          "cat": "politique",
+          "title": "Pour ses derniers vœux, Emmanuel Macron appelle à l’unité",
+          "fact": "À quelques mois de la présidentielle, Emmanuel Macron a défendu jeudi soir le bilan de ses deux mandats devant les Français. Le chef de l’État a reconnu n’avoir « pas tout réussi » et a présenté l’unité du pays comme « notre bien le plus précieux ».",
+          "why": "Le président a aussi demandé de poursuivre le soutien à l’Ukraine face à la Russie. Il a cité deux formes d’aide concrètes, la fourniture de matériel militaire et les financements.",
+          "sources": [
+            [
+              "franceinfo · 31 décembre 2026",
+              "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html"
+            ],
+            [
+              "20 Minutes · 31 décembre 2026",
+              "https://www.20minutes.fr/politique/4272975-20261231-voeux-emmanuel-macron-faut-retenir-derniere-allocution-president?at_medium=display&at_campaign=149"
+            ],
+            [
+              "Élysée · vidéo · 31 décembre 2026",
+              "https://www.elysee.fr/emmanuel-macron/2026/12/31/voeux-aux-francais-pour-2027"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "10 ans",
+            "context": "La durée cumulée de deux mandats présidentiels de cinq ans."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Emmanuel_Macron_March_2024_%284%29.jpg/1280px-Emmanuel_Macron_March_2024_%284%29.jpg",
+          "imageCredit": {
+            "author": "© Présidence belge du Conseil de l’Union européenne / Julien Nizet",
+            "caption": "Emmanuel Macron au sommet sur l’énergie nucléaire à Bruxelles, le 21 mars 2024. Archive.",
+            "license": "CC BY 2.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_March_2024_%284%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "France Titres suspend ses services en ligne après une intrusion",
+          "fact": "Le ministère de l’Intérieur a annoncé jeudi la suspension temporaire de tous les services en ligne de France Titres, anciennement ANTS. Les demandes de permis de conduire avaient déjà été interrompues mercredi soir. Le site sert aussi aux démarches pour les passeports et les cartes d’identité.",
+          "why": "Des données personnelles ont pu être dérobées. Le ministère indique que les vérifications se poursuivent et que la réouverture dépendra des travaux de sécurisation.",
+          "sources": [
+            [
+              "franceinfo · Radio France · 31 décembre 2026",
+              "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html"
+            ],
+            [
+              "20 Minutes avec AFP · 31 décembre 2026, actualisé le 1er janvier",
+              "https://www.20minutes.fr/high-tech/4272956-20261231-cyberattaques-cartes-identite-passeports-site-france-titres-suspendu-tour?at_medium=display&at_campaign=149"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "Délai inconnu",
+            "context": "Le communiqué de jeudi ne fixe aucune date de reprise."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Passeport_fran%C3%A7ais_annul%C3%A9.jpg/1280px-Passeport_fran%C3%A7ais_annul%C3%A9.jpg",
+          "imageCredit": {
+            "author": "© MathieuMD / Wikimedia Commons / CC BY-SA 4.0",
+            "caption": "Passeport français annulé, photographié le 12 octobre 2016. Illustration.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:Passeport_fran%C3%A7ais_annul%C3%A9.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        },
+        {
+          "cat": "info",
+          "title": "Le timbre vert augmente de 15 centimes",
+          "fact": "Envoyer une lettre verte de 20 grammes maximum en France métropolitaine coûte 1,67 euro à partir de ce vendredi, contre 1,52 euro en 2026. Pour dix cartes de vœux expédiées séparément à ce tarif, il faut désormais compter 16,70 euros, soit 1,50 euro de plus.",
+          "why": "Le poids de l’enveloppe compte aussi. Si elle dépasse 20 grammes, le tarif passe à 3,34 euros jusqu’à 100 grammes, selon la nouvelle grille de La Poste.",
+          "sources": [
+            [
+              "20 Minutes · 31 décembre 2026",
+              "https://www.20minutes.fr/societe/4272602-20261231-chaudieres-loyers-soins-timbres-change-1er-janvier-2027?at_medium=display&at_campaign=149"
+            ],
+            [
+              "La Poste · tarifs du 1er janvier 2027",
+              "https://www.laposte.fr/tarifs-postaux-courrier-lettres-timbres"
+            ]
+          ],
+          "key": {
+            "type": "text",
+            "value": "20 grammes",
+            "context": "Premier seuil à surveiller si vous glissez des photos dans votre courrier."
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Bo%C3%AEte_aux_lettres_1990.jpg/1280px-Bo%C3%AEte_aux_lettres_1990.jpg",
+          "imageCredit": {
+            "author": "Janekvorik",
+            "caption": "Boîte aux lettres de La Poste photographiée en février 2008. Illustration.",
+            "license": "Domaine public",
+            "url": "https://commons.wikimedia.org/wiki/File:Bo%C3%AEte_aux_lettres_1990.jpg",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+          }
+        },
+        {
+          "cat": "sport",
+          "title": "À Charlotte, Wembanyama et Castle portent les Spurs",
+          "fact": "San Antonio a terminé l’année par une victoire 115 à 93 sur le parquet des Hornets jeudi soir. Le pivot français des Spurs, Victor Wembanyama, a inscrit 31 points et contré quatre tirs adverses. Les Spurs signent ainsi leur septième victoire de suite.",
+          "why": "À ses côtés, Stephon Castle a marqué 28 points et délivré 14 passes décisives. À eux deux, les joueurs ont inscrit plus de la moitié des points de San Antonio.",
+          "sources": [
+            [
+              "Basket USA · 31 décembre 2026",
+              "https://www.basketusa.com/news/983538/victor-wembanyama-et-stephon-castle-calment-les-hornets/"
+            ],
+            [
+              "TrashTalk · 31 décembre 2026",
+              "https://trashtalk.co/2026/12/31/victor-wembanyama-souhaite-la-bonne-annee-aux-hornets-31-points-14-rebonds-et-4-contres/"
+            ]
+          ],
+          "key": {
+            "type": "person",
+            "value": "Victor Wembanyama",
+            "role": "Pivot français des Spurs de San Antonio",
+            "context": "Près du panier, il protège le cercle en bloquant les tirs adverses.",
+            "portrait": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Victor_Wembanyama_San_Antonio_Spurs_2024.jpg/1280px-Victor_Wembanyama_San_Antonio_Spurs_2024.jpg",
+            "portraitCredit": {
+              "author": "Frenchieinportland",
+              "caption": "Victor Wembanyama à Portland, le 13 décembre 2024. Portrait d’archive détouré.",
+              "license": "CC BY 4.0",
+              "url": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg",
+              "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+            }
+          },
+          "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg/1280px-San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg",
+          "imageCredit": {
+            "author": "H4stings",
+            "caption": "Victor Wembanyama au lancer franc à Toronto, le 12 février 2024. Archive.",
+            "license": "CC BY-SA 4.0",
+            "url": "https://commons.wikimedia.org/wiki/File:San_Antonio_at_Toronto_-_Wembanyama_2024_%28cropped%29.jpg",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "label": "édition du jeudi 31 décembre · actualités du matin",
       "stories": [
