@@ -49,6 +49,14 @@ class TestDaily(unittest.TestCase):
         self.assertEqual(daily.select_copy('2026-12-25',edition(),CATALOG)['iosTitle'],'Tout commence aujourd’hui. 🩷')
         for item in CATALOG['specialMorning']:
             self.assertTrue(0<len(item['iosTitle'])<=80 and 0<len(item['body'])<=240)
+    def test_iran_copy_is_scoped_to_the_requested_edition(self):
+        iran=edition(special=True,label='édition spéciale · Iran')
+        copy=daily.select_copy('2027-01-02',iran,CATALOG)
+        self.assertEqual(copy['iosTitle'],'🚨 Édition spéciale · Iran')
+        self.assertIn('faits confirmés',copy['body'])
+        self.assertIn(daily.select_copy('2027-01-03',iran,CATALOG),CATALOG['specialMorning'])
+        self.assertIn(daily.select_copy('2027-01-02',edition(special=True),CATALOG),CATALOG['specialMorning'])
+        self.assertIn(daily.select_copy('2027-01-02',edition(),CATALOG),CATALOG['morning'])
     def test_public_validation_and_unique_campaign(self):
         sender=Sender()
         with patch.object(daily,'datetime',Clock),patch.object(daily,'fetch',make_fetch([edition(special=True)])):

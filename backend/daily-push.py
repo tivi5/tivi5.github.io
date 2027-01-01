@@ -53,6 +53,11 @@ def is_special(edition):
     return edition.get('special') is True or edition.get('kind')=='special' or bool(re.match(r'^édition spéciale\b',str(edition.get('label','')),re.I))
 
 def select_copy(day,edition,catalog):
+    if day=='2027-01-02' and edition.get('special') is True and edition.get('label')=='édition spéciale · Iran':
+        return {
+            'iosTitle': '🚨 Édition spéciale · Iran',
+            'body': 'Cinq éclairages pour comprendre l’actualité en Iran, les faits confirmés et les informations encore provisoires.',
+        }
     if is_special(edition):
         items=catalog['specialMorning']
     elif day=='2026-12-25':
