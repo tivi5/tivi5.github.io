@@ -27,7 +27,7 @@ const css=document.createElement('style');css.textContent="\n.breaking-card{posi
 .breaking-card .breaking-cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2;pointer-events:none}
 .breaking-card[data-photo="true"]:not([data-display="compact"])::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(161,0,66,.98) 0%,rgba(190,0,78,.92) 38%,rgba(166,0,69,.12) 100%),linear-gradient(0deg,#a50048a0,transparent)}
 .breaking-card[data-photo="true"][data-display="compact"]{grid-template-columns:minmax(0,1fr) 24px}
-.breaking-card[data-photo="true"][data-display="compact"] .breaking-cover-photo{position:absolute;inset:0 0 0 auto;width:48%;height:100%;object-fit:cover;z-index:-2;opacity:1;border:0;border-radius:0}
+.breaking-card[data-photo="true"][data-display="compact"] .breaking-cover-photo{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:cover;z-index:-2;opacity:1;border:0;border-radius:0;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
 .breaking-card[data-photo="true"][data-display="compact"]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#c40050 0%,#ad0049 43%,#aa0049e0 58%,#a5004870 100%)}
 .breaking-card[data-photo="true"][data-display="compact"] .breaking-link{grid-column:2}
 .breaking-card[data-photo="true"][data-display="compact"] .breaking-label time{text-shadow:0 1px 5px #590026}
