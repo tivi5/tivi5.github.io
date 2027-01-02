@@ -49,10 +49,34 @@
   ],
   "headlines": [
     {
+      "title": "«Entre chiens et louves»: le Cirque Le Roux entre en piste au théâtre des Champs-Elysées",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/reportage-culture/20270101-entre-chiens-et-louves-le-cirque-le-roux-entre-en-piste-au-th%C3%A9%C3%A2tre-des-champs-elys%C3%A9es",
+      "published": 1798847604000
+    },
+    {
+      "title": "L'ancrage africain de TV5 Monde",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/chronique-des-m%C3%A9dias/20270101-l-ancrage-africain-de-tv5-monde",
+      "published": 1798845010000
+    },
+    {
+      "title": "Venezuela, un an après la chute de Maduro: «On vit comme des pauvres dans un pays de riches»",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/podcasts/reportage-international/20270101-venezuela-un-an-apr%C3%A8s-la-chute-de-maduro-on-vit-comme-des-pauvres-dans-un-pays-de-riches",
+      "published": 1798844575000
+    },
+    {
       "title": "DIRECT - Les États-Unis et Israël bombardent l'Iran, Trump évoque une «attaque rarement vue»",
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/moyen-orient/20270101-en-direct-iran-des-explosions-entendues-dans-le-centre-de-t%C3%A9h%C3%A9ran-%C3%A0-machhad-et-%C3%A0-ispahan",
       "published": 1798844502000
+    },
+    {
+      "title": "Est de la RDC: la trêve déjà fragilisée, le FRN dénonce des attaques",
+      "source": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20270101-est-de-la-rdc-la-tr%C3%AAve-d%C3%A9j%C3%A0-fragilis%C3%A9e-le-frn-d%C3%A9noncent-des-attaques",
+      "published": 1798841954000
     },
     {
       "title": "Les ventes de voiture neuves en hausse en France en 2026, portées par l'électrique",
@@ -95,54 +119,6 @@
       "source": "RFI",
       "url": "https://www.rfi.fr/fr/afrique-foot/20270101-arthur-sales-joueur-du-mamelodi-sundowns-est-mort-deux-semaines-apr%C3%A8s-un-choc-violent-%C3%A0-l-entra%C3%AEnement",
       "published": 1798824639000
-    },
-    {
-      "title": "Mort de Louie Pérez, cofondateur de Los Lobos",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/musique/20270101-mort-de-louie-p%C3%A9rez-cofondateur-de-los-lobos",
-      "published": 1798824295000
-    },
-    {
-      "title": "Hacker pour protéger: Martha Root, la hackeuse allemande déguisée en Power Ranger",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/europe/20270101-hacker-pour-prot%C3%A9ger-martha-root-la-hackeuse-allemande-d%C3%A9guis%C3%A9e-en-power-ranger",
-      "published": 1798824017000
-    },
-    {
-      "title": "L'Iran resserre son blocus sur le détroit d'Ormuz contre les navires transitant par Israël",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/moyen-orient/20270101-l-iran-resserre-son-blocus-sur-le-d%C3%A9troit-d-ormuz-contre-les-navires-transitant-par-isra%C3%ABl",
-      "published": 1798822808000
-    },
-    {
-      "title": "Erasmus, une expérience qui marque l'histoire de la jeunesse européenne",
-      "source": "RFI",
-      "url": "https://www.rfi.fr/fr/podcasts/invit%C3%A9-international/20270101-erasmus-une-exp%C3%A9rience-qui-marque-l-histoire-de-la-jeunesse-europ%C3%A9enne",
-      "published": 1798816283000
-    },
-    {
-      "title": "Un des requins les plus rares du monde redécouvert sur YouTube après 100 ans de mystère",
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/un-des-requins-les-plus-rares-du-monde-redecouvert-sur-youtube-apres-100-ans-de-mystere-299703",
-      "published": 1798807232000
-    },
-    {
-      "title": "L’histoire méconnue de la guerre bactériologique contre les lapins d’Australie, qui s’est retournée contre la France",
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/lhistoire-meconnue-de-la-guerre-bacteriologique-contre-les-lapins-daustralie-qui-sest-retournee-contre-la-france-299685",
-      "published": 1798807199000
-    },
-    {
-      "title": "10 000 mercenaires grecs perdus au cœur de l’Empire perse : le récit de Xénophon cartographié",
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/10-000-mercenaires-grecs-perdus-au-coeur-de-lempire-perse-le-recit-de-xenophon-cartographie-299640",
-      "published": 1798807169000
-    },
-    {
-      "title": "Il y a 100 000 ans, des humains gagnaient l’Arabie, avant de s’y éteindre",
-      "source": "The Conversation France",
-      "url": "https://theconversation.com/il-y-a-100-000-ans-des-humains-gagnaient-larabie-avant-de-sy-eteindre-299642",
-      "published": 1798807138000
     }
   ],
   "events": [],
@@ -152,172 +128,172 @@
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1q/k1q2e94vys",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Meet-and-greet with Catherine Pollard, Caretaker Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0uob7hr",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Daily Press Briefing by the Spokesperson of the Secretary-General…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1a/k1ay5kw59h",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Press Conference: Ambassador Rui Vinhas, Permanent Representative…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11qwbydbi",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(1st meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1o/k1obr15glr",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(Part 1) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1j/k1jtq16uwm",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(2nd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k11/k11ilylu0q",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "2975th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1u/k1u04qt42o",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "2976th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k19/k19h7mhw2d",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(3rd meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1iyxae7ug",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(Part 2) Neptune Summit 2027 - Plenary Calls for Action",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1r/k1rwq43hww",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "(4th meeting) First Meeting of the Conference of the Parties…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d30b3wz6",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "2977th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1l/k1lfljajhz",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "2978th Meeting, 102nd Session, Committee on the Rights of the…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1d/k1d2udnllf",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "UN Secretary-General's last day at Headquarters",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k14/k144pht5az",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "António Guterres (UN Secretary-General) on threats…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1y/k1ybyuilrn",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "UNHRD Dubai: Inside the World's Largest Humanitarian…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1n/k1nbq5mw8m",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Catherine Pollard (UN Caretaker Secretary-General)…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1e/k1emmgu5m4",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Khalilur Rahman (President of the General Assembly…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k10/k10wicnibh",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "António Guterres (UN Secretary-General) on the Appointment…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1i/k1i93bpaah",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "António Guterres (UN Secretary-General) on World Peace…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1f6z0b1g9",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Farewell to UN Deputy Secretary-General, Amina J. Mohammed",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1f/k1fc0gjlsf",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Secretary-General Guterres last day, Yemen & other topics - Daily…",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k1g/k1g0qzk813",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     },
     {
       "title": "Guterres meets Mamdani (Urdu Subtitles)",
       "source": "Nations unies · UN Web TV",
       "url": "https://webtv.un.org/en/asset/k12/k12x5k516e",
       "status": "upcoming",
-      "checked": 1798849771842
+      "checked": 1798853533525
     }
   ],
   "discoveryByChannel": {
-    "UC5O114-PQNYkurlTg6hekZw:live": 1798849771842,
+    "UC5O114-PQNYkurlTg6hekZw:live": 1798853533525,
     "UC5O114-PQNYkurlTg6hekZw:upcoming": 1798840696256,
     "UCnflyRN1KOXDp6VM-_EZJgw:live": 1798849771842,
     "UCnflyRN1KOXDp6VM-_EZJgw:upcoming": 1798840696256,
@@ -326,8 +302,8 @@
   },
   "searchBudget": {
     "day": "2027-01-01",
-    "count": 47
+    "count": 48
   },
-  "lastDiscovery": 1798849771842,
-  "scannedAt": 1798849771842
+  "lastDiscovery": 1798853533525,
+  "scannedAt": 1798853533525
 }
