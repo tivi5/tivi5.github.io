@@ -133,3 +133,56 @@ body.reader-menu-return nav.tabs.mobile-docked{animation:readerDock187 .42s cubi
 @keyframes quizShuffleActive187{0%{opacity:0;transform:translateX(var(--offset)) scale(.8)}35%{opacity:1;transform:translateX(var(--offset)) rotate(12deg) scale(.9)}70%{transform:rotate(var(--tilt))}100%{transform:translateY(-13px) scale(1.09);opacity:1}}
 @keyframes quizLift187{from{transform:rotate(var(--tilt)) scale(.97)}to{transform:translateY(-13px) scale(1.09)}}
 @keyframes quizPop187{0%{transform:scale(.3);opacity:0}75%{transform:scale(1.17);opacity:1}100%{transform:scale(1)}}
+
+/* V188 — one loading transition, editorial glow and isolated test quiz. */
+.archive-story-card:after{background:linear-gradient(180deg,transparent 0%,transparent 29%,color-mix(in srgb,var(--story-accent) 24%,transparent) 53%,color-mix(in srgb,var(--story-accent) 76%,#07162a) 100%)}
+.archive-story-card .archive-story-category{border-radius:20px;padding:5px 10px;text-transform:none;font-size:11px;font-weight:800;color:#06235b}
+.archive-story-card.is-special .archive-story-category{color:#fff}
+.archive-story-card .archive-story-meta{padding:14px 15px}
+@media(prefers-reduced-motion:no-preference){.archive-story-card{animation:searchStory188 .32s cubic-bezier(.2,.8,.2,1) var(--story-delay,0ms) both}}
+@keyframes searchStory188{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+#articleView.search-direct[open]{animation:none!important}
+#articleView.search-direct .reader-reveal{display:none!important}
+/* The rings are drawn inside the art itself, no oversized shadows clipped at the portrait edge. */
+#candidateDirectory .cand-tile .cand-art:before,#candidateDetail .cand-detail-hero .cand-art:before{inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;transform:none;box-shadow:none;background:radial-gradient(circle closest-side at 50% 44%,#ffffff22 0 60%,#ffffff12 61% 70%,transparent 71% 75%,#ffffff15 76% 82%,transparent 83% 88%,#ffffff0e 89% 95%,transparent 96%);animation:none}
+@media(prefers-reduced-motion:no-preference){#candidateDirectory .cand-tile .cand-art:before,#candidateDetail[open] .cand-detail-hero .cand-art:before{animation:candRings188 .45s ease both}}
+@keyframes candRings188{from{opacity:0}to{opacity:1}}
+#candidateDetail .cand-meta>div,#candidateDetail .cand-context,#candidateDetail .cand-proposal-cards li,#candidateDetail .cand-source-block{position:relative;isolation:isolate;border:1px solid color-mix(in srgb,var(--cand) 25%,var(--border));border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--cand) 12%,var(--surface)),var(--surface) 66%);box-shadow:inset 0 1px 0 #ffffff35,0 8px 25px color-mix(in srgb,var(--cand) 14%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#candidateDetail .cand-context:after{display:none}
+#candidateDetail .cand-meta>div{padding:18px}
+#candidateDetail .cand-proposal-cards li{padding:20px}
+#candidateDetail .cand-source-block{padding:20px;margin-top:24px}
+#candidateDetail .cand-source-block h3{margin-top:0}
+#candidateDetail .cand-source-block p:last-child{margin-bottom:0}
+#presidential #tiviQuizEntry[hidden]{display:none!important}
+/* No giant colored dialog; only the question panel is glass. All movement remains in the cards. */
+html body #tiviQuiz[open]{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;color:var(--fg);width:min(650px,calc(100vw - 20px));max-height:calc(100dvh - 20px)!important}
+#tiviQuiz::backdrop{background:var(--bg);opacity:.86;backdrop-filter:blur(10px)}
+#tiviQuiz .quiz-shell{background:none;padding:14px clamp(8px,2.4vw,16px) 25px;overflow:visible}
+#tiviQuiz .quiz-top{margin:0 0 6px}
+#tiviQuiz .quiz-top small{color:var(--fg-dim)}
+#tiviQuiz .quiz-close{background:var(--surface);color:var(--fg);border:1px solid var(--border2);box-shadow:inset 0 1px 5px #fff3,0 5px 15px #0001}
+#tiviQuiz .quiz-body{animation:none!important}
+#tiviQuiz .quiz-panel{position:relative;z-index:2;margin:0 auto;width:min(100%,520px);box-sizing:border-box;padding:clamp(16px,3vw,26px);border:1px solid var(--border2);border-radius:26px;background:var(--surface);box-shadow:inset 0 1px 0 #ffffff35,0 10px 38px #ff6b001b;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#tiviQuiz .quiz-panel h2{color:var(--fg)}#tiviQuiz .quiz-panel p,#tiviQuiz .quiz-history,#tiviQuiz .quiz-feedback a{color:var(--fg-dim)}
+#tiviQuiz .quiz-score{color:#ff005c}
+#tiviQuiz .quiz-stack{position:relative;isolation:isolate;width:min(100%,420px);box-sizing:border-box;margin:8px auto 18px;gap:7px;padding:17px 5px 10px;overflow:visible;pointer-events:none;perspective:none}
+#tiviQuiz .quiz-card{min-width:0;aspect-ratio:3/4;border-radius:14px;color:#fff;transform:rotate(var(--tilt));animation:none}
+#tiviQuiz .quiz-card.active{transform:translateY(-8px) scale(1.06)}
+#tiviQuiz .quiz-mark{font-size:clamp(19px,5vw,36px)}
+#tiviQuiz .quiz-choices button{color:var(--fg);background:var(--surface2);border-color:var(--border)}
+#tiviQuiz .quiz-action{background:#ff6b00;color:#fff;border:0}
+#tiviQuiz .quiz-choices button.correct{color:#fff;background:#cf0750;border-color:#ff7f9e}
+#tiviQuiz .quiz-choices button.incorrect{color:#fff;background:#59688c;border-color:#a6b8e4}
+#tiviQuiz .quiz-feedback:empty{display:none}
+#tiviQuiz .quiz-feedback strong{color:var(--fg)}
+#tiviQuiz .quiz-feedback.is-correct,#tiviQuiz .quiz-feedback.is-incorrect{background:var(--surface2)}
+@media(prefers-reduced-motion:no-preference){
+#tiviQuiz .quiz-stack.quiz-phase-intro .quiz-card{animation:shuffle188 .64s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j)*35ms)}
+#tiviQuiz .quiz-stack.quiz-phase-intro .quiz-card.active{animation-name:shuffleActive188;animation-duration:.78s}
+#tiviQuiz .quiz-stack.quiz-phase-question .quiz-card.active{animation:lift188 .32s cubic-bezier(.2,.8,.2,1) both}
+#tiviQuiz .quiz-stack.quiz-phase-answered .quiz-symbol{animation:quizPop187 .34s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes shuffle188{0%{transform:translateX(var(--offset)) rotate(calc(var(--tilt)*-1)) scale(.86);opacity:.7}45%{transform:translateX(calc(var(--offset)*.55)) rotate(calc(var(--tilt)*1.5)) scale(.94);opacity:1}100%{transform:rotate(var(--tilt));opacity:1}}
+@keyframes shuffleActive188{0%{transform:translateX(var(--offset)) rotate(12deg) scale(.86);opacity:.7}45%{transform:translateX(calc(var(--offset)*.55)) rotate(-6deg) scale(.94);opacity:1}78%{transform:rotate(var(--tilt))}100%{transform:translateY(-8px) scale(1.06);opacity:1}}
+@keyframes lift188{from{transform:rotate(var(--tilt))}to{transform:translateY(-8px) scale(1.06)}}
