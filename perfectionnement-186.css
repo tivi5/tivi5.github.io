@@ -70,3 +70,9 @@ html body #candidateDetailClose{right:auto!important;left:max(16px,env(safe-area
 #candidateDetail .coach-in-dialog{position:relative!important;top:auto!important;margin-top:64px!important}
 
 #profil .coach-in-dialog{position:relative!important;top:auto!important;margin:12px 0!important}
+/* V186 live verification: override the legacy full-screen dialog reset. */
+html body #tiviQuiz[open]{position:fixed!important;inset:0!important;margin:auto!important;height:fit-content!important;max-height:calc(100dvh - 26px)!important;transform:none!important}
+html:has(#tiviQuiz[open],#candidateDetail[open]) body{overflow:hidden}
+#presidential .election-grid>.tivi-quiz-entry{order:4}
+#candidateDetail .coach-in-dialog{position:fixed!important;top:auto!important;bottom:18px!important;left:50%!important;transform:translateX(-50%);margin:0!important;z-index:10!important}
+#candidateDetail .tivi-coach-target{outline:none!important;box-shadow:none!important;border-radius:0!important}
