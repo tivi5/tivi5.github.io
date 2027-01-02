@@ -135,16 +135,16 @@
       "restore(indexes){if(window.TIVI5_READER_SPECIAL_MODE"
     ],
     [
-      "function reportArticleRead(index,fromCard=false){if(window.TIVI5_NEW_YEAR?.testing?.())return;if((!article.open",
-      "function reportArticleRead(index,fromCard=false){if((!article.open"
+      "function reportArticleRead(index,fromCard=false){if(archiveSearchReturn)return;if(window.TIVI5_NEW_YEAR?.testing?.())return;if((!article.open",
+      "function reportArticleRead(index,fromCard=false){if(archiveSearchReturn)return;if((!article.open"
     ],
     [
       "get indexes(){return window.TIVI5_NEW_YEAR?.testing?.()?[]:[...seen]}",
       "get indexes(){return [...seen]}"
     ],
     [
-      "function save(){if(window.TIVI5_NEW_YEAR?.testing?.()){packOpened=true;return;}if(window.TIVI5_READER_SPECIAL_MODE===true)return;",
-      "function save(){if(window.TIVI5_READER_SPECIAL_MODE===true)return;"
+      "function save(){if(archiveSearchReturn){packOpened=true;return;}if(window.TIVI5_NEW_YEAR?.testing?.()){packOpened=true;return;}if(window.TIVI5_READER_SPECIAL_MODE===true)return;",
+      "function save(){if(archiveSearchReturn){packOpened=true;return;}if(window.TIVI5_READER_SPECIAL_MODE===true)return;"
     ],
     [
       "window.TIVI5_READER_SPECIAL_MODE!==true&&!window.TIVI5_NEW_YEAR?.testing?.()&&!/démonstration/i",
