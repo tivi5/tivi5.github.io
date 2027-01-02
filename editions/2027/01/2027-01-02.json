@@ -1,0 +1,168 @@
+{
+  "date": "2027-01-02",
+  "label": "édition spéciale · Iran",
+  "special": true,
+  "stories": [
+    {
+      "cat": "alerte",
+      "title": "Les États-Unis et Israël relancent leurs frappes contre l’Iran",
+      "fact": "Dans la nuit de vendredi à samedi, les États-Unis et Israël ont lancé une nouvelle offensive conjointe contre l’Iran. Donald Trump a annoncé l’opération. Des journalistes de l’AFP ont entendu plusieurs détonations à Téhéran.",
+      "why": "L’armée israélienne affirme avoir visé des sites militaires et des commandants. Au bouclage, l’étendue des dégâts et le bilan humain restent incertains. Cette offensive marque une reprise des opérations d’ampleur après plusieurs mois d’accalmie relative.",
+      "sources": [
+        [
+          "Associated Press · 2 janvier 2027, actualisation de nuit",
+          "https://apnews.com/article/3bc20ac4ffa4604c708d16c3c0dfce1a"
+        ],
+        [
+          "AFP sur TV5MONDE · 2 janvier 2027, actualisé à 03 h 32",
+          "https://information.tv5monde.com/international/les-etats-unis-et-israel-frappent-nouveau-liran-2850986?amp="
+        ]
+      ],
+      "key": {
+        "type": "text",
+        "value": "Téhéran",
+        "context": "Des détonations ont été constatées dans la capitale iranienne."
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/U_S_Forces_Launch_Operation_Epic_Fury_%289542157%29.jpg/1280px-U_S_Forces_Launch_Operation_Epic_Fury_%289542157%29.jpg",
+      "imageCredit": {
+        "author": "U.S. Navy",
+        "caption": "Avions sur le porte-avions USS Abraham Lincoln au début de l’offensive de février 2026. Archive.",
+        "license": "Domaine public aux États-Unis",
+        "url": "https://commons.wikimedia.org/wiki/File:U_S_Forces_Launch_Operation_Epic_Fury_%289542157%29.jpg",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    },
+    {
+      "cat": "alerte",
+      "title": "L’Iran annonce une riposte et des sirènes retentissent en Israël",
+      "fact": "Les autorités iraniennes ont annoncé des tirs de missiles et de drones en réponse aux frappes. Les sirènes d’alerte ont retenti en Israël. Des journalistes de l’AFP ont entendu des explosions à Tel-Aviv, ainsi qu’à Dubaï et en Irak.",
+      "why": "Aux Émirats arabes unis, les autorités ont demandé aux habitants de se mettre à l’abri. L’origine de toutes les explosions signalées et le bilan des tirs font encore l’objet de vérifications.",
+      "sources": [
+        [
+          "Associated Press · 2 janvier 2027, actualisation de nuit",
+          "https://apnews.com/article/3bc20ac4ffa4604c708d16c3c0dfce1a"
+        ],
+        [
+          "AFP sur TV5MONDE · 2 janvier 2027, actualisé à 03 h 32",
+          "https://information.tv5monde.com/international/les-etats-unis-et-israel-frappent-nouveau-liran-2850986?amp="
+        ],
+        [
+          "The National · 2 janvier 2027",
+          "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+        ]
+      ],
+      "key": {
+        "type": "text",
+        "value": "Plusieurs pays",
+        "context": "Les alertes se sont étendues au-delà de l’Iran et d’Israël."
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Missile_interception_fragments_of_an_Iranian_missile_hit_Haifa_oil_refineries_in_Haifa_Bay%2C_March%2C_19_2026.jpg/1280px-Missile_interception_fragments_of_an_Iranian_missile_hit_Haifa_oil_refineries_in_Haifa_Bay%2C_March%2C_19_2026.jpg",
+      "imageCredit": {
+        "author": "Hanay",
+        "caption": "Fumée à Haïfa après la chute de débris d’interception, le 19 mars 2026. Archive.",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Missile_interception_fragments_of_an_Iranian_missile_hit_Haifa_oil_refineries_in_Haifa_Bay%2C_March%2C_19_2026.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "cat": "info",
+      "title": "À Dubaï, Emirates suspend temporairement les enregistrements",
+      "fact": "La compagnie Emirates a suspendu dans la matinée les enregistrements pour ses vols au départ de Dubaï. Elle demande aux passagers concernés de ne pas se rendre à l’aéroport jusqu’à nouvel ordre. La mesure intervient alors que plusieurs espaces aériens de la région sont perturbés.",
+      "why": "Pour les voyageurs, cette suspension peut affecter des correspondances entre l’Europe et l’Asie. La compagnie invite chacun à vérifier le statut de son vol avant de partir.",
+      "sources": [
+        [
+          "The National · 2 janvier 2027",
+          "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+        ],
+        [
+          "Gulf News · 2 janvier 2027",
+          "https://gulfnews.com/business/aviation/emirates-temporarily-suspends-check-in-for-all-flights-departing-dubai-1.500802983"
+        ],
+        [
+          "Khaleej Times · 2 janvier 2027",
+          "https://www.khaleejtimes.com/business/aviation/emirates-suspends-check-in-flights-departing-dubai-january-2"
+        ]
+      ],
+      "key": {
+        "type": "text",
+        "value": "Dubaï",
+        "context": "La mesure publiée concerne les vols Emirates au départ de Dubaï."
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Dubai_International_Airport_-_2024-10-24_-_Andy_Mabbett_-_65.jpg/1280px-Dubai_International_Airport_-_2024-10-24_-_Andy_Mabbett_-_65.jpg",
+      "imageCredit": {
+        "author": "Andy Mabbett",
+        "caption": "Aéroport international de Dubaï, terminal 2, le 24 octobre 2024. Archive.",
+        "license": "CC BY-SA 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Dubai_International_Airport_-_2024-10-24_-_Andy_Mabbett_-_65.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "cat": "politique",
+      "title": "Londres retire temporairement son personnel diplomatique d’Iran",
+      "fact": "Le Royaume-Uni a annoncé vendredi le retrait temporaire de son personnel en Iran. Le ministère britannique des Affaires étrangères a invoqué la situation sécuritaire et présenté cette décision comme une mesure de précaution.",
+      "why": "L’annonce a précédé la confirmation publique de la nouvelle offensive. Londres indique que son ambassade à Téhéran continue de fonctionner à distance. Le ministère n’a pas annoncé de date pour le retour de ses agents.",
+      "sources": [
+        [
+          "Reuters sur MarketScreener · 1er janvier 2027",
+          "https://uk.marketscreener.com/news/uk-temporarily-withdraws-staff-from-iran-over-security-concerns-ce7959d9df8df223"
+        ],
+        [
+          "TF1 Info avec AFP · 1er janvier 2027",
+          "https://www.tf1info.fr/international/par-precaution-le-royaume-uni-annonce-le-retrait-de-son-personnel-diplomatique-en-iran-2486041.html"
+        ],
+        [
+          "The National · 2 janvier 2027",
+          "https://www.thenationalnews.com/news/uae/2027/01/02/uae-wakes-up-to-further-turmoil-as-strikes-on-iran-resume/"
+        ]
+      ],
+      "key": {
+        "type": "text",
+        "value": "À distance",
+        "context": "Les services diplomatiques britanniques restent organisés depuis l’extérieur du pays."
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/UK_Embassy_in_Iran_August_2015_01.jpg/1280px-UK_Embassy_in_Iran_August_2015_01.jpg",
+      "imageCredit": {
+        "author": "Hamed Malekpour / Tasnim News Agency",
+        "caption": "Entrée de l’ambassade britannique à Téhéran, photographiée le 22 août 2015. Archive.",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:UK_Embassy_in_Iran_August_2015_01.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "cat": "politique",
+      "title": "L’Arabie saoudite demande un retour aux négociations",
+      "fact": "Après la reprise des frappes, le ministère saoudien des Affaires étrangères a appelé samedi à mettre fin à l’escalade et à revenir à la diplomatie. Dans son communiqué, Riyad demande de créer les conditions d’une reprise de la médiation conduite par le Qatar et le Pakistan.",
+      "why": "Ces deux pays participent aux efforts pour rapprocher les parties. Le communiqué saoudien demande de relancer ce processus, sans annoncer de nouveau rendez-vous.",
+      "sources": [
+        [
+          "Saudi Press Agency · communiqué du 2 janvier 2027",
+          "https://www.spa.gov.sa/en/N2770112"
+        ],
+        [
+          "Arab News · 2 janvier 2027",
+          "https://www.arabnews.com/saudi-arabia/saudi-arabia-calls-for-end-of-escalation-as-us-israel-launch-large-scale-attack-on-iran-3018533"
+        ],
+        [
+          "Associated Press · 2 janvier 2027, actualisation de nuit",
+          "https://apnews.com/article/3bc20ac4ffa4604c708d16c3c0dfce1a"
+        ]
+      ],
+      "key": {
+        "type": "text",
+        "value": "Qatar et Pakistan",
+        "context": "Les deux médiateurs cités par le ministère saoudien."
+      },
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Fumio_Kishida_and_Faisal_bin_Farhan_Al_Saud_20220719_%282%29_%28cropped%29.jpg/1280px-Fumio_Kishida_and_Faisal_bin_Farhan_Al_Saud_20220719_%282%29_%28cropped%29.jpg",
+      "imageCredit": {
+        "author": "Bureau de la communication du gouvernement japonais",
+        "caption": "Le ministre saoudien des Affaires étrangères lors d’une visite à Tokyo, le 19 juillet 2022. Archive recadrée.",
+        "license": "CC BY 4.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Faisal_bin_Farhan_Al_Saud_20220719_%282%29_%28cropped%29.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}
