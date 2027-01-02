@@ -136,16 +136,24 @@ function renderDays(d){
 // Official departmental vigilance, never inferred from wind or rain.
 let vigilanceFeed=null,vigilanceAt=0,vigilanceBusy=false,dept=null,deptPlace=null,deptChecked=false;
 const phenomenon={'1':'Vent','2':'Pluie-inondation','3':'Orages','4':'Crues','5':'Neige-verglas','6':'Canicule','7':'Grand froid','8':'Avalanches','9':'Vagues-submersion'};
+function freshVigilance(feed,n=Date.now()){
+ const issued=Date.parse(feed?.issuedAt);
+ return feed?.source==='Météo-France'&&Array.isArray(feed.periods)&&Number.isFinite(issued)&&issued<=n+300000&&n-issued<=18*3600000&&feed.periods.some(p=>Date.parse(p.begin)<=n&&Date.parse(p.end)>n);
+}
 function currentVigilance(){
- if(!dept||deptPlace!==place||!vigilanceFeed?.periods||vigilanceFeed.source!=='Météo-France')return null;
- const n=Date.now(),issued=Date.parse(vigilanceFeed.issuedAt);if(!Number.isFinite(issued)||issued>n+300000||n-issued>18*3600000)return null;
+ if(!dept||deptPlace!==place||!freshVigilance(vigilanceFeed))return null;
+ const n=Date.now();
  const candidates=vigilanceFeed.periods.filter(p=>Date.parse(p.end)>n&&Date.parse(p.begin)<=n+36*3600000).map(p=>({p,entry:p.departments?.[dept]})).filter(x=>x.entry&&[2,3,4].includes(x.entry.level));
  candidates.sort((a,b)=>b.entry.level-a.entry.level||Date.parse(a.p.begin)-Date.parse(b.p.begin));const x=candidates[0];if(!x)return null;
- const names=(x.entry.events||[]).filter(e=>e.level===x.entry.level).map(e=>phenomenon[String(e.id)]).filter(Boolean);
+ const names=(x.entry.events||[]).filter(e=>e.level===x.entry.level).map(e=>phenomenon[String(e.id)]?(phenomenon[String(e.id)]+(e.coastal?' (littoral)':'')):null).filter(Boolean);
  return {level:x.entry.level,label:['','','Jaune','Orange','Rouge'][x.entry.level],when:Date.parse(x.p.begin)>n?'Demain':'Aujourd’hui',names,dept};
 }
 function drawVigilance(){
- const a=currentVigilance(),banner=$('weatherVigilance');banner.hidden=!a;
+ const a=currentVigilance(),banner=$('weatherVigilance');
+ const inFrance=!!place&&(!place.country||place.country==='FR');
+ const unavailable=inFrance&&(!freshVigilance(vigilanceFeed)||deptPlace!==place||!dept||!vigilanceFeed.periods.some(p=>Date.parse(p.begin)<=Date.now()&&Date.parse(p.end)>Date.now()&&p.departments?.[dept]));
+ banner.hidden=!a&&!unavailable;
+ if(!a&&unavailable){banner.dataset.level='unavailable';$('weatherVigilanceTitle').textContent='Vigilance officielle indisponible';$('weatherVigilanceDetail').textContent='Consulter la carte Météo-France ↗';}
  if(a){banner.dataset.level=String(a.level);$('weatherVigilanceTitle').textContent='Vigilance '+a.label.toLowerCase()+' · '+a.when;$('weatherVigilanceDetail').textContent=(a.names.length?a.names.join(' · ')+' · ':'')+'Météo-France · dép. '+a.dept}
 }
 async function refreshVigilance(){
@@ -154,13 +162,14 @@ async function refreshVigilance(){
  try{
   if(Date.now()-vigilanceAt>5*60000){
    vigilanceAt=Date.now();
-   try{vigilanceFeed=await json('https://raw.githubusercontent.com/tivi5/tivi5.github.io/main/weather-vigilance.json?t='+Math.floor(Date.now()/300000))}catch{try{vigilanceFeed=await json('/weather-vigilance.json?t='+Math.floor(Date.now()/300000))}catch{}}
+   const tick=Math.floor(Date.now()/300000),urls=['https://raw.githubusercontent.com/tivi5/tivi5.github.io/main/weather-vigilance.json?t='+tick,'/weather-vigilance.json?t='+tick];
+   for(const url of urls){try{const next=await json(url);if(freshVigilance(next)){if(!freshVigilance(vigilanceFeed)||Date.parse(next.issuedAt)>=Date.parse(vigilanceFeed.issuedAt))vigilanceFeed=next;break}}catch{}}
   }
   if(place!==p)return;
   if(deptPlace!==p){deptPlace=p;dept=null;deptChecked=false}
   if(!deptChecked&&vigilanceFeed?.issuedAt&&p.country!=='XX'&&(!p.country||p.country==='FR')){
    // Coordinates already rounded by the existing weather settings.
-   try{const rows=await json('https://geo.api.gouv.fr/communes?'+new URLSearchParams({lat:p.lat,lon:p.lon,fields:'codeDepartement',format:'json'}));if(place!==p)return;const code=rows?.[0]?.codeDepartement;dept=typeof code==='string'&&/^(?:[0-9]{2}|2A|2B)$/.test(code)?code:null;deptChecked=true}catch{}
+   try{const rows=await json('https://geo.api.gouv.fr/communes?'+new URLSearchParams({lat:p.lat,lon:p.lon,fields:'codeDepartement',format:'json'}));if(place!==p)return;const code=rows?.[0]?.codeDepartement;dept=typeof code==='string'&&/^(?:[0-9]{2}|2A|2B)$/.test(code)?code:null;deptChecked=!!dept}catch{}
   }
  }finally{vigilanceBusy=false;if(place===p){drawVigilance();notifyWeather()}else setTimeout(refreshVigilance,0)}
 }

@@ -225,3 +225,5 @@
 @keyframes wxHubSnow{from{transform:translate(0,0)}to{transform:translate(30px,250px)}}
 @keyframes wxLightning{0%,19%,27%,100%{opacity:0}20%{opacity:.9}23%{opacity:.35}26%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.wx-sky[data-kind="storm"] .wx-sky-lightning{opacity:.45}}
+
+#weatherPanel .wx-vigilance[data-level="unavailable"]{background:#e8eef5;color:#233c58;border-color:#9eb4c9}
