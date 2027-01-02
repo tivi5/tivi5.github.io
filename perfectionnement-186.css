@@ -1,0 +1,72 @@
+/* V186 – durable refinements, independent of seasonal styles. */
+html{overflow-x:clip}
+.archive-recent{margin:0 auto 24px;width:min(100%,760px);box-sizing:border-box}
+.archive-recent h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.05em;margin:0 0 12px}
+.archive-search{width:100%;box-sizing:border-box;background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:18px;font:inherit;font-size:16px;padding:13px 16px;margin-bottom:12px}
+.archive-recent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.archive-recent-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;text-align:left;padding:16px;background:linear-gradient(145deg,#16477f,#0a234f);color:#fff;border:0;border-radius:20px;cursor:pointer;font:inherit;transition:scale .18s ease;min-height:130px}
+.archive-recent-card.is-special{background:linear-gradient(145deg,#e40059,#a00050)}
+.archive-recent-card:active{scale:.98}
+.archive-recent-card small{font-size:10px;font-weight:600;opacity:.85}
+.archive-recent-card strong{font-size:clamp(14px,2.1vw,20px);line-height:1.15;letter-spacing:-.03em}
+.archive-recent-card span{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.archive-more{margin-top:12px}
+@media(min-width:1050px){#articles .archive-recent{width:min(100%,900px)}.archive-recent-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.archive-recent-list{grid-template-columns:1fr}}
+.tivi-coach.coach-in-dialog{position:sticky!important;top:8px!important;left:auto!important;right:auto!important;margin:12px auto!important;width:min(310px,calc(100% - 32px))!important;max-width:100%;z-index:8;box-shadow:0 6px 24px #0002}
+.tivi-coach.coach-in-dialog:before{display:none}
+#weatherPanel,#candidateDetail,#pollResults,#articleView{overflow-x:hidden}
+#candidateDetail .cand-detail-shell{max-width:none!important}
+#candidateDetail .cand-detail-hero{box-sizing:border-box;width:100%;height:clamp(340px,53vh,560px);min-height:0;padding:64px max(24px,calc((100vw - 1060px)/2)) 40px}
+#candidateDetail .cand-detail-hero .cand-art{left:40%;right:max(0px,calc((100vw - 1200px)/2));}
+#candidateDetail .cand-detail-hero .cand-art:before{width:min(75%,510px);left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 20px #ffffff12,0 0 0 44px #ffffff0c}
+#candidateDetail .cand-hero-words{width:min(56%,580px);position:relative;z-index:2}
+#candidateDetail .cand-detail-hero h2{max-width:100%;font-size:clamp(34px,6.1vw,84px);line-height:.98;text-shadow:0 2px 22px #0004}
+#candidateDetail .cand-hero-party{display:block;font-size:clamp(13px,1.8vw,22px);line-height:1.2}
+.cand-hero-status{display:inline-block;background:#0005;border:1px solid #fff5;border-radius:999px;font-size:11px;font-weight:700;padding:6px 10px;margin-bottom:12px}
+#candidateDetail .cand-detail-content{max-width:1060px;margin:auto;padding:28px 24px 70px}
+#candidateDetail .cand-meta>div{border-left:4px solid var(--cand)}
+#candidateDetail .cand-proposal-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;padding:0}
+#candidateDetail .cand-proposal-cards li{position:relative;padding:16px 16px 16px 19px;border:1px solid var(--border);border-radius:20px;background:var(--surface);border-left:4px solid var(--cand)}
+html body #candidateDetailClose{right:auto!important;left:max(16px,env(safe-area-inset-left))!important;top:calc(env(safe-area-inset-top) + 14px)!important}
+@media(min-width:900px){#candidateDirectory .cand-directory-body{max-width:1080px}#candidateDirectory .cand-grid:not(.featured){grid-template-columns:repeat(4,minmax(0,1fr))}#candidateDirectory .cand-grid.featured{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){#candidateDetail .cand-detail-hero{height:clamp(295px,47vh,410px);padding:56px 18px 24px}#candidateDetail .cand-hero-words{width:66%}#candidateDetail .cand-detail-hero .cand-art{left:32%;right:0}#candidateDetail .cand-detail-content{padding:22px 18px 40px}}
+/* Quiz uses the same typography, circles and palette. Native dialog provides background and keyboard isolation. */
+#presidential .tivi-quiz-entry{position:relative;grid-column:1/-1;min-height:230px;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#10264f,#123a6e);color:white;padding:28px;display:flex;align-items:flex-start;flex-direction:column;justify-content:center;gap:10px}
+#presidential .tivi-quiz-entry h2{font-size:clamp(30px,5vw,45px);max-width:65%;margin:0;line-height:1;letter-spacing:-.06em}
+#presidential .tivi-quiz-entry p{max-width:65%;margin:0;color:#dbe5f9}
+#presidential .tivi-quiz-entry .candidate-launch{margin-top:8px;min-width:150px;background:#fff;color:#10264f;border:0}
+.tivi-quiz-entry-art{position:absolute;inset:0 0 0 55%;display:flex;align-items:center;justify-content:center;z-index:-1;background:radial-gradient(circle,#417cc444 0 32%,transparent 33% 42%,#4494fb24 43% 46%,transparent 47%)}
+.tivi-quiz-entry-art i{display:grid;place-items:center;width:clamp(52px,10vw,112px);aspect-ratio:3/4;border-radius:16px;font-weight:900;font-size:clamp(24px,6vw,60px);font-style:normal;background:#ff7800;transform:rotate(-16deg) translateX(13%);box-shadow:0 8px 26px #0005}.tivi-quiz-entry-art i:nth-child(2){z-index:2;background:#ef0058;transform:translateY(-13%)}.tivi-quiz-entry-art i:last-child{background:#4197fb;transform:rotate(15deg) translateX(-13%)}
+#tiviQuiz{box-sizing:border-box;padding:0;width:min(720px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 26px);border:1px solid #ffffff26;border-radius:28px;background:#10264b;color:white;overflow-y:auto;overflow-x:hidden;font:inherit;overscroll-behavior:contain}
+#tiviQuiz::backdrop{background:#07162eaa;backdrop-filter:blur(7px)}
+#tiviQuiz .quiz-shell{padding:24px clamp(18px,4vw,36px) 30px;background:radial-gradient(circle at 95% 0%,#285d9c99 0 19%,transparent 20% 27%,#275d9433 28% 30%,transparent 31%)}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px}
+.quiz-close{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff60;background:#ffffff25;box-shadow:inset 0 1px 5px #fff3,0 6px 15px #0002;color:white;border-radius:50%;font:inherit;font-size:27px;cursor:pointer;backdrop-filter:blur(12px)}
+.quiz-top small{font-size:10px;font-weight:700;letter-spacing:.08em;color:#d5e4fa}
+.quiz-body h2{font-size:clamp(27px,6vw,48px);line-height:1.05;letter-spacing:-.05em;margin:10px 0 12px}
+.quiz-body p{font-size:14px;line-height:1.5;color:#dbe5f6}
+.quiz-stack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:22px 0}
+.quiz-stack span{display:grid;place-items:center;aspect-ratio:3/4;border-radius:12px;font-size:clamp(22px,6vw,46px);font-weight:900;background:linear-gradient(145deg,#ef7800,#b84700);border:1px solid #fff3;box-shadow:0 5px 16px #0002;transform:rotate(-3deg)}
+.quiz-stack span:nth-child(even){transform:rotate(3deg)}
+.quiz-stack span.done{background:#27795d}.quiz-stack span.wrong{background:#a52b61}
+.quiz-stack span.active{background:#ed0057;transform:translateY(-7px)}
+.quiz-question{font-size:clamp(20px,4vw,30px);font-weight:800;line-height:1.25;letter-spacing:-.025em}
+.quiz-choices{display:grid;gap:9px;margin:18px 0}
+.quiz-choices button,.quiz-action{font:inherit;text-align:left;border-radius:16px;border:1px solid #ffffff38;background:#ffffff13;color:#fff;padding:13px 16px;cursor:pointer;font-weight:650}
+.quiz-choices button:disabled{opacity:1;cursor:default}
+.quiz-choices button.correct{background:#17664b;border-color:#76d6b3}.quiz-choices button.incorrect{background:#9e244b;border-color:#ffb0ca}
+.quiz-action{background:#fff;color:#11294e;text-align:center;margin-top:12px;width:100%;font-weight:800}
+.quiz-feedback{min-height:34px}.quiz-feedback strong{display:block;color:white}.quiz-feedback a{color:#dbe5f9;text-decoration:underline;font-size:12px}
+.quiz-score{font-size:clamp(70px,17vw,126px);font-weight:900;letter-spacing:-.09em;color:#fff;line-height:1.05;margin:13px 0}
+.quiz-history{font-size:12px;color:#c5d6ef}
+@keyframes quizArrival{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes quizScore{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:no-preference){.quiz-body.quiz-motion{animation:quizArrival .28s both}.quiz-score{animation:quizScore .55s both}}
+@media(max-width:600px){#presidential .tivi-quiz-entry{padding:20px;min-height:200px}#presidential .tivi-quiz-entry h2{font-size:32px}.tivi-quiz-entry-art{left:60%}}
+#candidateDetail[open] .cand-detail-hero .cand-art:before{animation:candIris186 .6s both}
+@keyframes candIris186{from{opacity:0;transform:translate(-50%,-50%) scale(.76)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){#candidateDetail[open] .cand-detail-hero .cand-art:before{animation:none!important}}
+#candidateDetail .coach-in-dialog{position:relative!important;top:auto!important;margin-top:64px!important}
+
+#profil .coach-in-dialog{position:relative!important;top:auto!important;margin:12px 0!important}

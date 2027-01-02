@@ -4,7 +4,11 @@ self.addEventListener('push',event=>{
  const title=typeof p.title==='string'?p.title.slice(0,120):'Les 5 essentiels';
  const body=typeof p.body==='string'?p.body.slice(0,280):'Votre rendez-vous avec l’actualité.';
  let url='/';try{const u=new URL(p.url||'/',self.location.origin);if(u.origin===self.location.origin)url=u.pathname+u.search}catch{}
- event.waitUntil(self.registration.showNotification(title,{body,icon:'/app-icon-192.png',badge:'/app-icon-192.png',data:{url}}));
+ event.waitUntil((async()=>{
+  let shown=false;
+  try{await self.registration.showNotification(title,{body,icon:'/app-icon-192.png',badge:'/app-icon-192.png',data:{url}});shown=true}
+  finally{try{const cache=await caches.open('tivi5-push-diagnostic-v1');await cache.put(new URL('/__tivi5_local_push_status__',self.location.origin).href,new Response(JSON.stringify({receivedAt:Date.now(),shown}),{headers:{'Content-Type':'application/json'}}));}catch{}}
+ })());
 });
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

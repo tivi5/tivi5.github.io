@@ -146,11 +146,13 @@ setMode(null);onAuthStateChanged(auth,u=>{window.dispatchEvent(new CustomEvent('
 const pushButton=el('enablePush'),off=el('disablePush'),pushStatus=el('pushStatus');
 const localTest=document.createElement('button');localTest.type='button';localTest.className='quiet-btn';localTest.hidden=true;localTest.textContent='Tester l’affichage sur cet appareil';pushStatus?.before(localTest);
 localTest.onclick=async()=>{try{if(Notification.permission!=='granted')throw Error('Autorisation manquante');const reg=await navigator.serviceWorker.getRegistration('/');if(!reg?.active)throw Error('Service de notifications indisponible');await reg.showNotification('TIVI5 · Test local',{body:'L’affichage des notifications fonctionne sur cet appareil. Ce test ne vérifie pas le réseau.',icon:'/app-icon-192.png',data:{url:'/'}});pushStatus.textContent='Test local déclenché. Vérifiez son apparition ; la réception distante reste à tester.';}catch(e){pushStatus.textContent='Test local impossible : '+e.message;}};
+const receiptStatus=document.createElement('p');receiptStatus.className='muted';receiptStatus.hidden=true;pushStatus?.after(receiptStatus);
+async function readPushReceipt(n,u){let text='Aucun signal distant enregistré sur cet appareil depuis cette mise à jour.';try{const cached=await caches.match('/__tivi5_local_push_status__',{cacheName:'tivi5-push-diagnostic-v1'}),data=await cached?.json();if(Number.isFinite(data?.receivedAt)&&data.receivedAt>0){text='Dernier signal distant reçu : '+new Date(data.receivedAt).toLocaleString('fr-FR')+' · '+(data.shown?'affichage demandé au système':'affichage en erreur')+'.';}}catch{text='Diagnostic local indisponible.'}if(n===pushEpoch&&auth.currentUser?.uid===u.uid){receiptStatus.textContent=text;receiptStatus.hidden=false;}}
 let pushBusy=false,pushEpoch=0;
 const pushModule=()=>import('./backend/public-push-registration.mjs?v=181');
 async function refreshPush(){
  const n=++pushEpoch,u=auth.currentUser;
- if(!u?.emailVerified||!pushButton||!off)return;
+ if(!u?.emailVerified||!pushButton||!off){receiptStatus.hidden=true;return;}void readPushReceipt(n,u);
  let active=false,known=false,diagnostic='';
  try{
   const id=localStorage.getItem('tivi5-public-push-device-v1');
